@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messenger Chat Mockup Generator Pro</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{display:flex;height:100vh;background:#11111b;color:#cdd6f4;overflow:hidden}
+.control-panel{width:420px;min-width:420px;background:#181825;display:flex;flex-direction:column;border-right:1px solid #313244;z-index:10;overflow:hidden}
+.panel-head{padding:14px;border-bottom:1px solid #313244;display:flex;flex-direction:column;gap:10px;flex-shrink:0}
+.panel-head h2{font-size:15px;font-weight:700;color:#cba6f7}
+.head-actions{display:flex;gap:6px;align-items:center}
+.head-actions select{width:auto}
+.panel-body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+[hidden]{display:none!important}
+.btn{border:none;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;color:#11111b;white-space:nowrap}
+.btn:hover{filter:brightness(1.1)}
+.btn.sm{padding:6px 10px;font-weight:600}
+.btn-purple{background:#cba6f7}.btn-blue{background:#89b4fa}.btn-green{background:#a6e3a1}
+.btn-ghost{background:#3b3d52;color:#cdd6f4}
+.mini{background:#3b3d52;color:#cdd6f4;border:none;padding:4px 8px;border-radius:6px;cursor:pointer;font-size:12px}
+.mini:hover{background:#585b70}
+.mini.del{color:#f38ba8}
+details.sec{background:#1e1e2e;border:1px solid #313244;border-radius:10px;flex-shrink:0}
+details.sec>summary{cursor:pointer;padding:11px 12px;font-size:13px;font-weight:600;color:#cdd6f4;list-style:none;display:flex;align-items:center;gap:6px;user-select:none}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"›";margin-left:auto;font-size:18px;line-height:1;color:#6c7086;transition:transform .15s}
+details.sec[open]>summary::after{transform:rotate(90deg)}
+summary small{color:#6c7086;font-weight:400;font-size:12px}
+.sec-body{padding:2px 12px 12px;display:flex;flex-direction:column;gap:10px}
+.f{display:flex;flex-direction:column;gap:5px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.line>label{flex:1}
+.line select,.line input[type=range]{width:150px;flex:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{font-size:12px;font-weight:500;color:#a6adc8}
+.chk,.cpick{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:400;color:#cdd6f4;cursor:pointer;user-select:none}
+input[type=text],textarea,select{width:100%;background:#313244;border:1px solid #45475a;color:#cdd6f4;padding:7px 10px;border-radius:8px;outline:none;font-size:12px}
+input[type=text]:focus,textarea:focus,select:focus{border-color:#cba6f7}
+input[type=color]{width:34px;height:30px;padding:0;border:1px solid #45475a;border-radius:6px;background:none;cursor:pointer;flex-shrink:0}
+textarea{height:300px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.5}
+.hint{font-size:11px;color:#6c7086;line-height:1.5}
+.hint code{background:#11111b;padding:0 5px;border-radius:4px;color:#f9e2af}
+.imgf{display:flex;gap:6px;align-items:center}
+.imgf-in{position:relative;flex:1;min-width:0;display:block}
+.imgf-in input[type=text]{display:block}
+.imgf-tag{display:none;position:absolute;inset:0;align-items:center;padding:0 10px;font-size:12px;color:#a6e3a1;background:#313244;border:1px solid #45475a;border-radius:8px;pointer-events:none}
+.imgf.has-data .imgf-tag{display:flex}
+.imgf.has-data .imgf-in input{pointer-events:none}
+.imgf .x{display:none;color:#f38ba8}
+.imgf.has-data .x{display:inline-block}
+.user-item{background:#232438;border:1px solid #313244;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.user-row{display:flex;gap:6px;align-items:center}
+.user-row input[type=text]{width:auto;flex:1;min-width:0}
+.user-row select{width:auto}
+.u-av{width:38px;height:38px;border-radius:50%;object-fit:cover;cursor:pointer;flex-shrink:0;border:2px solid #45475a;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#fff}
+.img-lib{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.img-lib:empty{display:none}
+.img-thumb{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;border:1px solid #45475a;cursor:pointer}
+.img-thumb img{width:100%;height:100%;object-fit:cover}
+.img-thumb span{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.7);font-size:10px;text-align:center;color:#fff}
+.img-thumb b{position:absolute;top:2px;right:2px;background:#f38ba8;color:#11111b;border-radius:50%;width:16px;height:16px;font-size:10px;text-align:center;line-height:16px}
+.guide{position:relative}
+.guide-btn{background:#3b3d52;color:#cdd6f4;border:1px solid #45475a;border-radius:20px;padding:4px 12px;font-size:12px;cursor:pointer}
+.guide-btn:hover,.guide.pin .guide-btn{background:#cba6f7;color:#11111b;border-color:#cba6f7}
+.guide-pop{display:none;position:fixed;top:16px;left:436px;width:min(500px,calc(100vw - 452px));max-height:calc(100vh - 32px);overflow:auto;background:#1e1e2e;border:1px solid #585b70;border-radius:12px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.6);z-index:50;pointer-events:none}
+.guide.hov .guide-pop,.guide.pin .guide-pop{display:block}
+.guide.pin .guide-pop{pointer-events:auto}
+.gp-title{font-size:14px;font-weight:700;color:#cba6f7;margin-bottom:4px}
+.gp-sec{font-size:12px;font-weight:700;color:#89b4fa;margin:14px 0 4px}
+.gp-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;padding:5px 0;border-bottom:1px solid #2a2b3d;font-size:12px;line-height:1.6}
+.gp-row code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;color:#f9e2af;background:#11111b;padding:1px 6px;border-radius:5px;word-break:break-word}
+.gp-row span{color:#a6adc8}
+.gp-foot{margin-top:12px;font-size:11px;color:#6c7086}
+.preview-container{flex:1;display:flex;justify-content:flex-start;align-items:flex-start;gap:20px;padding:20px;overflow:auto;background:#0b0b10}
+.phone-wrapper{display:flex;flex-direction:column;align-items:center;gap:8px;flex-shrink:0}
+.btn-export{background:#89b4fa;color:#11111b;font-weight:bold;border:none;padding:8px 18px;border-radius:20px;cursor:pointer;font-size:12px}
+.phone-scaler{width:324px;height:576px;position:relative}
+.phone-mockup{width:1080px;height:1920px;position:absolute;top:0;left:0;transform-origin:top left;transform:scale(.3);background:#000;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.status-bar{height:70px;display:flex;justify-content:space-between;align-items:center;padding:0 50px;font-size:38px;font-weight:700;flex-shrink:0}
+.status-r{display:flex;align-items:center;gap:16px;font-size:30px}
+.bat{width:62px;height:30px;border:3px solid currentColor;border-radius:8px;padding:3px}
+.bat i{display:block;height:100%;width:80%;background:currentColor;border-radius:3px}
+.chat-header{height:190px;display:flex;align-items:center;justify-content:space-between;padding:0 35px;border-bottom:2px solid rgba(255,255,255,.1);flex-shrink:0}
+.header-left{display:flex;align-items:center;gap:20px}
+.back-btn{font-size:90px;line-height:1;font-weight:bold}
+.header-group-avatar{width:100px;height:100px;border-radius:50%;object-fit:cover}
+.header-info{display:flex;flex-direction:column;justify-content:center}
+.chat-header-title{font-weight:700;font-size:46px;line-height:1.2}
+.chat-header-sub{font-size:28px;opacity:.65}
+.header-actions{display:flex;align-items:center;gap:36px}
+.action-icon{width:62px;height:62px;fill:currentColor}
+.chat-body{flex:1;padding:40px;display:flex;flex-direction:column;justify-content:flex-end;gap:28px;background-size:cover;background-position:center;overflow:hidden}
+.system-date-notice{align-self:center;background:rgba(20,20,25,.85);color:#fff;padding:14px 40px;border-radius:40px;font-size:30px;font-weight:500;margin:10px 0;text-align:center;max-width:85%;border:1px solid rgba(255,255,255,.15)}
+.msg-group{display:flex;flex-direction:column;gap:8px;max-width:85%}
+.msg-group.left{align-self:flex-start;align-items:flex-start}
+.msg-group.right{align-self:flex-end;align-items:flex-end}
+.msg-row{display:flex;align-items:flex-end;gap:18px;width:100%;position:relative}
+.msg-group.right .msg-row{flex-direction:row-reverse}
+.avatar-container{width:90px;height:90px;flex-shrink:0;visibility:hidden}
+.msg-row.last .avatar-container,.msg-row.only .avatar-container{visibility:visible}
+.avatar{width:100%;height:100%;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;color:#fff;font-size:44px;font-weight:700}
+.bubble-wrapper{display:flex;flex-direction:column;gap:6px;position:relative;max-width:100%}
+.bubble-wrapper.hasr{margin-bottom:34px}
+.msg-group.right .bubble-wrapper{align-items:flex-end}
+.sender-name{font-size:26px;color:#a6adc8;margin-left:12px;font-weight:500}
+.reply-box{font-size:30px;color:#a6adc8;background:rgba(255,255,255,.12);padding:12px 28px 30px;border-radius:32px;margin-bottom:-26px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bubble{padding:26px 38px;font-size:42px;line-height:1.45;word-break:break-word;display:inline-block}
+.bubble.media{padding:0;background:transparent!important;overflow:hidden;border-radius:42px!important}
+.bubble.big{background:transparent!important;font-size:120px;padding:0 10px;line-height:1.2}
+.bubble.unsent{background:transparent!important;border:2px solid rgba(255,255,255,.35);color:rgba(255,255,255,.6)!important;font-style:italic;font-size:36px}
+.msg-group.left .bubble{border-radius:12px 42px 42px 12px}
+.msg-group.left .msg-row.first .bubble{border-top-left-radius:42px}
+.msg-group.left .msg-row.last .bubble{border-bottom-left-radius:42px}
+.msg-group.right .bubble{border-radius:42px 12px 12px 42px}
+.msg-group.right .msg-row.first .bubble{border-top-right-radius:42px}
+.msg-group.right .msg-row.last .bubble{border-bottom-right-radius:42px}
+.msg-group .msg-row.only .bubble{border-radius:42px}
+.imgs{display:flex;flex-wrap:wrap;gap:6px;max-width:680px}
+.imgs img{max-width:680px;max-height:760px;display:block;object-fit:cover}
+.imgs.n2 img{width:337px;height:337px}
+.reacts{position:absolute;bottom:-34px;display:flex;gap:4px;background:#2a2a35;border:3px solid #000;border-radius:40px;padding:2px 14px;font-size:34px}
+.msg-group.right .reacts{right:20px}
+.msg-group.left .reacts{left:20px}
+.dots{display:flex;gap:12px;padding:12px 0}
+.dots i{width:20px;height:20px;border-radius:50%;background:currentColor;opacity:.6}
+.error-badge{width:48px;height:48px;background:#ff3b30;color:#fff;border-radius:50%;display:flex;justify-content:center;align-items:center;font-weight:bold;font-size:32px;position:absolute;bottom:6px;z-index:5}
+.msg-group.right .error-badge{left:-58px}
+.msg-group.left .error-badge{right:-58px}
+.special-box{display:flex;align-items:center;gap:22px;min-width:380px;font-size:38px;line-height:1.3}
+.special-icon{width:58px;height:58px;fill:currentColor;flex-shrink:0}
+.seen-row{align-self:flex-end;display:flex;gap:6px;margin:-14px 6px 0}
+.seen-row img,.seen-row div{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.poll-container-center{align-self:center;width:88%;max-width:880px;border-radius:32px;padding:32px 38px;border:1px solid rgba(255,255,255,.2);margin:15px 0}
+.poll-header-info{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:18px;margin-bottom:22px}
+.poll-title{font-weight:700;font-size:40px}.poll-total-tag{font-size:28px}
+.poll-list{display:flex;flex-direction:column;gap:18px}
+.poll-item-header{display:flex;justify-content:space-between;font-size:34px;font-weight:500;margin-bottom:10px}
+.poll-progress-bg{width:100%;height:20px;background:rgba(255,255,255,.18);border-radius:10px;overflow:hidden}
+.poll-progress-fill{height:100%;border-radius:10px}
+.chat-footer{height:160px;display:flex;align-items:center;padding:0 28px;gap:22px;border-top:2px solid rgba(255,255,255,.1);flex-shrink:0}
+.footer-input-wrapper{flex:1;height:90px;background:rgba(255,255,255,.15);border-radius:45px;padding:0 32px;display:flex;align-items:center;color:rgba(255,255,255,.5);font-size:36px}
+
+.tm,.tag{font-size:26px;opacity:.62;margin:0 14px}
+.reply-box{border-left:8px solid #8ecbff}.reply-box b{display:block;font-size:26px;color:inherit;opacity:.9}
+.bubble code{font-family:monospace;background:rgba(0,0,0,.28);padding:2px 10px;border-radius:10px;font-size:.9em}
+.bubble a{text-decoration:underline;color:inherit}.mn{font-weight:700}
+.imgs.n3 img,.imgs.n4 img{width:337px;height:337px}.imgs.n3 img:first-child{width:680px;height:340px}
+.cap{padding:16px 30px;font-size:38px;background:rgba(255,255,255,.14);max-width:680px}
+.card{min-width:560px;max-width:700px;border-radius:36px;overflow:hidden;background:rgba(255,255,255,.12);font-size:36px;line-height:1.35}
+.card .ct{padding:22px 30px}.sub{opacity:.7;font-size:30px}
+.map{height:260px;background:#9fb59a repeating-linear-gradient(45deg,transparent 0 40px,rgba(0,0,0,.1) 40px 44px);position:relative}
+.map:after{content:"📍";position:absolute;left:46%;top:28%;font-size:80px}
+.gifbox{height:260px;background:linear-gradient(135deg,#7c5cff,#ff6fb1);display:flex;align-items:center;justify-content:center;font-size:90px;font-weight:800;color:#fff;letter-spacing:6px}
+.cav{width:90px;height:90px;border-radius:50%;background:#6c7086;color:#fff;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:700}
+.vid{position:relative;width:680px;height:420px;background:#444}.vid img{width:100%;height:100%;object-fit:cover;display:block}
+.vid i{position:absolute;inset:0;margin:auto;width:130px;height:130px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-style:normal;font-size:64px;display:flex;align-items:center;justify-content:center}
+.vid span{position:absolute;left:22px;bottom:18px;background:rgba(0,0,0,.6);color:#fff;font-size:28px;padding:4px 16px;border-radius:20px}
+.stk{width:300px;height:300px;border-radius:60px;border:6px dashed rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;font-size:170px}
+.stat{align-self:flex-end;font-size:26px;opacity:.7;margin:-14px 10px 0}
+.divider{display:flex;align-items:center;gap:20px;font-size:28px;opacity:.7}.divider:before,.divider:after{content:"";flex:1;height:2px;background:currentColor;opacity:.4}
+.pinbar{height:96px;display:flex;align-items:center;gap:20px;padding:0 40px;font-size:32px;flex-shrink:0;border-bottom:2px solid rgba(255,255,255,.1);white-space:nowrap;overflow:hidden}
+.online{position:absolute;right:2px;bottom:2px;width:28px;height:28px;border-radius:50%;background:#31d158;border:5px solid #181825}
+.wm{position:absolute;right:24px;bottom:172px;font-size:22px;opacity:.45;color:#fff;letter-spacing:2px;pointer-events:none}
+.bubble{font-size:var(--fs,42px)}
+.phone-mockup.light{color:#111}
+.phone-mockup.light .sender-name,.phone-mockup.light .reply-box{color:#555}
+.phone-mockup.light .reply-box{background:rgba(0,0,0,.08)}
+.phone-mockup.light .system-date-notice{background:rgba(255,255,255,.92);color:#222;border-color:rgba(0,0,0,.12)}
+.phone-mockup.light .footer-input-wrapper{background:rgba(0,0,0,.08);color:rgba(0,0,0,.5)}
+.phone-mockup.light .chat-header,.phone-mockup.light .chat-footer,.phone-mockup.light .pinbar{border-color:rgba(0,0,0,.1)}
+.phone-mockup.light .card,.phone-mockup.light .cap{background:rgba(0,0,0,.07)}
+.phone-mockup.light .reacts{background:#eee;border-color:#fff;color:#111}
+.phone-mockup.light .wm{color:#000}
+</style>
+</head>
+<body>
+<div class="control-panel">
+  <div class="panel-head">
+    <h2>💬 Messenger Mockup</h2>
+    <div class="head-actions">
+      <button class="btn btn-purple" onclick="exportProjectHTML()">💾 Lưu project</button>
+      <button id="btnAll" class="btn btn-blue" style="flex:1" onclick="exportAll()">📦 Xuất tất cả ảnh</button>
+      <select id="exportMode"><option value="zip">ZIP (1 file)</option><option value="files">Từng ảnh</option></select>
+    </div>
+  </div>
+
+  <div class="panel-body">
+
+    <!-- KỊCH BẢN -->
+    <details class="sec" open><summary>📝 Kịch bản</summary><div class="sec-body">
+      <div class="line"><label for="screenCount">Số màn hình (tối đa 30)</label><select id="screenCount" onchange="renderChat()"></select></div>
+      <div class="line"><label for="scriptInput">Nội dung</label>
+        <div class="guide" id="guide">
+          <button type="button" class="guide-btn" id="guideBtn" aria-pressed="false">❓ Hướng dẫn</button>
+          <div class="guide-pop" role="tooltip">
+<div class="gp-title">Cách soạn kịch bản</div>
+<div class="gp-sec">Cơ bản</div>
+<div class="gp-row"><div><code>[Tên]: nội dung</code></div><span>Tin nhắn thường. Tên phải trùng tên nhân vật</span></div>
+<div class="gp-row"><div><code>[Hôm nay 09:00]</code></div><span>Dòng riêng: thông báo giữa màn hình</span></div>
+<div class="gp-row"><div><code>===</code></div><span>Sang màn hình mới</span></div>
+<div class="gp-row"><div><code>!</code> đặt đầu tin</div><span>Tin gửi lỗi ❗</span></div>
+<div class="gp-row"><div>1–3 emoji đứng một mình</div><span>Tự phóng to</span></div>
+<div class="gp-row"><div><code>**đậm**</code> <code>_nghiêng_</code> <code>`code`</code> <code>@tên</code></div><span>Định dạng chữ. Link tự gạch chân</span></div>
+<div class="gp-sec">Gửi kèm</div>
+<div class="gp-row"><div><code>[image: Anh1]</code> <code>[image: link]</code> <code>[image: Anh1 | Anh2]</code></div><span>Ảnh (tối đa 4)</span></div>
+<div class="gp-row"><div><code>[image: Anh1 ; chú thích]</code></div><span>Ảnh có chú thích</span></div>
+<div class="gp-row"><div><code>[video: Anh1 | 01:23]</code></div><span>Video</span></div>
+<div class="gp-row"><div><code>[audio: 00:45]</code> <code>[voice: 00:45]</code></div><span>Tin nhắn thoại</span></div>
+<div class="gp-row"><div><code>[call: 08:45]</code> <code>[videocall: 12:45]</code></div><span>Cuộc gọi</span></div>
+<div class="gp-row"><div><code>[missed: call]</code> <code>[missed: video]</code></div><span>Cuộc gọi nhỡ</span></div>
+<div class="gp-row"><div><code>[file: Ten.pdf | 3.4 MB]</code></div><span>File</span></div>
+<div class="gp-row"><div><code>[sticker: 🦊]</code> <code>[gif: chữ]</code></div><span>Sticker, GIF</span></div>
+<div class="gp-row"><div><code>[location: Tên]</code> <code>[contact: Tên | SĐT]</code></div><span>Vị trí, danh bạ</span></div>
+<div class="gp-row"><div><code>[link: domain | tiêu đề | mô tả]</code></div><span>Link xem trước</span></div>
+<div class="gp-row"><div><code>[typing]</code> <code>[unsent]</code></div><span>Đang soạn tin · tin thu hồi</span></div>
+<div class="gp-sec">Gắn vào tin nhắn</div>
+<div class="gp-row"><div><code>[reply: nội dung gốc]</code> <code>[reply: Tên | nội dung]</code></div><span>Trả lời tin nhắn</span></div>
+<div class="gp-row"><div><code>[react: ❤️]</code></div><span>Thả cảm xúc</span></div>
+<div class="gp-row"><div><code>[time: 09:41]</code> <code>[edited]</code></div><span>Giờ dưới tin · đã chỉnh sửa</span></div>
+<div class="gp-row"><div><code>[fwd: Tên]</code></div><span>Chuyển tiếp từ ai đó</span></div>
+<div class="gp-sec">Dòng riêng</div>
+<div class="gp-row"><div><code>[seen]</code> <code>[seen: Nam, Linh]</code></div><span>"Đã xem"</span></div>
+<div class="gp-row"><div><code>[sent]</code> <code>[delivered]</code></div><span>Đã gửi · Đã nhận</span></div>
+<div class="gp-row"><div><code>[divider: Tin nhắn mới]</code></div><span>Vạch ngăn</span></div>
+<div class="gp-row"><div><code>[pin: nội dung]</code></div><span>Ghim dưới header</span></div>
+<div class="gp-row"><div><code>[poll: Câu hỏi | Số_người | Lựa chọn - Vote | ...]</code></div><span>Bình chọn</span></div>
+<div class="gp-foot">Rê chuột để xem nhanh · bấm để ghim, bấm lại (hoặc Esc) để tắt</div>
+          </div>
+        </div>
+      </div>
+      <textarea id="scriptInput" oninput="renderChat()">[Hôm nay 09:00]
+
+[Nam]: Hi mọi người, họp nhóm chút nhé!
+[Nam]: [call: 08:45]
+
+[Tôi]: [reply: Hi mọi người, họp nhóm chút nhé!] Ok anh, em vào liền
+[Nam]: 👍
+
+[Tôi]: Em vừa gửi file tài liệu nha.
+[Tôi]: [file: Ke_Hoach_Thang_9.pdf | 3.4 MB]
+[seen: Nam]
+
+===
+
+[14:30 - Tin nhắn hệ thống]
+
+[Linh]: [audio: 00:45]
+[Linh]: Nhìn nè [react: 😆]
+[Linh]: [image: https://picsum.photos/id/1015/600/450]
+[Tôi]: [react: ❤️] Đẹp quá!
+
+[poll: Cuối tuần này ăn gì? | 12 | Lẩu Thái - 4 | Nướng BBQ - 6 | Uống Cà Phê - 2]
+
+===
+
+[17:00]
+
+[Tôi]: [videocall: 15:20]
+[Tôi]: ! Chốt lịch vậy nhé mọi người!
+[Nam]: [unsent]
+[Linh]: [typing]</textarea>
+      <div class="hint">Mỗi dòng một tin nhắn. Ctrl+V để dán ảnh thẳng vào kịch bản.</div>
+    </div></details>
+
+    <!-- NHÂN VẬT -->
+    <details class="sec" open><summary>👥 Nhân vật <small>(<span id="userCount">0</span>)</small></summary><div class="sec-body">
+      <input type="text" id="userSearch" placeholder="🔍 Tìm nhân vật..." oninput="filter=this.value;renderUsersList()">
+      <div id="usersList"></div>
+      <div class="user-row">
+        <button class="btn btn-green" style="flex:1" onclick="addUser()">+ Thêm</button>
+        <button class="btn btn-ghost" onclick="exportUsers()">⬇ Xuất JSON</button>
+        <button class="btn btn-ghost" onclick="$('importUsers').click()">⬆ Nhập JSON</button>
+        <input type="file" id="importUsers" accept=".json" hidden onchange="importUsers(this)">
+      </div>
+    </div></details>
+
+    <!-- THƯ VIỆN ẢNH -->
+    <details class="sec" open><summary>🖼️ Thư viện ảnh</summary><div class="sec-body">
+      <button class="btn btn-green" onclick="$('imgFile').click()">+ Tải ảnh lên</button>
+      <input type="file" id="imgFile" accept="image/*" multiple hidden onchange="addImages(this.files);this.value=''">
+      <div class="img-lib" id="imgLib"></div>
+      <div class="hint">Bấm vào ảnh để chèn vào kịch bản.</div>
+    </div></details>
+
+    <!-- HEADER & ĐIỆN THOẠI -->
+    <details class="sec"><summary>📱 Header &amp; điện thoại</summary><div class="sec-body">
+      <div class="f"><label for="chatTitle">Tên cuộc hội thoại</label><input type="text" id="chatTitle" value="Nhóm Bạn Thân ✌️" oninput="renderChat()"></div>
+      <div class="f"><label for="subtitle">Dòng phụ (trạng thái)</label><input type="text" id="subtitle" value="Đang hoạt động" oninput="renderChat()"></div>
+
+      <label class="chk"><input type="checkbox" id="showGroupAvatar" onchange="syncUI();renderChat()" checked> Hiện avatar nhóm ở header</label>
+      <div class="f" id="avatarFields">
+        <div class="imgf" data-max="300">
+          <span class="imgf-in"><input type="text" id="groupAvatarUrl" value="https://i.pravatar.cc/150?img=3" placeholder="Dán link ảnh avatar nhóm" oninput="imgfSync(this);renderChat()"><span class="imgf-tag">🖼 Ảnh đã tải lên</span></span>
+          <button class="btn btn-ghost sm" type="button" onclick="imgfPick(this)">⬆ Tải lên</button>
+          <button class="btn btn-ghost sm x" type="button" onclick="imgfClear(this)" title="Xoá ảnh">✕</button>
+          <input type="file" accept="image/*" hidden onchange="imgfLoad(this)">
+        </div>
+        <label class="chk"><input type="checkbox" id="showOnline" onchange="renderChat()" checked> Chấm xanh "đang online"</label>
+      </div>
+
+      <label class="chk"><input type="checkbox" id="showStatusBar" onchange="syncUI();renderChat()" checked> Hiện thanh trạng thái điện thoại</label>
+      <div class="grid2" id="statusFields">
+        <div class="f"><label for="statusTime">Giờ</label><input type="text" id="statusTime" value="09:41" oninput="renderChat()"></div>
+        <div class="f"><label for="batPct">Pin (%)</label><input type="text" id="batPct" value="80" oninput="renderChat()"></div>
+      </div>
+
+      <div class="f"><label for="draftText">Chữ đang soạn trong ô nhập</label><input type="text" id="draftText" placeholder="Để trống sẽ hiện &quot;Aa&quot;" oninput="renderChat()"></div>
+      <label class="chk"><input type="checkbox" id="showWm" onchange="renderChat()" checked> Nhãn "mockup" nhỏ ở góc</label>
+    </div></details>
+
+    <!-- GIAO DIỆN & NỀN -->
+    <details class="sec"><summary>🎨 Giao diện &amp; nền</summary><div class="sec-body">
+      <div class="line"><label for="theme">Chủ đề</label><select id="theme" onchange="renderChat()"><option value="dark">Nền tối</option><option value="light">Nền sáng</option></select></div>
+      <div class="grid2">
+        <label class="cpick"><input type="color" id="headerBgColor" value="#181825" onchange="renderChat()"> Nền header / poll</label>
+        <label class="cpick"><input type="color" id="iconColor" value="#0084ff" onchange="renderChat()"> Màu icon / poll</label>
+      </div>
+      <div class="line"><label for="bgType">Nền chat</label><select id="bgType" onchange="toggleBgType()"><option value="color">Màu đơn</option><option value="image" selected>Ảnh</option></select></div>
+      <div class="f" id="bgColorGroup" style="display:none"><input type="color" id="chatBgColor" value="#000000" onchange="renderChat()" style="width:100%;height:35px"></div>
+      <div class="f" id="bgUrlGroup">
+        <div class="imgf" data-max="1920">
+          <span class="imgf-in"><input type="text" id="bgUrl" value="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1080" placeholder="Dán link ảnh nền" oninput="imgfSync(this);renderChat()"><span class="imgf-tag">🖼 Ảnh đã tải lên</span></span>
+          <button class="btn btn-ghost sm" type="button" onclick="imgfPick(this)">⬆ Tải lên</button>
+          <button class="btn btn-ghost sm x" type="button" onclick="imgfClear(this)" title="Xoá ảnh">✕</button>
+          <input type="file" accept="image/*" hidden onchange="imgfLoad(this)">
+        </div>
+      </div>
+      <div class="line"><label for="fontSize">Cỡ chữ tin nhắn</label><input type="range" id="fontSize" min="34" max="54" value="42" oninput="renderChat()"></div>
+      <label class="chk"><input type="checkbox" id="hideNames" onchange="renderChat()"> Ẩn tên người gửi (chat 1-1)</label>
+    </div></details>
+
+  </div>
+</div>
+
+<div class="preview-container" id="previewArea"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SAVED=/*S*/null/*E*/;
+const FIELDS=['screenCount','headerBgColor','iconColor','bgType','chatBgColor','bgUrl','chatTitle','subtitle','showGroupAvatar','groupAvatarUrl','showStatusBar','statusTime','batPct','theme','hideNames','showOnline','showWm','draftText','fontSize','scriptInput'];
+let users=[
+  {id:'u1',name:'Tôi',avatar:'https://i.pravatar.cc/150?img=12',side:'right',color:'#0084ff'},
+  {id:'u2',name:'Nam',avatar:'https://i.pravatar.cc/150?img=47',side:'left',color:'#33333e'},
+  {id:'u3',name:'Linh',avatar:'https://i.pravatar.cc/150?img=68',side:'left',color:'#2e7d32'}
+];
+let images=[],filter='';
+
+/* ---------- state ---------- */
+function getState(){const f={};FIELDS.forEach(k=>{const e=$(k);f[k]=e.type==='checkbox'?e.checked:e.value});return{f,users,images}}
+function applyState(s){if(!s)return;
+  FIELDS.forEach(k=>{if(s.f&&k in s.f){const e=$(k);e.type==='checkbox'?e.checked=s.f[k]:e.value=s.f[k]}});
+  if(s.users&&s.users.length)users=s.users;if(s.images)images=s.images}
+function persist(){try{localStorage.setItem('mm_state',JSON.stringify(getState()))}catch(e){}}
+function exportProjectHTML(){
+  const json=JSON.stringify(getState()).replace(/</g,'\\u003c');
+  const g=$('guide'),gc=g.className;g.className='guide';
+  let html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;g.className=gc;
+  html=html.replace(new RegExp('/\\*S\\*/.*?/\\*E\\*/'),()=>'/*S*/'+json+'/*E*/');
+  download(new Blob([html],{type:'text/html'}),'messenger-project.html')}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+
+/* ---------- helpers ---------- */
+function contrast(hex){if(!hex||hex[0]!=='#')return'#fff';let h=hex.slice(1);if(h.length===3)h=h.split('').map(c=>c+c).join('');
+  const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return(r*299+g*587+b*114)/1000>=128?'#000':'#fff'}
+function toDataURL(file,max){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{
+  const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.85))};im.src=r.result};r.readAsDataURL(file)})}
+function insertAtCursor(t){const ta=$('scriptInput');const s=ta.selectionStart,e=ta.selectionEnd;ta.value=ta.value.slice(0,s)+t+ta.value.slice(e);ta.focus();ta.selectionStart=ta.selectionEnd=s+t.length;renderChat()}
+function toggleBgType(){const c=$('bgType').value==='color';$('bgColorGroup').style.display=c?'flex':'none';$('bgUrlGroup').style.display=c?'none':'flex';renderChat()}
+
+/* ---------- image link + upload ---------- */
+function imgfSync(inp){inp.closest('.imgf').classList.toggle('has-data',inp.value.startsWith('data:'))}
+function imgfPick(b){b.closest('.imgf').querySelector('input[type=file]').click()}
+async function imgfLoad(f){const w=f.closest('.imgf'),inp=w.querySelector('input[type=text]'),file=f.files[0];if(!file)return;
+  inp.value=await toDataURL(file,+w.dataset.max||900);f.value='';imgfSync(inp);renderChat()}
+function imgfClear(b){const inp=b.closest('.imgf').querySelector('input[type=text]');inp.value='';imgfSync(inp);renderChat()}
+function syncUI(){$('avatarFields').hidden=!$('showGroupAvatar').checked;$('statusFields').hidden=!$('showStatusBar').checked}
+function initGuide(){const g=$('guide'),b=$('guideBtn');
+  b.addEventListener('mouseenter',()=>g.classList.add('hov'));
+  b.addEventListener('mouseleave',()=>g.classList.remove('hov'));
+  b.addEventListener('click',()=>{const on=g.classList.toggle('pin');g.classList.remove('hov');b.setAttribute('aria-pressed',on)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&g.classList.contains('pin')){g.classList.remove('pin');b.setAttribute('aria-pressed',false)}})}
+
+/* ---------- chars ---------- */
+function avHTML(u,cls){return u.avatar?`<img class="${cls}" src="${esc(u.avatar)}" ${/^http/.test(u.avatar)?'crossorigin="anonymous"':''}>`:`<div class="${cls}" style="background:${u.color}">${esc((u.name||'?')[0])}</div>`}
+function renderUsersList(){
+  const q=filter.trim().toLowerCase(),box=$('usersList');box.innerHTML='';$('userCount').textContent=users.length;
+  users.forEach((u,i)=>{if(q&&!u.name.toLowerCase().includes(q))return;
+    const data=u.avatar.startsWith('data:'),d=document.createElement('div');d.className='user-item';
+    d.innerHTML=`<div class="user-row">
+      <div title="Bấm để tải avatar" onclick="this.closest('.user-item').querySelector('input[type=file]').click()">${u.avatar?`<img class="u-av" src="${esc(u.avatar)}">`:`<div class="u-av" style="background:${u.color}">${esc((u.name||'?')[0])}</div>`}</div>
+      <input type="text" value="${esc(u.name)}" placeholder="Tên" oninput="updateUser(${i},'name',this.value)">
+      <select onchange="updateUser(${i},'side',this.value)"><option value="right" ${u.side==='right'?'selected':''}>Phải (Tôi)</option><option value="left" ${u.side==='left'?'selected':''}>Trái</option></select>
+      <input type="color" value="${u.color}" title="Màu bong bóng" onchange="updateUser(${i},'color',this.value)">
+    </div>
+    <div class="imgf ${data?'has-data':''}">
+      <span class="imgf-in"><input type="text" placeholder="Dán link avatar" value="${data?'':esc(u.avatar)}" onchange="updateUser(${i},'avatar',this.value,true)"><span class="imgf-tag">🖼 Ảnh đã tải lên</span></span>
+      <button class="btn btn-ghost sm" type="button" onclick="imgfPick(this)">⬆ Tải lên</button>
+      <button class="btn btn-ghost sm x" type="button" onclick="updateUser(${i},'avatar','',true)" title="Xoá avatar">✕</button>
+      <input type="file" accept="image/*" hidden onchange="uploadAvatar(${i},this)">
+    </div>
+    <div class="user-row">
+      <button class="mini" onclick="insertAtCursor('[${esc(u.name).replace(/'/g,"\\'")}]: ')">✎ Chèn tên</button>
+      <span style="flex:1"></span>
+      <button class="mini" title="Lên" onclick="moveUser(${i},-1)">↑</button><button class="mini" title="Xuống" onclick="moveUser(${i},1)">↓</button>
+      <button class="mini" title="Nhân bản" onclick="dupUser(${i})">⧉</button>
+      ${users.length>1?`<button class="mini del" title="Xoá" onclick="removeUser(${i})">✕</button>`:''}
+    </div>`;
+    box.appendChild(d)})}
+function updateUser(i,k,v,redraw){if(k==='avatar'&&v==='(ảnh đã tải lên)')return;users[i][k]=v;if(redraw||k==='color'||k==='side')renderUsersList();renderChat()}
+async function uploadAvatar(i,inp){const f=inp.files[0];if(!f)return;users[i].avatar=await toDataURL(f,300);renderUsersList();renderChat()}
+function addUser(){users.push({id:'u_'+Date.now(),name:'Char '+(users.length+1),avatar:'',side:'left',color:'#33333e'});renderUsersList();renderChat()}
+function dupUser(i){users.splice(i+1,0,{...users[i],id:'u_'+Date.now(),name:users[i].name+' 2'});renderUsersList();renderChat()}
+function moveUser(i,d){const j=i+d;if(j<0||j>=users.length)return;[users[i],users[j]]=[users[j],users[i]];renderUsersList();renderChat()}
+function removeUser(i){if(users.length<2||!confirm(`Xóa "${users[i].name}"?`))return;users.splice(i,1);renderUsersList();renderChat()}
+function exportUsers(){download(new Blob([JSON.stringify(users,null,1)],{type:'application/json'}),'chars.json')}
+function importUsers(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{
+  const a=JSON.parse(r.result);if(!Array.isArray(a))throw 0;
+  const add=a.filter(x=>x&&x.name).map((x,k)=>({id:'u_'+Date.now()+k,name:String(x.name),avatar:x.avatar||'',side:x.side==='right'?'right':'left',color:x.color||'#33333e'}));
+  users=users.concat(add);renderUsersList();renderChat()}catch(e){alert('File JSON không hợp lệ')}};r.readAsText(f);inp.value=''}
+
+/* ---------- images ---------- */
+async function addImages(files,insert){let last='';
+  for(const f of files){if(!f.type.startsWith('image/'))continue;
+    let n=1;while(images.some(x=>x.name==='Anh'+n))n++;const name='Anh'+n;
+    images.push({name,src:await toDataURL(f,900)});last=name}
+  renderImages();renderChat();if(insert&&last)insertAtCursor(`[image: ${last}]`)}
+function renderImages(){$('imgLib').innerHTML=images.map((m,i)=>`<div class="img-thumb" onclick="insertAtCursor('[image: ${m.name}]')"><img src="${m.src}"><span>${m.name}</span><b onclick="event.stopPropagation();removeImage(${i})">×</b></div>`).join('')}
+function removeImage(i){images.splice(i,1);renderImages();renderChat()}
+function imgSrc(s){if(/^(https?:|data:)/i.test(s))return s;const m=images.find(x=>x.name.toLowerCase()===s.toLowerCase());return m?m.src:''}
+
+/* ---------- parser + render ---------- */
+const IC={
+ phone:'<path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.6 3.6a1 1 0 01-.25 1z"/>',
+ video:'<path d="M17 10.5V7a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h12a1 1 0 001-1v-3.5l4 4v-11z"/>',
+ info:'<path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/>',
+ file:'<path d="M6 2a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm7 1.5L18.5 9H13z"/>',
+ play:'<path d="M8 5v14l11-7z"/>',plus:'<path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/>',
+ image:'<path d="M21 19V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5z"/>',
+ mic:'<path d="M12 14a3 3 0 003-3V5a3 3 0 00-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.9V21h2v-3.1A7 7 0 0019 11z"/>',
+ like:'<path d="M2 21h4V9H2zm20-11a2 2 0 00-2-2h-6.3l1-4.6a1.5 1.5 0 00-.4-1L13.2 1 7 7.2A2 2 0 006.4 8.6V19a2 2 0 002 2H18a2 2 0 001.8-1.2l3-7A2 2 0 0023 12z"/>'};
+const svg=(k,c,cls)=>`<svg viewBox="0 0 24 24" class="${cls||'action-icon'}" style="color:${c}">${IC[k]}</svg>`;
+
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|\s)_(.+?)_(?=\s|$)/g,'$1<i>$2</i>').replace(/`(.+?)`/g,'<code>$1</code>').replace(/(https?:\/\/[^\s<]+)/g,'<a>$1</a>').replace(/(^|\s)(@[^\s<]+)/g,'$1<span class="mn">$2</span>');
+const crs=x=>/^http/.test(x)?'crossorigin="anonymous"':'';
+function replyHTML(r){const k=r.indexOf('|'),n=k<0?'':r.slice(0,k).trim(),t=k<0?r:r.slice(k+1).trim();return`<div class="reply-box">${n?`<b>${esc(n)}</b>`:''}${esc(t)}</div>`}
+function bubbleHTML(c){
+  const m=c.match(/^\[(\w+)(?::\s*(.*))?\]$/),k=m&&m[1].toLowerCase(),a=(m&&m[2]||'').trim(),P=a.split('|').map(x=>x.trim());
+  const card=h=>({cls:'media',html:`<div class="card">${h}</div>`});
+  if(k==='image'){const [im,cap]=a.split(';'),s=im.split('|').map(x=>imgSrc(x.trim())).filter(Boolean).slice(0,4);
+    return{cls:'media',html:`<div class="imgs n${s.length}">${s.map(x=>`<img src="${esc(x)}" ${crs(x)}>`).join('')||'<div style="padding:40px;font-size:34px">[Ảnh không tìm thấy]</div>'}</div>${cap&&cap.trim()?`<div class="cap">${fmt(cap.trim())}</div>`:''}`}}
+  if(k==='video'){const s=imgSrc(P[0]);return{cls:'media',html:`<div class="vid">${s?`<img src="${esc(s)}" ${crs(s)}>`:''}<i>▶</i><span>${esc(P[1]||'')}</span></div>`}}
+  if(k==='sticker')return{cls:'media',html:`<div class="stk">${esc(a)}</div>`};
+  if(k==='gif')return card(`<div class="gifbox">GIF</div><div class="ct">${fmt(a)}</div>`);
+  if(k==='location')return card(`<div class="map"></div><div class="ct"><b>${esc(a)}</b><br><span class="sub">Vị trí được chia sẻ</span></div>`);
+  if(k==='contact')return card(`<div class="ct" style="display:flex;gap:24px;align-items:center"><div class="cav">${esc((P[0]||'?')[0])}</div><div><b>${esc(P[0])}</b><br><span class="sub">${esc(P[1]||'')}</span></div></div>`);
+  if(k==='link')return card(`<div class="ct"><span class="sub">${esc(P[0])}</span><br><b>${esc(P[1]||'')}</b><br><span class="sub">${esc(P[2]||'')}</span></div>`);
+  if(k==='missed')return card(`<div class="ct" style="display:flex;gap:22px;align-items:center;color:#ff7b7b">${svg(a==='video'?'video':'phone','currentColor','special-icon')}<b>${a==='video'?'Cuộc gọi video nhỡ':'Cuộc gọi nhỡ'}</b></div>`);
+  if(k==='typing')return{html:'<div class="dots"><i></i><i></i><i></i></div>'};
+  if(k==='unsent')return{cls:'unsent',html:'Tin nhắn đã bị thu hồi'};
+  if(k==='call'||k==='videocall')return{html:`<div class="special-box">${svg(k==='call'?'phone':'video','currentColor','special-icon')}<div><b>${k==='call'?'Cuộc gọi thoại':'Cuộc gọi video'}</b><br><span style="opacity:.8;font-size:32px">${esc(a)}</span></div></div>`};
+  if(k==='audio'||k==='voice'){const w=[...Array(22)].map((_,i)=>8+(Math.abs(Math.sin(i*1.7+a.length))*44|0));return{html:`<div class="special-box">${svg('play','currentColor','special-icon')}<div style="display:flex;align-items:center;gap:6px;height:60px">${w.map(h=>`<i style="width:8px;height:${h}px;background:currentColor;opacity:.6;border-radius:4px"></i>`).join('')}</div><span>${esc(a)}</span></div>`}}
+  if(k==='file'){const [n,sz]=P;return{html:`<div class="special-box">${svg('file','currentColor','special-icon')}<div><b>${esc(n||'File')}</b><br><span style="opacity:.8;font-size:30px">${esc(sz||'')}</span></div></div>`}}
+  if(/^[\p{Extended_Pictographic}\u200d\ufe0f\s]{1,12}$/u.test(c)&&(c.match(/\p{Extended_Pictographic}/gu)||[]).length<=3&&c)return{cls:'big',html:esc(c)};
+  return{html:fmt(c)}}
+
+const snap=i=>html2canvas($('phone'+i),{scale:1,useCORS:true,backgroundColor:'#000',onclone:d=>{const e=d.getElementById('phone'+i);e.style.transform='none';e.parentElement.style.cssText='width:1080px;height:1920px'}});
+async function exportAll(){
+  const n=document.querySelectorAll('.phone-mockup').length,mode=$('exportMode').value,btn=$('btnAll'),old=btn.textContent;
+  if(mode==='zip'&&typeof JSZip==='undefined'){alert('Không tải được thư viện ZIP (cần mạng). Hãy chọn "Tải từng ảnh riêng".');return}
+  try{
+    if(mode==='zip'){const z=new JSZip();
+      for(let i=0;i<n;i++){btn.textContent=`Đang xuất ${i+1}/${n}...`;const c=await snap(i);z.file(`messenger_${String(i+1).padStart(2,'0')}.png`,c.toDataURL('image/png').split(',')[1],{base64:true})}
+      btn.textContent='Đang nén...';download(await z.generateAsync({type:'blob'}),'messenger_images.zip')}
+    else for(let i=0;i<n;i++){btn.textContent=`Đang xuất ${i+1}/${n}...`;await exportPNG(i);await new Promise(r=>setTimeout(r,500))}
+  }catch(e){alert('Xuất ảnh lỗi (thường do ảnh từ link ngoài chặn CORS). Hãy tải ảnh lên thay vì dùng link.')}
+  btn.textContent=old}
+
+function msgRow(it,cls,side){
+  const u=it.u;let c=it.c.trim(),err=false,reply=null,reacts=[];
+  if(c[0]==='!'){err=true;c=c.slice(1).trim()}
+  c=c.replace(/\[reply:\s*([^\]]*)\]\s*/i,(_,t)=>{reply=t;return''});
+  let tm='',fw='',ed=false;
+  c=c.replace(/\[time:\s*([^\]]*)\]\s*/i,(_,t)=>{tm=t;return''}).replace(/\[fwd:\s*([^\]]*)\]\s*/i,(_,t)=>{fw=t;return''}).replace(/\[edited\]\s*/i,()=>{ed=true;return''});
+  c=c.replace(/\[react:\s*([^\]]*)\]\s*/gi,(_,t)=>{reacts.push(t.trim());return''}).trim();
+  const b=bubbleHTML(c),fg=contrast(u.color),st=/media|big|unsent/.test(b.cls||'')?'':`background:${u.color};color:${fg}`;
+  const name=!$('hideNames').checked&&(side==='left'&&cls.includes('first')||side==='left'&&cls==='only')?`<div class="sender-name">${esc(u.name)}</div>`:'';
+  return`<div class="msg-row ${cls}">${side==='left'?`<div class="avatar-container">${avHTML(u,'avatar')}</div>`:''}
+    <div class="bubble-wrapper ${reacts.length?'hasr':''}">${name}${fw?`<div class="tag">↪ Chuyển tiếp từ ${esc(fw)}</div>`:''}${reply!==null?replyHTML(reply):''}
+    <div class="bubble ${b.cls||''}" style="${st}">${b.html}</div>${(tm||ed)?`<div class="tm">${ed?'đã chỉnh sửa · ':''}${esc(tm)}</div>`:''}${reacts.length?`<div class="reacts">${reacts.map(esc).join(' ')}</div>`:''}</div>
+    ${err?'<div class="error-badge">!</div>':''}</div>`}
+
+function pollHTML(p,bg,ic){
+  const [q,n,...o]=p,opts=o.map(s=>{const k=s.lastIndexOf('-');return k<0?{l:s,v:0}:{l:s.slice(0,k).trim(),v:+s.slice(k+1)||0}});
+  const tot=+n||opts.reduce((a,b)=>a+b.v,0)||1;
+  return`<div class="poll-container-center" style="background:${bg};color:${contrast(bg)}"><div class="poll-header-info"><span class="poll-title">${esc(q||'')}</span><span class="poll-total-tag">${esc(n||'')} người đã bình chọn</span></div>
+  <div class="poll-list">${opts.map(x=>`<div><div class="poll-item-header"><span>${esc(x.l)}</span><b>${x.v}</b></div><div class="poll-progress-bg"><div class="poll-progress-fill" style="width:${Math.min(100,x.v/tot*100)}%;background:${ic}"></div></div></div>`).join('')}</div></div>`}
+
+function buildScreen(txt,bg,ic){
+  const items=[];
+  txt.split('\n').forEach(l=>{l=l.trim();if(!l)return;let m;
+    if(m=l.match(/^\[poll:\s*(.*)\]$/i))items.push({t:'poll',p:m[1].split('|').map(s=>s.trim())});
+    else if(m=l.match(/^\[seen(?::\s*(.*))?\]$/i))items.push({t:'seen',n:(m[1]||'').split(',').map(s=>s.trim()).filter(Boolean)});
+    else if(m=l.match(/^\[(sent|delivered)\]$/i))items.push({t:'stat',k:m[1].toLowerCase()});
+    else if(m=l.match(/^\[divider:\s*(.*)\]$/i))items.push({t:'div',x:m[1]});
+    else if(m=l.match(/^\[([^\]]+)\]:\s*(.*)$/)){const u=users.find(x=>x.name===m[1].trim());u?items.push({t:'msg',u,c:m[2]}):items.push({t:'notice',x:m[1]+': '+m[2]})}
+    else if(m=l.match(/^\[(.+)\]$/))items.push({t:'notice',x:m[1]})});
+  let html='';
+  for(let i=0;i<items.length;i++){const it=items[i];
+    if(it.t==='msg'){const g=[it];while(items[i+1]&&items[i+1].t==='msg'&&items[i+1].u===it.u)g.push(items[++i]);
+      html+=`<div class="msg-group ${it.u.side}">${g.map((x,j)=>msgRow(x,g.length===1?'only':j===0?'first':j===g.length-1?'last':'mid',it.u.side)).join('')}</div>`}
+    else if(it.t==='poll')html+=pollHTML(it.p,bg,ic);
+    else if(it.t==='seen'){const l=it.n.length?it.n.map(n=>users.find(u=>u.name===n)).filter(Boolean):users.filter(u=>u.side==='left').slice(0,1);
+      html+=`<div class="seen-row">${l.map(u=>avHTML(u,'')).join('')}</div>`}
+    else if(it.t==='stat')html+=`<div class="stat">${it.k==='sent'?'✓ Đã gửi':'✓✓ Đã nhận'}</div>`;
+    else if(it.t==='div')html+=`<div class="divider"><span>${esc(it.x)}</span></div>`;
+    else html+=`<div class="system-date-notice">${esc(it.x)}</div>`}
+  return html}
+
+let tmr;
+function renderChat(){
+  const v=id=>$(id).value,n=+v('screenCount'),parts=v('scriptInput').split(/^\s*===\s*$/m);
+  const bg=v('headerBgColor'),ic=v('iconColor'),fg=contrast(bg),area=$('previewArea');area.innerHTML='';
+  const bodyBg=v('bgType')==='color'?`background-color:${v('chatBgColor')}`:`background-image:url('${v('bgUrl').replace(/'/g,'%27')}')`;
+  const first=users.find(u=>u.side==='left');
+  for(let i=0;i<Math.min(n,parts.length);i++){
+    const w=document.createElement('div');w.className='phone-wrapper';let pin='';const part=parts[i].replace(/^\s*\[pin:\s*(.*)\]\s*$/im,(_,t)=>{pin=t;return''});
+    w.innerHTML=`<button class="btn-export" onclick="exportPNG(${i})">📸 Xuất ảnh ${i+1}</button><div class="phone-scaler"><div class="phone-mockup ${v('theme')==='light'?'light':''}" id="phone${i}" style="--fs:${v('fontSize')}px">
+      ${$('showStatusBar').checked?`<div class="status-bar" style="background:${bg};color:${fg}"><span>${esc(v('statusTime'))}</span><div class="status-r"><span>5G</span><div class="bat"><i style="width:${+v('batPct')||80}%"></i></div></div></div>`:''}
+      <div class="chat-header" style="background:${bg};color:${fg}">
+        <div class="header-left"><span class="back-btn" style="color:${ic}">‹</span>
+          ${$('showGroupAvatar').checked?`<span style="position:relative;display:flex"><img class="header-group-avatar" src="${esc(v('groupAvatarUrl'))}" crossorigin="anonymous">${$('showOnline').checked?`<i class="online" style="border-color:${bg}"></i>`:''}</span>`:''}
+          <div class="header-info"><div class="chat-header-title">${esc(v('chatTitle'))}</div>${v('subtitle')?`<div class="chat-header-sub">${esc(v('subtitle'))}</div>`:''}</div></div>
+        <div class="header-actions">${svg('phone',ic)}${svg('video',ic)}${svg('info',ic)}</div></div>
+      ${pin?`<div class="pinbar" style="background:${bg};color:${fg}">📌 <span>${esc(pin)}</span></div>`:''}<div class="chat-body" style="${bodyBg}">${buildScreen(part,bg,ic)}</div>
+      <div class="chat-footer" style="background:${bg};color:${fg}">${svg('plus',ic)}${svg('image',ic)}${svg('mic',ic)}<div class="footer-input-wrapper" style="${v('draftText')?'color:inherit':''}">${esc(v('draftText'))||'Aa'}</div>${svg('like',ic)}</div>${$('showWm').checked?'<div class="wm">mockup · fake chat</div>':''}
+    </div></div>`;
+    area.appendChild(w)}
+  clearTimeout(tmr);tmr=setTimeout(persist,400)}
+
+async function exportPNG(i){
+  try{const c=await html2canvas($('phone'+i),{scale:1,useCORS:true,backgroundColor:'#000',onclone:d=>{const e=d.getElementById('phone'+i);e.style.transform='none';e.parentElement.style.cssText='width:1080px;height:1920px'}});
+    const a=document.createElement('a');a.download=`messenger_${i+1}.png`;a.href=c.toDataURL('image/png');a.click()}
+  catch(e){alert('Xuất ảnh lỗi (thường do ảnh từ link ngoài chặn CORS). Hãy tải ảnh lên thay vì dùng link.')}}
+
+/* ---------- init ---------- */
+(function(){
+  const s=$('screenCount');for(let i=1;i<=30;i++){const o=document.createElement('option');o.value=i;o.textContent=i+' Màn hình';if(i===3)o.selected=true;s.appendChild(o)}
+  let st=SAVED;if(!st){try{st=JSON.parse(localStorage.getItem('mm_state'))}catch(e){}}
+  applyState(st);['bgUrl','groupAvatarUrl'].forEach(k=>imgfSync($(k)));syncUI();toggleBgType();renderUsersList();renderImages();initGuide();
+  $('scriptInput').addEventListener('paste',e=>{const fs=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith('image/'));if(fs.length){e.preventDefault();addImages(fs,true)}});
+})();
+</script>
+</body>
+</html>
