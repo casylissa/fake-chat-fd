@@ -2239,13 +2239,9 @@
   .phone-mockup:is(.preset-hi3, .preset-gi, .preset-hsr) .reply-box { border-radius: 30px; padding: 14px 28px 32px; }
   .phone-mockup:is(.preset-hi3, .preset-gi, .preset-hsr) .chat-footer { height: 150px; }
   .phone-mockup:is(.preset-hi3, .preset-gi, .preset-hsr) .footer-input-wrapper { height: 88px; font-size: 38px; }
-  .phone-mockup.light:is(.preset-hi3, .preset-gi, .preset-hsr) .sender-name { color: #5b6275; }
-  .phone-mockup.light:is(.preset-hi3, .preset-gi, .preset-hsr) .reply-box { background: rgba(0, 0, 0, 0.08); color: #222; }
-  .phone-mockup.light:is(.preset-hi3, .preset-gi, .preset-hsr) .reply-box b { color: #111; }
 
   /* ---------- HONKAI IMPACT 3rd (theo khung chat Thế giới trong game) ---------- */
   .phone-mockup.preset-hi3 { --ink: #eaf6ff; --react-bg: #ffffff; }
-  .phone-mockup.preset-hi3.light { --ink: #10223a; }
   .phone-mockup.preset-hi3 .chat-header { height: auto; padding: 34px 30px 0; flex-direction: column; align-items: stretch; gap: 20px; background: transparent !important; border: none; padding-bottom: 22px; }
   .phone-mockup.preset-hi3 .chat-header::after { display: none; }
   .hi3-room { height: 104px; border-radius: 10px; display: flex; align-items: center; gap: 26px; padding: 0 30px; background: rgba(70, 160, 225, 0.55); box-shadow: inset 0 0 0 2px rgba(190, 228, 255, 0.28); }
@@ -2253,17 +2249,15 @@
   .hi3-room-no { flex: 1; min-width: 0; height: 72px; border-radius: 8px; background: rgba(20, 70, 125, 0.45); color: #ffffff; font-size: 42px; font-weight: 600; display: flex; align-items: center; justify-content: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 0 20px; }
   .hi3-room svg { width: 56px; height: 56px; flex: none; fill: none; stroke: #62bcff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .phone-mockup.preset-hi3 .chat-body {
-    background-image: radial-gradient(rgba(160, 215, 255, 0.16) 3px, transparent 3.5px), linear-gradient(180deg, rgba(10, 40, 80, 0.18), rgba(10, 40, 80, 0.32));
+    background-image: radial-gradient(rgba(160, 215, 255, 0.07) 3px, transparent 3.5px), linear-gradient(180deg, rgba(10, 40, 80, 0.18), rgba(10, 40, 80, 0.32));
     background-size: 38px 38px, 100% 100%;
     padding: 28px 30px; gap: 26px;
   }
-  .phone-mockup.preset-hi3.light .chat-body { background-image: radial-gradient(rgba(255, 255, 255, 0.35) 3px, transparent 3.5px); background-size: 38px 38px; }
   .phone-mockup.preset-hi3 .msg-group { max-width: 82%; gap: 12px; }
   .phone-mockup.preset-hi3 .msg-row { gap: 22px; align-items: flex-start; }
   .phone-mockup.preset-hi3 .avatar-container { width: 116px; height: 116px; }
   .phone-mockup.preset-hi3 .avatar { box-sizing: border-box; border: 5px solid #e8eaf0; box-shadow: 0 0 0 5px #7b8699, 0 0 0 8px rgba(255, 255, 255, 0.22); }
   .phone-mockup.preset-hi3 .sender-name { font-size: 34px; font-weight: 800; letter-spacing: 0.14em; color: #58b5f2; margin: 0 8px 6px; text-shadow: 0 2px 3px rgba(0, 30, 70, 0.35); }
-  .phone-mockup.preset-hi3.light .sender-name { color: #1b78c6; text-shadow: none; }
   .phone-mockup.preset-hi3 .msg-group.right .sender-name { text-align: right; margin: 0 8px 6px 0; }
   .phone-mockup.preset-hi3 .bubble:not(.media):not(.big) {
     position: relative; background: #ffffff !important; color: #111418 !important;
@@ -2280,7 +2274,6 @@
     align-self: stretch; max-width: 100%; background: rgba(8, 30, 62, 0.42); border: none; border-radius: 8px;
     color: #c4cfdc; font-size: 40px; font-weight: 800; letter-spacing: 0.02em; padding: 14px 0; text-align: center;
   }
-  .phone-mockup.preset-hi3.light .system-date-notice { background: rgba(255, 255, 255, 0.45); color: #3d556f; }
   .phone-mockup.preset-hi3 .chat-footer { height: 160px; padding: 0 26px; gap: 16px; background: rgba(15, 55, 105, 0.35) !important; border-top: none; }
   .phone-mockup.preset-hi3 .footer-input-wrapper { height: 92px; border-radius: 6px; background: #ffffff; border: none; color: #b4bcc8; font-size: 40px; padding: 0 28px; }
   .phone-mockup.preset-hi3 .footer-input-wrapper .dr { color: #1a1f27; }
@@ -2294,9 +2287,7 @@
   .phone-mockup.preset-gi { --ink: #ece5d8; --react-bg: #3e4559; }
   /* font Genshin chỉ có 1 độ đậm: ép weight 400 để cả trình duyệt lẫn html2canvas không làm đậm giả (faux bold) */
   .phone-mockup.preset-gi, .phone-mockup.preset-gi * { font-synthesis: none; font-weight: 400 !important; }
-  .phone-mockup.preset-gi.light { --ink: #3b4255; --react-bg: #ece5d8; }
   .phone-mockup.preset-gi .chat-header { height: 150px; padding: 0 34px; border-bottom: 2px solid rgba(236, 229, 216, 0.14); }
-  .phone-mockup.preset-gi.light .chat-header { border-bottom-color: rgba(59, 66, 85, 0.18); }
   .phone-mockup.preset-gi .header-left > span,
   .phone-mockup.preset-gi .header-actions,
   .phone-mockup.preset-gi .chat-header-sub { display: none !important; }
@@ -2308,14 +2299,11 @@
   .phone-mockup.preset-gi .header-group-avatar { width: 92px; height: 92px; }
   .phone-mockup.preset-gi .chat-header-title { font-size: 40px; font-weight: 700; color: #ece5d8; max-width: 560px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .phone-mockup.preset-gi .chat-body { padding: 36px 34px; gap: 34px; background-image: radial-gradient(ellipse at 50% 0%, rgba(130, 150, 200, 0.16), transparent 65%); background-size: 100% 100%; background-position: 0 0; background-repeat: no-repeat; }
-  .phone-mockup.preset-gi.light .chat-body { background-image: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.6), transparent 65%); }
   .phone-mockup.preset-gi .msg-group { max-width: 94%; gap: 34px; }
   .gi-pn { display: inline-block; margin-right: 12px; font-weight: 800; font-style: italic; color: #4cc9ff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4); }
-  .phone-mockup.preset-gi.light .gi-pn { color: #1e88e5; text-shadow: none; }
   .phone-mockup.preset-gi .msg-row { align-items: flex-start; gap: 24px; }
   .phone-mockup.preset-gi .avatar-container { width: 120px; height: 120px; visibility: visible !important; }
     .phone-mockup.preset-gi .sender-name { font-size: 28px; font-weight: 600; color: #ece5d8; margin: 0 6px 8px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45); }
-  .phone-mockup.preset-gi.light .sender-name { color: #3b4255; text-shadow: none; }
   .phone-mockup.preset-gi .msg-group.right .sender-name { margin: 0 6px 8px 0; text-align: right; }
   .phone-mockup.preset-gi .bubble:not(.media):not(.big) { border-radius: 38px !important; padding: 16px 38px; font-weight: 700; line-height: 1.3; }
   /* Bong bóng cream (bên phải): góc trên phía avatar vuông + đuôi nhọn hất ra ngoài, mép dưới đuôi cong lõm */
@@ -2328,16 +2316,12 @@
   .gi-grp { width: 76px; height: 86px; display: flex; align-items: center; justify-content: center; flex: none; }
   .gi-time { align-self: center; color: #cfccd8; font-size: 30px; line-height: 1.2; letter-spacing: 1px; margin: 4px 0; }
   .gi-sys { align-self: center; background: #5a5f47; color: #f2eedd; font-size: 34px; line-height: 1.2; padding: 8px 20px; border-radius: 10px; margin: 4px 0; text-align: center; max-width: 90%; }
-  .phone-mockup.preset-gi.light .gi-time { color: #6b7086; }
   .phone-mockup.preset-gi .system-date-notice {
     background: rgba(62, 69, 89, 0.75); border: 2px solid rgba(236, 229, 216, 0.25); color: #ece5d8; font-size: 26px; padding: 8px 30px;
   }
   .phone-mockup.preset-gi .chat-footer { height: 170px; padding: 0 30px; gap: 22px; border-top: 2px solid rgba(236, 229, 216, 0.14); }
-  .phone-mockup.preset-gi.light .chat-footer { border-top-color: rgba(59, 66, 85, 0.18); }
   .phone-mockup.preset-gi .footer-input-wrapper { height: 78px; border-radius: 48px; background: rgba(255, 255, 255, 0.05); border: 3px solid rgba(236, 229, 216, 0.35); color: rgba(236, 229, 216, 0.55); font-size: 38px; padding: 0 36px; }
   .phone-mockup.preset-gi .footer-input-wrapper .dr { color: #ece5d8; }
-  .phone-mockup.preset-gi.light .footer-input-wrapper { background: rgba(255, 255, 255, 0.55); border-color: rgba(59, 66, 85, 0.35); color: #6b7086; }
-  .phone-mockup.preset-gi.light .footer-input-wrapper .dr { color: #3b4255; }
   .gi-circle { width: 66px; height: 66px; border-radius: 50%; background: #ebe6da; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .gi-send { height: 84px; padding: 0 38px 0 13px; min-width: 285px; box-sizing: border-box; border-radius: 42px; background: #ebe6da; color: #3e4259; display: flex; align-items: center; gap: 24px; font-size: 42px; font-weight: 800; flex-shrink: 0; }
   .gi-send-ring { width: 54px; height: 54px; flex: none; }
@@ -2345,28 +2329,22 @@
 
   /* ---------- HONKAI: STAR RAIL (theo khung tin nhắn trong game) ---------- */
   .phone-mockup.preset-hsr { --ink: #111111; --react-bg: #ffffff; }
-  .phone-mockup.preset-hsr:not(.light) { --ink: #e9e4d4; --react-bg: #33363e; }
   .phone-mockup.preset-hsr .chat-header { height: 152px; padding: 0 54px; border-bottom: 2px solid rgba(0, 0, 0, 0.1); }
-  .phone-mockup.preset-hsr:not(.light) .chat-header { border-bottom-color: rgba(255, 255, 255, 0.1); }
   .phone-mockup.preset-hsr .back-btn,
   .phone-mockup.preset-hsr .header-left > span,
   .phone-mockup.preset-hsr .header-actions { display: none !important; }
   .phone-mockup.preset-hsr .header-left { gap: 0; }
   .phone-mockup.preset-hsr .chat-header-title { font-size: 45px; font-weight: 600; }
   .phone-mockup.preset-hsr .chat-header-sub { font-size: 34px; font-weight: 500; opacity: 1; color: #6b727c; margin-top: 4px; }
-  .phone-mockup.preset-hsr:not(.light) .chat-header-sub { color: #9aa0ad; }
   .phone-mockup.preset-hsr .chat-body { padding: 36px 54px; gap: 56px; }
   .phone-mockup.preset-hsr .msg-group { max-width: 100%; gap: 56px; }
   .phone-mockup.preset-hsr .msg-row { align-items: flex-start; gap: 26px; }
   .phone-mockup.preset-hsr .avatar-container { width: 144px; height: 144px; visibility: visible !important; }
   .phone-mockup.preset-hsr .sender-name { font-size: 33px; font-weight: 500; color: #6f7681; margin: 0 4px 8px; }
-  .phone-mockup.preset-hsr:not(.light) .sender-name { color: #9aa0ad; }
   .phone-mockup.preset-hsr .msg-group.right .sender-name { margin: 0 4px 8px 0; text-align: right; }
   .phone-mockup.preset-hsr .bubble:not(.media):not(.big) { padding: 20px 36px; font-weight: 600; line-height: 1.25; }
   .phone-mockup.preset-hsr .msg-group.left .bubble:not(.media):not(.big) { border-radius: 0 30px 30px 30px !important; box-shadow: -2px 3px 0 #9ea0a1; }
   .phone-mockup.preset-hsr .msg-group.right .bubble:not(.media):not(.big) { border-radius: 30px 0 30px 30px !important; box-shadow: 2px 3px 0 #9ea0a1; }
-  .phone-mockup.preset-hsr:not(.light) .msg-group.left .bubble:not(.media):not(.big) { box-shadow: -2px 3px 0 rgba(0, 0, 0, 0.5); }
-  .phone-mockup.preset-hsr:not(.light) .msg-group.right .bubble:not(.media):not(.big) { box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.5); }
   .phone-mockup.preset-hsr .chat-header-title { font-weight: 600; }
   .phone-mockup.preset-hsr .header-left { align-items: flex-start; padding-top: 24px; }
   .phone-mockup.preset-hsr .system-date-notice {
@@ -2418,11 +2396,8 @@
   .phone-mockup.preset-hi3 .bubble.gi-shaped::before { display: none !important; }
   .phone-mockup.preset-hi3 .gi-shape { filter: drop-shadow(0 4px 0 rgba(0, 30, 70, 0.18)); }
   .phone-mockup.preset-hi3 .reply-label { display: inline-flex; font-size: 26px; font-weight: 700; color: #dcecff; text-shadow: 0 2px 3px rgba(0, 30, 70, 0.45); margin: 0 10px 6px; }
-  .phone-mockup.preset-hi3.light .reply-label { color: #2b5d8f; text-shadow: none; }
   .phone-mockup.preset-hi3 .reply-box { background: #c3dbf1; color: #2f4258; border-radius: 30px; box-shadow: 0 3px 0 rgba(0, 30, 70, 0.14); }
   .phone-mockup.preset-hi3 .reply-box b { color: #1b2d44; opacity: 1; }
-  .phone-mockup.preset-hi3.light .reply-box { background: rgba(255, 255, 255, 0.78); color: #33475e; }
-  .phone-mockup.preset-hi3.light .reply-box b { color: #172a40; }
   /* Genshin: khung kem/xanh bo tròn bao quanh ảnh */
   .phone-mockup.preset-gi .bubble.media { background: var(--bc) !important; padding: 12px !important; border-radius: 40px !important; }
   .phone-mockup.preset-gi .bubble.media .imgs, .phone-mockup.preset-gi .bubble.media .vid { border-radius: 28px; overflow: hidden; }
@@ -2431,7 +2406,6 @@
   .phone-mockup.preset-hsr .bubble.media { background: var(--bc) !important; padding: 12px !important; }
   .phone-mockup.preset-hsr .msg-group.left .bubble.media { border-radius: 0 34px 34px 34px !important; box-shadow: -2px 3px 0 #9ea0a1; }
   .phone-mockup.preset-hsr .msg-group.right .bubble.media { border-radius: 34px 0 34px 34px !important; box-shadow: 2px 3px 0 #9ea0a1; }
-  .phone-mockup.preset-hsr:not(.light) .bubble.media { box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.5); }
   .phone-mockup.preset-hsr .bubble.media .imgs, .phone-mockup.preset-hsr .bubble.media .vid { border-radius: 4px 24px 24px 24px; overflow: hidden; }
   .phone-mockup.preset-hsr .bubble.media .cap { background: transparent; padding: 14px 20px 6px; font-weight: 600; }
   /* Discord: ảnh đứng thẳng hàng với chữ, bo góc, không khung embed */
@@ -2459,7 +2433,7 @@
 
   /* [R-14] ================= FONT RIÊNG CHO TỪNG GIAO DIỆN (đường dẫn tương đối: asset/...) ================= */
   @font-face { font-family: 'GenshinFont'; src: url('asset/font/genshin.ttf') format('truetype'); font-display: swap; }
-  @font-face { font-family: 'GG Sans Local'; src: local('gg sans'), local('ggsans'); font-display: swap; }
+  @font-face { font-family: 'GG Sans Local'; src: url('asset/font/ggsans.woff2') format('woff2'), url('asset/font/ggsans.ttf') format('truetype'), url('asset/font/gg-sans.ttf') format('truetype'), local('gg sans'), local('ggsans'); font-display: swap; }
   @font-face { font-family: 'DIN Local'; src: local('DIN'), local('DIN Pro'), local('DIN Next'), local('DINPro'), url('asset/font/din.ttf') format('truetype'), url('asset/font/DIN.ttf') format('truetype'); font-display: swap; }
 
   /* [R-15] ===== TELEGRAM v4: theo ảnh mẫu (Android) ===== */
@@ -2492,7 +2466,6 @@
   .phone-mockup.preset-telegram .tg-inside-name { font-size: 31px; font-weight: 700; margin-bottom: 8px; }
 
   .phone-mockup.preset-hsr .poll-container-center { border: none; box-shadow: 2px 3px 0 #9ea0a1; border-radius: 34px 0 34px 34px; }
-  .phone-mockup.preset-hsr:not(.light) .poll-container-center { box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.5); }
   .phone-mockup.preset-hsr .poll-progress-bg { background: rgba(0, 0, 0, 0.1); }
 
   /* HSR: dòng tin hệ thống — biểu tượng tam giác + chữ xám đậm, căn giữa, không đường kẻ */
@@ -2506,10 +2479,6 @@
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='100 95 350 295'><path fill='%238d9199' d='M275 105L357 238L275 358L193 238Z M262 170V255H288V170Z M262 275V298H288V275Z'/><path fill='%238d9199' d='M172 282L112 378H438L378 282L360 293L402 358H148L190 293Z'/></svg>");
   }
   .phone-mockup.preset-hsr .system-date-notice::after { content: none; display: none; }
-  .phone-mockup.preset-hsr:not(.light) .system-date-notice { color: #9aa0ad; }
-  .phone-mockup.preset-hsr:not(.light) .system-date-notice::before {
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='100 95 350 295'><path fill='%239aa0ad' d='M275 105L357 238L275 358L193 238Z M262 170V255H288V170Z M262 275V298H288V275Z'/><path fill='%239aa0ad' d='M172 282L112 378H438L378 282L360 293L402 358H148L190 293Z'/></svg>");
-  }
 
   /* ===== TELEGRAM v5: giờ cố định đáy, đuôi chuẩn, file & poll theo app thật ===== */
   .phone-mockup.preset-telegram .msg-row { gap: 34px; }
@@ -2877,7 +2846,7 @@
             <option value="jakarta">Plus Jakarta Sans</option>
             <option value="inter">Inter (giống iOS)</option>
             <option value="roboto">Roboto (giống Android)</option>
-            <option value="ggsans">gg sans (Discord, thiếu thì dùng Roboto)</option>
+            <option value="ggsans">gg sans (asset/font/ggsans.woff2, thiếu thì dùng Roboto)</option>
             <option value="genshin">Genshin (asset/font/genshin.ttf)</option>
             <option value="din">DIN (asset/font/din.ttf, thiếu thì dùng Roboto)</option>
             <option value="system">Font hệ thống</option>
@@ -3326,7 +3295,7 @@ const PRESET_CONFIGS = {
     showRightAvatar: false,
     subtitle: 'Đang hoạt động',
     draftPlaceholder: 'Aa',
-    font: 'inter',
+    font: 'roboto',
     fs: 46
   },
   telegram: {
@@ -3348,7 +3317,7 @@ const PRESET_CONFIGS = {
     showRightAvatar: false,
     subtitle: 'Vừa mới truy cập',
     draftPlaceholder: 'Tin nhắn',
-    font: 'inter',
+    font: 'roboto',
     fs: 44
   },
   discord: {
@@ -3366,7 +3335,7 @@ const PRESET_CONFIGS = {
     label: 'Honkai Impact 3rd',
     dark:  { header: '#2f78b8', icon: '#4fd0ff', bgType: 'color', bg: '#2a5a8a', right: '#ffffff', left: '#ffffff', leftAlt: '#ffffff' },
     light: { header: '#3b8fd0', icon: '#1e88e5', bgType: 'color', bg: '#8fbfe8', right: '#ffffff', left: '#ffffff', leftAlt: '#ffffff' },
-    bubbleStyle: 'grouped', showRightAvatar: true, subtitle: '', draftPlaceholder: 'Nhập...', font: 'jakarta', fs: 44
+    bubbleStyle: 'grouped', showRightAvatar: true, subtitle: '', draftPlaceholder: 'Nhập...', font: 'roboto', fs: 44
   },
   gi: {
     label: 'Genshin Impact',
@@ -3381,6 +3350,13 @@ const PRESET_CONFIGS = {
     bubbleStyle: 'grouped', showRightAvatar: true, subtitle: 'We are Starrail', draftPlaceholder: 'Nhập tin nhắn...', font: 'din', fs: 44
   }
 };
+
+/* Hi3 / GI luôn tối, HSR luôn sáng: không có chế độ sáng/tối */
+const FIXED_THEME = { hi3: 'dark', gi: 'dark', hsr: 'light' };
+function themeFor(preset) {
+  if (FIXED_THEME[preset]) return FIXED_THEME[preset];
+  return $('theme') && $('theme').value === 'light' ? 'light' : 'dark';
+}
 
 function syncPresetUI(preset) {
   currentPreset = PRESET_CONFIGS[preset] ? preset : 'default';
@@ -3425,7 +3401,7 @@ function applyPreset(preset) {
     if ($('theme')) $('theme').value = 'dark';
   }
 
-  const mode = $('theme') ? $('theme').value : 'dark';
+  const mode = themeFor(key);
   applyPresetColors(key, mode);
 
   if ($('bubbleStyle')) $('bubbleStyle').value = cfg.bubbleStyle;
@@ -3442,7 +3418,7 @@ function applyPreset(preset) {
 }
 
 function onThemeChange() {
-  const mode = $('theme') ? $('theme').value : 'dark';
+  const mode = themeFor(currentPreset);
   applyPresetColors(currentPreset, mode);
   toggleBgType();
   renderUsersList();
@@ -4020,7 +3996,7 @@ function loadGroup(key) {
   const g = CHAR_GROUPS[key];
   if (!g) return;
   const stamp = Date.now();
-  const palette = PRESET_CONFIGS[g.preset][$('theme') && $('theme').value === 'light' ? 'light' : 'dark'];
+  const palette = PRESET_CONFIGS[g.preset][themeFor(g.preset)];
   let leftIdx = 0;
   users = g.users.map((u, i) => {
     const color = u.side === 'right' ? palette.right : (leftIdx++ === 0 ? palette.left : palette.leftAlt);
@@ -4033,7 +4009,7 @@ function loadGroup(key) {
   if ($('groupSwitchPreset') && $('groupSwitchPreset').checked) {
     applyPreset(g.preset);
   } else {
-    applyPresetColors(currentPreset, $('theme') ? $('theme').value : 'dark');
+    applyPresetColors(currentPreset, themeFor(currentPreset));
     renderUsersList();
     renderChat();
   }
@@ -5083,13 +5059,14 @@ function renderChat() {
 
   const preset = currentPreset || 'default';
   syncMissionUI(preset);
-  const themeMode = v('theme') === 'light' ? 'light' : '';
+  const themeMode = themeFor(preset) === 'light' ? 'light' : '';
   const styleChoosable = preset === 'default';
   const styleMode = styleChoosable ? (v('bubbleStyle') || 'grouped') : 'grouped';
   if ($('bubbleStyle')) {
     $('bubbleStyle').closest('.line').hidden = !styleChoosable;
     if ($('showTimesLine')) $('showTimesLine').hidden = preset !== 'default';
   }
+  if ($('theme')) $('theme').closest('.line').hidden = !!FIXED_THEME[preset];
   const innerOnlyCls = ($('innerOnly') && $('innerOnly').checked) ? 'inner-only' : '';
   area.innerHTML = '';
   const clock = makeClock();
