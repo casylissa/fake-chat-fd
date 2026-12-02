@@ -32,7 +32,7 @@
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 16px;
-    ---ui: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-ui: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
   }
 
   * {
@@ -48,15 +48,15 @@
     height: 100dvh;
     background: var(--bg-canvas);
     color: var(--text-main);
-    -family: var(---ui);
-    -size: 13px;
+    font-family: var(--font-ui);
+    font-size: 13px;
     line-height: 1.45;
     overflow: hidden;
-    -webkit--smoothing: antialiased;
+    -webkit-font-smoothing: antialiased;
   }
 
-  button, input, select, textarea { -family: inherit; }
-  code { -family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  button, input, select, textarea { font-family: inherit; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   [hidden] { display: none !important; }
 
   ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -135,8 +135,8 @@
     min-width: 0;
   }
   .brand-info h1 {
-    -size: 15px;
-    -weight: 800;
+    font-size: 15px;
+    font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1.2;
     color: var(--text-main);
@@ -147,7 +147,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    -size: 11px;
+    font-size: 11px;
     color: var(--text-muted);
     user-select: none;
     white-space: nowrap;
@@ -172,7 +172,7 @@
   .head-actions select {
     width: auto;
     padding: 8px 30px 8px 10px;
-    -size: 12px;
+    font-size: 12px;
     min-height: 36px;
   }
 
@@ -182,8 +182,8 @@
     border-radius: 10px;
     padding: 8px 13px;
     min-height: 36px;
-    -size: 12.5px;
-    -weight: 600;
+    font-size: 12.5px;
+    font-weight: 600;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -195,10 +195,10 @@
     background: var(--bg-input);
   }
   .btn:hover { background: var(--bg-hover); }
-  .btn.sm { padding: 6px 10px; min-height: 30px; -size: 12px; border-radius: 9px; }
-  .btn-purple { background: var(--accent); border-color: var(--accent); color: #15161e; -weight: 700; }
+  .btn.sm { padding: 6px 10px; min-height: 30px; font-size: 12px; border-radius: 9px; }
+  .btn-purple { background: var(--accent); border-color: var(--accent); color: #15161e; font-weight: 700; }
   .btn-purple:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
-  .btn-blue { background: var(--accent-blue); border-color: var(--accent-blue); color: #0b1424; -weight: 700; }
+  .btn-blue { background: var(--accent-blue); border-color: var(--accent-blue); color: #0b1424; font-weight: 700; }
   .btn-blue:hover { background: #7fbfff; border-color: #7fbfff; }
   .btn-ghost { background: transparent; border-color: var(--border); color: var(--text-sub); }
   .btn-ghost:hover { background: var(--bg-hover); color: var(--text-main); border-color: var(--border-strong); }
@@ -212,8 +212,8 @@
     padding: 5px 9px;
     border-radius: 8px;
     cursor: pointer;
-    -size: 11.5px;
-    -weight: 500;
+    font-size: 11.5px;
+    font-weight: 500;
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -231,7 +231,7 @@
     padding: 9px 11px;
     border-radius: 10px;
     outline: none;
-    -size: 12.5px;
+    font-size: 12.5px;
     transition: border-color 0.15s, background 0.15s;
   }
   input[type=text]::placeholder, textarea::placeholder { color: var(--text-muted); }
@@ -312,8 +312,8 @@
     border-radius: 11px;
     color: var(--text-sub);
     padding: 9px 4px 8px;
-    -size: 11.5px;
-    -weight: 600;
+    font-size: 11.5px;
+    font-weight: 600;
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -330,8 +330,8 @@
   }
   .tab-label { display: inline-flex; align-items: center; gap: 5px; }
   .tab-count {
-    -size: 10.5px;
-    -weight: 700;
+    font-size: 10.5px;
+    font-weight: 700;
     color: var(--text-muted);
     background: var(--bg-input);
     padding: 0 6px;
@@ -373,8 +373,8 @@
     border: none;
     padding: 0;
     color: var(--text-sub);
-    -size: 11px;
-    -weight: 600;
+    font-size: 11px;
+    font-weight: 600;
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -455,8 +455,8 @@
     gap: 12px;
   }
   .card-title {
-    -size: 12.5px;
-    -weight: 700;
+    font-size: 12.5px;
+    font-weight: 700;
     letter-spacing: -0.01em;
     color: var(--text-main);
   }
@@ -466,18 +466,18 @@
   .line > label { flex: 1; }
   .line select, .line input[type=range] { width: 190px; flex: none; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  label { -size: 12px; -weight: 500; color: var(--text-sub); }
+  label { font-size: 12px; font-weight: 500; color: var(--text-sub); }
   .chk, .cpick {
     display: flex;
     align-items: center;
     gap: 10px;
-    -size: 12.5px;
+    font-size: 12.5px;
     color: var(--text-main);
     cursor: pointer;
     user-select: none;
   }
   .chk { flex-direction: row-reverse; justify-content: space-between; }
-  .cpick { color: var(--text-sub); -size: 12px; }
+  .cpick { color: var(--text-sub); font-size: 12px; }
   .hint { font-size: 11.5px; color: var(--text-muted); line-height: 1.55; }
   .hint code {
     background: var(--bg-canvas);
@@ -2258,6 +2258,8 @@
   .phone-mockup.preset-hi3.light .footer-input-wrapper .dr { color: #10223a; }
 
   /* ---------- GENSHIN IMPACT (theo khung chat trong game) ---------- */
+  .phone-mockup.preset-gi { --ink: #ece5d8; --react-bg: #3e4559; }
+  /* font Genshin chỉ có 1 độ đậm: ép weight 400 để cả trình duyệt lẫn html2canvas không làm đậm giả (faux bold) */
   .phone-mockup.preset-gi, .phone-mockup.preset-gi * { font-synthesis: none; font-weight: 400 !important; }
   .phone-mockup.preset-gi.light { --ink: #3b4255; --react-bg: #ece5d8; }
   .phone-mockup.preset-gi .chat-header { height: 150px; padding: 0 34px; border-bottom: 2px solid rgba(236, 229, 216, 0.14); }
@@ -2272,7 +2274,7 @@
   .phone-mockup.preset-gi .header-info { background: none; border: none; height: auto; min-width: 0; flex-direction: row; align-items: center; gap: 22px; padding: 0; }
   .phone-mockup.preset-gi .header-group-avatar { width: 92px; height: 92px; }
   .phone-mockup.preset-gi .chat-header-title { font-size: 40px; font-weight: 700; color: #ece5d8; max-width: 560px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .phone-mockup.preset-gi .chat-body { padding: 36px 34px; gap: 34px; background-image: linear-gradient(90deg, transparent, rgba(236, 229, 216, 0.2) 18%, rgba(236, 229, 216, 0.2) 82%, transparent), radial-gradient(ellipse at 50% 0%, rgba(130, 150, 200, 0.16), transparent 65%); background-size: 100% 2px, 100% 100%; background-position: 0 24px, 0 0; background-repeat: no-repeat; }
+  .phone-mockup.preset-gi .chat-body { padding: 36px 34px; gap: 34px; background-image: radial-gradient(ellipse at 50% 0%, rgba(130, 150, 200, 0.16), transparent 65%); background-size: 100% 100%; background-position: 0 0; background-repeat: no-repeat; }
   .phone-mockup.preset-gi.light .chat-body { background-image: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.6), transparent 65%); }
   .phone-mockup.preset-gi .msg-group { max-width: 94%; gap: 34px; }
   .gi-pn { display: inline-block; margin-right: 12px; font-weight: 800; font-style: italic; color: #4cc9ff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4); }
@@ -2290,6 +2292,10 @@
   .gi-txt { position: relative; z-index: 1; }
   .phone-mockup.preset-gi .avatar { box-sizing: border-box; border: 3px solid rgba(255, 255, 255, 0.14); }
   .phone-mockup.preset-gi .msg-group.right .avatar { border: 8px solid #34456f; box-shadow: 0 0 0 3px #86a8dd; }
+  .gi-grp { width: 76px; height: 86px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .gi-time { align-self: center; color: #cfccd8; font-size: 30px; line-height: 1.2; letter-spacing: 1px; margin: 4px 0; }
+  .gi-sys { align-self: center; background: #5a5f47; color: #f2eedd; font-size: 34px; line-height: 1.2; padding: 8px 20px; border-radius: 10px; margin: 4px 0; text-align: center; max-width: 90%; }
+  .phone-mockup.preset-gi.light .gi-time { color: #6b7086; }
   .phone-mockup.preset-gi .system-date-notice {
     background: rgba(62, 69, 89, 0.75); border: 2px solid rgba(236, 229, 216, 0.25); color: #ece5d8; font-size: 26px; padding: 8px 30px;
   }
@@ -2405,7 +2411,7 @@
   .dc-file-dl { width: 52px; height: 52px; fill: none; stroke: #b5bac1; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
   /* ================= FONT RIÊNG CHO TỪNG GIAO DIỆN (đường dẫn tương đối: asset/...) ================= */
-  @font-face { font-family: 'GenshinFont'; src: url('asset/font/genshin.ttf') format('truetype'); font-display: swap; font-synthesis: none}
+  @font-face { font-family: 'GenshinFont'; src: url('asset/font/genshin.ttf') format('truetype'); font-display: swap; }
   @font-face { font-family: 'GG Sans Local'; src: local('gg sans'), local('ggsans'), url('asset/ggsans.ttf') format('truetype'); font-display: swap; }
   @font-face { font-family: 'DIN Local'; src: local('DIN'), local('DIN Pro'), local('DIN Next'), local('DINPro'), url('asset/din.ttf') format('truetype'); font-display: swap; }
 
@@ -2799,7 +2805,7 @@
             <option value="inter">Inter (giống iOS)</option>
             <option value="roboto">Roboto (giống Android)</option>
             <option value="ggsans">gg sans (Discord)</option>
-            <option value="genshin">Genshin (asset/genshin.ttf)</option>
+            <option value="genshin">Genshin (asset/font/genshin.ttf)</option>
             <option value="din">DIN (Star Rail)</option>
             <option value="noto">Noto Sans</option>
             <option value="barlow">Barlow (giống Star Rail)</option>
@@ -4141,7 +4147,7 @@ async function exportPNG(i) {
 /* ===== GENSHIN: icon vector + hình dáng bubble/tab đo theo ảnh mẫu ===== */
 const GI_ICO = '#3e4259';
 const GI_BACK_SVG = `<svg viewBox="140 105 245 240" width="62" height="62" aria-hidden="true"><path fill="#2e3150" d="M145,208 L248,118 L248,178 C305,168 374,186 372,254 C370,300 318,336 252,334 C306,316 322,280 304,252 C288,230 266,230 250,244 L250,292 Z"/></svg>`;
-const GI_USERS_SVG = `<svg viewBox="0 0 180 200" width="48" height="53" aria-hidden="true" style="flex:none"><g fill="#8b909c"><rect x="32" y="0" width="110" height="56" rx="24"/><path d="M70,52 L90,52 L80,74 Z"/><circle cx="40" cy="95" r="28"/><circle cx="135" cy="95" r="28"/><ellipse cx="34" cy="150" rx="32" ry="21"/><ellipse cx="146" cy="150" rx="32" ry="21"/><circle cx="87" cy="127" r="28"/><ellipse cx="92" cy="180" rx="46" ry="24"/></g><g fill="#454a58"><circle cx="68" cy="29" r="5.5"/><circle cx="88" cy="29" r="5.5"/><circle cx="108" cy="29" r="5.5"/></g></svg>`;
+const GI_USERS_SVG = `<span class="gi-grp"><svg viewBox="0 0 180 200" width="72" height="80" aria-hidden="true" style="flex:none"><g fill="#d0d4d6"><rect x="32" y="0" width="110" height="56" rx="24"/><path d="M70,52 L90,52 L80,74 Z"/><circle cx="40" cy="95" r="28"/><circle cx="135" cy="95" r="28"/><ellipse cx="34" cy="150" rx="32" ry="21"/><ellipse cx="146" cy="150" rx="32" ry="21"/><circle cx="87" cy="127" r="28"/><ellipse cx="92" cy="180" rx="46" ry="24"/></g><g fill="#3a4152"><circle cx="68" cy="29" r="5.5"/><circle cx="88" cy="29" r="5.5"/><circle cx="108" cy="29" r="5.5"/></g></svg></span>`;
 const GI_LIST_SVG = `<svg viewBox="0 0 60 60" width="100%" height="100%" aria-hidden="true"><g fill="${GI_ICO}"><circle cx="18.3" cy="19.5" r="3.3"/><circle cx="18.3" cy="30.3" r="3.3"/><circle cx="18.3" cy="41" r="3.3"/><rect x="26.5" y="16.9" width="19" height="5.4" rx="2.7"/><rect x="26.5" y="27.6" width="19" height="5.4" rx="2.7"/><rect x="26.5" y="38.3" width="19" height="5.4" rx="2.7"/></g></svg>`;
 const GI_SMILE_SVG = `<svg viewBox="0 0 60 60" width="100%" height="100%" aria-hidden="true"><g fill="${GI_ICO}"><ellipse cx="21.2" cy="21.7" rx="3.3" ry="6.4"/><ellipse cx="38.8" cy="21.7" rx="3.3" ry="6.4"/><path d="M15.5,34.5 Q15.5,33.2 16.8,33.2 H43.2 Q44.5,33.2 44.5,34.5 C44.5,41.5 38,45 30,45 C22,45 15.5,41.5 15.5,34.5 Z"/></g></svg>`;
 const GI_SEND_RING_SVG = `<svg class="gi-send-ring" viewBox="0 0 50 50" width="54" height="54" aria-hidden="true"><circle cx="25" cy="25" r="25" fill="#2f2b30"/><circle cx="25" cy="25" r="11.2" fill="none" stroke="#f2c84b" stroke-width="3.4"/></svg>`;
@@ -4605,6 +4611,7 @@ function buildScreen(txt, bg, ic, styleMode, preset, clock) {
       return;
     }
     if (m = l.match(/^\[poll:\s*(.*)\]$/i)) items.push({t: 'poll', p: m[1].split('|').map(s => s.trim())});
+    else if (m = l.match(/^\[(?:system|sys):\s*(.*)\]$/i)) items.push({t: 'sys', x: m[1]});
     else if (m = l.match(/^\[mission:\s*(.*)\]$/i)) items.push({t: 'mission', p: m[1].split('|').map(s => s.trim())});
     else if (m = l.match(/^\[seen(?::\s*(.*))?\]$/i)) items.push({t: 'seen', n: (m[1] || '').split(',').map(s => s.trim()).filter(Boolean)});
     else if (m = l.match(/^\[(sent|delivered)\]$/i)) items.push({t: 'stat', k: m[1].toLowerCase()});
@@ -4662,7 +4669,13 @@ function buildScreen(txt, bg, ic, styleMode, preset, clock) {
     } else if (it.t === 'stat') {
       html += statHTML(it.k, preset);
     } else if (it.t === 'div') html += `<div class="divider"><span>${esc(it.x)}</span></div>`;
-    else { clock.set(it.x); html += `<div class="system-date-notice">${esc(it.x)}</div>`; }
+    else if (it.t === 'sys') html += preset === 'gi' ? `<div class="gi-sys">${esc(it.x)}</div>` : `<div class="system-date-notice">${esc(it.x)}</div>`;
+    else {
+      clock.set(it.x);
+      html += preset === 'gi'
+        ? (/\d{1,2}:\d{2}|^(Hôm nay|Hôm qua)/i.test(it.x) ? `<div class="gi-time">-${esc(it.x)}-</div>` : `<div class="gi-sys">${esc(it.x)}</div>`)
+        : `<div class="system-date-notice">${esc(it.x)}</div>`;
+    }
   }
   return html;
 }
@@ -4853,7 +4866,7 @@ function renderChat() {
     let pin = '';
     const part = parts[i].replace(/^\s*\[pin:\s*(.*)\]\s*$/im, (_, t) => { pin = t; return ''; });
 
-    const leftHeaderVisual = preset === 'zalo' ? '' : preset === 'discord'
+    const leftHeaderVisual = (preset === 'zalo' || preset === 'gi') ? '' : preset === 'discord'
       ? `<span class="dc-hash">#</span>`
       : (($('showGroupAvatar') && $('showGroupAvatar').checked)
         ? `<span style="position:relative;display:flex;flex-shrink:0"><img class="header-group-avatar" src="${esc(v('groupAvatarUrl'))}" crossorigin="anonymous">${($('showOnline') && $('showOnline').checked) ? `<i class="online" style="border-color:${bg}"></i>` : ''}</span>`
@@ -4871,7 +4884,7 @@ function renderChat() {
             <div class="header-left">
               <div class="back-btn">${backIcon}</div>
               ${leftHeaderVisual}
-              <div class="header-info">${(preset === 'gi' && !($('showGroupAvatar') && $('showGroupAvatar').checked)) ? GI_USERS_SVG : ''}<div class="chat-header-title">${esc(v('chatTitle'))}</div>
+              <div class="header-info">${preset === 'gi' ? GI_USERS_SVG : ''}<div class="chat-header-title">${esc(v('chatTitle'))}</div>
                 ${v('subtitle') ? `<div class="chat-header-sub">${esc(v('subtitle'))}</div>` : ''}
               </div>
             </div>
