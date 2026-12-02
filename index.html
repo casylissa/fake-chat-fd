@@ -517,16 +517,56 @@
   .pill.char-pill { color: var(--text-main); }
   .pill-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 
-  textarea#scriptInput {
-    flex: 1;
-    min-height: 300px;
+  .script-wrap {
+    --lh: 21px;
+    display: flex;
+    flex: none;
+    height: 420px;
+    min-height: 240px;
     resize: vertical;
+    overflow: hidden;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    transition: border-color 0.15s;
+  }
+  .script-wrap:hover { border-color: var(--border-strong); }
+  .script-wrap:focus-within { border-color: var(--border-focus); }
+  .line-nums {
+    flex: none;
+    min-width: 46px;
+    overflow: hidden;
+    padding: 14px 9px 40px 8px;
+    text-align: right;
+    user-select: none;
+    background: rgba(0, 0, 0, 0.18);
+    border-right: 1px solid var(--border);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 12.5px;
-    line-height: 1.7;
-    background: var(--bg-surface);
-    border-radius: var(--radius-lg);
+    line-height: var(--lh);
+    color: var(--text-muted);
+  }
+  .line-nums i { display: block; font-style: normal; height: var(--lh); opacity: 0.45; border-radius: 5px; padding-right: 2px; }
+  .line-nums i.m { opacity: 1; color: var(--accent-strong); font-weight: 700; cursor: pointer; }
+  .line-nums i.m:hover { background: var(--accent-soft); }
+  textarea#scriptInput {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    resize: none;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    white-space: pre;
+    overflow: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: var(--lh);
     padding: 14px;
+  }
+  @media (max-width: 899px) {
+    .script-wrap { --lh: 25px; }
+    .line-nums { font-size: 16px !important; }
   }
 
   /* ================= INPUT ẢNH (LINK + UPLOAD) ================= */
@@ -1233,6 +1273,8 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  .reply-box.reply-img { padding: 10px 10px 36px; line-height: 0; }
+  .reply-box.reply-img img { display: block; height: 170px; max-width: 280px; width: auto; object-fit: cover; border-radius: 26px; }
   .reply-box b {
     display: block;
     font-size: 25px;
@@ -1263,13 +1305,7 @@
     padding: 0 10px;
     line-height: 1.2;
   }
-  .bubble.unsent {
-    background: transparent !important;
-    border: 2px solid rgba(255, 255, 255, 0.35);
-    color: rgba(255, 255, 255, 0.65) !important;
-    font-style: italic;
-    font-size: 36px;
-  }
+  .bubble.unsent { font-style: italic; }
 
   /* KIỂU 1: BO NHÓM (MẶC ĐỊNH & MESSENGER BO TRÒN PILL 44px-46px) */
   .phone-mockup.style-grouped .msg-group.left .bubble { border-radius: 12px 44px 44px 12px; }
@@ -1645,7 +1681,6 @@
   }
   .phone-mockup.preset-telegram .bubble.media,
   .phone-mockup.preset-telegram .bubble.big,
-  .phone-mockup.preset-telegram .bubble.unsent { box-shadow: none; }
   .phone-mockup.preset-telegram:not(.light) .bubble { box-shadow: none; }
   .phone-mockup.preset-telegram .msg-group.left .msg-row.last .bubble:not(.media):not(.big),
   .phone-mockup.preset-telegram .msg-group.left .msg-row.only .bubble:not(.media):not(.big) {
@@ -1765,7 +1800,7 @@
     border-radius: 30px !important;
     line-height: 1.34;
   }
-  .phone-mockup.preset-zalo.light .bubble:not(.media):not(.big):not(.unsent) { box-shadow: 0 2px 3px rgba(40, 70, 110, 0.1); }
+  .phone-mockup.preset-zalo.light .bubble:not(.media):not(.big) { box-shadow: 0 2px 3px rgba(40, 70, 110, 0.1); }
   .phone-mockup.preset-zalo .mn { color: #0068ff; }
   .phone-mockup.preset-zalo .bubble a { color: #0068ff; text-decoration: underline; }
   .phone-mockup.preset-zalo .reply-label { display: none; }
@@ -1882,7 +1917,7 @@
   .phone-mockup.preset-discord.light .dc-ts { color: #5c5e66; }
   .dc-text { font-size: var(--fs, 44px); line-height: 1.34; word-break: break-word; }
   .dc-text.big { font-size: 112px; line-height: 1.15; }
-  .dc-text.unsent { font-style: italic; opacity: 0.55; }
+  .dc-text.unsent { font-style: italic; }
   .dc-text.err { color: #f23f43; }
   .dc-text code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -1974,14 +2009,32 @@
     margin-top: 4px;
   }
   .phone-mockup.preset-discord.light .dc-embed { background: #f2f3f5; }
-  .phone-mockup.preset-discord .poll-container-center {
-    align-self: stretch;
-    width: 100%;
-    max-width: 100%;
-    border-radius: 16px;
-    border: none;
-    border-left: 8px solid #5865f2;
-  }
+  /* Discord poll: thẻ bo góc, thanh phiếu tô nền, nút Xóa phiếu bầu */
+  .dc-poll { background: #2b2d31; border: 2px solid #3f4147; border-radius: 24px; padding: 30px 30px 28px; width: 100%; max-width: 860px; box-sizing: border-box; margin-top: 6px; }
+  .phone-mockup.preset-discord.light .dc-poll { background: #ffffff; border-color: #e1e2e5; }
+  .dc-poll-q { font-size: 44px; font-weight: 700; line-height: 1.25; color: var(--ink); word-break: break-word; }
+  .dc-poll-sub { font-size: 32px; color: #949ba4; margin-top: 6px; line-height: 1.3; }
+  .phone-mockup.preset-discord.light .dc-poll-sub { color: #5c5e66; }
+  .dc-poll-list { display: flex; flex-direction: column; gap: 16px; margin-top: 26px; }
+  .dc-poll-opt { position: relative; overflow: hidden; border: 2px solid #3f4147; border-radius: 22px; background: #35373c; }
+  .dc-poll-opt.on { border-color: #7983f5; }
+  .dc-poll-fill { position: absolute; left: 0; top: 0; bottom: 0; background: #434a7e; }
+  .dc-poll-in { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 24px 26px; }
+  .dc-poll-l { font-size: 38px; font-weight: 700; color: var(--ink); min-width: 0; word-break: break-word; }
+  .dc-poll-r { display: flex; align-items: center; gap: 16px; flex: none; color: var(--ink); }
+  .dc-poll-r small { font-size: 27px; font-weight: 700; }
+  .dc-poll-r b { font-size: 36px; font-weight: 700; }
+  .dc-poll-ck { width: 58px; height: 58px; border-radius: 50%; background: #5865f2; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+  .dc-poll-ck.off { background: transparent; border: 3px solid #80848e; }
+  .dc-poll-ck.off svg { display: none; }
+  .dc-poll-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 28px; font-size: 32px; color: #b5bac1; }
+  .dc-poll-foot b { color: var(--ink); font-weight: 700; }
+  .dc-poll-btn { background: #4e5058; color: #ffffff; font-size: 32px; font-weight: 700; padding: 18px 34px; border-radius: 18px; white-space: nowrap; }
+  .phone-mockup.preset-discord.light .dc-poll-opt { background: #f2f3f5; border-color: #e1e2e5; }
+  .phone-mockup.preset-discord.light .dc-poll-opt.on { border-color: #5865f2; }
+  .phone-mockup.preset-discord.light .dc-poll-fill { background: #dfe2fb; }
+  .phone-mockup.preset-discord.light .dc-poll-foot { color: #5c5e66; }
+  .phone-mockup.preset-discord.light .dc-poll-btn { background: #e3e5e8; color: #313338; }
   .phone-mockup.preset-discord .chat-footer {
     height: 150px;
     border-top: none;
@@ -2029,7 +2082,6 @@
   .phone-mockup.light .card,
   .phone-mockup.light .cap { background: rgba(0, 0, 0, 0.07); }
   .phone-mockup.light .reacts { color: #111111; }
-  .phone-mockup.light .bubble.unsent { border-color: rgba(0, 0, 0, 0.25); color: rgba(0, 0, 0, 0.55) !important; }
   .phone-mockup.light .wm { color: #000000; }
   .phone-mockup.light .poll-container-center { border-color: rgba(0, 0, 0, 0.1); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
   .phone-mockup.light .poll-header-info { border-bottom-color: rgba(0, 0, 0, 0.1); }
@@ -2058,7 +2110,7 @@
   .phone-mockup.preset-story .top-tail-svg { width: 40px; height: 30px; top: -2px; }
   .phone-mockup.preset-story .msg-group.left .top-tail-svg { left: -10px; }
   .phone-mockup.preset-story .msg-group.right .top-tail-svg { right: -10px; }
-  .phone-mockup.light.preset-story .bubble:not(.media):not(.big):not(.unsent) { box-shadow: 0 2px 6px rgba(40, 30, 80, 0.12); }
+  .phone-mockup.light.preset-story .bubble:not(.media):not(.big) { box-shadow: 0 2px 6px rgba(40, 30, 80, 0.12); }
 
   /* ---------- ZALO: sát ảnh chụp thật ---------- */
   .phone-mockup.preset-zalo .chat-header-title { font-size: 43px; font-weight: 600; }
@@ -2067,11 +2119,11 @@
   .phone-mockup.preset-zalo .msg-group { gap: 12px; max-width: 78%; }
   .phone-mockup.preset-zalo .avatar-container { width: 80px; height: 80px; }
   .phone-mockup.preset-zalo .bubble { padding: 22px 30px 18px; border-radius: 34px !important; }
-  .phone-mockup.preset-zalo.light .bubble:not(.media):not(.big):not(.unsent) {
+  .phone-mockup.preset-zalo.light .bubble:not(.media):not(.big) {
     box-shadow: none;
     border: 2px solid rgba(80, 150, 210, 0.3);
   }
-  .phone-mockup.preset-zalo.light .msg-group.left .bubble:not(.media):not(.big):not(.unsent) { border-color: #d3dae5; }
+  .phone-mockup.preset-zalo.light .msg-group.left .bubble:not(.media):not(.big) { border-color: #d3dae5; }
   .phone-mockup.preset-zalo .zalo-time { font-size: 29px; opacity: 1; color: #8a94a6; margin-top: 10px; }
   .phone-mockup.preset-zalo:not(.light) .zalo-time { color: #8e98a8; }
   .phone-mockup.preset-zalo .system-date-notice {
@@ -2151,14 +2203,14 @@
      V3: TELEGRAM bo góc chuẩn theo nhóm tin + HI3 / GENSHIN / STAR RAIL
      ========================================================================== */
   /* Telegram: góc lớn 48px, phía người gửi nối với tin liền kề chỉ bo 8px, góc đuôi 6px */
-  .phone-mockup.preset-telegram .msg-group.left .msg-row.only .bubble:not(.media):not(.big):not(.unsent) { border-radius: 48px 48px 48px 6px !important; }
-  .phone-mockup.preset-telegram .msg-group.left .msg-row.first .bubble:not(.media):not(.big):not(.unsent) { border-radius: 48px 48px 48px 8px !important; }
-  .phone-mockup.preset-telegram .msg-group.left .msg-row.mid .bubble:not(.media):not(.big):not(.unsent) { border-radius: 8px 48px 48px 8px !important; }
-  .phone-mockup.preset-telegram .msg-group.left .msg-row.last .bubble:not(.media):not(.big):not(.unsent) { border-radius: 8px 48px 48px 6px !important; }
-  .phone-mockup.preset-telegram .msg-group.right .msg-row.only .bubble:not(.media):not(.big):not(.unsent) { border-radius: 48px 48px 6px 48px !important; }
-  .phone-mockup.preset-telegram .msg-group.right .msg-row.first .bubble:not(.media):not(.big):not(.unsent) { border-radius: 48px 48px 8px 48px !important; }
-  .phone-mockup.preset-telegram .msg-group.right .msg-row.mid .bubble:not(.media):not(.big):not(.unsent) { border-radius: 48px 8px 8px 48px !important; }
-  .phone-mockup.preset-telegram .msg-group.right .msg-row.last .bubble:not(.media):not(.big):not(.unsent) { border-radius: 48px 8px 6px 48px !important; }
+  .phone-mockup.preset-telegram .msg-group.left .msg-row.only .bubble:not(.media):not(.big) { border-radius: 48px 48px 48px 0 !important; }
+  .phone-mockup.preset-telegram .msg-group.left .msg-row.first .bubble:not(.media):not(.big) { border-radius: 48px 48px 48px 8px !important; }
+  .phone-mockup.preset-telegram .msg-group.left .msg-row.mid .bubble:not(.media):not(.big) { border-radius: 8px 48px 48px 8px !important; }
+  .phone-mockup.preset-telegram .msg-group.left .msg-row.last .bubble:not(.media):not(.big) { border-radius: 8px 48px 48px 0 !important; }
+  .phone-mockup.preset-telegram .msg-group.right .msg-row.only .bubble:not(.media):not(.big) { border-radius: 48px 48px 0 48px !important; }
+  .phone-mockup.preset-telegram .msg-group.right .msg-row.first .bubble:not(.media):not(.big) { border-radius: 48px 48px 8px 48px !important; }
+  .phone-mockup.preset-telegram .msg-group.right .msg-row.mid .bubble:not(.media):not(.big) { border-radius: 48px 8px 8px 48px !important; }
+  .phone-mockup.preset-telegram .msg-group.right .msg-row.last .bubble:not(.media):not(.big) { border-radius: 48px 8px 0 48px !important; }
   .phone-mockup.preset-telegram .bubble.media { border-radius: 40px !important; }
 
   /* Khung chung cho 3 giao diện game */
@@ -2192,9 +2244,9 @@
   .phone-mockup.preset-hi3.light .chat-body {
     background-image: linear-gradient(rgba(30, 136, 229, 0.07) 2px, transparent 2px), linear-gradient(90deg, rgba(30, 136, 229, 0.07) 2px, transparent 2px);
   }
-  .phone-mockup.preset-hi3 .msg-group.left .bubble:not(.media):not(.big):not(.unsent) { border-radius: 8px 40px 8px 40px !important; border: 3px solid rgba(79, 208, 255, 0.6); }
-  .phone-mockup.preset-hi3 .msg-group.right .bubble:not(.media):not(.big):not(.unsent) { border-radius: 40px 8px 40px 8px !important; border: 3px solid rgba(255, 213, 79, 0.9); }
-  .phone-mockup.preset-hi3.light .msg-group.left .bubble:not(.media):not(.big):not(.unsent) { border-color: rgba(30, 136, 229, 0.4); }
+  .phone-mockup.preset-hi3 .msg-group.left .bubble:not(.media):not(.big) { border-radius: 8px 40px 8px 40px !important; border: 3px solid rgba(79, 208, 255, 0.6); }
+  .phone-mockup.preset-hi3 .msg-group.right .bubble:not(.media):not(.big) { border-radius: 40px 8px 40px 8px !important; border: 3px solid rgba(255, 213, 79, 0.9); }
+  .phone-mockup.preset-hi3.light .msg-group.left .bubble:not(.media):not(.big) { border-color: rgba(30, 136, 229, 0.4); }
   .phone-mockup.preset-hi3 .system-date-notice {
     background: transparent; border: 2px solid rgba(255, 213, 79, 0.65); color: #ffd54f;
     border-radius: 12px; font-size: 26px; letter-spacing: 0.04em; padding: 8px 30px;
@@ -2230,9 +2282,9 @@
     .phone-mockup.preset-gi .sender-name { font-size: 28px; font-weight: 600; color: #ece5d8; margin: 0 6px 8px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45); }
   .phone-mockup.preset-gi.light .sender-name { color: #3b4255; text-shadow: none; }
   .phone-mockup.preset-gi .msg-group.right .sender-name { margin: 0 6px 8px 0; text-align: right; }
-  .phone-mockup.preset-gi .bubble:not(.media):not(.big):not(.unsent) { border-radius: 38px !important; padding: 16px 38px; font-weight: 700; line-height: 1.3; }
+  .phone-mockup.preset-gi .bubble:not(.media):not(.big) { border-radius: 38px !important; padding: 16px 38px; font-weight: 700; line-height: 1.3; }
   /* Bong bóng cream (bên phải): góc trên phía avatar vuông + đuôi nhọn hất ra ngoài, mép dưới đuôi cong lõm */
-  .phone-mockup.preset-gi .msg-group.right .bubble:not(.media):not(.big):not(.unsent) { border-radius: 38px !important; color: #3b362f !important; }
+  .phone-mockup.preset-gi .msg-group.right .bubble:not(.media):not(.big) { border-radius: 38px !important; color: #3b362f !important; }
   .phone-mockup.preset-gi .bubble.gi-shaped { background: transparent !important; border-radius: 0 !important; }
   .gi-shape { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 0; }
   .gi-txt { position: relative; z-index: 1; }
@@ -2271,11 +2323,11 @@
   .phone-mockup.preset-hsr .sender-name { font-size: 33px; font-weight: 500; color: #6f7681; margin: 0 4px 8px; }
   .phone-mockup.preset-hsr:not(.light) .sender-name { color: #9aa0ad; }
   .phone-mockup.preset-hsr .msg-group.right .sender-name { margin: 0 4px 8px 0; text-align: right; }
-  .phone-mockup.preset-hsr .bubble:not(.media):not(.big):not(.unsent) { padding: 20px 36px; font-weight: 600; line-height: 1.25; }
-  .phone-mockup.preset-hsr .msg-group.left .bubble:not(.media):not(.big):not(.unsent) { border-radius: 0 30px 30px 30px !important; box-shadow: -2px 3px 0 #9ea0a1; }
-  .phone-mockup.preset-hsr .msg-group.right .bubble:not(.media):not(.big):not(.unsent) { border-radius: 30px 0 30px 30px !important; box-shadow: 2px 3px 0 #9ea0a1; }
-  .phone-mockup.preset-hsr:not(.light) .msg-group.left .bubble:not(.media):not(.big):not(.unsent) { box-shadow: -2px 3px 0 rgba(0, 0, 0, 0.5); }
-  .phone-mockup.preset-hsr:not(.light) .msg-group.right .bubble:not(.media):not(.big):not(.unsent) { box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.5); }
+  .phone-mockup.preset-hsr .bubble:not(.media):not(.big) { padding: 20px 36px; font-weight: 600; line-height: 1.25; }
+  .phone-mockup.preset-hsr .msg-group.left .bubble:not(.media):not(.big) { border-radius: 0 30px 30px 30px !important; box-shadow: -2px 3px 0 #9ea0a1; }
+  .phone-mockup.preset-hsr .msg-group.right .bubble:not(.media):not(.big) { border-radius: 30px 0 30px 30px !important; box-shadow: 2px 3px 0 #9ea0a1; }
+  .phone-mockup.preset-hsr:not(.light) .msg-group.left .bubble:not(.media):not(.big) { box-shadow: -2px 3px 0 rgba(0, 0, 0, 0.5); }
+  .phone-mockup.preset-hsr:not(.light) .msg-group.right .bubble:not(.media):not(.big) { box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.5); }
   .phone-mockup.preset-hsr .chat-header-title { font-weight: 600; }
   .phone-mockup.preset-hsr .header-left { align-items: flex-start; padding-top: 24px; }
   .phone-mockup.preset-hsr .system-date-notice {
@@ -2290,9 +2342,9 @@
   .hsr-mission-wrap { align-self: center; width: 100%; max-width: 918px; margin: 40px 0 14px; }
   .hsr-mission { width: 100%; position: relative; background: #f7f7f7; color: #111; border-top-right-radius: 46px; box-shadow: 0 6px 10px rgba(0, 0, 0, 0.16); }
   .bubble.mission .hsr-mission { width: 780px; max-width: 100%; }
-  .hsr-mission .hm-top { background: #b78bef; color: #fff; font-size: 28px; font-weight: 600; line-height: 1.2; padding: 8px 30px 8px 167px; border-top-right-radius: 46px; text-shadow: 0 2px 3px rgba(60, 20, 120, 0.35); }
-  .hsr-mission .hm-body { padding: 15px 34px 17px 167px; display: flex; justify-content: space-between; align-items: center; font-size: 39px; line-height: 1.2; font-weight: 600; border-bottom: 3px solid #b78bef; }
-  .hsr-mission .hm-bar { height: 8px; margin-top: 5px; background: #b78bef; }
+  .hsr-mission .hm-top { background: var(--hm, #b78bef); color: #fff; font-size: 28px; font-weight: 600; line-height: 1.2; padding: 8px 30px 8px 167px; border-top-right-radius: 46px; text-shadow: 0 2px 3px rgba(60, 20, 120, 0.35); }
+  .hsr-mission .hm-body { padding: 15px 34px 17px 167px; display: flex; justify-content: space-between; align-items: center; font-size: 39px; line-height: 1.2; font-weight: 600; border-bottom: 3px solid var(--hm, #b78bef); }
+  .hsr-mission .hm-bar { height: 8px; margin-top: 5px; background: var(--hm, #b78bef); }
   .hsr-mission .hm-badge { position: absolute; left: 31px; top: -8px; width: 106px; height: 160px; z-index: 2; filter: drop-shadow(0 2px 3px rgba(60, 20, 120, 0.25)); }
 
   /* ================= ẢNH / VIDEO: frame & bo góc theo từng giao diện ================= */
@@ -2342,11 +2394,124 @@
   .dc-embed.dc-file { border-left: none; background: #2b2d31; border: 2px solid #1e1f22; border-radius: 22px; padding: 22px 28px; max-width: 100%; }
   .phone-mockup.preset-discord.light .dc-embed.dc-file { background: #f2f3f5; border-color: #e1e2e5; }
   .dc-file-in { display: flex; align-items: center; gap: 24px; }
+  .dc-embed.dc-file.dc-callbox { align-self: flex-start; min-width: 520px; max-width: 700px; box-sizing: border-box; }
+  .dc-file-in.dc-call .special-icon { color: #23a55a; }
+  .dc-call .dc-file-t b { color: var(--ink); font-weight: 600; }
+  .dc-call.miss .special-icon, .dc-call.miss .dc-file-t b { color: #f23f43; }
   .dc-file-in .special-icon { color: #b5bac1; }
   .dc-file-t { display: flex; flex-direction: column; flex: 1; min-width: 0; }
   .dc-file-t b { color: #00a8fc; font-weight: 500; font-size: 38px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dc-file-t span { color: #949ba4; font-size: 30px; }
   .dc-file-dl { width: 52px; height: 52px; fill: none; stroke: #b5bac1; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  /* ================= FONT RIÊNG CHO TỪNG GIAO DIỆN (đường dẫn tương đối: asset/...) ================= */
+  @font-face { font-family: 'GenshinFont'; src: url('asset/genshin.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'GG Sans Local'; src: local('gg sans'), local('ggsans'), url('asset/ggsans.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'DIN Local'; src: local('DIN'), local('DIN Pro'), local('DIN Next'), local('DINPro'), url('asset/din.ttf') format('truetype'); font-display: swap; }
+
+  /* ===== TELEGRAM v4: theo ảnh mẫu (Android) ===== */
+  .phone-mockup.preset-telegram .tg-hd { justify-content: space-between; }
+  .phone-mockup.preset-telegram .tg-pill { flex: 0 1 auto; padding: 0 44px 0 8px; margin: 0 auto; max-width: 640px; }
+  .phone-mockup.preset-telegram .tg-pill-title { font-size: 44px; font-weight: 700; }
+  .phone-mockup.preset-telegram .tg-pill-sub { font-size: 33px; }
+  .tg-pin {
+    margin: 4px 22px 0; padding: 14px 26px 14px 22px; border-radius: 34px; background: var(--tg-glass);
+    display: flex; align-items: stretch; gap: 20px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); color: var(--tg-ink);
+  }
+  .tg-pin i { width: 7px; border-radius: 4px; background: #3390ec; flex-shrink: 0; }
+  .tg-pin-tx { display: flex; flex-direction: column; min-width: 0; font-size: 36px; line-height: 1.3; }
+  .tg-pin-tx b { color: #3390ec; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tg-pin-tx span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .phone-mockup.preset-telegram .tg-in { gap: 24px; padding: 0 34px 0 30px; color: var(--tg-sub); }
+  .phone-mockup.preset-telegram .tg-in .ft-text { flex: 1; min-width: 0; text-align: left; }
+  .phone-mockup.preset-telegram .tg-in .ft-text.ph { color: var(--tg-sub); }
+  .phone-mockup.preset-telegram .tg-in .ft-text.dr { color: var(--tg-ink); }
+  .phone-mockup.preset-telegram .tg-reply {
+    --rc: #3390ec; --rb: rgba(51, 144, 236, 0.13);
+    background: var(--rb); border-radius: 14px 26px 26px 14px; padding: 10px 24px 10px 0; margin: 2px 0 14px;
+    gap: 18px; font-size: 31px; overflow: hidden; min-width: 380px;
+  }
+  .phone-mockup.preset-telegram .tg-reply i { background: var(--rc); border-radius: 0; width: 8px; margin: -10px 0; }
+  .phone-mockup.preset-telegram .tg-reply b { color: var(--rc); font-weight: 700; }
+  .phone-mockup.preset-telegram .tg-reply span { opacity: 1; }
+  .phone-mockup.preset-telegram .msg-group.right .tg-reply { --rc: #3d9a3c; --rb: rgba(61, 154, 60, 0.14); }
+  .phone-mockup.preset-telegram:not(.light) .msg-group.right .tg-reply { --rc: #8ec3f7; --rb: rgba(142, 195, 247, 0.16); }
+  .phone-mockup.preset-telegram .tg-inside-name { font-size: 31px; font-weight: 700; margin-bottom: 8px; }
+
+  .phone-mockup.preset-hsr .poll-container-center { border: none; box-shadow: 2px 3px 0 #9ea0a1; border-radius: 34px 0 34px 34px; }
+  .phone-mockup.preset-hsr:not(.light) .poll-container-center { box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.5); }
+  .phone-mockup.preset-hsr .poll-progress-bg { background: rgba(0, 0, 0, 0.1); }
+
+  /* HSR: dòng tin hệ thống — biểu tượng tam giác + chữ xám đậm, căn giữa, không đường kẻ */
+  .phone-mockup.preset-hsr .system-date-notice {
+    align-self: center; justify-content: center; gap: 16px; max-width: 94%;
+    color: #8d9199; font-size: 38px; font-weight: 700; letter-spacing: 0; margin: 14px 0 6px; text-align: left;
+  }
+  .phone-mockup.preset-hsr .system-date-notice::before {
+    content: ""; flex: none; width: 58px; height: 49px; opacity: 1; background-color: transparent;
+    background-repeat: no-repeat; background-position: center; background-size: contain;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='100 95 350 295'><path fill='%238d9199' d='M275 105L357 238L275 358L193 238Z M262 170V255H288V170Z M262 275V298H288V275Z'/><path fill='%238d9199' d='M172 282L112 378H438L378 282L360 293L402 358H148L190 293Z'/></svg>");
+  }
+  .phone-mockup.preset-hsr .system-date-notice::after { content: none; display: none; }
+  .phone-mockup.preset-hsr:not(.light) .system-date-notice { color: #9aa0ad; }
+  .phone-mockup.preset-hsr:not(.light) .system-date-notice::before {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='100 95 350 295'><path fill='%239aa0ad' d='M275 105L357 238L275 358L193 238Z M262 170V255H288V170Z M262 275V298H288V275Z'/><path fill='%239aa0ad' d='M172 282L112 378H438L378 282L360 293L402 358H148L190 293Z'/></svg>");
+  }
+
+  /* ===== TELEGRAM v5: giờ cố định đáy, đuôi chuẩn, file & poll theo app thật ===== */
+  .phone-mockup.preset-telegram .msg-row { gap: 34px; }
+  .phone-mockup.preset-telegram .tg-tail { position: absolute; bottom: 0; width: 28px; height: 48px; z-index: 0; }
+  .phone-mockup.preset-telegram .msg-group.left .tg-tail { left: -26px; right: auto; }
+  .phone-mockup.preset-telegram .msg-group.right .tg-tail { right: -26px; left: auto; }
+  .phone-mockup.preset-telegram.light .tg-tail { filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.08)); }
+  .phone-mockup.preset-telegram .tg-sp {
+    display: inline-flex; align-items: center; gap: 6px; visibility: hidden;
+    margin-left: 26px; font-size: 30px; line-height: 1; white-space: nowrap; vertical-align: bottom;
+  }
+  .phone-mockup.preset-telegram .tg-meta {
+    float: none; margin: 0; position: absolute; right: 32px;
+    bottom: calc(18px + var(--fs, 46px) * 0.15);
+    display: inline-flex; align-items: center; gap: 6px; font-size: 30px; line-height: 1; white-space: nowrap;
+  }
+
+  /* biến màu cho file + poll */
+  .phone-mockup.preset-telegram .msg-group.left .bubble { --tgz: rgba(51, 144, 236, 0.09); --tgc: #3390ec; --tgn: #000000; --tgs: #8696a0; --pa: #3390ec; --pt: rgba(51, 144, 236, 0.15); }
+  .phone-mockup.preset-telegram .msg-group.right .bubble { --tgz: rgba(78, 168, 70, 0.14); --tgc: #68b963; --tgn: #3f9a3d; --tgs: #72ab6c; --pa: #4fae4e; --pt: rgba(79, 174, 78, 0.18); }
+  .phone-mockup.preset-telegram:not(.light) .msg-group.left .bubble { --tgz: rgba(106, 179, 243, 0.12); --tgc: #3b82c4; --tgn: #ffffff; --tgs: #8fa1b3; --pa: #6ab3f3; --pt: rgba(255, 255, 255, 0.14); }
+  .phone-mockup.preset-telegram:not(.light) .msg-group.right .bubble { --tgz: rgba(142, 195, 247, 0.14); --tgc: #4a94d6; --tgn: #ffffff; --tgs: #7da8d3; --pa: #8ec3f7; --pt: rgba(255, 255, 255, 0.16); }
+
+  /* file */
+  .phone-mockup.preset-telegram .bubble.tgfile { padding: 0 !important; overflow: hidden; min-width: 760px; }
+  .tg-file { display: flex; align-items: stretch; position: relative; color: var(--tgn); }
+  .tg-file-ic { flex: none; width: 250px; min-height: 246px; box-sizing: border-box; padding-bottom: 66px; background: var(--tgz); display: flex; align-items: center; justify-content: center; }
+  .tg-file-ic > span { width: 124px; height: 124px; border-radius: 50%; background: var(--tgc); display: flex; align-items: center; justify-content: center; }
+  .tg-file-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 18px 76px 84px 34px; }
+  .tg-file-tx b { font-size: 40px; font-weight: 700; line-height: 1.2; color: var(--tgn); word-break: break-all; }
+  .tg-file-tx span { font-size: 33px; line-height: 1.2; color: var(--tgs); }
+  .tg-file-dots { position: absolute; top: 20px; right: 22px; }
+  .phone-mockup.preset-telegram .bubble.tgfile .tg-meta { right: 28px; bottom: 18px; }
+  .phone-mockup.preset-telegram .bubble.tgfile .tg-inside-name { padding: 18px 30px 0; margin: 0; }
+  .phone-mockup.preset-telegram .bubble.tgfile .tg-reply { margin: 16px 28px 0; }
+
+  /* poll */
+  .phone-mockup.preset-telegram .bubble.tgpoll { width: 800px; max-width: 100%; box-sizing: border-box; padding: 26px 34px 24px; }
+  .tgp-q { font-size: 42px; font-weight: 700; line-height: 1.25; }
+  .tgp-sub { margin-top: 6px; display: flex; align-items: center; gap: 10px; font-size: 35px; line-height: 1.2; color: var(--tgs); }
+  .tgp-av { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: #fff; }
+  .tgp-sub .tgp-av + .tgp-av { margin-left: -26px; }
+  .tgp-opt { display: flex; gap: 22px; margin-top: 28px; align-items: flex-start; }
+  .tgp-l { flex: none; width: 104px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .tgp-l b { font-size: 34px; font-weight: 700; line-height: 1; }
+  .tgp-ck { width: 44px; height: 44px; border-radius: 50%; background: var(--pa); display: flex; align-items: center; justify-content: center; }
+  .tgp-ck.off { visibility: hidden; }
+  .tgp-m { flex: 1; min-width: 0; padding-top: 2px; }
+  .tgp-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 40px; line-height: 1.2; }
+  .tgp-cnt { display: inline-flex; align-items: center; gap: 12px; font-size: 34px; font-weight: 600; }
+  .tgp-cnt .tgp-av { width: 42px; height: 42px; }
+  .tgp-bar { height: 14px; border-radius: 7px; background: var(--pt); margin-top: 14px; overflow: hidden; }
+  .tgp-bar > div { height: 100%; min-width: 14px; border-radius: 7px; background: var(--pa); }
+  .tgp-foot { margin-top: 30px; text-align: center; font-size: 36px; font-weight: 700; line-height: 1.3; color: var(--pa); padding-bottom: 6px; }
+  .phone-mockup.preset-telegram .bubble.tgpoll .tg-meta { right: 30px; bottom: 22px; }
 </style>
 </head>
 <body>
@@ -2426,7 +2591,7 @@
         <div class="quick-bar" id="charQuickBar"></div>
         <div class="quick-bar">
           <button type="button" class="pill" onclick="insertAtCursor('\n===\n')">===</button>
-          <button type="button" class="pill" onclick="insertAtCursor('[reply: nội dung gốc] ')">[reply: ]</button>
+          <button type="button" class="pill" onclick="insertAtCursor('[reply: 3] ')">[reply: ]</button>
           <button type="button" class="pill" onclick="insertAtCursor(' [react: ❤️]')">[react: ❤️]</button>
           <button type="button" class="pill" onclick="insertAtCursor('\n[seen]')">[seen]</button>
           <button type="button" class="pill" onclick="insertAtCursor('[image: Anh1]')">[image: ]</button>
@@ -2434,16 +2599,17 @@
           <button type="button" class="pill" onclick="insertAtCursor(' [time: 09:41]')">[time: ]</button>
           <button type="button" class="pill" onclick="insertAtCursor('\n[Hôm nay 09:00]\n')">[Thông báo]</button>
           <button type="button" class="pill" onclick="insertAtCursor('[unsent]')">[unsent]</button>
+          <button type="button" class="pill" id="pillMission" style="display:none" onclick="insertAtCursor('\n[mission: Đã nhận nhiệm vụ | Tên nhiệm vụ | #b78bef]\n')">[mission: ]</button>
           <button type="button" class="pill" onclick="insertAtCursor('[typing]')">[typing]</button>
         </div>
       </div>
 
-      <textarea id="scriptInput" oninput="renderChat()" placeholder="Nhập kịch bản hội thoại tại đây...">[Hôm nay 09:00]
+      <div class="script-wrap"><div class="line-nums" id="lineNums" aria-hidden="true"></div><textarea id="scriptInput" wrap="off" spellcheck="false" oninput="renderChat()" onscroll="$('lineNums').scrollTop=this.scrollTop" placeholder="Nhập kịch bản hội thoại tại đây...">[Hôm nay 09:00]
 
 [Nam]: Hi mọi người, họp nhóm chút nhé!
 [Nam]: [call: 08:45]
 
-[Tôi]: [reply: Hi mọi người, họp nhóm chút nhé!] Ok anh, em vào liền
+[Tôi]: [reply: 3] Ok anh, em vào liền
 [Nam]: 👍
 
 [Tôi]: Em vừa gửi file tài liệu nha.
@@ -2468,8 +2634,8 @@
 [Tôi]: [videocall: 15:20]
 [Tôi]: ! Chốt lịch vậy nhé mọi người!
 [Nam]: [unsent]
-[Linh]: [typing]</textarea>
-      <div class="hint">Mỗi dòng một tin nhắn. Nhấn <code>Ctrl+V</code> để dán ảnh thẳng từ clipboard vào kịch bản.</div>
+[Linh]: [typing]</textarea></div>
+      <div class="hint">Mỗi dòng một tin nhắn, có đánh số dòng bên trái. Số màu sáng là tin nhắn trả lời được: bấm vào số để chèn <code>[reply: số]</code> vào chỗ con trỏ. Nhấn <code>Ctrl+V</code> để dán ảnh thẳng từ clipboard vào kịch bản.</div>
 
       <div class="card-box">
         <label class="chk"><input type="checkbox" id="autoTime" onchange="renderChat()" checked> Tự động gán giờ cho tin nhắn</label>
@@ -2502,7 +2668,7 @@
           <button type="button" class="btn btn-ghost" onclick="requestLoadGroup('hsr')">Star Rail</button>
         </div>
         <label class="chk"><input type="checkbox" id="groupSwitchPreset" checked> Đổi luôn sang giao diện tương ứng</label>
-        <div class="hint">Nạp nhân vật cùng kịch bản mẫu của game đó. Avatar mặc định là chữ cái màu riêng của từng nhân vật, bạn tải ảnh lên ở ô avatar nếu muốn.</div>
+        <div class="hint">Nạp nhân vật cùng kịch bản mẫu của game đó. Avatar tự đọc từ thư mục chars/&lt;hi3|gi|hsr&gt;/Tên nhân vật.png (ảnh nhóm: _group.png); thiếu file thì hiện chữ cái màu. Vẫn có thể tải ảnh riêng ở ô avatar.</div>
       </div>
       <div class="user-row">
         <input type="text" id="userSearch" placeholder="Tìm nhân vật..." oninput="filter=this.value;renderUsersList()">
@@ -2632,7 +2798,10 @@
             <option value="jakarta">Plus Jakarta Sans</option>
             <option value="inter">Inter (giống iOS)</option>
             <option value="roboto">Roboto (giống Android)</option>
-            <option value="noto">Noto Sans (giống Discord)</option>
+            <option value="ggsans">gg sans (Discord)</option>
+            <option value="genshin">Genshin (asset/genshin.ttf)</option>
+            <option value="din">DIN (Star Rail)</option>
+            <option value="noto">Noto Sans</option>
             <option value="barlow">Barlow (giống Star Rail)</option>
             <option value="system">Font hệ thống</option>
           </select>
@@ -2646,10 +2815,15 @@
           <select id="bgType" onchange="toggleBgType()">
             <option value="color">Màu đơn</option>
             <option value="image" selected>Ảnh</option>
+            <option value="overlay">Ảnh + lớp màu phủ</option>
           </select>
         </div>
         <div class="f" id="bgColorGroup" style="display:none">
           <input type="color" id="chatBgColor" value="#000000" onchange="renderChat()" style="width:100%;height:34px">
+        </div>
+        <div class="line" id="bgOpacityGroup" style="display:none">
+          <label for="chatBgOpacity">Độ đậm lớp màu <span id="chatBgOpacityVal" style="color:var(--text-muted)">60%</span></label>
+          <input type="range" id="chatBgOpacity" min="0" max="100" value="60" oninput="$('chatBgOpacityVal').textContent=this.value+'%';renderChat()">
         </div>
         <div class="f" id="bgUrlGroup">
           <div class="imgf" data-max="1920">
@@ -2836,9 +3010,9 @@
         <div class="gp-codes"><code>[link: domain | tiêu đề | mô tả]</code></div>
         <span>Link xem trước</span>
       </div>
-      <div class="gp-row" onclick="pickSyntax('\n[mission: Đã nhận nhiệm vụ | Tên nhiệm vụ]\n')">
-        <div class="gp-codes"><code>[mission: nhãn | tên nhiệm vụ]</code></div>
-        <span>Thẻ nhiệm vụ (Star Rail)</span>
+      <div class="gp-row" id="gpMission" style="display:none" onclick="pickSyntax('\n[mission: Đã nhận nhiệm vụ | Tên nhiệm vụ | ' + $('missionPick').value + ']\n')">
+        <div class="gp-codes"><code>[mission: nhãn | tên | #màu]</code> <input type="color" id="missionPick" value="#b78bef" onclick="event.stopPropagation()" style="width:34px;height:24px;padding:0;border:none;background:none;vertical-align:middle"></div>
+        <span>Thẻ nhiệm vụ (mỗi thẻ 1 màu, chỉ preset có kiểu nhiệm vụ)</span>
       </div>
       <div class="gp-row" onclick="pickSyntax('[typing]')">
         <div class="gp-codes"><code>[typing]</code> <code>[unsent]</code></div>
@@ -2846,9 +3020,9 @@
       </div>
 
       <div class="gp-sec">Gắn vào tin nhắn</div>
-      <div class="gp-row" onclick="pickSyntax('[reply: Tên | nội dung gốc] ')">
-        <div class="gp-codes"><code>[reply: nội dung gốc]</code> <code>[reply: Tên | nội dung]</code></div>
-        <span>Trả lời tin nhắn</span>
+      <div class="gp-row" onclick="pickSyntax('[reply: 3] ')">
+        <div class="gp-codes"><code>[reply: số dòng]</code> <code>[reply: Tên | nội dung]</code></div>
+        <span>Trả lời tin nhắn ở dòng số đó (tự lấy tên người gửi; ảnh ghi "Hình ảnh")</span>
       </div>
       <div class="gp-row" onclick="pickSyntax(' [react: ❤️]')">
         <div class="gp-codes"><code>[react: ❤️]</code></div>
@@ -2888,14 +3062,14 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SAVED = /*S*/null/*E*/;
-const FIELDS = ['screenCount','chatPreset','bubbleStyle','headerBgColor','iconColor','bgType','chatBgColor','bgUrl','chatTitle','subtitle','showGroupAvatar','groupAvatarUrl','theme','hideNames','showRightAvatar','innerOnly','showOnline','showWm','draftText','fontSize','fontFamily','autoTime','autoTimeStart','autoTimeGap','showTimes','scriptInput'];
+const FIELDS = ['screenCount','chatPreset','bubbleStyle','headerBgColor','iconColor','bgType','chatBgColor','chatBgOpacity','bgUrl','chatTitle','subtitle','showGroupAvatar','groupAvatarUrl','theme','hideNames','showRightAvatar','innerOnly','showOnline','showWm','draftText','fontSize','fontFamily','autoTime','autoTimeStart','autoTimeGap','showTimes','scriptInput'];
 
 const DEFAULT_SCRIPT = `[Hôm nay 09:00]
 
 [Nam]: Hi mọi người, họp nhóm chút nhé!
 [Nam]: [call: 08:45]
 
-[Tôi]: [reply: Hi mọi người, họp nhóm chút nhé!] Ok anh, em vào liền
+[Tôi]: [reply: 3] Ok anh, em vào liền
 [Nam]: 👍
 
 [Tôi]: Em vừa gửi file tài liệu nha.
@@ -3043,6 +3217,9 @@ const FONT_STACKS = {
   roboto: "'Roboto', 'Segoe UI', sans-serif",
   noto: "'Noto Sans', 'Segoe UI', sans-serif",
   barlow: "'Barlow', 'Roboto', 'Segoe UI', sans-serif",
+  ggsans: "'GG Sans Local', 'Noto Sans', 'Segoe UI', sans-serif",
+  genshin: "'GenshinFont', 'Plus Jakarta Sans', 'Segoe UI', sans-serif",
+  din: "'DIN Local', 'Barlow', 'Roboto', 'Segoe UI', sans-serif",
   system: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
 };
 
@@ -3099,7 +3276,7 @@ const PRESET_CONFIGS = {
     showRightAvatar: true,
     subtitle: '',
     draftPlaceholder: 'Nhắn tin',
-    font: 'noto',
+    font: 'ggsans',
     fs: 44
   },
   hi3: {
@@ -3112,13 +3289,13 @@ const PRESET_CONFIGS = {
     label: 'Genshin Impact',
     dark:  { header: '#272d3f', icon: '#ece5d8', bgType: 'color', bg: '#272d3f', right: '#dcd6c9', left: '#3f4659', leftAlt: '#3f4659' },
     light: { header: '#ebe7dc', icon: '#3b4255', bgType: 'color', bg: '#ebe7dc', right: '#cfc7b3', left: '#46506a', leftAlt: '#46506a' },
-    bubbleStyle: 'grouped', showRightAvatar: true, subtitle: '', draftPlaceholder: 'Nhấn để nhập', font: 'noto', fs: 40
+    bubbleStyle: 'grouped', showRightAvatar: true, subtitle: '', draftPlaceholder: 'Nhấn để nhập', font: 'genshin', fs: 40
   },
   hsr: {
     label: 'Honkai: Star Rail',
     dark:  { header: '#1d2026', icon: '#e9e4d4', bgType: 'color', bg: '#1d2026', right: '#cdb88f', left: '#33363e', leftAlt: '#33363e' },
     light: { header: '#d4dae1', icon: '#6b6bd6', bgType: 'color', bg: '#d4dae1', right: '#dfc9a4', left: '#efefef', leftAlt: '#efefef' },
-    bubbleStyle: 'grouped', showRightAvatar: true, subtitle: 'We are Starrail', draftPlaceholder: 'Nhập tin nhắn...', font: 'barlow', fs: 44
+    bubbleStyle: 'grouped', showRightAvatar: true, subtitle: 'We are Starrail', draftPlaceholder: 'Nhập tin nhắn...', font: 'din', fs: 44
   }
 };
 
@@ -3419,9 +3596,11 @@ function insertAtCursor(t) {
 }
 
 function toggleBgType() {
-  const c = $('bgType') && $('bgType').value === 'color';
-  if ($('bgColorGroup')) $('bgColorGroup').style.display = c ? 'flex' : 'none';
-  if ($('bgUrlGroup')) $('bgUrlGroup').style.display = c ? 'none' : 'flex';
+  const t = $('bgType') ? $('bgType').value : 'image';
+  if ($('bgColorGroup')) $('bgColorGroup').style.display = (t === 'color' || t === 'overlay') ? 'flex' : 'none';
+  if ($('bgUrlGroup')) $('bgUrlGroup').style.display = (t === 'image' || t === 'overlay') ? 'flex' : 'none';
+  if ($('bgOpacityGroup')) $('bgOpacityGroup').style.display = t === 'overlay' ? 'flex' : 'none';
+  if ($('chatBgOpacityVal') && $('chatBgOpacity')) $('chatBgOpacityVal').textContent = $('chatBgOpacity').value + '%';
   renderChat();
 }
 
@@ -3477,7 +3656,7 @@ function renderUsersList() {
     d.innerHTML = `
       <div class="user-row">
         <div title="Bấm để tải avatar" onclick="this.closest('.user-item').querySelector('input[type=file]').click()">
-          ${u.avatar ? `<img class="u-av" src="${esc(u.avatar)}">` : `<div class="u-av" style="background:${u.accent || u.color};color:${contrast(u.accent || u.color)}">${esc((u.name || '?')[0])}</div>`}
+          ${u.avatar ? `<img class="u-av" src="${esc(u.avatar)}" data-nm="${esc((u.name || '?')[0])}" data-cl="${esc(u.accent || u.color || '#5865f2')}">` : `<div class="u-av" style="background:${u.accent || u.color};color:${contrast(u.accent || u.color)}">${esc((u.name || '?')[0])}</div>`}
         </div>
         <input type="text" value="${esc(u.name)}" placeholder="Tên" oninput="updateUser(${i},'name',this.value)">
         <select onchange="updateUser(${i},'side',this.value)">
@@ -3597,6 +3776,11 @@ function svgAvatar(text, color) {
   return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
 }
 
+/* Ảnh nhân vật đọc từ thư mục cạnh file HTML: chars/<hi3|gi|hsr>/<Tên nhân vật>.png
+   Ảnh nhóm: chars/<game>/_group.png. Thiếu file thì tự hiện chữ cái màu. */
+const CHAR_DIR = 'chars';
+const charImg = (folder, name) => [CHAR_DIR, folder, name + '.png'].map(encodeURIComponent).join('/');
+
 const CHAR_GROUPS = {
   hi3: {
     label: 'Honkai Impact 3rd', preset: 'hi3', title: 'Phòng chat Valkyrie', avatar: ['HI3', '#1e6fd9'],
@@ -3620,7 +3804,7 @@ const CHAR_GROUPS = {
 
 [Hôm nay 20:36]
 
-[Captain]: [reply: Captain ơi, hôm nay ai nấu cơm vậy?!] Mei nấu đó, ai cũng được ăn
+[Captain]: [reply: 3] Mei nấu đó, ai cũng được ăn
 [Kiana]: Yeah!! Mei là nhất ❤️
 [Seele]: Cho tớ một phần nhé
 [seen: Kiana, Mei]
@@ -3657,7 +3841,7 @@ const CHAR_GROUPS = {
 
 [Hôm nay 18:06]
 
-[Traveler]: [reply: Xin lỗi, tôi quên mang Mora rồi.] Lại nữa hả...
+[Traveler]: [reply: 6] Lại nữa hả...
 [Paimon]: Lại nữa rồi!!
 [Klee]: Klee tìm được cá rồi! Bùm bùm~ 💥
 [Xiao]: ...Đừng nổ ở gần đây.
@@ -3688,7 +3872,7 @@ const CHAR_GROUPS = {
 [March 7th]: Stelle, chụp cho tớ một tấm đi!
 [Stelle]: Được thôi, đứng yên nha
 [Dan Heng]: Cậu chụp cả buổi sáng rồi còn gì.
-[March 7th]: [reply: Cậu chụp cả buổi sáng rồi còn gì.] Hứ! Đây là kỷ niệm mà!! [react: 😤]
+[March 7th]: [reply: 6] Hứ! Đây là kỷ niệm mà!! [react: 😤]
 [seen: March 7th, Dan Heng]
 
 ===
@@ -3718,11 +3902,11 @@ function loadGroup(key) {
   let leftIdx = 0;
   users = g.users.map((u, i) => {
     const color = u.side === 'right' ? palette.right : (leftIdx++ === 0 ? palette.left : palette.leftAlt);
-    return {id: 'u_' + stamp + '_' + i, name: u.name, avatar: '', side: u.side, color, accent: u.accent};
+    return {id: 'u_' + stamp + '_' + i, name: u.name, avatar: charImg(key, u.name), side: u.side, color, accent: u.accent};
   });
   $('scriptInput').value = g.script;
   $('chatTitle').value = g.title;
-  $('groupAvatarUrl').value = svgAvatar(g.avatar[0], g.avatar[1]);
+  $('groupAvatarUrl').value = charImg(key, '_group');
   imgfSync($('groupAvatarUrl'));
   if ($('groupSwitchPreset') && $('groupSwitchPreset').checked) {
     applyPreset(g.preset);
@@ -3829,8 +4013,16 @@ const fmt = s => esc(s)
 const crs = x => /^http/.test(x) ? 'crossorigin="anonymous"' : '';
 
 function replyHTML(r) {
-  const k = r.indexOf('|'), n = k < 0 ? '' : r.slice(0, k).trim(), t = k < 0 ? r : r.slice(k + 1).trim();
-  return `<div class="reply-box">${n ? `<b>${esc(n)}</b>` : ''}${esc(t)}</div>`;
+  const k = r.indexOf('|'), t = k < 0 ? r : r.slice(k + 1).trim();
+  if (t[0] === '\u0001') {
+    const src = t.split('\u0002')[1];
+    return src ? `<div class="reply-box reply-img"><img src="${esc(src)}" ${crs(src)}></div>` : '';
+  }
+  return `<div class="reply-box">${esc(t)}</div>`;
+}
+function replyMediaLabel(r) {
+  const k = r.indexOf('|'), t = k < 0 ? '' : r.slice(k + 1).trim();
+  return t[0] === '\u0001' ? t.slice(1).split('\u0002')[0] : '';
 }
 
 function bubbleHTML(c, side) {
@@ -3848,12 +4040,17 @@ function bubbleHTML(c, side) {
     const s = imgSrc(P[0]);
     return {cls: 'media', html: `<div class="vid">${s ? `<img src="${esc(s)}" ${crs(s)}>` : ''}<i>${svgSolid('play', '#ffffff', '', 64)}</i><span>${esc(P[1] || '')}</span></div>`};
   }
-  if (k === 'mission') return {cls: 'media mission', html: `<div class="hsr-mission">${HSR_BADGE}<div class="hm-top">${esc(P[0] || 'Đã nhận nhiệm vụ')}</div><div class="hm-body"><b>${esc(P[1] || '')}</b><span>›</span></div><div class="hm-bar"></div></div>`};
+  if (k === 'mission') return {cls: 'media mission', html: missionRender(_missionPreset, P, false)};
   if (k === 'sticker') return {cls: 'media', html: `<div class="stk">${esc(a)}</div>`};
   if (k === 'gif') return card(`<div class="gifbox">GIF</div><div class="ct">${fmt(a)}</div>`);
   if (k === 'location') return card(`<div class="map">${svgSolid('location', '#ef4444', 'map-pin', 82)}</div><div class="ct"><b>${esc(a)}</b><br><span class="sub">Vị trí được chia sẻ</span></div>`);
   if (k === 'contact') return card(`<div class="ct" style="display:flex;gap:24px;align-items:center"><div class="cav">${esc((P[0] || '?')[0])}</div><div><b>${esc(P[0])}</b><br><span class="sub">${esc(P[1] || '')}</span></div></div>`);
   if (k === 'link') return card(`<div class="ct"><span class="sub">${esc(P[0])}</span><br><b>${esc(P[1] || '')}</b><br><span class="sub">${esc(P[2] || '')}</span></div>`);
+  if (currentPreset === 'discord' && (k === 'call' || k === 'videocall' || k === 'missed')) {
+    const miss = k === 'missed', vid = k === 'videocall' || (miss && a === 'video');
+    const title = miss ? (vid ? 'Cuộc gọi video nhỡ' : 'Cuộc gọi nhỡ') : (vid ? 'Cuộc gọi video' : 'Cuộc gọi thoại');
+    return {cls: 'media', html: `<div class="dc-file-in dc-call${miss ? ' miss' : ''}">${svgSolid(vid ? 'video' : 'phone', 'currentColor', 'special-icon', 60)}<div class="dc-file-t"><b>${title}</b>${!miss && a ? `<span>${esc(a)}</span>` : ''}</div></div>`};
+  }
   if (k === 'missed') return card(`<div class="ct" style="display:flex;gap:22px;align-items:center;color:#ff7b7b">${svgSolid(a === 'video' ? 'video' : 'phone', 'currentColor', 'special-icon', 54)}<b>${a === 'video' ? 'Cuộc gọi video nhỡ' : 'Cuộc gọi nhỡ'}</b></div>`);
   if (k === 'typing') return {html: '<div class="dots"><i></i><i></i><i></i></div>'};
   if (k === 'unsent') return {cls: 'unsent', html: 'Tin nhắn đã bị thu hồi'};
@@ -3870,6 +4067,10 @@ function bubbleHTML(c, side) {
   }
   if (k === 'file') {
     const [n, sz] = P;
+    if (currentPreset === 'telegram') {
+      const ext = (n || '').includes('.') ? n.split('.').pop().toUpperCase() : 'FILE';
+      return {cls: 'tgfile', html: `<div class="tg-file"><div class="tg-file-ic"><span>${svgSolid('file', '#ffffff', 'tg-fi', 66)}</span></div><div class="tg-file-tx"><b>${esc(n || 'File')}</b><span>${esc(sz || '')}${sz ? ' ' : ''}${esc(ext)}</span></div>${svgSolid('moreV', 'currentColor', 'tg-file-dots', 34)}</div>`};
+    }
     if (currentPreset === 'discord') return {html: `<div class="dc-file-in">${svgSolid('file', '#b5bac1', 'special-icon', 72)}<div class="dc-file-t"><b>${esc(n || 'File')}</b><span>${esc(sz || '')}</span></div><svg viewBox="0 0 24 24" class="dc-file-dl"><path d="M12 3v12M7 11l5 5 5-5M5 20h14"/></svg></div>`};
     return {html: `<div class="special-box">${svgSolid('file', 'currentColor', 'special-icon', 54)}<div><b>${esc(n || 'File')}</b><br><span style="opacity:.8;font-size:30px">${esc(sz || '')}</span></div></div>`};
   }
@@ -4007,7 +4208,7 @@ function giFitOne(el, kind) {
 function giFitShapes() {
   if (!giRO && window.ResizeObserver) giRO = new ResizeObserver(es => es.forEach(e => giFitOne(e.target, e.target.classList.contains('bubble') ? 'bubble' : 'tab')));
   document.querySelectorAll('.phone-mockup.preset-gi').forEach(ph => {
-    ph.querySelectorAll('.msg-group .bubble:not(.media):not(.big):not(.unsent):not(.zcall)').forEach(b => {
+    ph.querySelectorAll('.msg-group .bubble:not(.media):not(.big):not(.zcall)').forEach(b => {
       if (!b.dataset.giBg) b.dataset.giBg = getComputedStyle(b).backgroundColor;
       if (!b.querySelector(':scope > .gi-txt')) {
         const t = document.createElement('span'); t.className = 'gi-txt';
@@ -4031,10 +4232,11 @@ function topTailSVG(side, color, preset) {
 }
 
 function tgBottomTailSVG(side, color) {
-  if (side === 'left') {
-    return `<svg class="tg-tail" viewBox="0 0 24 28" preserveAspectRatio="none"><path d="M20,0 L20,27 L2,27 C0,27 -0.5,24.5 1.5,22.5 C10,15 15,8 20,0 Z" fill="${color}"/></svg>`;
-  }
-  return `<svg class="tg-tail" viewBox="0 0 24 28" preserveAspectRatio="none"><path d="M4,0 L4,27 L22,27 C24,27 24.5,24.5 22.5,22.5 C14,15 9,8 4,0 Z" fill="${color}"/></svg>`;
+  // Đáy phẳng nối liền đáy bong bóng, cạnh trên cong lõm mượt vào thành bong bóng
+  const d = side === 'left'
+    ? 'M26,0 C26,27 20,44 0,48 L28,48 L28,0 Z'
+    : 'M2,0 C2,27 8,44 28,48 L0,48 L0,0 Z';
+  return `<svg class="tg-tail" viewBox="0 0 28 48" width="28" height="48"><path d="${d}" fill="${color}"/></svg>`;
 }
 
 const REPLY_ARROW_SVG = `<svg viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>`;
@@ -4104,7 +4306,7 @@ function findReplyTarget(replyRaw, history) {
 function replyParts(sender, replyRaw, history) {
   const {quotedText, targetUser} = findReplyTarget(replyRaw, history);
   const t = targetUser || users.find(x => x.side !== sender.side) || sender;
-  return {name: t.name, text: quotedText, user: t.id ? t : null};
+  return {name: t.name, text: quotedText.replace(/^\u0001/, '').split('\u0002')[0], user: t.id ? t : null};
 }
 
 function parseHM(s) {
@@ -4138,7 +4340,7 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
   const u = it.u;
   let c = it.c.trim(), err = false, reply = null, reacts = [];
   if (c[0] === '!') { err = true; c = c.slice(1).trim(); }
-  c = c.replace(/\[reply:\s*([^\]]*)\]\s*/i, (_, t) => { reply = t; return ''; });
+  c = c.replace(/\[reply:\s*([^\]]*)\]\s*/i, (_, t) => { reply = resolveReply(t); return ''; });
   let tm = '', fw = '', ed = false;
   c = c.replace(/\[time:\s*([^\]]*)\]\s*/i, (_, t) => { tm = t; return ''; })
        .replace(/\[fwd:\s*([^\]]*)\]\s*/i, (_, t) => { fw = t; return ''; })
@@ -4151,7 +4353,7 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
   if (tmExplicit) clock.set(tm); else if (clock.on && !isTyping) tm = clock.next();
   const lastOfGroup = cls.includes('last') || cls === 'only';
   const isUnsent = /unsent/.test(b.cls || ''), isZcall = /zcall/.test(b.cls || '');
-  const isMediaOrBig = /media|big|unsent/.test(b.cls || '');
+  const isMediaOrBig = /media|big/.test(b.cls || '');
   const st = isMediaOrBig ? `--bc:${u.color};--bfg:${fg}` : `background:${u.color};color:${fg}`;
   const isTopTail = styleMode === 'top-tail';
   const showRightAv = Boolean($('showRightAvatar') && $('showRightAvatar').checked);
@@ -4163,7 +4365,14 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
   let inlineReplyHTML = '';
   if (inlineReply) {
     const rp = replyParts(u, reply, history);
-    inlineReplyHTML = `<div class="${preset === 'telegram' ? 'tg-reply' : 'zl-reply'}"><i></i><div><b>${esc(rp.name)}</b><span>${esc(rp.text)}</span></div></div>`;
+    let rStyle = '';
+    if (preset === 'telegram' && side !== 'right') {
+      const rc = ['#e17076', '#7bc862', '#e5a64e', '#65aadd', '#a695e7', '#ee7aae', '#6ec9cb'];
+      const hx = rc[((rp.name || ' ').charCodeAt(0) || 0) % rc.length];
+      const n = parseInt(hx.slice(1), 16);
+      rStyle = ` style="--rc:${hx};--rb:rgba(${n >> 16},${(n >> 8) & 255},${n & 255},0.13)"`;
+    }
+    inlineReplyHTML = `<div class="${preset === 'telegram' ? 'tg-reply' : 'zl-reply'}"${rStyle}><i></i><div><b>${esc(rp.name)}</b><span>${esc(rp.text)}</span></div></div>`;
   }
 
   const isInsideNamePreset = (preset === 'telegram' || preset === 'zalo') && !isMediaOrBig && !isZcall && !hideNames;
@@ -4172,7 +4381,7 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
   const perMsg = preset === 'gi' || preset === 'hsr';
   const firstLike = cls.includes('first') || cls === 'only' || perMsg;
   const showOutsideName = !hideNames && !isInsideNamePreset && (
-    side === 'left' ? (isTopTail ? !hasReply : firstLike) : (showRightAv && (isTopTail ? !hasReply : firstLike))
+    !hasReply && (side === 'left' ? firstLike : (showRightAv && firstLike))
   );
   const pn = '';
   const nameHTML = showOutsideName ? `<div class="sender-name">${pn}${esc(u.name)}</div>` : '';
@@ -4188,24 +4397,27 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
     }
   }
 
-  const hasTopTail = (isTopTail && preset !== 'gi') && !/media|big|unsent|zcall/.test(b.cls || '') && preset !== 'telegram';
+  const hasTopTail = (isTopTail && preset !== 'gi') && !/media|big|zcall/.test(b.cls || '') && preset !== 'telegram';
   const hasTgTail = preset === 'telegram' && !isMediaOrBig && (cls.includes('last') || cls === 'only');
   const showAvatar = side === 'left' || showRightAv;
 
-  const zaloLast = preset === 'zalo' && lastOfGroup && !isTyping && !isUnsent;
+  const zaloLast = preset === 'zalo' && lastOfGroup && !isTyping;
   const zaloPill = zaloLast && (isMediaOrBig || isZcall);
   const zaloInlineOn = zaloLast && !isMediaOrBig && !isZcall;
   let inlineStamp = '';
   if (preset === 'telegram' && !isMediaOrBig && !isTyping) {
     const tLabel = tm || '09:41';
-    inlineStamp = `<span class="tg-meta">${ed ? 'đã sửa ' : ''}${esc(tLabel)}${side === 'right' ? svgSolid('checkDouble', 'currentColor', '', 28) : ''}</span>`;
+    const metaIn = `${ed ? 'đã sửa ' : ''}${esc(tLabel)}${side === 'right' ? svgSolid('checkDouble', 'currentColor', '', 28) : ''}`;
+    inlineStamp = /tgfile/.test(b.cls || '')
+      ? `<span class="tg-meta">${metaIn}</span>`
+      : `<span class="tg-sp">${metaIn}</span><span class="tg-meta">${metaIn}</span>`;
   } else if (zaloInlineOn) {
     const tLabel = tm || '09:41';
     inlineStamp = `<span class="zalo-time">${ed ? 'đã sửa · ' : ''}${esc(tLabel)}</span>`;
   }
 
   const autoShow = !tmExplicit && clock.on && lastOfGroup && Boolean(tm);
-  const showOutsideTime = (tmExplicit || ed || autoShow) && preset !== 'telegram' && !(preset === 'zalo' && lastOfGroup && tm && !isTyping && !isUnsent);
+  const showOutsideTime = (tmExplicit || ed || autoShow) && preset !== 'telegram' && !(preset === 'zalo' && lastOfGroup && tm && !isTyping);
 
   const tmBelow = Boolean((showOutsideTime && tm) || (zaloPill && tm));
   return `<div class="msg-row ${cls}${tmBelow ? ' has-tm' : ''}">
@@ -4213,7 +4425,7 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
     <div class="bubble-wrapper ${reacts.length ? 'hasr' : ''}">
       ${nameHTML}
       ${fw ? `<div class="tag">↪ Chuyển tiếp từ ${esc(fw)}</div>` : ''}
-      ${hasReply && !inlineReply ? `<div class="reply-label">${REPLY_ARROW_SVG}<span>${esc(replyAttr)}</span></div>${replyHTML(reply)}` : ''}
+      ${hasReply && !inlineReply ? `<div class="reply-label">${REPLY_ARROW_SVG}<span>${esc(replyAttr + (replyMediaLabel(reply) ? ' - ' + replyMediaLabel(reply) : ''))}</span></div>${replyHTML(reply)}` : ''}
       <div class="bubble-box">
         ${hasTopTail ? topTailSVG(side, u.color, preset) : ''}
         ${hasTgTail ? tgBottomTailSVG(side, u.color) : ''}
@@ -4231,7 +4443,7 @@ function discordRow(it, isFirst, history, clock) {
   const u = it.u;
   let c = it.c.trim(), err = false, reply = null, reacts = [];
   if (c[0] === '!') { err = true; c = c.slice(1).trim(); }
-  c = c.replace(/\[reply:\s*([^\]]*)\]\s*/i, (_, t) => { reply = t; return ''; });
+  c = c.replace(/\[reply:\s*([^\]]*)\]\s*/i, (_, t) => { reply = resolveReply(t); return ''; });
   let tm = '', fw = '', ed = false;
   c = c.replace(/\[time:\s*([^\]]*)\]\s*/i, (_, t) => { tm = t; return ''; })
        .replace(/\[fwd:\s*([^\]]*)\]\s*/i, (_, t) => { fw = t; return ''; })
@@ -4241,7 +4453,7 @@ function discordRow(it, isFirst, history, clock) {
   const b = bubbleHTML(c, u.side);
   if (tm) clock.set(tm); else if (clock.on && !/^\[typing\]$/i.test(c)) tm = clock.next();
   const isRawMedia = /^\[(image|video)\b/i.test(c);
-  const isFile = /^\[file\b/i.test(c);
+  const isFile = /^\[(file|call|videocall|missed)\b/i.test(c), isCallBox = /^\[(call|videocall|missed)\b/i.test(c);
   const isSpecial = !isRawMedia && (/media/.test(b.cls || '') || /^\[(audio|voice|call|videocall|file)\b/.test(c));
   const hasReply = reply !== null;
   let replyHTMLBlock = '';
@@ -4256,7 +4468,7 @@ function discordRow(it, isFirst, history, clock) {
   const contentHTML = isRawMedia
     ? `<div class="dc-media">${b.html}</div>`
     : isSpecial
-    ? `<div class="dc-embed${isFile ? ' dc-file' : ''}">${b.html}</div>`
+    ? `<div class="dc-embed${isFile ? ' dc-file' : ''}${isCallBox ? ' dc-callbox' : ''}">${b.html}</div>`
     : `<div class="dc-text ${b.cls || ''} ${err ? 'err' : ''}">${fw ? `<span style="opacity:.65;font-size:28px">↪ Chuyển tiếp từ ${esc(fw)}<br></span>` : ''}${b.html}${ed ? ' <span style="font-size:24px;opacity:.55">(đã chỉnh sửa)</span>' : ''}${err ? ' <b>[Lỗi gửi]</b>' : ''}</div>`;
 
   const reactsHTML = reacts.length
@@ -4276,11 +4488,35 @@ function discordRow(it, isFirst, history, clock) {
   </div>`;
 }
 
-const HSR_BADGE = `<svg class="hm-badge" viewBox="0 0 106 160" xmlns="http://www.w3.org/2000/svg"><path d="M1.5,1.5 H104.5 V120 L53,158 L1.5,120 Z" fill="#b98aee" stroke="#fbf5ff" stroke-width="3" stroke-linejoin="miter"/><path d="M9,9 H97 V115 L53,150 L9,115 Z" fill="none" stroke="#f3e8ff" stroke-width="1.6"/><path d="M28,9 A25,24 0 0 0 78,9" fill="none" stroke="#f3e8ff" stroke-width="1.6"/><path d="M53.0,35.0 L61.5,55.3 L83.4,57.1 L66.8,71.5 L71.8,92.9 L53.0,81.5 L34.2,92.9 L39.2,71.5 L22.6,57.1 L44.5,55.3 Z" fill="#fbf5ff" stroke="#fbf5ff" stroke-width="3" stroke-linejoin="round"/><path d="M53.0,50.0 L57.7,61.5 L70.1,62.4 L60.6,70.5 L63.6,82.6 L53.0,76.0 L42.4,82.6 L45.4,70.5 L35.9,62.4 L48.3,61.5 Z" fill="#b98aee" stroke="#b98aee" stroke-width="1.5" stroke-linejoin="round"/><path d="M53.0,58.0 L55.7,64.3 L62.5,64.9 L57.4,69.4 L58.9,76.1 L53.0,72.6 L47.1,76.1 L48.6,69.4 L43.5,64.9 L50.3,64.3 Z" fill="#fbf5ff" stroke="#fbf5ff" stroke-width="1" stroke-linejoin="round"/><circle cx="53" cy="110" r="2.4" fill="#f3e8ff"/><circle cx="53" cy="128" r="7.3" fill="none" stroke="#f3e8ff" stroke-width="1.7"/></svg>`;
-
-function missionHTML(p) {
-  return `<div class="hsr-mission-wrap"><div class="hsr-mission">${HSR_BADGE}<div class="hm-top">${esc(p[0] || 'Đã nhận nhiệm vụ')}</div><div class="hm-body"><b>${esc(p[1] || '')}</b><span>›</span></div><div class="hm-bar"></div></div></div>`;
+/* ===== NHIỆM VỤ: mỗi preset có kiểu riêng (đăng ký ở MISSION_PRESETS), preset khác tự ẩn =====
+   Cú pháp: [mission: nhãn | tên nhiệm vụ | #màu]  (màu tuỳ chọn, mỗi thẻ một màu) */
+let _missionPreset = '';
+const missionColor = (raw, def) => {
+  const t = String(raw || '').trim();
+  return /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(t) ? (t[0] === '#' ? t : '#' + t) : def;
+};
+const MISSION_PRESETS = {
+  hsr: {
+    label: 'Star Rail',
+    color: '#b78bef',
+    render(P, col, wrap) {
+      const card = `<div class="hsr-mission" style="--hm:${col}">${HSR_BADGE_SRC.replace('#b98aee', col)}<div class="hm-top">${esc(P[0] || 'Đã nhận nhiệm vụ')}</div><div class="hm-body"><b>${esc(P[1] || '')}</b><span>›</span></div><div class="hm-bar"></div></div>`;
+      return wrap ? `<div class="hsr-mission-wrap">${card}</div>` : card;
+    }
+  }
+  /* sau này: gi: { label: 'Genshin', color: '#...', render(P, col, wrap) { ... } } */
+};
+function missionRender(preset, P, wrap) {
+  const st = MISSION_PRESETS[preset];
+  if (!st) return '';
+  return st.render(P, missionColor(P[2], st.color), wrap);
 }
+function syncMissionUI(preset) {
+  const on = !!MISSION_PRESETS[preset];
+  ['pillMission', 'gpMission'].forEach(id => { const e = $(id); if (e) e.style.display = on ? '' : 'none'; });
+}
+const HSR_BADGE_SRC = `<svg class="hm-badge" viewBox="0 0 106 160" xmlns="http://www.w3.org/2000/svg"><path d="M1.5,1.5 H104.5 V120 L53,158 L1.5,120 Z" fill="#b98aee" stroke="#fbf5ff" stroke-width="3" stroke-linejoin="miter"/><path d="M9,9 H97 V115 L53,150 L9,115 Z" fill="none" stroke="#f3e8ff" stroke-width="1.6"/><path d="M28,9 A25,24 0 0 0 78,9" fill="none" stroke="#f3e8ff" stroke-width="1.6"/><path d="M53.0,35.0 L61.5,55.3 L83.4,57.1 L66.8,71.5 L71.8,92.9 L53.0,81.5 L34.2,92.9 L39.2,71.5 L22.6,57.1 L44.5,55.3 Z" fill="#fbf5ff" stroke="#fbf5ff" stroke-width="3" stroke-linejoin="round"/><path d="M53.0,50.0 L57.7,61.5 L70.1,62.4 L60.6,70.5 L63.6,82.6 L53.0,76.0 L42.4,82.6 L45.4,70.5 L35.9,62.4 L48.3,61.5 Z" fill="#b98aee" stroke="#b98aee" stroke-width="1.5" stroke-linejoin="round"/><path d="M53.0,58.0 L55.7,64.3 L62.5,64.9 L57.4,69.4 L58.9,76.1 L53.0,72.6 L47.1,76.1 L48.6,69.4 L43.5,64.9 L50.3,64.3 Z" fill="#fbf5ff" stroke="#fbf5ff" stroke-width="1" stroke-linejoin="round"/><circle cx="53" cy="110" r="2.4" fill="#f3e8ff"/><circle cx="53" cy="128" r="7.3" fill="none" stroke="#f3e8ff" stroke-width="1.7"/></svg>`;
+
 
 function pollHTML(p, bg, ic) {
   const [q, n, ...o] = p;
@@ -4303,6 +4539,46 @@ function pollHTML(p, bg, ic) {
   </div>`;
 }
 
+/* Poll kiểu Telegram: bong bóng của chính mình, có đuôi + giờ */
+function dcPollHTML(p, u, clock) {
+  const [q, n, ...o] = p;
+  const opts = o.map(s => {
+    const k = s.lastIndexOf('-');
+    return k < 0 ? {l: s, v: 0} : {l: s.slice(0, k).trim(), v: +s.slice(k + 1) || 0};
+  });
+  const tot = +n || opts.reduce((a, b) => a + b.v, 0) || 1;
+  const lead = Math.max(0, ...opts.map(x => x.v));
+  const tm = clock.on ? clock.next() : '09:41';
+  const chk = '<svg viewBox="0 0 24 24" width="34" height="34"><path d="M5.5 12.5l4.2 4.2L18.5 7.8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const rows = opts.map(x => {
+    const pct = Math.round(Math.min(100, x.v / tot * 100));
+    const on = x.v > 0 && x.v === lead;
+    return `<div class="dc-poll-opt${on ? ' on' : ''}"><div class="dc-poll-fill" style="width:${pct}%"></div><div class="dc-poll-in"><span class="dc-poll-l">${esc(x.l)}</span><span class="dc-poll-r"><small>${x.v} phiếu</small><b>${pct}%</b><i class="dc-poll-ck${on ? '' : ' off'}">${chk}</i></span></div></div>`;
+  }).join('');
+  return `<div class="dc-group"><div class="dc-row">${avHTML(u, 'dc-av')}<div class="dc-main"><div class="dc-head"><span class="dc-name" style="color:${u.color}">${esc(u.name)}</span><span class="dc-ts">Hôm nay lúc ${esc(tm)}</span></div><div class="dc-poll"><div class="dc-poll-q">${esc(q || '')}</div><div class="dc-poll-sub">Chọn một hoặc nhiều câu trả lời</div><div class="dc-poll-list">${rows}</div><div class="dc-poll-foot"><span><b>${tot} phiếu</b> &nbsp;•&nbsp; 23giờ còn lại</span><span class="dc-poll-btn">Xóa phiếu bầu</span></div></div></div></div></div>`;
+}
+
+function tgPollHTML(p, clock) {
+  const [q, n, ...o] = p;
+  const opts = o.map(s => {
+    const k = s.lastIndexOf('-');
+    return k < 0 ? {l: s, v: 0} : {l: s.slice(0, k).trim(), v: +s.slice(k + 1) || 0};
+  });
+  const tot = +n || opts.reduce((a, b) => a + b.v, 0) || 1;
+  const lead = Math.max(0, ...opts.map(x => x.v));
+  const me = users.find(u => u.side === 'right') || users[0];
+  const color = me.color, fg = contrast(color);
+  const tm = clock.on ? clock.next() : '09:41';
+  const av = i => users.length ? avHTML(users[i % users.length], 'tgp-av') : '';
+  const chk = '<svg viewBox="0 0 24 24" width="28" height="28"><path d="M5.5 12.5l4.2 4.2L18.5 7.8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const rows = opts.map((x, i) => {
+    const pct = Math.round(Math.min(100, x.v / tot * 100));
+    const on = x.v > 0 && x.v === lead;
+    return `<div class="tgp-opt"><div class="tgp-l"><b>${pct}%</b><i class="tgp-ck${on ? '' : ' off'}">${chk}</i></div><div class="tgp-m"><div class="tgp-row"><span>${esc(x.l)}</span><span class="tgp-cnt">${x.v > 0 ? x.v + av(i) : ''}</span></div><div class="tgp-bar"><div style="width:${pct}%"></div></div></div></div>`;
+  }).join('');
+  return `<div class="msg-group right"><div class="msg-row only"><div class="bubble-wrapper"><div class="bubble-box">${tgBottomTailSVG('right', color)}<div class="bubble tgpoll" style="background:${color};color:${fg}"><div class="tgp-q">${esc(q || '')}</div><div class="tgp-sub"><span>Bình chọn</span>${av(0)}${users.length > 1 ? av(1) : ''}</div>${rows}<div class="tgp-foot">Xem bình chọn (${esc(String(n || tot))})</div><span class="tg-meta">${esc(tm)}${svgSolid('checkDouble', 'currentColor', '', 28)}</span></div></div></div></div></div>`;
+}
+
 function statHTML(kind, preset) {
   if (preset === 'discord') return '';
   const label = kind === 'sent' ? 'Đã gửi' : 'Đã nhận';
@@ -4317,28 +4593,40 @@ function statHTML(kind, preset) {
 }
 
 function buildScreen(txt, bg, ic, styleMode, preset, clock) {
+  _missionPreset = preset;
   const items = [];
+  let lastSpk = null;
   txt.split('\n').forEach(l => {
     l = l.trim();
     if (!l) return;
     let m;
+    if ((m = l.match(/^\[((?:file|image|video|audio|voice|call|videocall|missed|sticker|gif|location|contact|link|unsent)\b.*)\]$/i)) && (lastSpk || users[0])) {
+      items.push({t: 'msg', u: lastSpk || users[0], c: '[' + m[1] + ']'});
+      return;
+    }
     if (m = l.match(/^\[poll:\s*(.*)\]$/i)) items.push({t: 'poll', p: m[1].split('|').map(s => s.trim())});
     else if (m = l.match(/^\[mission:\s*(.*)\]$/i)) items.push({t: 'mission', p: m[1].split('|').map(s => s.trim())});
     else if (m = l.match(/^\[seen(?::\s*(.*))?\]$/i)) items.push({t: 'seen', n: (m[1] || '').split(',').map(s => s.trim()).filter(Boolean)});
     else if (m = l.match(/^\[(sent|delivered)\]$/i)) items.push({t: 'stat', k: m[1].toLowerCase()});
     else if (m = l.match(/^\[divider:\s*(.*)\]$/i)) items.push({t: 'div', x: m[1]});
     else if (m = l.match(/^\[([^\]]+)\]:\s*(.*)$/)) {
+      if (/^\[mission:/i.test(m[2].trim()) && !MISSION_PRESETS[preset]) return;
       const u = users.find(x => x.name === m[1].trim());
+      if (u) lastSpk = u;
+      const pm = u && m[2].trim().match(/^\[poll:\s*(.*)\]$/i);
+      if (pm) { items.push({t: 'poll', u, p: pm[1].split('|').map(s => s.trim())}); return; }
       u ? items.push({t: 'msg', u, c: m[2]}) : items.push({t: 'notice', x: m[1] + ': ' + m[2]});
     } else if (m = l.match(/^\[(.+)\]$/)) items.push({t: 'notice', x: m[1]});
   });
 
   let html = '';
   const history = [];
+  let lastMsgU = null;
 
   for (let i = 0; i < items.length; i++) {
     const it = items[i];
     if (it.t === 'msg') {
+      lastMsgU = it.u;
       const g = [it];
       while (items[i + 1] && items[i + 1].t === 'msg' && items[i + 1].u === it.u) g.push(items[++i]);
       if (preset === 'discord') {
@@ -4362,8 +4650,12 @@ function buildScreen(txt, bg, ic, styleMode, preset, clock) {
           return rowHTML;
         }).join('')}</div>`;
       }
-    } else if (it.t === 'poll') html += pollHTML(it.p, bg, ic);
-    else if (it.t === 'mission') html += missionHTML(it.p);
+    } else if (it.t === 'poll') {
+      if (it.u) lastMsgU = it.u;
+      const pu = it.u || lastMsgU || users.find(x => x.side === 'left') || users[0];
+      html += preset === 'telegram' ? tgPollHTML(it.p, clock) : (preset === 'discord' && pu) ? dcPollHTML(it.p, pu, clock) : preset === 'hsr' ? pollHTML(it.p, (users.find(x => x.side === 'left') || {}).color || '#efefef', (users.find(x => x.side === 'right') || users[0] || {}).color || ic) : pollHTML(it.p, bg, ic);
+    }
+    else if (it.t === 'mission') html += missionRender(preset, it.p, true);
     else if (it.t === 'seen') {
       const l = it.n.length ? it.n.map(n => users.find(u => u.name === n)).filter(Boolean) : users.filter(u => u.side === 'left').slice(0, 1);
       html += `<div class="seen-row">${l.map(u => avHTML(u, '')).join('')}</div>`;
@@ -4410,8 +4702,7 @@ function buildFooterHTML(preset, bg, fg, ic, draftText, isLight) {
   if (preset === 'telegram') {
     const gray = isLight ? '#7d8a96' : '#8896a3';
     return `<div class="chat-footer">
-      <div class="tg-circle">${svgLine('clip', gray, '', 56)}</div>
-      <div class="footer-input-wrapper">${span}${svgLine('smile', gray, '', 56)}</div>
+      <div class="footer-input-wrapper tg-in">${svgLine('smile', gray, '', 58)}${span}${svgLine('clip', gray, '', 56)}</div>
       <div class="tg-circle"${draft ? ` style="background:${ic}"` : ''}>${draft ? sendIconSVG('#ffffff') : svgLine('mic', gray, '', 56)}</div>
     </div>`;
   }
@@ -4452,11 +4743,61 @@ function headerActions(preset, c) {
   return svgLine('phone', c) + svgLine('video', c) + svgLine('info', c);
 }
 
+
+/* ================= ĐÁNH SỐ DÒNG & REPLY THEO SỐ DÒNG ================= */
+let _scriptLines = [];
+const REPLY_MEDIA_LABEL = {
+  image: 'Hình ảnh', video: 'Video', audio: 'Tin nhắn thoại', voice: 'Tin nhắn thoại',
+  sticker: 'Sticker', gif: 'GIF', location: 'Vị trí', contact: 'Danh bạ', link: 'Liên kết',
+  call: 'Cuộc gọi thoại', videocall: 'Cuộc gọi video', missed: 'Cuộc gọi nhỡ'
+};
+/* Dòng số n có phải tin nhắn trả lời được không? Trả về {name, text} hoặc null (tin hệ thống, poll, typing, unsent... đều bỏ qua) */
+function replyTargetByLine(n) {
+  const raw = (_scriptLines[n - 1] || '').trim();
+  const m = raw.match(/^\[([^\]]+)\]:\s*(.*)$/);
+  if (!m) return null;
+  const u = users.find(x => x.name === m[1].trim());
+  if (!u) return null;
+  const c = stripInlineTags(m[2]);
+  if (!c) return null;
+  const k = c.match(/^\[(\w+)(?::\s*(.*))?\]$/);
+  if (k) {
+    const kind = k[1].toLowerCase(), arg = (k[2] || '').trim();
+    if (kind === 'file') return {name: u.name, text: '\u0001' + (arg.split('|')[0].trim() || 'Tệp')};
+    if (REPLY_MEDIA_LABEL[kind]) {
+      let src = '';
+      if (kind === 'image') src = imgSrc(arg.split(';')[0].split('|')[0].trim());
+      else if (kind === 'video') src = imgSrc(arg.split('|')[0].trim());
+      return {name: u.name, text: '\u0001' + REPLY_MEDIA_LABEL[kind] + (src ? '\u0002' + src : '')};
+    }
+    return null;
+  }
+  return {name: u.name, text: c};
+}
+/* [reply: 3] -> "Tên|nội dung"; [reply: nội dung] giữ nguyên như cũ; số không hợp lệ -> null (bỏ qua reply) */
+function resolveReply(t) {
+  const s = String(t).trim();
+  if (!/^\d+$/.test(s)) return t;
+  const r = replyTargetByLine(+s);
+  return r ? r.name + '|' + r.text : null;
+}
+function updateLineNums() {
+  const box = $('lineNums'), ta = $('scriptInput');
+  if (!box || !ta) return;
+  box.innerHTML = _scriptLines.map((_, i) => replyTargetByLine(i + 1)
+    ? `<i class="m" title="Bấm để chèn [reply: ${i + 1}]" onclick="insertReplyRef(${i + 1})">${i + 1}</i>`
+    : `<i>${i + 1}</i>`).join('');
+  box.scrollTop = ta.scrollTop;
+}
+function insertReplyRef(n) { insertAtCursor(`[reply: ${n}] `); }
+
 let tmr;
 function renderChat() {
   const v = id => $(id) ? $(id).value : '';
   const n = +v('screenCount') || 3;
   const parts = v('scriptInput').split(/^\s*===\s*$/m);
+  _scriptLines = v('scriptInput').split('\n');
+  updateLineNums();
   const bg = v('headerBgColor') || '#181825';
   const ic = v('iconColor') || '#0084ff';
   const fg = contrast(bg);
@@ -4464,6 +4805,7 @@ function renderChat() {
   if (!area) return;
 
   const preset = currentPreset || 'default';
+  syncMissionUI(preset);
   const themeMode = v('theme') === 'light' ? 'light' : '';
   const styleChoosable = preset === 'default';
   const styleMode = styleChoosable ? (v('bubbleStyle') || 'grouped') : 'grouped';
@@ -4475,9 +4817,16 @@ function renderChat() {
   area.innerHTML = '';
   const clock = makeClock();
 
-  const bodyBg = v('bgType') === 'color'
-    ? `background-color:${v('chatBgColor') || '#000000'}`
-    : `background-image:url('${v('bgUrl').replace(/'/g, '%27')}')`;
+  const bgImgCss = `url('${(v('bgUrl') || '').replace(/'/g, '%27')}')`;
+  let bodyBg;
+  if (v('bgType') === 'color') bodyBg = `background-color:${v('chatBgColor') || '#000000'}`;
+  else if (v('bgType') === 'overlay') {
+    const hx = (v('chatBgColor') || '#000000').replace('#', '');
+    const n = parseInt(hx.length === 3 ? hx.split('').map(ch => ch + ch).join('') : hx, 16) || 0;
+    const al = Math.max(0, Math.min(100, +(v('chatBgOpacity') || 60))) / 100;
+    const layer = `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${al})`;
+    bodyBg = `background-image:linear-gradient(${layer},${layer}),${bgImgCss};background-size:cover;background-position:center;background-repeat:no-repeat`;
+  } else bodyBg = `background-image:${bgImgCss}`;
 
   const renderedCount = Math.min(n, parts.length);
   if ($('mobileScreenBadge')) $('mobileScreenBadge').textContent = renderedCount;
@@ -4492,9 +4841,9 @@ function renderChat() {
       : svgLine('back', headerIconColor, '', 56);
   const fontKey = v('fontFamily') || 'auto';
   const fam = FONT_STACKS[fontKey === 'auto' ? ((PRESET_CONFIGS[preset] && PRESET_CONFIGS[preset].font) || 'jakarta') : fontKey] || FONT_STACKS.jakarta;
-  const pollBg = ((preset === 'telegram' || preset === 'zalo') && isLight) ? '#ffffff' : bg;
-  const cbg = v('bgType') === 'color' ? (v('chatBgColor') || '#000000') : 'rgba(0,0,0,0.45)';
-  const tgBg = v('bgType') === 'color' ? bodyBg : bodyBg + ';background-size:cover;background-position:center;background-repeat:no-repeat';
+  const pollBg = (preset === 'hsr' || ((preset === 'telegram' || preset === 'zalo') && isLight)) ? '#ffffff' : bg;
+  const cbg = (v('bgType') === 'color' || v('bgType') === 'overlay') ? (v('chatBgColor') || '#000000') : 'rgba(0,0,0,0.45)';
+  const tgBg = v('bgType') === 'color' ? bodyBg : (v('bgType') === 'overlay' ? bodyBg : bodyBg + ';background-size:cover;background-position:center;background-repeat:no-repeat');
   const hdrBgCss = (preset === 'zalo' && isLight && bg.toLowerCase() === '#4285f4') ? 'linear-gradient(100deg,#4285f4 0%,#55b6f6 100%)' : bg;
   const tgInk = isLight ? '#000000' : '#ffffff';
 
@@ -4516,7 +4865,7 @@ function renderChat() {
       ? `<div class="chat-header tg-hd">
             <div class="tg-circle">${svgLine('arrowLeft', tgInk, '', 58)}</div>
             <div class="tg-pill"${tgAv ? '' : ' style="padding-left:40px"'}>${tgAv}<div class="tg-pill-info"><div class="tg-pill-title">${esc(v('chatTitle'))}</div>${v('subtitle') ? `<div class="tg-pill-sub">${esc(v('subtitle'))}</div>` : ''}</div></div>
-            <div class="tg-circle">${svgSolid('moreV', tgInk, 'action-icon', 52)}</div>
+            <div class="tg-circle">${svgLine('search', tgInk, '', 54)}</div>
           </div>`
       : `<div class="chat-header" style="background:${hdrBgCss};color:${fg}">
             <div class="header-left">
@@ -4537,7 +4886,7 @@ function renderChat() {
       <div class="phone-scaler">
         <div class="phone-mockup ${themeMode} preset-${preset} style-${styleMode} ${innerOnlyCls} ${(preset === 'default' && $('showTimes') && !$('showTimes').checked) ? 'hide-tm' : ''}" id="phone${i}" style="--fs:${v('fontSize') || 42}px;--cbg:${cbg};font-family:${fam};${preset === 'telegram' ? tgBg : ''}">
           ${headerBlock}
-          ${pin ? `<div class="pinbar" style="background:${bg};color:${fg}">${svgSolid('pin', headerIconColor, '', 38)}<span>${esc(pin)}</span></div>` : ''}
+          ${pin ? (preset === 'telegram' ? (() => { const pp = pin.split('|'); const pt = pp.length > 1 ? pp[0].trim() : ''; const px = (pp.length > 1 ? pp.slice(1).join('|') : pin).trim(); return `<div class="tg-pin"><i></i><div class="tg-pin-tx">${pt ? `<b>${esc(pt)}</b>` : ''}<span>${esc(px)}</span></div></div>`; })() : `<div class="pinbar" style="background:${bg};color:${fg}">${svgSolid('pin', headerIconColor, '', 38)}<span>${esc(pin)}</span></div>`) : ''}
           <div class="chat-body" style="${preset === 'telegram' ? '' : bodyBg}">${buildScreen(part, pollBg, ic, styleMode, preset, clock)}</div>
           ${buildFooterHTML(preset, bg, fg, ic, v('draftText'), isLight)}
           ${($('showWm') && $('showWm').checked) ? '<div class="wm">mockup · fake chat</div>' : ''}
@@ -4564,7 +4913,7 @@ function placeholderImg(w, h) {
 }
 document.addEventListener('error', e => {
   const t = e.target;
-  if (!t || t.tagName !== 'IMG' || !t.closest || !t.closest('#previewArea')) return;
+  if (!t || t.tagName !== 'IMG' || !t.closest || !(t.closest('#previewArea') || t.classList.contains('u-av'))) return;
   if (t.dataset.fb === '2') return;
   if (!t.dataset.fb && t.hasAttribute('crossorigin')) {
     t.dataset.fb = '1';
@@ -4573,7 +4922,7 @@ document.addEventListener('error', e => {
     return;
   }
   t.dataset.fb = '2';
-  const inMsg = t.closest('.imgs, .vid');
+  const inMsg = t.closest('.imgs, .vid, .reply-img');
   if (inMsg) { t.src = placeholderImg(600, t.closest('.vid') ? 360 : 450); return; }
   const nm = t.dataset.nm || (($('chatTitle') && $('chatTitle').value) || '?').trim()[0] || '?';
   t.src = svgAvatar(nm.toUpperCase(), t.dataset.cl || '#5865f2');
