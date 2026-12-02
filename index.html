@@ -2489,13 +2489,18 @@
   /* file */
   .phone-mockup.preset-telegram .bubble.tgfile { padding: 0 !important; overflow: hidden; min-width: 760px; }
   .tg-file { display: flex; align-items: stretch; position: relative; color: var(--tgn); }
-  .tg-file-ic { flex: none; width: 250px; min-height: 246px; box-sizing: border-box; padding-bottom: 66px; background: var(--tgz); display: flex; align-items: center; justify-content: center; }
+  .tg-file-ic { flex: none; width: 250px; min-height: 168px; background: var(--tgz); display: flex; align-items: center; justify-content: center; }
   .tg-file-ic > span { width: 124px; height: 124px; border-radius: 50%; background: var(--tgc); display: flex; align-items: center; justify-content: center; }
-  .tg-file-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 18px 76px 84px 34px; }
+  .tg-file-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 20px 76px 20px 34px; }
   .tg-file-tx b { font-size: 40px; font-weight: 700; line-height: 1.2; color: var(--tgn); word-break: break-all; }
   .tg-file-tx span { font-size: 33px; line-height: 1.2; color: var(--tgs); }
+  .phone-mockup.preset-telegram .bubble.tgvoice { min-width: 720px; }
+  .tg-vtop { display: flex; align-items: center; gap: 22px; }
+  .tg-vwave { flex: 1; display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .tg-vwave i { width: 7px; border-radius: 4px; background: currentColor; display: block; }
+  .tg-vdur { margin: 2px 0 0 74px; font-size: 30px; line-height: 1.1; opacity: .75; }
   .tg-file-dots { position: absolute; top: 20px; right: 22px; }
-  .phone-mockup.preset-telegram .bubble.tgfile .tg-meta { right: 28px; bottom: 18px; }
+  .phone-mockup.preset-telegram .bubble.tgfile .tg-meta { right: 28px; bottom: 16px; }
   .phone-mockup.preset-telegram .bubble.tgfile .tg-inside-name { padding: 18px 30px 0; margin: 0; }
   .phone-mockup.preset-telegram .bubble.tgfile .tg-reply { margin: 16px 28px 0; }
 
@@ -4066,7 +4071,12 @@ function bubbleHTML(c, side) {
     const title = (k === 'call' ? 'Cuộc gọi thoại' : 'Cuộc gọi video') + (side === 'left' ? ' đến' : ' đi');
     return {cls: 'zcall', html: `<div class="zl-call"><div class="zl-call-t">${title}</div><div class="zl-call-d">${svgSolid(k === 'call' ? 'phone' : 'video', 'currentColor', 'special-icon', 40)}<span>${esc(dur)}</span></div><div class="zl-call-btn">GỌI LẠI</div></div>`};
   }
+  if ((k === 'call' || k === 'videocall') && currentPreset === 'telegram') return {cls: 'tgcard', html: `<div class="special-box">${svgSolid(k === 'call' ? 'phone' : 'video', 'currentColor', 'special-icon', 54)}<div><b>${k === 'call' ? 'Cuộc gọi thoại' : 'Cuộc gọi video'}</b><br><span style="opacity:.8;font-size:32px">${esc(a)}</span></div></div>`};
   if (k === 'call' || k === 'videocall') return {html: `<div class="special-box">${svgSolid(k === 'call' ? 'phone' : 'video', 'currentColor', 'special-icon', 54)}<div><b>${k === 'call' ? 'Cuộc gọi thoại' : 'Cuộc gọi video'}</b><br><span style="opacity:.8;font-size:32px">${esc(a)}</span></div></div>`};
+  if ((k === 'audio' || k === 'voice') && currentPreset === 'telegram') {
+    const w = [...Array(34)].map((_, i) => 10 + (Math.abs(Math.sin(i * 1.7 + a.length)) * 40 | 0));
+    return {cls: 'tgcard tgvoice', html: `<div class="tg-vtop">${svgSolid('play', 'currentColor', 'special-icon', 52)}<div class="tg-vwave">${w.map(h => `<i style="height:${h}px"></i>`).join('')}</div></div><div class="tg-vdur">${esc(a)}</div>`};
+  }
   if (k === 'audio' || k === 'voice') {
     const w = [...Array(22)].map((_, i) => 10 + (Math.abs(Math.sin(i * 1.7 + a.length)) * 42 | 0));
     return {html: `<div class="special-box">${svgSolid('play', 'currentColor', 'special-icon', 52)}<div style="display:flex;align-items:center;gap:6px;height:60px">${w.map(h => `<i style="width:8px;height:${h}px;background:currentColor;border-radius:4px;display:block"></i>`).join('')}</div><span>${esc(a)}</span></div>`};
@@ -4414,7 +4424,7 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
   if (preset === 'telegram' && !isMediaOrBig && !isTyping) {
     const tLabel = tm || '09:41';
     const metaIn = `${ed ? 'đã sửa ' : ''}${esc(tLabel)}${side === 'right' ? svgSolid('checkDouble', 'currentColor', '', 28) : ''}`;
-    inlineStamp = /tgfile/.test(b.cls || '')
+    inlineStamp = /tgfile|tgcard/.test(b.cls || '')
       ? `<span class="tg-meta">${metaIn}</span>`
       : `<span class="tg-sp">${metaIn}</span><span class="tg-meta">${metaIn}</span>`;
   } else if (zaloInlineOn) {
