@@ -1593,13 +1593,13 @@
     font-size: 38px;
   }
   .phone-mockup.preset-messenger.light .footer-input-wrapper { background: #f0f2f5; color: #65676b; }
-  .phone-mockup.preset-messenger:not(.light) .footer-input-wrapper { background: #303030; color: #a8abaf; }
+  .phone-mockup.preset-messenger:not(.light) .footer-input-wrapper { background: #333333; color: #a8abaf; }
 
   /* ==========================================================================
      [R-07] 2. TELEGRAM (Android)
      ========================================================================== */
   .phone-mockup.preset-telegram { --ink: #000000; --react-bg: #ffffff; }
-  .phone-mockup.preset-telegram:not(.light) { --ink: #ffffff; --react-bg: #1f2f40; }
+  .phone-mockup.preset-telegram:not(.light) { --ink: #ffffff; --react-bg: #202835; }
   .tg-inside-name {
     display: block;
     font-size: 29px;
@@ -1631,7 +1631,7 @@
   .msg-group.right .tg-tail { right: -17px; }
   .phone-mockup.preset-telegram .msg-group.right .tg-meta { color: #5db25a; }
   .phone-mockup.preset-telegram:not(.light) .tg-meta { color: #6d7f8f; }
-  .phone-mockup.preset-telegram:not(.light) .msg-group.right .tg-meta { color: #7da8d3; }
+  .phone-mockup.preset-telegram:not(.light) .msg-group.right .tg-meta { color: #eaf6ff; }
 
   .tg-reply {
     display: flex;
@@ -1719,7 +1719,7 @@
     padding: 8px 28px;
     margin: 10px 0 4px;
   }
-  .phone-mockup.preset-telegram:not(.light) .system-date-notice { background: rgba(24, 37, 51, 0.6); }
+  .phone-mockup.preset-telegram:not(.light) .system-date-notice { background: rgba(32, 40, 53, 0.6); }
   .phone-mockup.preset-telegram .chat-footer {
     height: 140px;
     gap: 30px;
@@ -1790,7 +1790,7 @@
   .zl-reply b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 500px; }
   .zl-reply span { opacity: 0.7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 500px; }
   .phone-mockup.preset-zalo .msg-group.right .zl-reply { background: rgba(0, 104, 255, 0.1); }
-  .phone-mockup.preset-zalo:not(.light) .zl-reply { background: rgba(255, 255, 255, 0.07); }
+  .phone-mockup.preset-zalo:not(.light) .zl-reply { background: rgba(255, 255, 255, 0.08); }
 
   .phone-mockup.preset-zalo .chat-header {
     height: 160px;
@@ -1815,6 +1815,8 @@
     line-height: 1.34;
   }
   .phone-mockup.preset-zalo.light .bubble:not(.media):not(.big) { box-shadow: 0 2px 3px rgba(40, 70, 110, 0.1); }
+  .phone-mockup.preset-zalo:not(.light) .msg-group.right .bubble:not(.media):not(.big) { box-shadow: inset 0 0 0 2px #2f6be0; }
+  .phone-mockup.preset-zalo:not(.light) .system-date-notice, .phone-mockup.preset-zalo:not(.light) .stat { background: #222222; color: #ffffff; }
   .phone-mockup.preset-zalo .mn { color: #0068ff; }
   .phone-mockup.preset-zalo .bubble a { color: #0068ff; text-decoration: underline; }
   .phone-mockup.preset-zalo .reply-label { display: none; }
@@ -1840,7 +1842,7 @@
     gap: 28px;
     border-top: 2px solid #dfe5ee;
   }
-  .phone-mockup.preset-zalo:not(.light) .chat-footer { border-top-color: rgba(255, 255, 255, 0.07); }
+  .phone-mockup.preset-zalo:not(.light) .chat-footer { border-top-color: transparent; background: #222222 !important; }
   .phone-mockup.preset-zalo .footer-input-wrapper {
     background: transparent;
     padding: 0;
@@ -2164,7 +2166,7 @@
 
   /* ---------- TELEGRAM: header/footer nổi kiểu mới + hình nền ---------- */
   .phone-mockup.preset-telegram { --tg-glass: rgba(255, 255, 255, 0.88); --tg-ink: #000000; --tg-sub: rgba(0, 0, 0, 0.5); }
-  .phone-mockup.preset-telegram:not(.light) { --tg-glass: rgba(23, 33, 43, 0.9); --tg-ink: #ffffff; --tg-sub: rgba(255, 255, 255, 0.55); }
+  .phone-mockup.preset-telegram:not(.light) { --tg-glass: rgba(32, 40, 53, 0.92); --tg-ink: #ffffff; --tg-sub: rgba(255, 255, 255, 0.55); }
   .phone-mockup.preset-telegram.light {
     background-color: #92b690;
     background-image:
@@ -3289,7 +3291,7 @@ const PRESET_CONFIGS = {
   },
   messenger: {
     label: 'Messenger',
-    dark:  { header: '#000000', icon: '#0084ff', bgType: 'color', bg: '#000000', right: '#0084ff', left: '#303030', leftAlt: '#303030' },
+    dark:  { header: '#000000', icon: '#5347e5', bgType: 'color', bg: '#000000', right: '#3d66f6', left: '#333333', leftAlt: '#333333' },
     light: { header: '#ffffff', icon: '#0084ff', bgType: 'color', bg: '#ffffff', right: '#0084ff', left: '#f0f0f0', leftAlt: '#f0f0f0' },
     bubbleStyle: 'grouped',
     showRightAvatar: false,
@@ -3300,7 +3302,7 @@ const PRESET_CONFIGS = {
   },
   telegram: {
     label: 'Telegram',
-    dark:  { header: '#17212b', icon: '#5eb5f7', bgType: 'color', bg: '#0e1621', right: '#2b5278', left: '#182533', leftAlt: '#182533' },
+    dark:  { header: '#141a26', icon: '#4b98e8', bgType: 'color', bg: '#141a26', right: '#477edb', left: '#202835', leftAlt: '#202835' },
     light: { header: '#ffffff', icon: '#3390ec', bgType: 'color', bg: '#92b690', right: '#effdde', left: '#ffffff', leftAlt: '#ffffff' },
     bubbleStyle: 'grouped',
     showRightAvatar: false,
@@ -3311,7 +3313,7 @@ const PRESET_CONFIGS = {
   },
   zalo: {
     label: 'Zalo',
-    dark:  { header: '#1a1d24', icon: '#0068ff', bgType: 'color', bg: '#121418', right: '#1b3859', left: '#22262f', leftAlt: '#22262f' },
+    dark:  { header: '#242424', icon: '#0068ff', bgType: 'color', bg: '#111111', right: '#3d4753', left: '#2c2c2c', leftAlt: '#2c2c2c' },
     light: { header: '#4285f4', icon: '#0068ff', bgType: 'color', bg: '#e2e9f1', right: '#d9edff', left: '#ffffff', leftAlt: '#ffffff' },
     bubbleStyle: 'grouped',
     showRightAvatar: false,
