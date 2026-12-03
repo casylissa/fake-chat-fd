@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chat Mockup Studio</title>
+<title>Fandom Chat Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Roboto:wght@300..900&display=swap" rel="stylesheet">
@@ -58,6 +58,7 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body {
     display: flex;
     height: 100vh;
@@ -356,6 +357,22 @@
     border-radius: 99px;
     line-height: 17px;
   }
+  .tab-ico { position: relative; display: inline-flex; }
+  .tab-count.badge {
+    position: absolute;
+    top: -6px;
+    right: -11px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    line-height: 16px;
+    font-size: 10px;
+    background: var(--accent);
+    color: #15161e;
+    box-shadow: 0 0 0 2px var(--bg-panel);
+  }
+  .tab-btn.active .tab-count.badge { background: var(--accent); color: #15161e; }
   .tab-btn.active .tab-count {
     background: rgba(157, 147, 255, 0.22);
     color: var(--accent-strong);
@@ -402,6 +419,23 @@
   }
   .preset-card:hover { color: var(--text-main); }
   .preset-card.active { color: var(--accent-strong); }
+  .preset-card { position: relative; }
+  .preset-card.beta::after {
+    content: 'BETA';
+    position: absolute;
+    top: -5px;
+    right: -3px;
+    z-index: 2;
+    padding: 2px 5px;
+    border-radius: 99px;
+    background: var(--accent);
+    color: #15161e;
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    pointer-events: none;
+  }
   .pv {
     aspect-ratio: 9 / 14;
     border-radius: 10px;
@@ -538,8 +572,7 @@
     display: flex;
     flex: none;
     height: 420px;
-    min-height: 240px;
-    resize: vertical;
+    min-height: 120px;
     overflow: hidden;
     background: var(--bg-surface);
     border: 1px solid var(--border);
@@ -1557,7 +1590,7 @@
   .phone-mockup.preset-messenger .header-actions { gap: 40px; }
   .phone-mockup.preset-messenger .chat-body { padding: 30px 26px; gap: 20px; }
   .phone-mockup.preset-messenger .msg-group { gap: 4px; max-width: 76%; }
-  .phone-mockup.preset-messenger .msg-row { gap: 14px; }
+  .phone-mockup.preset-messenger .msg-row { gap: 18px; }
   .phone-mockup.preset-messenger .avatar-container { width: 72px; height: 72px; }
   .phone-mockup.preset-messenger .sender-name { font-size: 25px; font-weight: 400; margin-left: 14px; margin-bottom: 2px; }
   .phone-mockup.preset-messenger.style-grouped .msg-group.left .bubble { border-radius: 10px 48px 48px 10px; }
@@ -1645,7 +1678,7 @@
     z-index: 0;
   }
   .msg-group.left .tg-tail { left: -17px; }
-  .msg-group.right .tg-tail { right: -17px; }
+  .msg-group.right .tg-tail { right: -22px; }
   .phone-mockup.preset-telegram .msg-group.right .tg-meta { color: #5db25a; }
   .phone-mockup.preset-telegram:not(.light) .tg-meta { color: #6d7f8f; }
   .phone-mockup.preset-telegram:not(.light) .msg-group.right .tg-meta { color: #eaf6ff; }
@@ -2160,8 +2193,10 @@
   /* ==========================================================================
      [R-11] V2: lưới preset 3 cột, preset CHAT STORY, chỉnh Zalo / Telegram sát app thật
      ========================================================================== */
-  .preset-grid { grid-template-columns: repeat(3, 1fr); }
-  .pv { aspect-ratio: 9 / 11; }
+  .preset-grid { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px 6px; }
+  .preset-card { gap: 5px; font-size: 10.5px; }
+  .preset-card > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pv { aspect-ratio: 1 / 1.05; border-radius: 8px; }
 
   /* ---------- CHAT STORY (bóng trắng, đuôi góc trên, avatar 2 bên) ---------- */
   .phone-mockup.preset-story .chat-body { padding: 40px 30px; gap: 38px; }
@@ -2194,7 +2229,7 @@
 
   /* ===== FAKE CHAT: bo nhóm (kiểu cũ của Mặc định), avatar tăng nhẹ ===== */
   .phone-mockup.preset-fakechat .avatar-container { width: 96px; height: 96px; }
-  .phone-mockup.preset-fakechat .msg-row { gap: 18px; }
+  .phone-mockup.preset-fakechat .msg-row { gap: 23px; }
 
   /* ===== MESSENGER: react luôn nằm bên phải bong bóng ===== */
   .phone-mockup.preset-messenger .msg-group.right .reacts { left: auto; right: 14px; }
@@ -2785,11 +2820,231 @@
 .sec-title{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);padding:2px 2px 0}
 
 
+  /* ==========================================================================
+     [R-20] iMessage · WhatsApp · Instagram · LINE · KakaoTalk
+     ========================================================================== */
+  .cf-circle { width: 84px; height: 84px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .cf-circle.cf-sm { width: 64px; height: 64px; }
+  .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .chat-body { padding: 30px 28px; gap: 16px; }
+  .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .msg-group { gap: 5px; max-width: 78%; }
+  .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .msg-row { gap: 16px; }
+  .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .avatar-container { width: 72px; height: 72px; }
+  .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .bubble { padding: 20px 32px; line-height: 1.34; }
+  .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .bubble.big { padding: 0 8px; }
+  .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .sender-name { font-size: 25px; font-weight: 500; margin-left: 14px; margin-bottom: 2px; }
+  .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .reacts { height: 56px; min-width: 56px; font-size: 32px; bottom: -32px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }
+  .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .reply-label { font-size: 24px; margin: 0 14px 4px; }
+  .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .footer-input-wrapper .ft-text { flex: 1; }
+  .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .stat { font-size: 25px; opacity: 1; gap: 10px; margin: -2px 8px 0; }
+  .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .seen-row { margin: -6px 4px 0; }
+  .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .seen-row img, .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .seen-row div { width: 40px; height: 40px; }
+
+  /* ---- iMessage ---- */
+  .phone-mockup.preset-imessage { --ink: #000000; --react-bg: #ffffff; }
+  .phone-mockup.preset-imessage:not(.light) { --ink: #ffffff; --react-bg: #2c2c2e; }
+  .phone-mockup.preset-imessage .chat-header { height: 236px; padding: 0 30px; justify-content: center; position: relative; border-bottom: 1px solid rgba(0, 0, 0, 0.14); }
+  .phone-mockup.preset-imessage:not(.light) .chat-header { border-bottom-color: rgba(255, 255, 255, 0.12); }
+  .phone-mockup.preset-imessage .header-left { flex: none; flex-direction: column; justify-content: center; gap: 8px; max-width: 62%; }
+  .phone-mockup.preset-imessage .header-info { align-items: center; }
+  .phone-mockup.preset-imessage .back-btn { position: absolute; left: 26px; top: 50%; transform: translateY(-50%); }
+  .phone-mockup.preset-imessage .header-actions { position: absolute; right: 34px; top: 50%; transform: translateY(-50%); }
+  .phone-mockup.preset-imessage .header-group-avatar { width: 112px; height: 112px; }
+  .phone-mockup.preset-imessage .chat-header-title { font-size: 31px; font-weight: 500; }
+  .phone-mockup.preset-imessage .chat-header-title::after { content: '\203A'; margin-left: 10px; opacity: 0.45; font-weight: 400; }
+  .phone-mockup.preset-imessage .chat-header-sub, .phone-mockup.preset-imessage .online { display: none; }
+  .phone-mockup.preset-imessage.light .sender-name, .phone-mockup.preset-imessage.light .stat, .phone-mockup.preset-imessage.light .system-date-notice { color: #8e8e93; }
+  .phone-mockup.preset-imessage:not(.light) .sender-name, .phone-mockup.preset-imessage:not(.light) .stat, .phone-mockup.preset-imessage:not(.light) .system-date-notice { color: #98989d; }
+  .phone-mockup.preset-imessage .system-date-notice { background: transparent; border: none; font-size: 25px; font-weight: 500; padding: 6px 20px; margin: 10px 0 2px; }
+  .phone-mockup.preset-imessage .reply-box { background: rgba(120, 120, 128, 0.2); color: inherit; border-radius: 44px; padding: 16px 30px 34px; }
+  .phone-mockup.preset-imessage .reply-box b { color: inherit; opacity: 0.7; }
+  .phone-mockup.preset-imessage .chat-footer { height: 170px; padding: 0 26px; gap: 20px; border-top: none; }
+  .phone-mockup.preset-imessage .cf-circle { background: #e9e9eb; }
+  .phone-mockup.preset-imessage:not(.light) .cf-circle { background: #2c2c2e; }
+  .phone-mockup.preset-imessage .footer-input-wrapper { height: 92px; border-radius: 46px; border: 2px solid #d1d1d6; background: transparent; padding: 0 14px 0 34px; font-size: 40px; color: #8e8e93; }
+  .phone-mockup.preset-imessage:not(.light) .footer-input-wrapper { border-color: #3a3a3c; color: #98989d; }
+  .phone-mockup.preset-imessage .footer-input-wrapper .cf-circle { background: inherit; }
+  .phone-mockup.preset-imessage.style-grouped .msg-group.left .msg-row .bubble, .phone-mockup.preset-imessage.style-grouped .msg-group.right .msg-row .bubble { border-radius: 50px; }
+  .phone-mockup.preset-imessage.style-grouped .msg-group.left .msg-row.last .bubble, .phone-mockup.preset-imessage.style-grouped .msg-group.left .msg-row.only .bubble { border-bottom-left-radius: 12px; }
+  .phone-mockup.preset-imessage.style-grouped .msg-group.right .msg-row.last .bubble, .phone-mockup.preset-imessage.style-grouped .msg-group.right .msg-row.only .bubble { border-bottom-right-radius: 12px; }
+
+  /* ---- WhatsApp ---- */
+  .phone-mockup.preset-whatsapp { --ink: #111b21; --react-bg: #ffffff; }
+  .phone-mockup.preset-whatsapp:not(.light) { --ink: #e9edef; --react-bg: #202c33; }
+  .phone-mockup.preset-whatsapp .chat-header { height: 172px; padding: 0 30px 0 18px; border-bottom: none; }
+  .phone-mockup.preset-whatsapp .header-left { gap: 16px; }
+  .phone-mockup.preset-whatsapp .header-group-avatar { width: 92px; height: 92px; }
+  .phone-mockup.preset-whatsapp .chat-header-title { font-size: 40px; font-weight: 500; }
+  .phone-mockup.preset-whatsapp .chat-header-sub { font-size: 27px; font-weight: 400; opacity: 0.8; margin-top: 0; }
+  .phone-mockup.preset-whatsapp .header-actions { gap: 44px; }
+  .phone-mockup.preset-whatsapp .online { display: none; }
+  .phone-mockup.preset-whatsapp .sender-name { color: #06cf9c; }
+  .phone-mockup.preset-whatsapp.light .sender-name { color: #1fa855; }
+  .phone-mockup.preset-whatsapp .bubble { box-shadow: 0 1px 1px rgba(11, 20, 26, 0.18); }
+  .phone-mockup.preset-whatsapp .bubble.media, .phone-mockup.preset-whatsapp .bubble.big { box-shadow: none; }
+  .phone-mockup.preset-whatsapp .system-date-notice { background: #ffffff; color: #54656f; border: none; font-size: 25px; font-weight: 500; padding: 8px 26px; border-radius: 16px; box-shadow: 0 1px 1px rgba(11, 20, 26, 0.12); }
+  .phone-mockup.preset-whatsapp:not(.light) .system-date-notice { background: #182229; color: #8696a0; }
+  .phone-mockup.preset-whatsapp .stat { color: #667781; }
+  .phone-mockup.preset-whatsapp:not(.light) .stat { color: #8696a0; }
+  .phone-mockup.preset-whatsapp .reply-box { background: rgba(11, 20, 26, 0.08); color: inherit; border-radius: 22px; padding: 14px 24px 30px; }
+  .phone-mockup.preset-whatsapp:not(.light) .reply-box { background: rgba(255, 255, 255, 0.1); }
+  .phone-mockup.preset-whatsapp .reply-box b { color: inherit; opacity: 0.75; }
+  .phone-mockup.preset-whatsapp .chat-footer { height: 150px; padding: 0 20px; gap: 16px; border-top: none; }
+  .phone-mockup.preset-whatsapp .footer-input-wrapper { height: 92px; border-radius: 46px; padding: 0 28px; gap: 20px; font-size: 40px; background: #ffffff; color: #667781; }
+  .phone-mockup.preset-whatsapp:not(.light) .footer-input-wrapper { background: #202c33; color: #8696a0; }
+  .phone-mockup.preset-whatsapp .wa-btn { width: 92px; height: 92px; background: #00a884; }
+  .phone-mockup.preset-whatsapp.style-grouped .msg-group.left .msg-row .bubble, .phone-mockup.preset-whatsapp.style-grouped .msg-group.right .msg-row .bubble { border-radius: 26px; }
+  .phone-mockup.preset-whatsapp.style-grouped .msg-group.left .msg-row.first .bubble, .phone-mockup.preset-whatsapp.style-grouped .msg-group.left .msg-row.only .bubble { border-top-left-radius: 0px; }
+  .phone-mockup.preset-whatsapp.style-grouped .msg-group.right .msg-row.first .bubble, .phone-mockup.preset-whatsapp.style-grouped .msg-group.right .msg-row.only .bubble { border-top-right-radius: 0px; }
+
+  /* ---- Instagram ---- */
+  .phone-mockup.preset-instagram { --ink: #262626; --react-bg: #ffffff; }
+  .phone-mockup.preset-instagram:not(.light) { --ink: #f5f5f5; --react-bg: #262626; }
+  .phone-mockup.preset-instagram .chat-header { height: 172px; padding: 0 34px 0 20px; border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
+  .phone-mockup.preset-instagram:not(.light) .chat-header { border-bottom-color: rgba(255, 255, 255, 0.12); }
+  .phone-mockup.preset-instagram .header-left { gap: 18px; }
+  .phone-mockup.preset-instagram .header-group-avatar { width: 92px; height: 92px; }
+  .phone-mockup.preset-instagram .chat-header-title { font-size: 38px; font-weight: 600; }
+  .phone-mockup.preset-instagram .chat-header-sub { font-size: 27px; font-weight: 400; opacity: 0.6; margin-top: 0; }
+  .phone-mockup.preset-instagram .header-actions { gap: 44px; }
+  .phone-mockup.preset-instagram.light .sender-name, .phone-mockup.preset-instagram.light .stat, .phone-mockup.preset-instagram.light .system-date-notice { color: #737373; }
+  .phone-mockup.preset-instagram:not(.light) .sender-name, .phone-mockup.preset-instagram:not(.light) .stat, .phone-mockup.preset-instagram:not(.light) .system-date-notice { color: #a8a8a8; }
+  .phone-mockup.preset-instagram .system-date-notice { background: transparent; border: none; font-size: 25px; font-weight: 500; padding: 6px 20px; margin: 10px 0 2px; }
+  .phone-mockup.preset-instagram .msg-group.right .bubble:not(.media):not(.big):not(.unsent) { background-image: linear-gradient(160deg, #7a5af8 0%, #3797f0 100%) !important; }
+  .phone-mockup.preset-instagram .reply-box { background: rgba(120, 120, 128, 0.2); color: inherit; border-radius: 44px; padding: 16px 30px 34px; }
+  .phone-mockup.preset-instagram .reply-box b { color: inherit; opacity: 0.7; }
+  .phone-mockup.preset-instagram .chat-footer { height: 170px; padding: 0 26px; border-top: none; }
+  .phone-mockup.preset-instagram .footer-input-wrapper { height: 100px; border-radius: 50px; border: 2px solid #dbdbdb; background: transparent; padding: 0 20px 0 18px; gap: 20px; font-size: 40px; color: #8e8e8e; }
+  .phone-mockup.preset-instagram:not(.light) .footer-input-wrapper { border-color: #363636; color: #a8a8a8; }
+  .phone-mockup.preset-instagram .ig-send { color: #3797f0; font-size: 38px; font-weight: 700; padding-right: 12px; }
+  .phone-mockup.preset-instagram.style-grouped .msg-group.left .msg-row .bubble, .phone-mockup.preset-instagram.style-grouped .msg-group.right .msg-row .bubble { border-radius: 46px; }
+  .phone-mockup.preset-instagram.style-grouped .msg-group.left .msg-row.last .bubble, .phone-mockup.preset-instagram.style-grouped .msg-group.left .msg-row.only .bubble { border-bottom-left-radius: 14px; }
+  .phone-mockup.preset-instagram.style-grouped .msg-group.right .msg-row.last .bubble, .phone-mockup.preset-instagram.style-grouped .msg-group.right .msg-row.only .bubble { border-bottom-right-radius: 14px; }
+
+  /* ---- LINE ---- */
+  .phone-mockup.preset-line { --ink: #111111; --react-bg: #ffffff; }
+  .phone-mockup.preset-line:not(.light) { --ink: #ffffff; --react-bg: #2c2d31; }
+  .phone-mockup.preset-line .chat-header { height: 164px; padding: 0 32px 0 20px; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
+  .phone-mockup.preset-line:not(.light) .chat-header { border-bottom-color: rgba(255, 255, 255, 0.06); }
+  .phone-mockup.preset-line .header-left { gap: 16px; }
+  .phone-mockup.preset-line .header-group-avatar { width: 88px; height: 88px; }
+  .phone-mockup.preset-line .chat-header-title { font-size: 42px; font-weight: 700; }
+  .phone-mockup.preset-line .chat-header-sub { font-size: 26px; opacity: 0.55; margin-top: 0; }
+  .phone-mockup.preset-line .header-actions { gap: 40px; }
+  .phone-mockup.preset-line .online { display: none; }
+  .phone-mockup.preset-line .sender-name { color: rgba(0, 0, 0, 0.62); }
+  .phone-mockup.preset-line:not(.light) .sender-name { color: rgba(255, 255, 255, 0.6); }
+  .phone-mockup.preset-line .system-date-notice { background: rgba(0, 0, 0, 0.26); color: #ffffff; border: none; font-size: 24px; font-weight: 500; padding: 6px 28px; }
+  .phone-mockup.preset-line .stat { color: rgba(0, 0, 0, 0.55); }
+  .phone-mockup.preset-line:not(.light) .stat { color: rgba(255, 255, 255, 0.55); }
+  .phone-mockup.preset-line .reply-box { background: rgba(255, 255, 255, 0.55); color: #333333; border-radius: 30px; padding: 14px 26px 32px; }
+  .phone-mockup.preset-line:not(.light) .reply-box { background: rgba(255, 255, 255, 0.12); color: #dddddd; }
+  .phone-mockup.preset-line .reply-box b { color: inherit; opacity: 0.75; }
+  .phone-mockup.preset-line .chat-footer { height: 150px; padding: 0 22px; gap: 22px; border-top: 1px solid rgba(0, 0, 0, 0.06); }
+  .phone-mockup.preset-line:not(.light) .chat-footer { border-top-color: rgba(255, 255, 255, 0.06); }
+  .phone-mockup.preset-line .footer-input-wrapper { height: 88px; border-radius: 44px; padding: 0 24px 0 32px; font-size: 38px; background: #f0f1f3; color: #8b9097; }
+  .phone-mockup.preset-line:not(.light) .footer-input-wrapper { background: #2c2d31; color: #8b9097; }
+  .phone-mockup.preset-line.style-grouped .msg-group.left .msg-row .bubble, .phone-mockup.preset-line.style-grouped .msg-group.right .msg-row .bubble { border-radius: 40px; }
+  .phone-mockup.preset-line.style-grouped .msg-group.left .msg-row.first .bubble, .phone-mockup.preset-line.style-grouped .msg-group.left .msg-row.only .bubble { border-top-left-radius: 8px; }
+  .phone-mockup.preset-line.style-grouped .msg-group.right .msg-row.first .bubble, .phone-mockup.preset-line.style-grouped .msg-group.right .msg-row.only .bubble { border-top-right-radius: 8px; }
+
+  /* ---- KakaoTalk ---- */
+  .phone-mockup.preset-kakao { --ink: #1c1c1c; --react-bg: #ffffff; }
+  .phone-mockup.preset-kakao:not(.light) { --ink: #f1f1f1; --react-bg: #3a3b3f; }
+  .phone-mockup.preset-kakao .chat-header { height: 164px; padding: 0 32px 0 20px; border-bottom: none; }
+  .phone-mockup.preset-kakao .header-left { gap: 16px; }
+  .phone-mockup.preset-kakao .header-group-avatar { width: 84px; height: 84px; border-radius: 32%; }
+  .phone-mockup.preset-kakao .avatar { border-radius: 32%; }
+  .phone-mockup.preset-kakao .chat-header-title { font-size: 42px; font-weight: 700; }
+  .phone-mockup.preset-kakao .chat-header-sub { font-size: 26px; opacity: 0.6; margin-top: 0; }
+  .phone-mockup.preset-kakao .header-actions { gap: 44px; }
+  .phone-mockup.preset-kakao .online { display: none; }
+  .phone-mockup.preset-kakao .sender-name { color: rgba(0, 0, 0, 0.7); font-size: 26px; }
+  .phone-mockup.preset-kakao:not(.light) .sender-name { color: rgba(255, 255, 255, 0.7); }
+  .phone-mockup.preset-kakao .system-date-notice { background: rgba(0, 0, 0, 0.2); color: #ffffff; border: none; font-size: 24px; font-weight: 500; padding: 6px 30px; }
+  .phone-mockup.preset-kakao .stat { color: rgba(0, 0, 0, 0.55); }
+  .phone-mockup.preset-kakao:not(.light) .stat { color: rgba(255, 255, 255, 0.55); }
+  .phone-mockup.preset-kakao .reply-box { background: rgba(0, 0, 0, 0.1); color: inherit; border-radius: 24px; padding: 14px 24px 30px; }
+  .phone-mockup.preset-kakao:not(.light) .reply-box { background: rgba(255, 255, 255, 0.12); }
+  .phone-mockup.preset-kakao .reply-box b { color: inherit; opacity: 0.75; }
+  .phone-mockup.preset-kakao .chat-footer { height: 150px; padding: 0 24px; gap: 20px; border-top: 1px solid rgba(0, 0, 0, 0.06); }
+  .phone-mockup.preset-kakao:not(.light) .chat-footer { border-top-color: rgba(255, 255, 255, 0.06); }
+  .phone-mockup.preset-kakao .footer-input-wrapper { height: 84px; border-radius: 22px; padding: 0 22px 0 28px; font-size: 38px; background: #f2f2f2; color: #9a9a9a; }
+  .phone-mockup.preset-kakao:not(.light) .footer-input-wrapper { background: #3a3b3f; color: #a0a2a8; }
+  .phone-mockup.preset-kakao .kk-hash { background: #f2f2f2; color: #8a8a8a; font-size: 40px; font-weight: 700; }
+  .phone-mockup.preset-kakao:not(.light) .kk-hash { background: #3a3b3f; color: #a0a2a8; }
+  .phone-mockup.preset-kakao .kk-send { width: 84px; height: 84px; border-radius: 22px; }
+  .phone-mockup.preset-kakao.style-grouped .msg-group.left .msg-row .bubble, .phone-mockup.preset-kakao.style-grouped .msg-group.right .msg-row .bubble { border-radius: 26px; }
+  .phone-mockup.preset-kakao.style-grouped .msg-group.left .msg-row.first .bubble, .phone-mockup.preset-kakao.style-grouped .msg-group.left .msg-row.only .bubble { border-top-left-radius: 4px; }
+  .phone-mockup.preset-kakao.style-grouped .msg-group.right .msg-row.first .bubble, .phone-mockup.preset-kakao.style-grouped .msg-group.right .msg-row.only .bubble { border-top-right-radius: 4px; }
+
+  .phone-mockup.preset-line:not(.light) .system-date-notice, .phone-mockup.preset-kakao:not(.light) .system-date-notice { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+
+  /* ---- X (Twitter) ---- */
+  .phone-mockup.preset-x { --ink: #0f1419; --react-bg: #ffffff; }
+  .phone-mockup.preset-x:not(.light) { --ink: #e7e9ea; --react-bg: #202327; }
+  .phone-mockup.preset-x .chat-header { height: 172px; padding: 0 34px 0 20px; border-bottom: 1px solid #eff3f4; }
+  .phone-mockup.preset-x:not(.light) .chat-header { border-bottom-color: #2f3336; }
+  .phone-mockup.preset-x .header-left { gap: 18px; }
+  .phone-mockup.preset-x .header-group-avatar { width: 88px; height: 88px; }
+  .phone-mockup.preset-x .chat-header-title { font-size: 40px; font-weight: 700; }
+  .phone-mockup.preset-x .chat-header-sub { font-size: 27px; font-weight: 400; opacity: 1; color: #536471; margin-top: 0; }
+  .phone-mockup.preset-x:not(.light) .chat-header-sub { color: #71767b; }
+  .phone-mockup.preset-x .online { display: none; }
+  .phone-mockup.preset-x.light .sender-name, .phone-mockup.preset-x.light .stat, .phone-mockup.preset-x.light .system-date-notice { color: #536471; }
+  .phone-mockup.preset-x:not(.light) .sender-name, .phone-mockup.preset-x:not(.light) .stat, .phone-mockup.preset-x:not(.light) .system-date-notice { color: #71767b; }
+  .phone-mockup.preset-x .system-date-notice { background: transparent; border: none; font-size: 25px; font-weight: 400; padding: 6px 20px; margin: 10px 0 2px; }
+  .phone-mockup.preset-x .reply-box { background: rgba(83, 100, 113, 0.16); color: inherit; border-radius: 36px; padding: 14px 28px 32px; }
+  .phone-mockup.preset-x .reply-box b { color: inherit; opacity: 0.7; }
+  .phone-mockup.preset-x .chat-footer { height: 150px; padding: 0 26px; gap: 24px; border-top: 1px solid #eff3f4; }
+  .phone-mockup.preset-x:not(.light) .chat-footer { border-top-color: #2f3336; }
+  .phone-mockup.preset-x .footer-input-wrapper { height: 84px; border-radius: 42px; padding: 0 30px; font-size: 36px; background: #eff3f4; color: #536471; }
+  .phone-mockup.preset-x:not(.light) .footer-input-wrapper { background: #202327; color: #71767b; }
+  .phone-mockup.preset-x .x-gif { flex: none; border: 3px solid #1d9bf0; color: #1d9bf0; border-radius: 12px; font-size: 24px; font-weight: 800; padding: 3px 8px; line-height: 1; }
+  .phone-mockup.preset-x.style-grouped .msg-group.left .msg-row .bubble, .phone-mockup.preset-x.style-grouped .msg-group.right .msg-row .bubble { border-radius: 44px; }
+  .phone-mockup.preset-x.style-grouped .msg-group.left .msg-row.last .bubble, .phone-mockup.preset-x.style-grouped .msg-group.left .msg-row.only .bubble { border-bottom-left-radius: 8px; }
+  .phone-mockup.preset-x.style-grouped .msg-group.right .msg-row.last .bubble, .phone-mockup.preset-x.style-grouped .msg-group.right .msg-row.only .bubble { border-bottom-right-radius: 8px; }
+  /* ===== [R-21] Bước 1: đuôi bong bóng, avatar ở tin đầu nhóm, giờ theo từng app ===== */
+  .ap-tail { position: absolute; pointer-events: none; z-index: 0; }
+  .ap-tail-b { bottom: 0; width: 46px; height: 62px; }
+  .msg-group.left .ap-tail-b { left: -22px; transform: scaleX(-1); }
+  .msg-group.right .ap-tail-b { right: -22px; }
+  .ap-tail-t { top: 0; width: 22px; height: 26px; }
+  .msg-group.left .ap-tail-t { left: -20px; }
+  .msg-group.right .ap-tail-t { right: -20px; transform: scaleX(-1); }
+  .phone-mockup .bubble.has-tail-bl { border-bottom-left-radius: 0 !important; }
+  .phone-mockup .bubble.has-tail-br { border-bottom-right-radius: 0 !important; }
+  .phone-mockup .bubble.has-tail-tl { border-top-left-radius: 0 !important; }
+  .phone-mockup .bubble.has-tail-tr { border-top-right-radius: 0 !important; }
+  .phone-mockup.preset-imessage .msg-row { gap: 30px; }
+  .phone-mockup:is(.preset-whatsapp, .preset-line, .preset-kakao) .msg-row { align-items: flex-start; gap: 34px; }
+  .phone-mockup:is(.preset-whatsapp, .preset-line, .preset-kakao) .avatar-container { visibility: hidden; }
+  .phone-mockup:is(.preset-whatsapp, .preset-line, .preset-kakao) .msg-row.first .avatar-container,
+  .phone-mockup:is(.preset-whatsapp, .preset-line, .preset-kakao) .msg-row.only .avatar-container { visibility: visible; }
+  .phone-mockup:is(.preset-line, .preset-kakao) .msg-group { max-width: 84%; }
+  .phone-mockup:is(.preset-line, .preset-kakao) .side-tm { align-self: flex-end; flex: none; margin: 0 -20px 4px; font-size: 24px; line-height: 1.2; white-space: nowrap; color: rgba(0, 0, 0, 0.5); }
+  .phone-mockup:is(.preset-line, .preset-kakao):not(.light) .side-tm { color: rgba(255, 255, 255, 0.5); }
+  .wa-inside-name { display: block; font-size: 29px; font-weight: 600; line-height: 1.25; margin-bottom: 6px; }
+  .wa-sp { display: inline-flex; align-items: center; gap: 6px; visibility: hidden; margin-left: 28px; font-size: 25px; line-height: 1; white-space: nowrap; vertical-align: bottom; }
+  .wa-meta { position: absolute; right: 22px; bottom: 16px; display: inline-flex; align-items: center; gap: 6px; font-size: 25px; line-height: 1; white-space: nowrap; color: inherit; opacity: 0.6; }
+  .wa-sp svg, .wa-meta svg { width: 34px; height: 34px; }
+
+  /* Tin thu hồi của 6 app beta: mờ hơn; chữ đen/trắng tự theo màu bong bóng (inline) */
+  .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .bubble.unsent .unsent-tx { opacity: 0.4; }
+
   /* ===== TOUR HƯỚNG DẪN ===== */
-  .head-btns { display: flex; gap: 6px; align-items: center; }
+  .head-btns { display: flex; gap: 4px; align-items: center; flex: none; }
+  .head-btns .btn.sm { padding: 6px 8px; }
+  .head-top .brand { flex: 1 1 auto; }
+  .head-top .brand-info h1 { overflow: hidden; text-overflow: ellipsis; }
+  #saveText { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .head-top .save-status { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .hist-btn { padding: 6px 8px; }
+  .hist-btn:disabled { opacity: .35; cursor: default; pointer-events: none; }
   #tourBtn { padding: 6px 8px; }
   .tour-root { position: fixed; inset: 0; z-index: 10000; }
   .tour-root[hidden] { display: none; }
+  .tour-root { pointer-events: none; }
+  .tour-block, .tour-card { pointer-events: auto; }
   .tour-block { position: absolute; inset: 0; }
   .tour-spot {
     position: fixed; border-radius: 12px; pointer-events: none;
@@ -2814,6 +3069,85 @@
   .tour-dots i.on { background: var(--accent); width: 16px; border-radius: 4px; }
   .tour-skip { background: none; border: none; color: var(--text-muted); font-size: 12px; cursor: pointer; padding: 6px 4px; font-family: inherit; }
   .tour-skip:hover { color: var(--text-main); text-decoration: underline; }
+  .tour-skip, .tour-foot .btn { white-space: nowrap; flex: none; }
+  .tour-foot { flex-wrap: wrap; row-gap: 10px; }
+  .tour-dots { flex: 1 1 100%; order: -1; justify-content: center; }
+  .tour-foot .tour-skip { margin-right: auto; }
+  /* Bước đổi ngôn ngữ: hai khối VI / EN xếp dọc, mỗi khối có nhãn nhỏ */
+  .tour-bi { display: block; }
+  .tour-bi + .tour-bi { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+  .tour-lg { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .05em; line-height: 1; padding: 3px 6px; margin-right: 7px; border-radius: 5px; background: var(--accent-soft); color: var(--accent-strong); vertical-align: 1px; }
+
+  /* [R-19] ===== Nút đổi ngôn ngữ: 1 nút bấm, hiện ngôn ngữ sẽ chuyển sang (đang VI -> ghi EN) ===== */
+  .lang-tg {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    background: var(--bg-surface);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .lang-tg:hover { background: var(--bg-hover); border-color: var(--accent); color: var(--accent-strong); }
+
+  .vins {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 26px;
+    margin: -2px 0 8px;
+  }
+  .vins::before, .vins::after { content: ""; flex: 1; border-top: 1px dashed var(--border-strong); transition: border-color 0.15s; }
+  .vins button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex: none;
+    min-height: 26px;
+    padding: 0 11px;
+    border: 1px dashed var(--border-strong);
+    border-radius: 99px;
+    background: var(--bg-panel);
+    color: var(--text-muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .vins button svg { width: 13px; height: 13px; }
+  .vins:hover button, .vins button:focus-visible { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-soft); }
+  .vins:hover::before, .vins:hover::after { border-top-color: var(--accent); }
+  @media (max-width: 899px) { .vins { min-height: 34px; } .vins button { min-height: 32px; padding: 0 14px; font-size: 12px; } }
+
+  .vscr.vflash { animation: vflash 1.2s ease-out; }
+  @keyframes vflash { 0% { box-shadow: 0 0 0 2px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+  .phone-ins { flex: none; align-self: center; display: flex; align-items: center; justify-content: center; }
+  .phone-ins button {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px dashed var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--text-sub);
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .phone-ins button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .phone-ins button:hover, .phone-ins button:focus-visible { background: var(--accent); border-color: var(--accent); color: #15161e; transform: scale(1.08); }
 </style>
 </head>
 <body>
@@ -2843,31 +3177,25 @@
   <div class="panel-head">
     <div class="head-top">
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="14.5" x2="13" y2="14.5"/></svg>
-        </div>
         <div class="brand-info">
-          <h1>Chat Mockup Studio</h1>
+          <h1>Fandom Chat Studio</h1>
           <div class="save-status saved" id="saveStatus" title="Dữ liệu tự động lưu vào trình duyệt">
             <span class="save-dot"></span>
             <span id="saveText">Đã lưu tự động</span>
           </div>
         </div>
       </div>
+      <button type="button" class="lang-tg no-i18n" id="langBtn" onclick="toggleChatLang()" title="Đổi ngôn ngữ giao diện" aria-label="Đổi ngôn ngữ giao diện">EN</button>
       <div class="head-btns">
       <button type="button" class="btn btn-ghost sm" id="tourBtn" onclick="startTour(true)" title="Xem tour hướng dẫn nhanh" aria-label="Xem tour hướng dẫn nhanh"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg></button>
-      <div class="menu-wrap">
-        <button type="button" class="btn btn-ghost sm" onclick="toggleMenu('menuPop',event)" aria-label="Menu" aria-haspopup="true"><svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
-        <div class="pop" id="menuPop" hidden>
-          <button type="button" onclick="closeMenus();exportProjectHTML()">Lưu project <kbd>Ctrl+S</kbd></button>
-          <button type="button" onclick="closeMenus();startTour(true)">Tour hướng dẫn</button>
-          <button type="button" class="danger" onclick="closeMenus();openResetConfirm()">Đặt lại mặc định</button>
-        </div>
-      </div>
+      <button type="button" class="btn btn-ghost sm hist-btn" id="undoBtn" onclick="histUndo()" title="Hoàn tác (Ctrl+Z)" aria-label="Hoàn tác" disabled><svg class="ico" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+      <button type="button" class="btn btn-ghost sm hist-btn" id="redoBtn" onclick="histRedo()" title="Làm lại (Ctrl+Shift+Z / Ctrl+Y)" aria-label="Làm lại" disabled><svg class="ico" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+      <button type="button" class="btn btn-ghost sm" id="resetBtn" onclick="openResetConfirm()" title="Đặt lại mặc định" aria-label="Đặt lại mặc định"><svg class="ico" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button>
       </div>
     </div>
     <div class="head-actions">
       <div class="head-row">
+      <button type="button" class="btn btn-ghost" id="saveBtn" onclick="exportProjectHTML()" title="Lưu project (Ctrl+S)" aria-label="Lưu project"><svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg><span>Lưu</span></button>
       <button type="button" id="btnAll" data-export-all class="grow btn btn-purple" onclick="exportAll()" title="Xuất các màn đã chọn · Ctrl+Enter: xuất màn đang xem" aria-label="Xuất các màn đã chọn · Ctrl+Enter: xuất màn đang xem">
         <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span>Xuất tất cả</span>
@@ -2896,8 +3224,8 @@
       <span class="tab-label">Kịch bản</span>
     </button>
     <button type="button" class="tab-btn" data-tab="chars" onclick="switchTab('chars')">
-      <svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      <span class="tab-label">Nhân vật &amp; ảnh <span class="tab-count" id="userCount">3</span></span>
+      <span class="tab-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="tab-count badge" id="userCount">3</span></span>
+      <span class="tab-label">Nhân vật &amp; ảnh</span>
     </button>
     <button type="button" class="tab-btn" data-tab="theme" onclick="switchTab('theme')">
       <svg class="ico" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
@@ -2908,13 +3236,6 @@
   <div class="panel-body">
     <!-- TAB 1: KỊCH BẢN -->
     <div class="tab-pane active" id="pane-script">
-      <div class="line">
-        <select id="screenCount" aria-label="Số màn hình" onchange="renderChat()" style="width:auto;flex:1"></select>
-        <button type="button" class="btn btn-ghost sm" onclick="openGuide()">
-          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <span>Hướng dẫn</span>
-        </button>
-      </div>
 
       <div class="f">
         <div class="quick-bar" id="charQuickBar"></div>
@@ -2922,7 +3243,7 @@
           <button type="button" class="pill" onclick="insertAtCursor('\n===\n')">===</button>
           <button type="button" class="pill" onclick="insertAtCursor('[reply: 1] ')">[reply: ]</button>
           <button type="button" class="pill" onclick="insertAtCursor(' [react: ❤️]')">[react: ❤️]</button>
-          <button type="button" class="pill" onclick="insertAtCursor('\n[seen]')">[seen]</button>
+          <select class="pill" id="pillStatus" style="width:auto" title="Đặt trạng thái cho tin ở dòng đang chọn" onchange="setLineStatus(this.value);this.selectedIndex=0"><option value="">Trạng thái ▾</option><option value="sending">[sending]</option><option value="sent">[sent]</option><option value="delivered">[delivered]</option><option value="seen">[seen]</option><option value="failed">[failed]</option><option value="-">Bỏ trạng thái</option></select>
           <button type="button" class="pill" onclick="insertAtCursor('[image: Anh1]')">[image: ]</button>
           <button type="button" class="pill" onclick="insertAtCursor('\n[poll: Câu hỏi? | 10 | Lựa chọn 1 - 6 | Lựa chọn 2 - 4]')">[poll: ]</button>
           <button type="button" class="pill" onclick="insertAtCursor(' [time: 09:41]')">[time: ]</button>
@@ -2938,7 +3259,7 @@
 #visBar{display:flex;gap:6px;margin-bottom:8px}
 #visBar button{flex:1;min-height:38px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-input);color:var(--text-sub);font-weight:600;cursor:pointer}
 #visBar button.on{background:var(--accent-soft);color:var(--accent-strong);border-color:var(--accent)}
-#visEd{display:none;max-height:60vh;overflow:auto;padding:4px 2px}
+#visEd{display:none;max-height:60vh;overflow:auto;padding:0 2px 4px}
 #visEd.on{display:block}
 .vr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--bg-surface);border:1px solid var(--border);border-radius:12px;padding:8px;margin-bottom:6px}
 .vr select{width:auto;min-width:96px;flex:0 0 auto}
@@ -2950,6 +3271,31 @@
 .vr.sel .vsel{display:grid;grid-template-columns:1fr;gap:6px}
 .vr.sel small{color:var(--text-muted)}
 .vadd{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.vscr{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:10px;transition:border-color .15s}
+.vscr:hover{border-color:var(--border-strong)}
+.vscr-h{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 14px;cursor:pointer;user-select:none;position:sticky;top:0;z-index:2;background:var(--bg-surface);border-radius:var(--radius-lg);font-size:12.5px;font-weight:700;color:var(--text-main)}
+.vscr-h small{font-size:11.5px;font-weight:500;color:var(--text-muted)}.vscr-sp{flex:1}
+.vscr-h::after{content:"";flex:none;width:16px;height:16px;margin:0 2px;background:var(--text-muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(180deg);transition:transform .15s}
+.vscr.col>.vscr-h::after{transform:none}
+.vscr:not(.col)>.vscr-h{border-radius:calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0}.vscr.vscr-stuck>.vscr-h{border-radius:0;background:transparent;box-shadow:inset 0 18px 0 0 var(--bg-panel),0 -18px 0 1px var(--bg-panel)}.vscr.vscr-stuck>.vscr-h::before{content:"";position:absolute;inset:0 -1px;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--bg-surface);z-index:-1}
+.vscr-x{flex:none;width:28px;height:28px;display:grid;place-items:center;padding:0;border:0;border-radius:8px;background:transparent;color:var(--text-muted);cursor:pointer}
+.vscr-x:hover{background:var(--bg-hover);color:var(--red)}.vscr-x svg{width:15px;height:15px}
+.vscr-bd{font-size:11px;font-weight:700;color:var(--red);background:rgba(248,113,113,.14);border-radius:999px;padding:2px 8px}
+.vscr-b{padding:0 10px 2px}.vscr.col .vscr-b{display:none}
+#scriptBox{display:flex;flex-direction:column}
+.sbar{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.sbar-t{flex:1;min-width:0;text-align:left;background:transparent;border:0;padding:4px 2px;font:inherit;font-size:12.5px;font-weight:700;color:var(--text-main);cursor:pointer}
+.sb-ic{flex:none;width:30px;height:30px;display:grid;place-items:center;padding:0;border:1px solid var(--border);border-radius:9px;background:transparent;color:var(--text-sub);cursor:pointer}
+.sb-ic:hover{background:var(--bg-hover);color:var(--text-main);border-color:var(--border-strong)}
+.sb-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+#scriptBox.sc-col #scToggle svg{transform:rotate(-90deg)}
+#scriptBox.sc-col>:not(.sbar){display:none}
+.sgrip{height:16px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none;user-select:none}
+.sgrip i{width:38px;height:4px;border-radius:2px;background:var(--border-strong);transition:background .15s}
+.sgrip:hover i{background:var(--accent)}
+.vr.w-hid{outline:2px solid var(--red)}.vr.w-cut{outline:2px solid var(--amber)}
+.vwn{font-size:12px;font-weight:700;margin-bottom:6px;color:#fca5a5}.vr.w-cut .vwn{color:var(--amber)}
+.chk-badge{margin-left:8px;color:#f87171;font-weight:700}.chk-badge[hidden]{display:none}
 .vadd button{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;min-width:110px;min-height:38px;border:1px dashed var(--accent);border-radius:10px;background:transparent;color:var(--accent-strong);font-weight:600;cursor:pointer}
 @media(max-width:899px){.vr .vb{min-height:40px}.vr select,.vr input[type=text]{min-height:40px;font-size:14px;padding-left:8px;padding-right:8px}.vh select{background-position:right 4px center;padding-right:18px}}
 </style>
@@ -2957,10 +3303,10 @@
 .vr{display:block!important;padding:10px!important}
 .vr.vs{border-left:4px solid var(--accent)}.vr.vn{border-left:4px solid var(--amber);background:rgba(245,165,36,.06)}
 .vh{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;margin-bottom:6px}
-.vh .vtype{flex:1 1 0;min-width:0;font-weight:700}.vh .vwho{flex:0 0 auto;width:24%;min-width:0}.vh .vtype{font-size:13px!important;padding-right:14px!important}.vctl{display:flex;gap:3px;flex:none}.vctl .vb{min-width:30px!important;min-height:30px!important;width:30px;height:30px;padding:0;font-size:14px}.vfs .vi{min-width:40px!important;width:40px;padding:0;flex:none}
+.vh .vtype{flex:1 1 0;min-width:0;font-weight:700}.vh .vwho{flex:0 0 auto;width:24%;min-width:0}.vh .vtype{font-size:15px!important;min-height:42px;padding-right:30px!important}.vctl{display:flex;gap:3px;flex:none}.vctl .vb{min-width:30px!important;min-height:30px!important;width:30px;height:30px;padding:0;font-size:14px}.vfs .vi{min-width:40px!important;width:40px;padding:0;flex:none}
 .vpick{flex:1 0 100%;display:flex;gap:4px;flex-wrap:wrap;padding:6px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-panel)}
 .vrp{display:flex;align-items:center;gap:6px;margin-top:6px;padding:6px 8px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:6px;color:var(--text-sub)}.vrp span{flex:1;min-width:0;display:flex;gap:6px;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.vpl{display:flex;flex-direction:column;gap:4px;margin-top:6px}.vpl button{text-align:left;padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-input);color:var(--text-main);cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.vfs{display:flex;flex-wrap:wrap;gap:6px}.vfs .vf{flex:1 1 140px}
+.vfs{display:flex;flex-wrap:wrap;gap:6px}.vfs .vf{flex:1 1 140px}.vfs .vsn{flex:1 1 160px}.vfs .vst{flex:0 0 auto}.vfs.vact{margin-top:6px;align-items:center}.vchip{display:inline-flex;align-items:center;gap:4px;padding:0 10px;min-height:30px;border-radius:999px;background:var(--accent-soft);color:var(--text-main);font-size:12px}.vchip svg{width:14px;height:14px}.vfs.vact select{padding-right:30px!important;min-height:40px}.vfs.vact .vwho{flex:0 1 auto;width:auto;min-width:96px;max-width:42%}.vfs .vf{min-width:0}
 .vidx{flex:none;font-weight:800;font-size:12px;color:var(--accent-strong);min-width:26px;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace}
 .vrp.bad{border-left-color:var(--red);background:rgba(248,113,113,.12);color:#fca5a5}.vpl{max-height:260px;overflow:auto}.vcr{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}.vcr select{flex:0 0 auto}.vcr input[type=text]{flex:1 1 150px}
 </style>
@@ -2972,7 +3318,7 @@
   const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
   const names=()=>(users||[]).map(u=>u.name);
   const isHsr=()=>typeof currentPreset!=='undefined'&&currentPreset==='hsr';
-  let L=[],rxOpen=-1,rpOpen=-1;
+  let L=[],rxOpen=-1,rpOpen=-1,stOpen=-1;const colS=new Set();
   const pre=()=>typeof currentPreset!=='undefined'?currentPreset:'default';
   const SC=lines=>scanScript(lines.join('\n'),pre());
   const NOREP=['typing','unsent','poll'];
@@ -3003,12 +3349,11 @@
     divider:{i:'➖',n:'Vạch phân cách',G:'Không có người gửi',f:['Chữ trên vạch'],raw:1,d:'Tin nhắn mới'},
     pin:{i:'📌',n:'Ghim',G:'Không có người gửi',f:['Nội dung ghim'],raw:1,d:'Nội dung ghim'},
     status:{i:'🟢',n:'Trạng thái',G:'Không có người gửi',f:['online / offline 4m / idle / typing'],raw:1,d:'online'},
-    seen:{i:'👁',n:'Đã xem',G:'Không có người gửi',f:['Tên, tên (để trống = tất cả)'],raw:1,d:''},
     mission:{i:'🏷',n:'Thẻ nhiệm vụ (Star Rail)',G:'Không có người gửi',f:['Nhãn','Tên nhiệm vụ','Màu #hex'],d:'Đã nhận nhiệm vụ|Tên nhiệm vụ|#b78bef'},
     select:{i:'🔘',n:'Chọn đáp án (Star Rail)',G:'Không có người gửi',f:['Đáp án 1','Đáp án 2','Đáp án 3','Đáp án 4','Đáp án 5'],d:'Đáp án 1|Đáp án 2'},
     raw:{i:'📝',n:'Dòng script khác',G:'Khác',f:['Script'],raw:1,d:''}
   };
-  const SA=['divider','pin','status','seen','mission','select'];
+  const SA=['divider','pin','status','mission','select'];
   function parse(ln){
     if(/^\s*===\s*$/.test(ln)) return {k:'brk',v:[]};
     if(/^\s*!\s/.test(ln)) return {k:'sys',v:[ln.replace(/^\s*!\s*/,'')]};
@@ -3018,24 +3363,26 @@
     const m=ln.match(/^\[([^\]]+)\]:\s?(.*)$/);
     if(m&&names().includes(m[1])){
       let body=m[2],re=0,rt='';
+      const ss=splitStatus(body);body=ss.rest;
       body=body.replace(/\[reply:\s*([^\]]*)\]\s*/i,(x,a)=>{a=a.trim();const q=a.match(/^#?(\d+)$/);if(q)re=+q[1];else rt=a;return '';});
       t=body.match(/^\[(\w+)(?::\s*(.*))?\]\s*$/);
-      if(t&&D[t[1]]&&D[t[1]].s&&t[1]!=='text') return {k:t[1],w:m[1],v:D[t[1]].raw?[t[2]||'']:(t[2]||'').split('|').map(x=>x.trim()),re,rt};
+      if(t&&D[t[1]]&&D[t[1]].s&&t[1]!=='text') return {k:t[1],w:m[1],v:D[t[1]].raw?[t[2]||'']:(t[2]||'').split('|').map(x=>x.trim()),re,rt,st:ss.st,sn:ss.sn};
       const rx=(body.match(/\[react:\s*([^\]]+)\]/)||[])[1],ed=/\[edited\]/.test(body);
-      const tx=body.replace(/\s*\[react:[^\]]*\]/,'').replace(/\s*\[edited\]/,'');return {k:'text',w:m[1],v:[tx],rx,ed,re,rt};
+      const tx=body.replace(/\s*\[react:[^\]]*\]/,'').replace(/\s*\[edited\]/,'');return {k:'text',w:m[1],v:[tx],rx,ed,re,rt,st:ss.st,sn:ss.sn};
     }
     return {k:'raw',v:[ln]};
   }
+  const stTag=o=>(!o.st||o.k==='typing')?'':(o.st==='seen'&&o.sn&&o.sn.length?' [seen: '+o.sn.join(', ')+']':' ['+o.st+']');
   function ser(o){
     const T=D[o.k],v=o.v.slice(),rp=o.re?'[reply: '+o.re+'] ':(o.rt?'[reply: '+o.rt+'] ':'');
-    if(o.k==='text') return '['+o.w+']: '+rp+v[0]+(o.rx?' [react: '+o.rx+']':'')+(o.ed?' [edited]':'');
+    if(o.k==='text') return '['+o.w+']: '+rp+v[0]+(o.rx?' [react: '+o.rx+']':'')+(o.ed?' [edited]':'')+stTag(o);
     if(o.k==='raw') return v[0];
     if(o.k==='brk') return '===';
     if(o.k==='sys') return '! '+v[0];
     if(o.k==='date') return '['+v[0]+']';
     while(v.length&&!v[v.length-1])v.pop();
     const body=v.length?': '+v.join(T.raw?'':' | '):'';
-    return T.s?'['+o.w+']: '+rp+'['+o.k+body+']':'['+o.k+body+']';
+    return T.s?'['+o.w+']: '+rp+'['+o.k+body+']'+stTag(o):'['+o.k+body+']';
   }
   /* [reply: n] = số thứ tự tin nhắn có người gửi → phải cập nhật khi thêm/xóa/đổi chỗ/đổi loại dòng.
      map(oldLine) → newLine (hoặc -1 nếu dòng bị xóa). Reply trỏ tới tin không còn là tin có người gửi sẽ bị gỡ. */
@@ -3057,30 +3404,78 @@
     return h;
   }
   const lastWho=i=>{for(let k=i;k>=0;k--){const o=L[k]&&parse(L[k]);if(o&&o.w)return o.w;}return names()[0]||'A';};
+  Object.assign(IC,{
+    stat:sv('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'),
+    st_sending:sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+    st_sent:sv('<path d="M5 12.5l5 5 9-10"/>'),
+    st_delivered:sv('<path d="M1.5 12.5l4.5 4.5 7-9"/><path d="M10 15.5l1.5 1.5 9-10"/>'),
+    st_seen:sv('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+    st_failed:sv('<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/>')
+  });
   function build(){
     L=ta().value.split('\n');const nm=names(),sc=SC(L);let h='';
-    const groups={};Object.keys(D).forEach(k=>{if(((k==='select'||k==='mission')&&!isHsr()&&!(L.some(l=>parse(l).k===k)&&false))||k==='raw')return;(groups[D[k].G]=groups[D[k].G]||[]).push(k);});
-    L.forEach((ln,i)=>{
-      if(!ln.trim())return;
+    const groups={};Object.keys(D).forEach(k=>{if(((k==='select'||k==='mission')&&!isHsr()&&!(L.some(l=>parse(l).k===k)&&false))||k==='raw'||k==='brk')return;(groups[D[k].G]=groups[D[k].G]||[]).push(k);});
+    const rowHTML=(ln,i)=>{
+      let h='';
       const o=parse(ln),T=D[o.k],mt=sc.meta[i],selfN=mt?mt.n:0,canRp=!!T.s&&!NOREP.includes(o.k);
       const opts=Object.keys(groups).map(g=>`<optgroup label="${g}">${groups[g].map(k=>`<option value="${k}"${k===o.k?' selected':''}>${D[k].n}</option>`).join('')}</optgroup>`).join('')+(o.k==='raw'?`<optgroup label="Khác"><option value="raw" selected>Dòng script chưa nhận dạng</option></optgroup>`:'');
       const typeSel=`<select class="vtype" onchange="vis.type(${i},this.value)">${opts}</select>`;
       const who=T.s?`<select class="vwho" onchange="vis.who(${i},this.value)">${nm.map(n=>`<option${n===o.w?' selected':''}>${esc(n)}</option>`).join('')}</select>`:'';
       const ctl=`<span class="vctl"><button class="vb" onclick="vis.mv(${i},-1)">${IC.up}</button><button class="vb" onclick="vis.mv(${i},1)">${IC.down}</button><button class="vb" onclick="vis.add(${i})">${IC.plus}</button><button class="vb" onclick="vis.del(${i})">${IC.x}</button></span>`;
-      const fl=T.f.map((p,k)=>`<input class="vf" type="text" value="${esc(o.v[k])}" placeholder="${esc(p)}" oninput="vis.fld(${i},this)">`).join('')+(canRp?`<button class="vb vi${(o.re||o.rt)?' on':''}" onclick="vis.rpo(${i})">${IC.reply}</button>`:'')+(o.k==='text'?`<button class="vb vi${o.rx?' on':''}" onclick="vis.rxo(${i})">${IC.smile}</button><button class="vb vi${o.ed?' on':''}" onclick="vis.ed(${i})">${IC.edit}</button>`:'');
+      const stK=T.s?statusKinds(o.k,pre()):[],stOn=stK.length>0;
+      const stRow=stOn?(stOpen===i?`<div class="vpick">${stK.map(k=>`<button class="vb${o.st===k?' on':''}" style="padding:0 10px;gap:6px" onclick="vis.st(${i},'${k}')">${IC['st_'+k]}<span>${k}</span></button>`).join('')}</div>`:'')+(o.st==='seen'&&stK.includes('seen')?`<div class="vfs vact"><input class="vsn" type="text" value="${esc((o.sn||[]).join(', '))}" placeholder="Đã xem: tên, tên hoặc số (trống = 1 người)" oninput="vis.sn(${i},this)"></div>`:''):'';
+      const fl=T.f.map((p,k)=>`<input class="vf" type="text" value="${esc(o.v[k])}" placeholder="${esc(p)}" oninput="vis.fld(${i},this)">`).join('');
+      const act=who+(canRp?`<button class="vb vi${(o.re||o.rt)?' on':''}" title="Trả lời" onclick="vis.rpo(${i})">${IC.reply}</button>`:'')+(o.k==='text'?`<button class="vb vi${o.rx?' on':''}" title="Cảm xúc" onclick="vis.rxo(${i})">${IC.smile}</button><button class="vb vi${o.ed?' on':''}" title="Đã sửa" onclick="vis.ed(${i})">${IC.edit}</button>`:'')+(stOn?`<button class="vb vi${o.st?' on':''}" title="Trạng thái tin${o.st?': '+o.st:''}" onclick="vis.sto(${i})">${o.st?IC['st_'+o.st]:IC.stat}</button>`:'');
       const ch=(o.k==='text'&&rxOpen===i)?`<div class="vpick">${['❤️','👍','😂','😮','😢','😤','🔥','🎉'].map(e=>`<button class="vb${o.rx===e?' on':''}" onclick="vis.rx(${i},'${e}')">${e}</button>`).join('')}${o.rx?`<button class="vb" onclick="vis.rx(${i},'${o.rx}')">${IC.x}</button>`:''}</div>`:'';
       const rp=canRp?replyUI(o,i,sc,selfN):'';
-      h+=`<div class="vr ${T.s?'vs':'vn'}"><div class="vh">${selfN?`<span class="vidx" title="Tin nhắn số ${selfN}">#${selfN}</span>`:''}${typeSel}${who}${ctl}</div>${fl?`<div class="vfs">${fl}</div>`:''}${ch}${rp}</div>`;
+      h+=`<div class="vr ${T.s?'vs':'vn'}"${selfN?` data-n="${selfN}"`:''}><div class="vh">${selfN?`<span class="vidx" title="Tin nhắn số ${selfN}">#${selfN}</span>`:''}${typeSel}${ctl}</div>${fl?`<div class="vfs">${fl}</div>`:''}${act?`<div class="vfs vact">${act}</div>`:''}${stRow}${ch}${rp}</div>`;
+      return h;
+    };
+    const S=segs();
+    S.forEach((g,si)=>{
+      let rows='',cnt=0,last=g.a-1;
+      for(let i=g.a;i<g.b;i++){
+        if(!L[i].trim())continue;
+        last=i;if(sc.meta[i])cnt++;
+        rows+=rowHTML(L[i],i);
+      }
+      h+=`<section class="vscr${colS.has(si)?' col':''}" data-s="${si}"><div class="vscr-h" onclick="vis.tg(${si})"><span>Màn hình ${si+1}</span><small>${cnt} tin</small><span class="vscr-bd" hidden></span><span class="vscr-sp"></span>${S.length>1?`<button type="button" class="vscr-x" title="Xoá màn hình này" aria-label="Xoá màn hình ${si+1}" onclick="event.stopPropagation();vis.delScr(${si})">${IC.x}</button>`:''}</div><div class="vscr-b">${rows}<div class="vadd"><button onclick="vis.add(${last})">${IC.plus} Thêm dòng mới</button></div></div></section>`+(si<S.length-1?`<div class="vins"><button type="button" onclick="vis.insScr(${si})" title="Thêm màn hình mới vào giữa màn hình ${si+1} và ${si+2}" aria-label="Thêm màn hình sau màn hình ${si+1}">${IC.plus} Thêm màn</button></div>`:'');
     });
-    box().innerHTML=h+`<div class="vadd"><button onclick="vis.add(${L.length-1})">${IC.plus} Thêm dòng mới</button></div>`;
+    box().innerHTML=h+`<div class="vadd vaddscr"><button onclick="vis.addScr()">${IC.plus} Thêm màn hình</button></div>`;
+    paint();
+    vStuck();
   }
+  /* Các màn hình = các đoạn cách nhau bởi dòng === */
+  function segs(){const r=[];let st=0;L.forEach((ln,i)=>{if(/^\s*===\s*$/.test(ln)){r.push({a:st,b:i,brk:i});st=i+1;}});r.push({a:st,b:L.length,brk:-1});return r;}
+  /* Cảnh báo tin bị che / bị cắt (kết quả từ checkScreens) — chỉ sửa DOM, không dựng lại để không mất con trỏ đang gõ */
+  function paint(){
+    const chk=(window.chkGet&&window.chkGet())||[];
+    box().querySelectorAll('.vscr').forEach(sec=>{
+      const r=chk[+sec.dataset.s],bd=sec.querySelector('.vscr-bd');
+      const nh=r?r.hidden.length:0,nc=r?r.cut.length+r.wide.length:0;
+      if(bd){if(nh||nc){bd.hidden=false;bd.textContent='⚠ '+[nh?nh+' bị che':'',nc?nc+' bị cắt':''].filter(Boolean).join(' · ');bd.title=window.chkTitle?chkTitle(r):'';}else{bd.hidden=true;bd.textContent='';}}
+      sec.querySelectorAll('.vr[data-n]').forEach(row=>{
+        const n=+row.dataset.n;let k='';
+        if(r){if(r.hidden.some(x=>x.n===n))k='hid';else if(r.cut.some(x=>x.n===n)||r.wide.some(x=>x.n===n))k='cut';}
+        row.classList.toggle('w-hid',k==='hid');row.classList.toggle('w-cut',k==='cut');
+        let wn=row.querySelector(':scope > .vwn');
+        if(k){if(!wn){wn=document.createElement('div');wn.className='vwn';row.insertBefore(wn,row.children[1]||null);}
+          wn.textContent=k==='hid'?'⚠ Bị che hoàn toàn — không hiện trên màn hình':'⚠ Hiện không đầy đủ — bị cắt / tràn khỏi màn hình';}
+        else if(wn)wn.remove();
+      });
+    });
+  }
+  window.visPaint=paint;
+  /* Tiêu đề màn hình đang dính mép trên: vuông góc để không lộ nội dung phía sau (class riêng 'vscr-stuck') */
+  function vStuck(){const t=box().getBoundingClientRect().top;box().querySelectorAll('.vscr').forEach(sc=>sc.classList.toggle('vscr-stuck',!sc.classList.contains('col')&&sc.getBoundingClientRect().top<t-0.5));}
+  box().addEventListener('scroll',vStuck,{passive:true});
   const edit=(i,f)=>{const o=parse(L[i]);f(o);L[i]=ser(o);sync();};
   window.vis={
     type(i,k){const old=L.slice(),o=parse(L[i]),T=D[k],w=o.w||lastWho(i);
       const keep=(o.k==='text'||o.k==='sys'||o.k==='raw')&&T.raw&&o.v[0]&&k!=='date'?o.v[0]:null;
-      const v=keep!=null?[keep]:(T.raw?[T.d]:T.d.split('|'));
+      const dd=window.uiDef?uiDef(T.d):T.d;const v=keep!=null?[keep]:(T.raw?[dd]:dd.split('|'));
       const keepRp=T.s&&!NOREP.includes(k);
-      L[i]=ser({k,w,v,rx:null,ed:false,re:keepRp?o.re:0,rt:keepRp?o.rt:''});L=rewire(old,L,j=>j);sync();build();},
+      const keepSt=T.s&&statusKinds(k,pre()).includes(o.st);L[i]=ser({k,w,v,rx:null,ed:false,re:keepRp?o.re:0,rt:keepRp?o.rt:'',st:keepSt?o.st:null,sn:keepSt?o.sn:[]});L=rewire(old,L,j=>j);sync();build();},
     who(i,n){edit(i,o=>{o.w=n;});},
     fld(i,el){const r=el.closest('.vr');const v=[...r.querySelectorAll('.vf')].map(x=>x.value.trim());edit(i,o=>{o.v=D[o.k].raw?[el.value]:v;});},
     rpo(i){rpOpen=rpOpen===i?-1:i;build();},
@@ -3090,32 +3485,63 @@
     rxo(i){rxOpen=rxOpen===i?-1:i;build();},
     rx(i,e){edit(i,o=>{o.rx=o.rx===e?null:e;});rxOpen=-1;build();},
     ed(i){edit(i,o=>{o.ed=!o.ed;});build();},
+    sto(i){stOpen=stOpen===i?-1:i;build();},
+    st(i,v){edit(i,o=>{o.st=o.st===v?null:v;if(o.st!=='seen')o.sn=[];});stOpen=-1;build();},
+    sn(i,el){edit(i,o=>{o.sn=el.value.split(',').map(x=>x.trim()).filter(Boolean);});},
     del(i){const old=L.slice();L.splice(i,1);L=rewire(old,L,k=>k===i?-1:(k>i?k-1:k));sync();build();},
     mv(i,d){const j=i+d;if(j<0||j>=L.length)return;const old=L.slice();[L[i],L[j]]=[L[j],L[i]];L=rewire(old,L,k=>k===i?j:(k===j?i:k));sync();build();},
+    tg(si){if(colS.has(si))colS.delete(si);else colS.add(si);build();},
+    addScr(){while(L.length&&!L[L.length-1].trim())L.pop();L.push('','===','','['+lastWho(L.length-1)+']: ');sync();build();box().scrollTop=box().scrollHeight;},
+    insScr(si){L=ta().value.split('\n');const S=segs();if(si>=S.length-1){window.vis.addScr();return;}
+      const g=S[si],at=g.brk+1,ins=['','['+lastWho(g.brk)+']: ','','==='],old=L.slice();
+      L.splice(at,0,...ins);L=rewire(old,L,k=>k>=at?k+ins.length:k);
+      const nc=[...colS].map(x=>x>si?x+1:x);colS.clear();nc.forEach(x=>colS.add(x));
+      sync();build();
+      const sec=box().querySelector('.vscr[data-s="'+(si+1)+'"]');
+      if(sec){sec.classList.add('vflash');setTimeout(()=>sec.classList.remove('vflash'),1300);if(sec.scrollIntoView)sec.scrollIntoView({block:'nearest',behavior:'smooth'});}
+      if(typeof showToast==='function')showToast('Đã thêm màn hình '+(si+2));},
+    delScr(si){const S=segs();if(S.length<2)return;const g=S[si];let a=g.a,b=g.b;
+      if(g.brk>=0)b=g.brk+1;else if(a>0)a=a-1;
+      const go=()=>{const old=L.slice(),n=b-a;L.splice(a,n);L=rewire(old,L,k=>k>=a&&k<b?-1:(k>=b?k-n:k));colS.clear();sync();build();};
+      if(L.slice(g.a,g.b).some(l=>l.trim())&&typeof openConfirm==='function')openConfirm('Xoá màn hình '+(si+1),'Toàn bộ tin nhắn trong màn hình này sẽ bị xoá.','Xoá',go);else go();},
     add(i){const old=L.slice();L.splice(i+1,0,'['+lastWho(i)+']: ');L=rewire(old,L,k=>k>i?k+1:k);sync();build();}
   };
   window.visMode=function(v){
     $('visEd').classList.toggle('on',!!v);$('vbV').classList.toggle('on',!!v);$('vbS').classList.toggle('on',!v);
-    const w=document.querySelector('.script-wrap');if(w)w.style.display=v?'none':'';const pb=$('pillSelect')&&$('pillSelect').parentElement;if(pb)pb.style.display=v?'none':'';
+    const sb=$('scriptBox');if(sb)sb.style.display=v?'none':'';
     if(v)build();
   };
+  window.toggleScript=function(){const b=$('scriptBox');if(!b)return;const c=b.classList.toggle('sc-col');const t=$('scToggle');if(t)t.setAttribute('aria-expanded',String(!c));};
   window.addEventListener('load',()=>{
-    /* Chuyển nhóm "Header & thanh nhập liệu" sang tab Kịch bản: header ở trên, thanh nhập ở dưới */
-    const hd=[...document.querySelectorAll('details.acc')].find(d=>/Header/.test((d.querySelector('summary')||{}).textContent||''));
-    const bar=$('visBar'), draft=$('draftText');
-    if(hd&&bar&&draft){
-      const df=draft.closest('.f'), nd=document.createElement('details');
-      nd.className='acc';nd.open=true;nd.id='visInputBar';
-      nd.innerHTML='<summary>Thanh nhập</summary><div class="acc-body"></div>';
-      nd.querySelector('.acc-body').appendChild(df);
+    /* Header & thanh nhập liệu gộp 1 chỗ ở đầu tab Kịch bản, mặc định thu gọn */
+    const hd=[...document.querySelectorAll('details.acc')].find(d=>/Header/.test((d.querySelector('summary')||{}).textContent||'')),bar=$('visBar');
+    if(hd&&bar){
       const hint=document.createElement('div');hint.className='hint';
       hint.textContent='Star Rail: muốn đổi thanh nhập thành các ô chọn đáp án, thêm dòng "Chọn đáp án" ở cuối màn hình đó.';
-      nd.querySelector('.acc-body').appendChild(hint);
-      hd.querySelector('summary').textContent='Header';hd.open=true;
+      hd.querySelector('.acc-body').appendChild(hint);
+      hd.querySelector('summary').textContent='Header & thanh nhập';hd.open=false;
       bar.parentNode.insertBefore(hd,bar);
-      $('visEd').parentNode.insertBefore(nd,$('visEd').nextSibling);
     }
-    const pb0=$('pillSelect')&&$('pillSelect').parentElement,sw=document.querySelector('.script-wrap');if(pb0&&sw)sw.parentNode.insertBefore(pb0,sw);
+    /* Khối Script: thanh tiêu đề (icon hướng dẫn + thu gọn), nút chèn nhanh, ô soạn, tay kéo đổi chiều cao */
+    const pb0=$('pillSelect')&&$('pillSelect').parentElement,sw=document.querySelector('.script-wrap');
+    if(sw){
+      const box=document.createElement('div');box.id='scriptBox';
+      box.innerHTML='<div class="sbar"><button type="button" class="sbar-t" onclick="toggleScript()">Kịch bản</button>'
+        +'<button type="button" class="sb-ic" id="guideBtn" onclick="openGuide()" title="Hướng dẫn cú pháp" aria-label="Hướng dẫn cú pháp"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></button>'
+        +'<button type="button" class="sb-ic" id="scToggle" onclick="toggleScript()" aria-expanded="true" title="Thu gọn / mở rộng ô script" aria-label="Thu gọn hoặc mở rộng ô script"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button></div>';
+      sw.parentNode.insertBefore(box,sw);
+      if(pb0)box.appendChild(pb0);
+      box.appendChild(sw);
+      const g=document.createElement('div');g.className='sgrip';g.title='Kéo để đổi chiều cao (bấm đúp để đặt lại)';g.innerHTML='<i></i>';
+      g.addEventListener('pointerdown',e=>{
+        e.preventDefault();const y0=e.clientY,h0=sw.offsetHeight;g.setPointerCapture(e.pointerId);
+        const mv=ev=>{sw.style.height=Math.max(120,Math.min(1600,h0+ev.clientY-y0))+'px';};
+        const up=()=>{g.removeEventListener('pointermove',mv);g.removeEventListener('pointerup',up);g.removeEventListener('pointercancel',up);};
+        g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);
+      });
+      g.addEventListener('dblclick',()=>{sw.style.height='';});
+      box.appendChild(g);
+    }
     visMode(1);const o=window.syncPresetUI;if(o)window.syncPresetUI=function(){const r=o.apply(this,arguments);if($('visEd').classList.contains('on'))build();return r;};});
 })();
 </script>
@@ -3123,34 +3549,28 @@
 
 [Nam]: Hi mọi người, họp nhóm chút nhé!
 [Nam]: [call: 08:45]
-
 [Tôi]: [reply: 1] Ok anh, em vào liền
-[Nam]: 👍
-
-[Tôi]: Em vừa gửi file tài liệu nha.
-[Tôi]: [file: Ke_Hoach_Thang_9.pdf | 3.4 MB]
-[seen: Nam]
+[Tôi]: [file: Ke_Hoach_Thang_9.pdf | 3.4 MB] [seen: Nam]
 
 ===
 
 [14:30 - Tin nhắn hệ thống]
 
-[Linh]: [audio: 00:45]
-[Linh]: Nhìn nè [react: 😆]
-[Linh]: [image: https://picsum.photos/id/1015/600/450]
+[Linh]: [image: https://picsum.photos/id/1015/600/400]
 [Tôi]: [react: ❤️] Đẹp quá!
 
-[poll: Cuối tuần này ăn gì? | 12 | Lẩu Thái - 4 | Nướng BBQ - 6 | Uống Cà Phê - 2]
+[poll: Cuối tuần này ăn gì? | 12 | Lẩu Thái - 5 | Nướng BBQ - 7]
 
 ===
 
 [17:00]
 
-[Tôi]: [videocall: 15:20]
-[Tôi]: ! Chốt lịch vậy nhé mọi người!
+[Linh]: [audio: 00:45]
+[Nam]: Vậy cuối tuần mình đi nướng nhé?
+[Tôi]: [reply: 8] ! Chốt lịch vậy nhé mọi người!
 [Nam]: [unsent]
 [Linh]: [typing]</textarea></div>
-      <div class="hint">Cột số bên trái chỉ đánh số các dòng <b>có người gửi</b> (không tính dòng trống, mốc ngày, <code>===</code>, seen, hệ thống…). Đặt con trỏ vào tin muốn trả lời, rồi bấm số của tin được trả lời để gắn <code>[reply: số]</code>. Số đỏ = reply đang trỏ sai. Nhấn <code>Ctrl+V</code> để dán ảnh thẳng từ clipboard vào kịch bản.</div>
+      <div class="hint">Cột số bên trái chỉ đánh số các dòng <b>có người gửi</b> (không tính dòng trống, mốc ngày, <code>===</code>, hệ thống…). Đặt con trỏ vào tin muốn trả lời, rồi bấm số của tin được trả lời để gắn <code>[reply: số]</code>. Số đỏ = reply đang trỏ sai. Nhấn <code>Ctrl+V</code> để dán ảnh thẳng từ clipboard vào kịch bản.</div>
 
       <div class="card-box">
         <label class="chk"><input type="checkbox" id="autoTime" onchange="renderChat()" checked> Tự động gán giờ cho tin nhắn</label>
@@ -3185,6 +3605,11 @@
         </div>
         <label class="chk"><input type="checkbox" id="groupSwitchPreset" checked> Đổi luôn sang giao diện tương ứng</label>
         <div class="hint">Nạp nhân vật cùng kịch bản mẫu của game đó. Avatar tự đọc từ thư mục chars/&lt;hi3|gi|hsr&gt;/Tên nhân vật.png (ảnh nhóm: _group.png); thiếu file thì hiện chữ cái màu. Vẫn có thể tải ảnh riêng ở ô avatar.</div>
+        <div class="card-title" style="margin-top:12px">Ngôn ngữ &amp; chat mẫu</div>
+        <div class="user-row">
+          <button type="button" class="grow btn btn-ghost" onclick="requestLoadSample()">Nạp chat mẫu</button>
+        </div>
+        <div class="hint">VI/EN đổi toàn bộ giao diện (menu, nút, hướng dẫn) và các chữ cố định trong khung chat (Sent, Reply, Poll, Message…). Khi đổi, chat mẫu và các bộ HI3 / Genshin / Star Rail chưa chỉnh sửa sẽ tự nạp script đúng ngôn ngữ; nội dung bạn tự viết được giữ nguyên.</div>
       </div>
       <div class="user-row">
         <input type="text" id="userSearch" placeholder="Tìm nhân vật..." oninput="filter=this.value;renderUsersList()">
@@ -3240,6 +3665,30 @@
             </span>
             <span>Fake Chat</span>
           </button>
+          <button type="button" class="preset-card" data-preset="hi3" onclick="applyPreset('hi3')">
+            <span class="pv" style="--pv-bg:#0a1020;--pv-h:#0f1a2e;--pv-hi:#4fd0ff;--pv-l:#1c2a47;--pv-r:#1e6fd9;--pv-f:#16233d">
+              <span class="pv-h"><u></u><b></b></span>
+              <span class="pv-b"><i class="l"></i><i class="r"></i><i class="s"></i><i class="r"></i></span>
+              <span class="pv-f"></span>
+            </span>
+            <span>HI3</span>
+          </button>
+          <button type="button" class="preset-card" data-preset="gi" onclick="applyPreset('gi')">
+            <span class="pv" style="--pv-bg:#272d3f;--pv-h:#272d3f;--pv-hi:#ece5d8;--pv-l:#3e4559;--pv-r:#dedacd;--pv-f:#3e4559">
+              <span class="pv-h"><u></u><b></b></span>
+              <span class="pv-b"><i class="l"></i><i class="r"></i><i class="s"></i><i class="r"></i></span>
+              <span class="pv-f"></span>
+            </span>
+            <span>Genshin</span>
+          </button>
+          <button type="button" class="preset-card" data-preset="hsr" onclick="applyPreset('hsr')">
+            <span class="pv" style="--pv-bg:#d4dae1;--pv-h:#d4dae1;--pv-hi:#333333;--pv-l:#efefef;--pv-r:#dfc9a4;--pv-f:#d4dae1">
+              <span class="pv-h"><u></u><b></b></span>
+              <span class="pv-b"><i class="l"></i><i class="r"></i><i class="s"></i><i class="r"></i></span>
+              <span class="pv-f"></span>
+            </span>
+            <span>Star Rail</span>
+          </button>
           <button type="button" class="preset-card" data-preset="messenger" onclick="applyPreset('messenger')">
             <span class="pv" style="--pv-bg:#ffffff;--pv-h:#ffffff;--pv-hi:#0084ff;--pv-l:#f0f0f0;--pv-r:#0084ff;--pv-f:#f0f2f5">
               <span class="pv-h"><u></u><b></b></span>
@@ -3272,29 +3721,53 @@
             </span>
             <span>Discord</span>
           </button>
-          <button type="button" class="preset-card" data-preset="hi3" onclick="applyPreset('hi3')">
-            <span class="pv" style="--pv-bg:#0a1020;--pv-h:#0f1a2e;--pv-hi:#4fd0ff;--pv-l:#1c2a47;--pv-r:#1e6fd9;--pv-f:#16233d">
+          <button type="button" class="preset-card beta" data-preset="imessage" onclick="applyPreset('imessage')">
+            <span class="pv" style="--pv-bg:#ffffff;--pv-h:#f6f6f6;--pv-hi:#0a84ff;--pv-l:#e9e9eb;--pv-r:#0a84ff;--pv-f:#ffffff">
               <span class="pv-h"><u></u><b></b></span>
               <span class="pv-b"><i class="l"></i><i class="r"></i><i class="s"></i><i class="r"></i></span>
               <span class="pv-f"></span>
             </span>
-            <span>HI3</span>
+            <span>iMessage</span>
           </button>
-          <button type="button" class="preset-card" data-preset="gi" onclick="applyPreset('gi')">
-            <span class="pv" style="--pv-bg:#272d3f;--pv-h:#272d3f;--pv-hi:#ece5d8;--pv-l:#3e4559;--pv-r:#dedacd;--pv-f:#3e4559">
+          <button type="button" class="preset-card beta" data-preset="whatsapp" onclick="applyPreset('whatsapp')">
+            <span class="pv" style="--pv-bg:#efeae2;--pv-h:#008069;--pv-hi:#ffffff;--pv-l:#ffffff;--pv-r:#d9fdd3;--pv-f:#efeae2">
               <span class="pv-h"><u></u><b></b></span>
               <span class="pv-b"><i class="l"></i><i class="r"></i><i class="s"></i><i class="r"></i></span>
               <span class="pv-f"></span>
             </span>
-            <span>Genshin</span>
+            <span>WhatsApp</span>
           </button>
-          <button type="button" class="preset-card" data-preset="hsr" onclick="applyPreset('hsr')">
-            <span class="pv" style="--pv-bg:#d4dae1;--pv-h:#d4dae1;--pv-hi:#333333;--pv-l:#efefef;--pv-r:#dfc9a4;--pv-f:#d4dae1">
+          <button type="button" class="preset-card beta" data-preset="instagram" onclick="applyPreset('instagram')">
+            <span class="pv" style="--pv-bg:#ffffff;--pv-h:#ffffff;--pv-hi:#262626;--pv-l:#efefef;--pv-r:#7a5af8;--pv-f:#ffffff">
               <span class="pv-h"><u></u><b></b></span>
               <span class="pv-b"><i class="l"></i><i class="r"></i><i class="s"></i><i class="r"></i></span>
               <span class="pv-f"></span>
             </span>
-            <span>Star Rail</span>
+            <span>Instagram</span>
+          </button>
+          <button type="button" class="preset-card beta" data-preset="line" onclick="applyPreset('line')">
+            <span class="pv" style="--pv-bg:#8aa4c8;--pv-h:#ffffff;--pv-hi:#333333;--pv-l:#ffffff;--pv-r:#8de055;--pv-f:#ffffff">
+              <span class="pv-h"><u></u><b></b></span>
+              <span class="pv-b"><i class="l"></i><i class="r"></i><i class="s"></i><i class="r"></i></span>
+              <span class="pv-f"></span>
+            </span>
+            <span>LINE</span>
+          </button>
+          <button type="button" class="preset-card beta" data-preset="kakao" onclick="applyPreset('kakao')">
+            <span class="pv" style="--pv-bg:#b2c7da;--pv-h:#b2c7da;--pv-hi:#3c1e1e;--pv-l:#ffffff;--pv-r:#fee500;--pv-f:#ffffff">
+              <span class="pv-h"><u></u><b></b></span>
+              <span class="pv-b"><i class="l"></i><i class="r"></i><i class="s"></i><i class="r"></i></span>
+              <span class="pv-f"></span>
+            </span>
+            <span>KakaoTalk</span>
+          </button>
+          <button type="button" class="preset-card beta" data-preset="x" onclick="applyPreset('x')">
+            <span class="pv" style="--pv-bg:#ffffff;--pv-h:#ffffff;--pv-hi:#0f1419;--pv-l:#eff3f4;--pv-r:#1d9bf0;--pv-f:#ffffff">
+              <span class="pv-h"><u></u><b></b></span>
+              <span class="pv-b"><i class="l"></i><i class="r"></i><i class="s"></i><i class="r"></i></span>
+              <span class="pv-f"></span>
+            </span>
+            <span>X</span>
           </button>
         </div>
         <div class="hint">Mỗi mẫu tự áp màu, font và cỡ chữ của app tương ứng. Bạn vẫn chỉnh lại được ở các mục bên dưới.</div>
@@ -3387,11 +3860,11 @@
           <label for="subtitle">Dòng phụ (trạng thái)</label>
           <input type="text" id="subtitle" value="Đang hoạt động" oninput="renderChatDeb()">
         </div>
-        <div class="grid2" id="presenceRow">
+        <div class="grid2" id="presenceRow" style="grid-template-columns:minmax(0,1fr) 68px auto;align-items:end;gap:8px">
           <div class="f">
             <label for="presence">Trạng thái hoạt động</label>
             <select id="presence" onchange="renderChat()">
-              <option value="custom" selected>Tự nhập (dòng phụ)</option>
+              <option value="custom" selected title="Dùng dòng phụ tự nhập">Tự nhập</option>
               <option value="online">Đang online</option>
               <option value="idle">Vắng mặt</option>
               <option value="dnd">Không làm phiền</option>
@@ -3400,9 +3873,9 @@
             </select>
           </div>
           <div class="f">
-            <label for="presenceMin">Số phút trước / số người online</label>
-            <input type="text" id="presenceMin" value="4" placeholder="4, 2h, 1d" oninput="renderChatDeb()">
+            <input type="text" id="presenceMin" value="4" placeholder="4, 2h, 1d" title="Số phút trước / số người online" aria-label="Số phút trước / số người online" oninput="renderChatDeb()">
           </div>
+          <span style="display:flex;flex-direction:column;justify-content:center;height:40px;white-space:nowrap;font-size:11.5px;line-height:1.25;color:var(--text-muted)"><span>phút trước</span><span>người online</span></span>
         </div>
         <div class="hint">Mỗi giao diện tự ra đúng chữ. Muốn đổi riêng từng màn hình, thêm một dòng <code>[status: offline 4m]</code> vào màn đó.</div>
 
@@ -3453,16 +3926,23 @@
       <span class="zoom-val" id="zoomVal">30%</span>
     </div>
     <div class="ml-auto export-group">
+      <input type="hidden" id="chatLang" value="vi">
       <select id="presetQuick" aria-label="Chọn giao diện" onchange="applyPreset(this.value)">
         <option value="default" selected>Joylada</option>
         <option value="fakechat">Fake Chat</option>
+        <option value="hi3">Honkai Impact 3rd</option>
+        <option value="gi">Genshin Impact</option>
+        <option value="hsr">Honkai: Star Rail</option>
         <option value="messenger">Messenger</option>
         <option value="telegram">Telegram</option>
         <option value="zalo">Zalo</option>
         <option value="discord">Discord</option>
-        <option value="hi3">Honkai Impact 3rd</option>
-        <option value="gi">Genshin Impact</option>
-        <option value="hsr">Honkai: Star Rail</option>
+        <option value="imessage">iMessage (beta)</option>
+        <option value="whatsapp">WhatsApp (beta)</option>
+        <option value="instagram">Instagram (beta)</option>
+        <option value="line">LINE (beta)</option>
+        <option value="kakao">KakaoTalk (beta)</option>
+        <option value="x">X (Twitter) (beta)</option>
       </select>
       <label class="toolbar-toggle" id="innerOnlyPill" title="Ẩn header và thanh nhập liệu khi xem & xuất ảnh">
         <input type="checkbox" id="innerOnlyQuick" onchange="syncInnerOnly(this.checked)">
@@ -3473,6 +3953,7 @@
 
   <div class="preview-container" id="previewArea"></div>
   <div class="preview-foot">
+    <button type="button" class="lang-tg no-i18n" id="langBtnFoot" onclick="toggleChatLang()" title="Đổi ngôn ngữ giao diện" aria-label="Đổi ngôn ngữ giao diện">EN</button>
     <button type="button" id="btnAllFoot" data-export-all class="btn btn-purple" onclick="exportAll()" title="Xuất các màn đã chọn (cùng tuỳ chọn ZIP / khoảng màn ở nút Xuất tất cả phía trên)">
       <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       <span>Xuất tất cả</span>
@@ -3612,6 +4093,10 @@
         <div class="gp-codes"><code>[time: 09:41]</code> <code>[edited]</code> <code>[fwd: Tên]</code></div>
         <span>Giờ · Đã chỉnh sửa · Chuyển tiếp</span>
       </div>
+      <div class="gp-row" onclick="pickSyntax(' [sent]')">
+        <div class="gp-codes"><code>[sending]</code> <code>[sent]</code> <code>[delivered]</code> <code>[seen]</code> <code>[seen: Nam, Linh]</code> <code>[seen: 3]</code> <code>[failed]</code></div>
+        <span>Trạng thái của tin · đặt cuối dòng tin, mỗi tin 1 trạng thái · cuộc gọi, thu hồi, poll chỉ có sending/failed · Telegram bỏ qua</span>
+      </div>
 
       <div class="gp-row" onclick="pickSyntax(' [translated: Bản dịch ở đây]')">
         <div class="gp-codes"><code>[translated: nội dung]</code></div>
@@ -3622,14 +4107,6 @@
       <div class="gp-row" onclick="pickSyntax('[status: offline 4m]\n')">
         <div class="gp-codes"><code>[status: online]</code> <code>[status: offline 4m]</code> <code>[status: idle]</code> <code>[status: typing]</code></div>
         <span>Trạng thái hoạt động riêng cho màn hình đó (ghi đè ô ở tab Giao diện)</span>
-      </div>
-      <div class="gp-row" onclick="pickSyntax('\n[seen]')">
-        <div class="gp-codes"><code>[seen]</code> <code>[seen: Nam, Linh]</code> <code>[seen: 3]</code></div>
-        <span>Avatar nhỏ báo đã xem · số người đã xem (Zalo hiện chữ)</span>
-      </div>
-      <div class="gp-row" onclick="pickSyntax('\n[sent]')">
-        <div class="gp-codes"><code>[sending]</code> <code>[sent]</code> <code>[delivered]</code> <code>[failed]</code></div>
-        <span>Đang gửi · Đã gửi · Đã nhận · Gửi lỗi</span>
       </div>
       <div class="gp-row" onclick="pickSyntax('\n[divider: Tin nhắn mới]\n')">
         <div class="gp-codes"><code>[divider: Tin nhắn mới]</code></div>
@@ -3652,37 +4129,31 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SAVED = /*S*/null/*E*/;
-const FIELDS = ['screenCount','chatPreset','bubbleStyle','headerBgColor','iconColor','bgType','chatBgColor','chatBgOpacity','bgUrl','chatTitle','subtitle','presence','presenceMin','showGroupAvatar','groupAvatarUrl','theme','hideNames','showRightAvatar','innerOnly','showOnline','draftText','fontSize','fontFamily','autoTime','autoTimeStart','autoTimeGap','showTimes','scriptInput'];
+const FIELDS = ['chatPreset','bubbleStyle','headerBgColor','iconColor','bgType','chatBgColor','chatBgOpacity','bgUrl','chatTitle','subtitle','presence','presenceMin','showGroupAvatar','groupAvatarUrl','theme','hideNames','showRightAvatar','innerOnly','showOnline','draftText','fontSize','fontFamily','autoTime','autoTimeStart','autoTimeGap','showTimes','chatLang','scriptInput'];
 
 const DEFAULT_SCRIPT = `[Hôm nay 09:00]
 
 [Nam]: Hi mọi người, họp nhóm chút nhé!
 [Nam]: [call: 08:45]
-
 [Tôi]: [reply: 1] Ok anh, em vào liền
-[Nam]: 👍
-
-[Tôi]: Em vừa gửi file tài liệu nha.
-[Tôi]: [file: Ke_Hoach_Thang_9.pdf | 3.4 MB]
-[seen: Nam]
+[Tôi]: [file: Ke_Hoach_Thang_9.pdf | 3.4 MB] [seen: Nam]
 
 ===
 
 [14:30 - Tin nhắn hệ thống]
 
-[Linh]: [audio: 00:45]
-[Linh]: Nhìn nè [react: 😆]
-[Linh]: [image: https://picsum.photos/id/1015/600/450]
+[Linh]: [image: https://picsum.photos/id/1015/600/400]
 [Tôi]: [react: ❤️] Đẹp quá!
 
-[poll: Cuối tuần này ăn gì? | 12 | Lẩu Thái - 4 | Nướng BBQ - 6 | Uống Cà Phê - 2]
+[poll: Cuối tuần này ăn gì? | 12 | Lẩu Thái - 5 | Nướng BBQ - 7]
 
 ===
 
 [17:00]
 
-[Tôi]: [videocall: 15:20]
-[Tôi]: ! Chốt lịch vậy nhé mọi người!
+[Linh]: [audio: 00:45]
+[Nam]: Vậy cuối tuần mình đi nướng nhé?
+[Tôi]: [reply: 8] ! Chốt lịch vậy nhé mọi người!
 [Nam]: [unsent]
 [Linh]: [typing]`;
 
@@ -3904,6 +4375,42 @@ const PRESET_CONFIGS = {
     dark:  { header: '#1d2026', icon: '#e9e4d4', bgType: 'color', bg: '#1d2026', right: '#cdb88f', left: '#33363e', leftAlt: '#33363e' },
     light: { header: '#d4dae1', icon: '#6b6bd6', bgType: 'color', bg: '#d4dae1', right: '#dfc9a4', left: '#efefef', leftAlt: '#efefef' },
     bubbleStyle: 'grouped', showRightAvatar: true, subtitle: 'We are Starrail', draftPlaceholder: 'Nhập tin nhắn...', font: 'din', fs: 44
+  },
+  imessage: {
+    label: 'iMessage',
+    dark:  { header: '#1c1c1e', icon: '#0a84ff', bgType: 'color', bg: '#000000', right: '#0a84ff', left: '#2c2c2e', leftAlt: '#2c2c2e' },
+    light: { header: '#f6f6f6', icon: '#0a84ff', bgType: 'color', bg: '#ffffff', right: '#0b84fe', left: '#e9e9eb', leftAlt: '#e9e9eb' },
+    bubbleStyle: 'grouped', showRightAvatar: false, subtitle: '', draftPlaceholder: 'iMessage', font: 'inter', fs: 44
+  },
+  whatsapp: {
+    label: 'WhatsApp',
+    dark:  { header: '#202c33', icon: '#aebac1', bgType: 'color', bg: '#0b141a', right: '#005c4b', left: '#202c33', leftAlt: '#202c33' },
+    light: { header: '#008069', icon: '#ffffff', bgType: 'color', bg: '#efeae2', right: '#d9fdd3', left: '#ffffff', leftAlt: '#ffffff' },
+    bubbleStyle: 'grouped', showRightAvatar: false, subtitle: 'trực tuyến', draftPlaceholder: 'Tin nhắn', font: 'roboto', fs: 44
+  },
+  instagram: {
+    label: 'Instagram',
+    dark:  { header: '#000000', icon: '#f5f5f5', bgType: 'color', bg: '#000000', right: '#3797f0', left: '#262626', leftAlt: '#262626' },
+    light: { header: '#ffffff', icon: '#262626', bgType: 'color', bg: '#ffffff', right: '#3797f0', left: '#efefef', leftAlt: '#efefef' },
+    bubbleStyle: 'grouped', showRightAvatar: false, subtitle: 'Đang hoạt động', draftPlaceholder: 'Nhắn tin...', font: 'inter', fs: 44
+  },
+  line: {
+    label: 'LINE',
+    dark:  { header: '#1f2023', icon: '#f1f1f1', bgType: 'color', bg: '#16171a', right: '#06c755', left: '#2c2d31', leftAlt: '#2c2d31' },
+    light: { header: '#ffffff', icon: '#111111', bgType: 'color', bg: '#8aa4c8', right: '#8de055', left: '#ffffff', leftAlt: '#ffffff' },
+    bubbleStyle: 'grouped', showRightAvatar: false, subtitle: '', draftPlaceholder: 'Aa', font: 'roboto', fs: 44
+  },
+  kakao: {
+    label: 'KakaoTalk',
+    dark:  { header: '#252629', icon: '#f1f1f1', bgType: 'color', bg: '#1c1d20', right: '#fee500', left: '#3a3b3f', leftAlt: '#3a3b3f' },
+    light: { header: '#b2c7da', icon: '#1c1c1c', bgType: 'color', bg: '#b2c7da', right: '#fee500', left: '#ffffff', leftAlt: '#ffffff' },
+    bubbleStyle: 'grouped', showRightAvatar: false, subtitle: '', draftPlaceholder: 'Nhắn tin', font: 'roboto', fs: 44
+  },
+  x: {
+    label: 'X (Twitter)',
+    dark:  { header: '#000000', icon: '#eff3f4', bgType: 'color', bg: '#000000', right: '#1d9bf0', left: '#202327', leftAlt: '#202327' },
+    light: { header: '#ffffff', icon: '#0f1419', bgType: 'color', bg: '#ffffff', right: '#1d9bf0', left: '#eff3f4', leftAlt: '#eff3f4' },
+    bubbleStyle: 'grouped', showRightAvatar: false, subtitle: '@nhombanthan', draftPlaceholder: 'Bắt đầu một tin nhắn mới', font: 'inter', fs: 44
   }
 };
 
@@ -3950,7 +4457,7 @@ function applyPresetColors(preset, mode) {
 const GAME_PRESETS = ['hi3', 'gi', 'hsr'];
 const isGamePreset = k => GAME_PRESETS.includes(k);
 
-const LIGHT_PRESETS = ['messenger', 'telegram', 'zalo', 'hsr']; // preset mặc định nền sáng, còn lại nền tối
+const LIGHT_PRESETS = ['messenger', 'telegram', 'zalo', 'hsr', 'imessage', 'whatsapp', 'instagram', 'line', 'kakao', 'x']; // preset mặc định nền sáng, còn lại nền tối
 function applyPreset(preset) {
   const key = PRESET_CONFIGS[preset] ? preset : 'default';
   const cfg = PRESET_CONFIGS[key];
@@ -4007,6 +4514,67 @@ function showToast(msg, opt) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('show', 'has-action'), (opt && opt.ms) || (opt && opt.fn ? 5000 : 2200));
 }
+
+/* ===== LỊCH SỬ HOÀN TÁC / LÀM LẠI (Ctrl+Z, Ctrl+Shift+Z / Ctrl+Y) ===== */
+const HIST_MAX = 60;
+let hist = [], histIdx = -1, histTimer = null, histLock = false;
+function histClone(v) {
+  if (Array.isArray(v)) return v.map(histClone);
+  if (v && typeof v === 'object') { const o = {}; for (const k in v) o[k] = histClone(v[k]); return o; }
+  return v; /* chuỗi (kể cả ảnh base64) dùng chung tham chiếu nên không tốn thêm bộ nhớ */
+}
+function histSame(a, b) {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false;
+  const ka = Object.keys(a), kb = Object.keys(b);
+  if (ka.length !== kb.length) return false;
+  return ka.every(k => histSame(a[k], b[k]));
+}
+function histBtns() {
+  const u = $('undoBtn'), r = $('redoBtn');
+  if (u) u.disabled = histIdx <= 0;
+  if (r) r.disabled = histIdx >= hist.length - 1;
+}
+function histSchedule() {
+  if (histLock) return;
+  clearTimeout(histTimer);
+  histTimer = setTimeout(histCommit, 500); /* gộp các lần gõ liên tiếp thành 1 bước */
+}
+function histCommit() {
+  clearTimeout(histTimer); histTimer = null;
+  if (histLock) return;
+  const snap = histClone(getState());
+  if (histIdx >= 0 && histSame(hist[histIdx], snap)) { histBtns(); return; }
+  hist.splice(histIdx + 1);
+  hist.push(snap);
+  if (hist.length > HIST_MAX) hist.shift();
+  histIdx = hist.length - 1;
+  histBtns();
+}
+function histGo(d, msg) {
+  if (histTimer) histCommit(); /* chốt thay đổi đang chờ để không mất */
+  const n = histIdx + d;
+  if (n < 0 || n >= hist.length) return;
+  histIdx = n;
+  histLock = true;
+  try { restoreSnapshot(histClone(hist[histIdx])); } finally { histLock = false; }
+  showToast(msg);
+  histBtns();
+}
+function histUndo() { histGo(-1, 'Đã hoàn tác'); }
+function histRedo() { histGo(1, 'Đã làm lại'); }
+document.addEventListener('keydown', e => {
+  const mod = e.ctrlKey || e.metaKey;
+  if (!mod || e.altKey) return;
+  const k = e.key.toLowerCase();
+  const isUndo = k === 'z' && !e.shiftKey, isRedo = (k === 'z' && e.shiftKey) || k === 'y';
+  if (!isUndo && !isRedo) return;
+  const t = e.target;
+  /* đang gõ trong ô nhập thì để trình duyệt tự hoàn tác chữ */
+  if (t && (t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || (t.tagName === 'INPUT' && !/^(checkbox|radio|range|button|file)$/.test(t.type)) || t.isContentEditable)) return;
+  e.preventDefault();
+  isUndo ? histUndo() : histRedo();
+});
 
 /* Khôi phục toàn bộ trạng thái từ snapshot (dùng cho Hoàn tác) */
 function restoreSnapshot(snap) {
@@ -4116,7 +4684,6 @@ async function executeReset() {
   users = JSON.parse(JSON.stringify(DEFAULT_USERS));
   images = [];
   syncPresetUI('default');
-  if ($('screenCount')) $('screenCount').value = '3';
   if ($('bubbleStyle')) $('bubbleStyle').value = 'top-tail';
   if ($('theme')) $('theme').value = 'dark';
   if ($('headerBgColor')) $('headerBgColor').value = '#181825';
@@ -4141,6 +4708,7 @@ async function executeReset() {
   if ($('autoTimeStart')) $('autoTimeStart').value = '09:41';
   if ($('autoTimeGap')) $('autoTimeGap').value = 'rand';
   if ($('fsVal')) $('fsVal').textContent = '42';
+  if ($('chatLang')) $('chatLang').value = 'vi';
   if ($('scriptInput')) $('scriptInput').value = DEFAULT_SCRIPT;
 
   ['bgUrl', 'groupAvatarUrl'].forEach(k => { if ($(k)) imgfSync($(k)); });
@@ -4260,6 +4828,21 @@ function insertAtCursor(t) {
   ta.value = ta.value.slice(0, s) + t + ta.value.slice(e);
   ta.focus();
   ta.selectionStart = ta.selectionEnd = s + t.length;
+  renderChat();
+}
+
+function setLineStatus(k) {
+  const ta = $('scriptInput');
+  if (!ta || !k) return;
+  const v = ta.value, p = ta.selectionStart;
+  const a = p === 0 ? 0 : v.lastIndexOf('\n', p - 1) + 1;
+  let b = v.indexOf('\n', p); if (b < 0) b = v.length;
+  let line = v.slice(a, b);
+  if (!/^\s*\[[^\]]+\]:/.test(line)) return;
+  line = line.replace(ST_RE_G, '').replace(/\s+$/, '');
+  if (k !== '-') line += ' [' + k + ']';
+  ta.value = v.slice(0, a) + line + v.slice(b);
+  ta.focus(); ta.selectionStart = ta.selectionEnd = a + line.length;
   renderChat();
 }
 
@@ -4470,18 +5053,19 @@ const CHAR_GROUPS = {
     script: `[Hôm nay 20:30]
 
 [Kiana]: Captain ơi, hôm nay ai nấu cơm vậy?!
-[Kiana]: Kiana đói muốn xỉu rồi 😭
 [Mei]: Chị nấu rồi, đừng phá bếp nữa nhé Kiana
 [Bronya]: Bronya xác nhận: lần trước nồi cơm của Kiana đã nổ [react: 😂]
+[Kiana]: [reply: 3] Đó là tai nạn mà!!
 
 ===
 
 [Hôm nay 20:36]
 
-[Captain]: [reply: 1] Mei nấu đó, ai cũng được ăn
+[Captain]: [reply: 2] Mei nấu đó, ai cũng được ăn
 [Kiana]: Yeah!! Mei là nhất ❤️
-[Seele]: Cho tớ một phần nhé
-[seen: Kiana, Mei]
+[Seele]: Cho tớ một phần nhé [seen: Kiana, Mei]
+[Mei]: Seele cứ qua, chị để phần sẵn rồi
+[Captain]: [react: 👍] Cả nhà ăn xong còn họp nhé
 
 ===
 
@@ -4489,8 +5073,7 @@ const CHAR_GROUPS = {
 
 [Elysia]: Mọi người ơi~ tối nay ai đi dạo cùng chị không? ♪
 [Elysia]: [poll: Tối nay làm gì? | 6 | Đi dạo cùng Elysia - 3 | Xem phim - 2 | Ngủ sớm - 1]
-[Kevin]: Anh vào sau, mọi người cứ đi trước.
-[Captain]: [react: 👍] Chốt đi dạo nhé!
+[Captain]: [reply: 10] [react: 👍] Chốt đi dạo nhé!
 [Bronya]: [typing]`
   },
   gi: {
@@ -4518,8 +5101,8 @@ const CHAR_GROUPS = {
 [Traveler]: [reply: 4] Lại nữa hả...
 [Paimon]: Lại nữa rồi!!
 [Klee]: Klee tìm được cá rồi! Bùm bùm~ 💥
-[Xiao]: ...Đừng nổ ở gần đây.
-[seen: Paimon, Zhongli]
+[Xiao]: ...Đừng nổ ở gần đây. [seen: Paimon, Zhongli]
+[Traveler]: [react: 😂] Klee, đặt xuống đã
 
 ===
 
@@ -4542,12 +5125,10 @@ const CHAR_GROUPS = {
     ],
     script: `[Hôm nay 22:10]
 
-[March 7th]: Mọi người ơi~ tàu sắp đến trạm tiếp theo rồi nè! 📸
-[March 7th]: Stelle, chụp cho tớ một tấm đi!
+[March 7th]: Mọi người ơi~ tàu sắp đến trạm tiếp theo rồi nè! Stelle, chụp cho tớ một tấm đi! 📸
 [Stelle]: Được thôi, đứng yên nha
 [Dan Heng]: Cậu chụp cả buổi sáng rồi còn gì.
-[March 7th]: [reply: 4] Hứ! Đây là kỷ niệm mà!! [react: 😤]
-[seen: March 7th, Dan Heng]
+[March 7th]: [reply: 3] Hứ! Đây là kỷ niệm mà!! [react: 😤] [seen: March 7th, Dan Heng]
 
 ===
 
@@ -4557,8 +5138,16 @@ const CHAR_GROUPS = {
 [Welt]: Cho tôi một ly, cảm ơn Himeko.
 [Pom-Pom]: Thông báo: tàu sẽ cập bến trong 10 phút. Xin hành khách chuẩn bị hành lý.
 [Stelle]: [react: ❤️] Cho tớ một ly nữa nha
-[mission: Đã nhận nhiệm vụ | Đến lượt bạn rồi]
-[Himeko]: [typing]`
+
+===
+
+[Hôm nay 22:55]
+
+[Dan Heng]: Trạm này có gì đáng xem không?
+[March 7th]: [reply: 9] Nhiều lắm! Tớ lên danh sách rồi nè
+[mission: Đã nhận nhiệm vụ | Khám phá trạm dừng chân]
+[Himeko]: Vậy chúng ta xuống tàu thôi.
+[select: Đi cùng March 7th | Đi cùng Dan Heng | Ở lại tàu]`
   }
 };
 
@@ -4578,8 +5167,9 @@ function loadGroup(key) {
     const color = u.side === 'right' ? palette.right : (leftIdx++ === 0 ? palette.left : palette.leftAlt);
     return {id: 'u_' + stamp + '_' + i, name: u.name, avatar: charImg(key, u.name), side: u.side, color, accent: u.accent};
   });
-  $('scriptInput').value = g.script;
-  $('chatTitle').value = g.title;
+  const en = $('chatLang') && $('chatLang').value === 'en';
+  $('scriptInput').value = (en && g.scriptEn) || g.script;
+  $('chatTitle').value = (en && g.titleEn) || g.title;
   $('groupAvatarUrl').value = charImg(key, '_group');
   imgfSync($('groupAvatarUrl'));
   if ($('groupSwitchPreset') && $('groupSwitchPreset').checked) {
@@ -5095,6 +5685,14 @@ function tgBottomTailSVG(side, color) {
   return `<svg class="tg-tail" viewBox="0 0 28 48" width="28" height="48"><path d="${d}" fill="${color}"/></svg>`;
 }
 
+/* Đuôi bong bóng: 'b' = đuôi đáy (iMessage), 't' = đuôi góc trên (WhatsApp, LINE, Kakao) */
+function appTailSVG(kind, side, color) {
+  if (kind === 'b') {
+    return `<svg class="ap-tail ap-tail-b" viewBox="0 0 26 40"><path d="M0,14 H14 V23 C14,32 19,38 26,40 C18,41.5 9,40.5 6,36.5 L0,40 Z" fill="${color}"/></svg>`;
+  }
+  return `<svg class="ap-tail ap-tail-t" viewBox="0 0 22 26" preserveAspectRatio="none"><path d="M0,0 H22 V26 C12,12 6,4 0,0 Z" fill="${color}"/></svg>`;
+}
+
 const REPLY_ARROW_SVG = `<svg viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>`;
 
 /* ===== FEATURES: mỗi giao diện hỗ trợ tính năng nào; bảng điều khiển chỉ hiện ô tương ứng ===== */
@@ -5107,7 +5705,13 @@ const FEATURES = {
   discord:   {subtitle: 1, presence: 1, badge: 1, translated: 1},
   hi3:       {hideNames: 1},
   gi:        {hideNames: 1},
-  hsr:       {hideNames: 1, subtitle: 1, select: 1}
+  hsr:       {hideNames: 1, subtitle: 1, select: 1},
+  imessage:  {rightAvatar: 1, hideNames: 1, groupAvatar: 1, translated: 1},
+  whatsapp:  {rightAvatar: 1, hideNames: 1, groupAvatar: 1, subtitle: 1, translated: 1},
+  instagram: {rightAvatar: 1, hideNames: 1, showOnline: 1, groupAvatar: 1, subtitle: 1, presence: 1, translated: 1},
+  line:      {rightAvatar: 1, hideNames: 1, groupAvatar: 1, subtitle: 1, translated: 1},
+  kakao:     {rightAvatar: 1, hideNames: 1, groupAvatar: 1, subtitle: 1, translated: 1},
+  x:         {rightAvatar: 1, hideNames: 1, groupAvatar: 1, subtitle: 1, translated: 1}
 };
 const supports = (preset, key) => Boolean(FEATURES[preset] && FEATURES[preset][key]);
 /* [id ô điều khiển, khoá trong FEATURES, vùng bọc cần ẩn, điều kiện thêm] */
@@ -5319,7 +5923,7 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
     inlineReplyHTML = `<div class="${preset === 'telegram' ? 'tg-reply' : 'zl-reply'}"${rStyle}><i></i><div><b>${esc(rp.name)}</b><span>${esc(rp.text)}</span></div></div>`;
   }
 
-  const isInsideNamePreset = (preset === 'telegram' || preset === 'zalo') && !isMediaOrBig && !isZcall && !hideNames;
+  const isInsideNamePreset = (preset === 'telegram' || preset === 'zalo' || preset === 'whatsapp') && !isMediaOrBig && !isZcall && !hideNames;
   const showInsideName = isInsideNamePreset && side === 'left' && (cls.includes('first') || cls === 'only');
 
   const perMsg = preset === 'gi' || preset === 'hsr' || preset === 'hi3';
@@ -5338,12 +5942,21 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
       insideHeaderHTML = `<span class="tg-inside-name" style="color:${nc}">${esc(u.name)}${badgeHTML(u, 'telegram')}</span>`;
     } else if (preset === 'zalo') {
       insideHeaderHTML = `<span class="zalo-inside-name">${esc(u.name)}</span>`;
+    } else if (preset === 'whatsapp') {
+      const wc = contrast(u.color) === '#000'
+        ? ['#1fa855', '#d4568a', '#c27c0e', '#0a7cff', '#8a5cd6', '#c4472f', '#128c7e']
+        : ['#06cf9c', '#ff7eb6', '#ffc233', '#53bdeb', '#b79cff', '#ff8a6b', '#4fd1c5'];
+      insideHeaderHTML = `<span class="wa-inside-name" style="color:${wc[(u.name.charCodeAt(0) || 0) % wc.length]}">${esc(u.name)}</span>`;
     }
   }
 
   const hasTopTail = (isTopTail && preset !== 'gi' && (cls.includes('first') || cls === 'only')) && !/media|big|zcall|unsent/.test(b.cls || '') && preset !== 'telegram';
   const hasTgTail = preset === 'telegram' && !isMediaOrBig && (cls.includes('last') || cls === 'only');
   const showAvatar = side === 'left' || showRightAv;
+  const tailOK = !isMediaOrBig && !isZcall && !/unsent/.test(b.cls || '');
+  const tailKind = !tailOK ? '' : (preset === 'imessage' && (cls.includes('last') || cls === 'only')) ? 'b'
+    : (['whatsapp', 'line', 'kakao'].includes(preset) && (cls.includes('first') || cls === 'only')) ? 't' : '';
+  const tailCls = tailKind ? ' has-tail-' + (tailKind === 'b' ? (side === 'left' ? 'bl' : 'br') : (side === 'left' ? 'tl' : 'tr')) : '';
 
   const zaloLast = preset === 'zalo' && lastOfGroup && !isTyping;
   const zaloPill = zaloLast && (isMediaOrBig || isZcall);
@@ -5355,13 +5968,21 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
     inlineStamp = /tgfile|tgcard/.test(b.cls || '')
       ? `<span class="tg-meta">${metaIn}</span>`
       : `<span class="tg-sp">${metaIn}</span><span class="tg-meta">${metaIn}</span>`;
+  } else if (preset === 'whatsapp' && !isMediaOrBig && !isTyping) {
+    const metaIn = `${ed ? 'đã sửa ' : ''}${esc(tm || '09:41')}${side === 'right' ? svgSolid('checkDouble', '#53bdeb', '', 34) : ''}`;
+    inlineStamp = `<span class="wa-sp">${metaIn}</span><span class="wa-meta">${metaIn}</span>`;
   } else if (zaloInlineOn) {
     const tLabel = tm || '09:41';
     inlineStamp = `<span class="zalo-time">${ed ? 'đã sửa · ' : ''}${esc(tLabel)}</span>`;
   }
 
-  const autoShow = !tmExplicit && clock.on && lastOfGroup && Boolean(tm) && preset !== 'messenger';
-  const showOutsideTime = (tmExplicit || ed || autoShow) && preset !== 'telegram' && !(preset === 'zalo' && lastOfGroup && tm && !isTyping);
+  const waInline = preset === 'whatsapp' && !isMediaOrBig && !isTyping;
+  const sideTmOn = preset === 'line' || preset === 'kakao';
+  const noAutoTm = preset === 'messenger' || preset === 'imessage' || preset === 'instagram';
+  const autoShow = !tmExplicit && clock.on && lastOfGroup && Boolean(tm) && !noAutoTm;
+  const showOutsideTime = (tmExplicit || ed || autoShow) && preset !== 'telegram' && !waInline && !sideTmOn && !(preset === 'zalo' && lastOfGroup && tm && !isTyping);
+  const sideTm = (sideTmOn && !isTyping && (lastOfGroup || tmExplicit)) ? `<div class="side-tm">${ed ? 'đã sửa ' : ''}${esc(tm || '09:41')}</div>` : '';
+  const tmText = (preset === 'imessage' && ed && !tmExplicit) ? 'đã chỉnh sửa' : ((ed ? 'đã chỉnh sửa · ' : '') + tm);
 
   const tmBelow = Boolean((showOutsideTime && tm) || (zaloPill && tm));
   return `<div class="msg-row ${cls}${tmBelow ? ' has-tm' : ''}">
@@ -5373,12 +5994,14 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
       <div class="bubble-box">
         ${hasTopTail ? topTailSVG(side, u.color, preset) : ''}
         ${hasTgTail ? tgBottomTailSVG(side, u.color) : ''}
-        <div class="bubble ${b.cls || ''}" style="${st}">${insideHeaderHTML}${inlineReplyHTML}${b.html}${trx && !isMediaOrBig ? trHTML(trx) : ''}${inlineStamp}</div>
+        ${tailKind ? appTailSVG(tailKind, side, u.color) : ''}
+        <div class="bubble ${b.cls || ''}${tailCls}" style="${st}">${insideHeaderHTML}${inlineReplyHTML}${b.html}${trx && !isMediaOrBig ? trHTML(trx) : ''}${inlineStamp}</div>
         ${reacts.length ? `<div class="reacts">${reacts.map(esc).join(' ')}</div>` : ''}
       </div>
       ${zaloPill && tm ? `<div class="zalo-pill">${esc(tm)}</div>` : ''}
-      ${showOutsideTime ? `<div class="tm">${ed ? 'đã chỉnh sửa · ' : ''}${esc(tm)}</div>` : ''}
+      ${showOutsideTime ? `<div class="tm">${esc(tmText)}</div>` : ''}
     </div>
+    ${sideTm}
     ${err ? '<div class="error-badge">!</div>' : ''}
   </div>`;
 }
@@ -5464,6 +6087,7 @@ function missionRender(preset, P, wrap) {
 function syncMissionUI(preset) {
   const on = !!MISSION_PRESETS[preset];
   ['pillMission', 'gpMission'].forEach(id => { const e = $(id); if (e) e.style.display = on ? '' : 'none'; });
+  const ps = $('pillStatus'); if (ps) ps.style.display = preset === 'telegram' ? 'none' : '';
 }
 const HSR_BADGE_SRC = `<svg class="hm-badge" viewBox="0 0 106 160" xmlns="http://www.w3.org/2000/svg"><path d="M1.5,1.5 H104.5 V120 L53,158 L1.5,120 Z" fill="#b98aee" stroke="#fbf5ff" stroke-width="3" stroke-linejoin="miter"/><path d="M9,9 H97 V115 L53,150 L9,115 Z" fill="none" stroke="#f3e8ff" stroke-width="1.6"/><path d="M28,9 A25,24 0 0 0 78,9" fill="none" stroke="#f3e8ff" stroke-width="1.6"/><path d="M53.0,35.0 L61.5,55.3 L83.4,57.1 L66.8,71.5 L71.8,92.9 L53.0,81.5 L34.2,92.9 L39.2,71.5 L22.6,57.1 L44.5,55.3 Z" fill="#fbf5ff" stroke="#fbf5ff" stroke-width="3" stroke-linejoin="round"/><path d="M53.0,50.0 L57.7,61.5 L70.1,62.4 L60.6,70.5 L63.6,82.6 L53.0,76.0 L42.4,82.6 L45.4,70.5 L35.9,62.4 L48.3,61.5 Z" fill="#b98aee" stroke="#b98aee" stroke-width="1.5" stroke-linejoin="round"/><path d="M53.0,58.0 L55.7,64.3 L62.5,64.9 L57.4,69.4 L58.9,76.1 L53.0,72.6 L47.1,76.1 L48.6,69.4 L43.5,64.9 L50.3,64.3 Z" fill="#fbf5ff" stroke="#fbf5ff" stroke-width="1" stroke-linejoin="round"/><circle cx="53" cy="110" r="2.4" fill="#f3e8ff"/><circle cx="53" cy="128" r="7.3" fill="none" stroke="#f3e8ff" stroke-width="1.7"/></svg>`;
 
@@ -5581,6 +6205,7 @@ function statHTML(kind, preset) {
   return `<div class="stat">${chk}<span>${label}</span></div>`;
 }
 
+function tagMsgN(html, n) { return n ? String(html).replace(/^(\s*<div )/, `$1data-n="${n}" `) : html; }
 function buildScreen(txt, bg, ic, styleMode, preset, clock) {
   _missionPreset = preset;
   const items = [];
@@ -5607,7 +6232,7 @@ function buildScreen(txt, bg, ic, styleMode, preset, clock) {
         html += g.map((x, j) => {
           const rowHTML = discordRow(x, j === 0, history, clock);
           history.push({u: x.u, plain: stripInlineTags(x.c)});
-          return rowHTML;
+          return tagMsgN(rowHTML, x.n) + itemStatusHTML(x, preset);
         }).join('');
       } else {
         html += `<div class="msg-group ${it.u.side}">${g.map((x, j) => {
@@ -5621,24 +6246,17 @@ function buildScreen(txt, bg, ic, styleMode, preset, clock) {
             clock
           );
           history.push({u: x.u, plain: stripInlineTags(x.c)});
-          return rowHTML;
+          return tagMsgN(rowHTML, x.n) + itemStatusHTML(x, preset);
         }).join('')}</div>`;
       }
     } else if (it.t === 'poll') {
       if (it.u) lastMsgU = it.u;
       const pu = it.u || lastMsgU || users.find(x => x.side === 'left') || users[0];
       html += preset === 'telegram' ? tgPollHTML(it.p, clock) : (preset === 'messenger' || preset === 'zalo') ? appPollHTML(it.p, preset, bg) : (preset === 'discord' && pu) ? dcPollHTML(it.p, pu, clock) : preset === 'hsr' ? pollHTML(it.p, (users.find(x => x.side === 'left') || {}).color || '#efefef', (users.find(x => x.side === 'right') || users[0] || {}).color || ic) : pollHTML(it.p, bg, ic);
+      html += itemStatusHTML(it, preset);
     }
     else if (it.t === 'mission') html += missionRender(preset, it.p, true);
-    else if (it.t === 'seen') {
-      const cnt = it.n.length === 1 && /^\d+$/.test(it.n[0]) ? +it.n[0] : 0;
-      const l = cnt ? users.filter(u => u.side === 'left').slice(0, cnt) : it.n.length ? it.n.map(n => users.find(u => u.name === n)).filter(Boolean) : users.filter(u => u.side === 'left').slice(0, 1);
-      html += cnt && preset === 'zalo'
-        ? `<div class="stat"><span>Đã xem ${cnt}</span></div>`
-        : `<div class="seen-row">${l.map(u => avHTML(u, '')).join('')}</div>`;
-    } else if (it.t === 'stat') {
-      html += statHTML(it.k, preset);
-    } else if (it.t === 'div') html += `<div class="divider"><span>${esc(it.x)}</span></div>`;
+    else if (it.t === 'div') html += `<div class="divider"><span>${esc(it.x)}</span></div>`;
     else if (it.t === 'sys') html += preset === 'gi' ? `<div class="gi-sys">${esc(it.x)}</div>` : `<div class="system-date-notice${preset === 'discord' && /tin nhắn mới|new messages/i.test(it.x) ? ' dc-new' : ''}">${preset === 'discord' && /tin nhắn mới|new messages/i.test(it.x) ? esc(it.x.toUpperCase()) : esc(it.x)}</div>`;
     else {
       clock.set(it.x);
@@ -5727,6 +6345,53 @@ function buildFooterHTML(preset, bg, fg, ic, draftText, isLight, selOpts) {
       ${draft ? sendIconSVG(ic) : ''}
     </div>`;
   }
+  if (['imessage', 'whatsapp', 'instagram', 'line', 'kakao', 'x'].includes(preset)) {
+    const cbgv = ($('chatBgColor') && $('chatBgColor').value) || bg;
+    const up = c => `<svg viewBox="0 0 24 24" style="width:44px;height:44px;fill:none;stroke:${c};stroke-width:3;stroke-linecap:round;stroke-linejoin:round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>`;
+    if (preset === 'imessage') {
+      const gray = isLight ? '#8e8e93' : '#98989d';
+      return `<div class="chat-footer" style="background:${cbgv};color:${contrast(cbgv)}">
+        <div class="cf-circle">${svgLine('plus', gray, '', 46)}</div>
+        <div class="footer-input-wrapper">${span}${draft ? `<span class="cf-circle cf-sm" style="background:${ic}">${up('#ffffff')}</span>` : svgSolid('mic', gray, '', 50)}</div>
+      </div>`;
+    }
+    if (preset === 'whatsapp') {
+      const gray = isLight ? '#667781' : '#8696a0';
+      return `<div class="chat-footer" style="background:${cbgv};color:${contrast(cbgv)}">
+        <div class="footer-input-wrapper wa-in">${svgLine('smile', gray, '', 56)}${span}${svgLine('clip', gray, '', 52)}${svgSolid('camera', gray, '', 52)}</div>
+        <div class="cf-circle wa-btn">${draft ? sendIconSVG('#ffffff') : svgSolid('mic', '#ffffff', '', 54)}</div>
+      </div>`;
+    }
+    if (preset === 'instagram') {
+      const g = isLight ? '#262626' : '#f5f5f5';
+      return `<div class="chat-footer" style="background:${cbgv};color:${contrast(cbgv)}">
+        <div class="footer-input-wrapper ig-in"><span class="cf-circle cf-sm" style="background:${ic === '#262626' || ic === '#f5f5f5' ? '#3797f0' : ic}">${svgSolid('camera', '#ffffff', '', 40)}</span>${span}${draft ? '<b class="ig-send">Gửi</b>' : svgLine('mic', g, '', 50) + svgLine('image', g, '', 50) + svgLine('smile', g, '', 50)}</div>
+      </div>`;
+    }
+    if (preset === 'line') {
+      const gray = isLight ? '#767b83' : '#9aa0a8';
+      return `<div class="chat-footer" style="background:${bg};color:${fg}">
+        ${svgLine('plus', gray, '', 54)}${svgSolid('camera', gray, '', 52)}${svgLine('image', gray, '', 52)}
+        <div class="footer-input-wrapper">${span}${svgLine('smile', gray, '', 50)}</div>
+        ${draft ? sendIconSVG('#06c755') : svgSolid('mic', gray, '', 52)}
+      </div>`;
+    }
+    if (preset === 'x') {
+      const blue = '#1d9bf0';
+      return `<div class="chat-footer" style="background:${cbgv};color:${contrast(cbgv)}">
+        ${svgLine('image', blue, '', 54)}<span class="x-gif">GIF</span>${svgLine('smile', blue, '', 54)}
+        <div class="footer-input-wrapper">${span}</div>
+        ${draft ? sendIconSVG(blue) : svgSolid('mic', blue, '', 52)}
+      </div>`;
+    }
+    const gray = isLight ? '#777777' : '#a0a2a8';
+    const fb = isLight ? '#ffffff' : bg;
+    return `<div class="chat-footer" style="background:${fb};color:${contrast(fb)}">
+      ${svgLine('plus', gray, '', 56)}
+      <div class="footer-input-wrapper">${span}${svgLine('smile', gray, '', 50)}</div>
+      ${draft ? `<span class="cf-circle kk-send" style="background:#fee500">${up('#3c1e1e')}</span>` : '<span class="cf-circle kk-hash">#</span>'}
+    </div>`;
+  }
   if (preset === 'discord') {
     const gray = isLight ? '#4e5058' : '#cfd0d5';
     const gift = `<svg width="56" height="56" viewBox="0 0 24 24" fill="${gray}"><path d="M20 7h-1.2c.13-.3.2-.64.2-1 0-1.66-1.34-3-3-3-1.4 0-2.4.8-3.2 2l-.8 1.2L11.2 5C10.4 3.8 9.4 3 8 3 6.34 3 5 4.34 5 6c0 .36.07.7.2 1H4c-1.1 0-2 .9-2 2v3h9V7h2v5h9V9c0-1.1-.9-2-2-2zM8 7c-.55 0-1-.45-1-1s.45-1 1-1c.5 0 .9.3 1.5 1.1L10 7H8zm8 0h-2l.5-.9c.6-.8 1-1.1 1.5-1.1.55 0 1 .45 1 1s-.45 1-1 1zM3 14v5c0 1.1.9 2 2 2h6v-7H3zm10 0v7h6c1.1 0 2-.9 2-2v-5h-8z"/></svg>`;
@@ -5750,6 +6415,12 @@ function headerActions(preset, c) {
   if (preset === 'telegram') return svgLine('phone', c, '', 54) + svgSolid('moreV', c, 'action-icon', 54);
   if (preset === 'zalo') return svgLine('phone', c, '', 54) + svgLine('video', c, '', 58) + svgLine('listDots', c, '', 54);
   if (preset === 'discord') return svgLine('search', c, '', 62);
+  if (preset === 'imessage') return svgLine('video', c, '', 64);
+  if (preset === 'whatsapp') return svgSolid('video', c, 'action-icon', 54) + svgSolid('phone', c, 'action-icon', 48) + svgSolid('moreV', c, 'action-icon', 50);
+  if (preset === 'instagram') return svgLine('phone', c, '', 58) + svgLine('video', c, '', 62);
+  if (preset === 'line') return svgLine('search', c, '', 54) + svgLine('phone', c, '', 54) + svgLine('menu', c, '', 54);
+  if (preset === 'kakao') return svgLine('search', c, '', 54) + svgLine('menu', c, '', 54);
+  if (preset === 'x') return svgLine('info', c, '', 56);
   return svgLine('phone', c) + svgLine('video', c) + svgLine('info', c);
 }
 
@@ -5763,7 +6434,7 @@ const REPLY_MEDIA_LABEL = {
 };
 /* ===== CHỈ SỐ TIN NHẮN (message index) =====
    Chỉ các dòng CÓ NGƯỜI GỬI mới được đánh số 1, 2, 3... theo thứ tự xuất hiện trong toàn bộ kịch bản
-   (không tính dòng trống, mốc ngày giờ, ===, [pin]/[status]/[seen]/[divider]/[system]/poll không người gửi).
+   (không tính dòng trống, mốc ngày giờ, ===, [pin]/[status]/[divider]/[system]/poll không người gửi).
    [reply: 3] = trả lời tin nhắn số 3. Cùng một bộ phân tích dòng (parseScriptLine) được dùng cho cả preview
    lẫn bảng số bên trái, nên số bạn thấy ở cột trái luôn khớp với số mà preview hiểu. */
 let _scan = null, _msgBase = 0;
@@ -5771,7 +6442,56 @@ const ORPHAN_MEDIA_RE = /^\[((?:file|image|video|audio|voice|call|videocall|miss
 const isSenderItem = it => it.t === 'msg' || (it.t === 'poll' && !!it.u);
 
 /* Phân tích 1 dòng script -> item (hoặc null). it.spk = người nói gần nhất được cập nhật sau dòng này */
+const ST_RE_G = /\s*\[(sending|sent|delivered|failed|seen)(?::\s*([^\]]*))?\]/gi;
+const ST_RANK = {seen: 5, delivered: 4, sent: 3, failed: 2, sending: 1};
+/* Tách tag trạng thái ở cuối/giữa dòng tin. Nhiều tag → giữ tag ưu tiên cao nhất (seen > delivered > sent > failed > sending) */
+function splitStatus(str) {
+  let st = null, sn = [];
+  const rest = String(str).replace(ST_RE_G, (m, k, a) => {
+    k = k.toLowerCase();
+    if (!st || ST_RANK[k] > ST_RANK[st]) { st = k; sn = k === 'seen' ? (a || '').split(',').map(x => x.trim()).filter(Boolean) : []; }
+    return '';
+  }).replace(/\s+$/, '');
+  return {rest, st, sn};
+}
 function parseScriptLine(l, lastSpk, preset) {
+  const ss = splitStatus(l);
+  if (ss.st) {
+    const it = parseScriptLine0(ss.rest, lastSpk, preset);
+    if (it && (it.t === 'msg' || (it.t === 'poll' && it.u))) {
+      if (!(it.t === 'msg' && /^\[typing\b/i.test(String(it.c).trim()))) { it.st = ss.st; it.sn = ss.sn; }
+      return it;
+    }
+  }
+  return parseScriptLine0(l, lastSpk, preset);
+}
+function seenHTML(n, preset) {
+  const cnt = n.length === 1 && /^\d+$/.test(n[0]) ? +n[0] : 0;
+  const l = cnt ? users.filter(u => u.side === 'left').slice(0, cnt) : n.length ? n.map(x => users.find(u => u.name === x)).filter(Boolean) : users.filter(u => u.side === 'left').slice(0, 1);
+  return cnt && preset === 'zalo'
+    ? `<div class="stat"><span>Đã xem ${cnt}</span></div>`
+    : `<div class="seen-row">${l.map(u => avHTML(u, '')).join('')}</div>`;
+}
+/* Trạng thái nào áp dụng được cho loại tin nào:
+   - sending/failed: mọi tin (trừ [typing]) vì là chuyện lúc gửi
+   - sent/delivered/seen: chỉ tin thường (chữ, ảnh, file, thoại, sticker...), không áp dụng cho cuộc gọi, tin thu hồi, poll */
+const ST_AFTER_NO = /^(call|videocall|missed|unsent|poll|typing)$/;
+function statusKinds(kind, preset) {
+  if (kind === 'typing' || preset === 'telegram') return [];
+  const after = !ST_AFTER_NO.test(kind);
+  if (preset === 'discord') return after ? ['seen'] : [];
+  return after ? ['sending', 'sent', 'delivered', 'seen', 'failed'] : ['sending', 'failed'];
+}
+function itemKind(it) {
+  if (it.t === 'poll') return 'poll';
+  const m = String(it.c || '').match(/\[(call|videocall|missed|unsent|typing)\b/i);
+  return m ? m[1].toLowerCase() : 'text';
+}
+function itemStatusHTML(it, preset) {
+  if (!it.st || !statusKinds(itemKind(it), preset).includes(it.st)) return '';
+  return it.st === 'seen' ? seenHTML(it.sn || [], preset) : statHTML(it.st, preset);
+}
+function parseScriptLine0(l, lastSpk, preset) {
   l = l.trim();
   if (!l) return null;
   let m;
@@ -5779,8 +6499,6 @@ function parseScriptLine(l, lastSpk, preset) {
   if (m = l.match(/^\[poll:\s*(.*)\]$/i)) return {t: 'poll', p: m[1].split('|').map(s => s.trim())};
   if (m = l.match(/^\[(?:system|sys):\s*(.*)\]$/i)) return {t: 'sys', x: m[1]};
   if (m = l.match(/^\[mission:\s*(.*)\]$/i)) return {t: 'mission', p: m[1].split('|').map(s => s.trim())};
-  if (m = l.match(/^\[seen(?::\s*(.*))?\]$/i)) return {t: 'seen', n: (m[1] || '').split(',').map(s => s.trim()).filter(Boolean)};
-  if (m = l.match(/^\[(sent|delivered|sending|failed)\]$/i)) return {t: 'stat', k: m[1].toLowerCase()};
   if (m = l.match(/^\[divider:\s*(.*)\]$/i)) return {t: 'div', x: m[1]};
   if (m = l.match(/^\[([^\]]+)\]:\s*(.*)$/)) {
     if (/^\[mission:/i.test(m[2].trim()) && !MISSION_PRESETS[preset]) return null;
@@ -5896,10 +6614,66 @@ function insertReplyRef(n) {
   insertAtCursor(`[reply: ${n}] `);
 }
 
+/* ================= KIỂM TRA HIỂN THỊ: tin bị che / bị cắt trong từng màn ================= */
+let _chk = [], _chkT = 0;
+function chkGet() { return _chk; }
+function scheduleCheck(ms) { clearTimeout(_chkT); _chkT = setTimeout(() => { _chkT = 0; checkScreens(); }, ms || 350); }
+function checkLabel(el) {
+  const t = (el.textContent || '').replace(/\s+/g, ' ').trim();
+  if (t) return t.length > 26 ? t.slice(0, 26) + '…' : t;
+  if (el.querySelector('img')) return 'Hình ảnh';
+  if (el.querySelector('video')) return 'Video';
+  return 'Tin nhắn';
+}
+function checkScreens() {
+  const res = [];
+  document.querySelectorAll('#previewArea .phone-mockup').forEach((ph, i) => {
+    const body = ph.querySelector('.chat-body');
+    const r = {hidden: [], cut: [], wide: []};
+    if (!body || !body.offsetHeight) { res.push(_chk[i] || r); return; } // đang ẩn (tab Xem trước trên điện thoại) -> giữ kết quả cũ
+    res.push(r);
+    const b = body.getBoundingClientRect(), sc = b.height / body.offsetHeight || 1, tol = 2 * sc;
+    const items = [];
+    [...body.children].forEach(c => {
+      if (c.classList.contains('msg-group')) c.querySelectorAll(':scope > .msg-row').forEach(x => items.push(x));
+      else items.push(c);
+    });
+    items.forEach(el => {
+      const e = el.getBoundingClientRect();
+      if (!e.height) return;
+      const info = {n: +el.dataset.n || 0, label: checkLabel(el)};
+      if (e.bottom <= b.top + tol || e.top >= b.bottom - tol) r.hidden.push(info);
+      else if (e.top < b.top - tol || e.bottom > b.bottom + tol) r.cut.push(info);
+      else if (e.right > b.right + tol || e.left < b.left - tol) r.wide.push(info);
+    });
+  });
+  _chk = res;
+  paintCheck();
+  return res;
+}
+function chkTitle(r) {
+  const f = (arr, t) => arr.length ? t + ': ' + arr.map(x => (x.n ? '#' + x.n + ' ' : '') + x.label).join('; ') : '';
+  return [f(r.hidden, 'Bị che'), f(r.cut, 'Bị cắt'), f(r.wide, 'Tràn ngang')].filter(Boolean).join('\n');
+}
+function paintCheck() {
+  document.querySelectorAll('#previewArea .phone-wrapper').forEach((w, i) => {
+    const bd = w.querySelector('.chk-badge'), r = _chk[i];
+    if (!bd) return;
+    const nh = r ? r.hidden.length : 0, nc = r ? r.cut.length + r.wide.length : 0;
+    if (!nh && !nc) { bd.hidden = true; bd.textContent = ''; bd.title = ''; return; }
+    bd.hidden = false;
+    bd.textContent = '⚠ ' + [nh ? nh + ' bị che' : '', nc ? nc + ' bị cắt' : ''].filter(Boolean).join(' · ');
+    bd.title = chkTitle(r);
+  });
+  if (typeof window.visPaint === 'function') window.visPaint();
+}
+// ảnh/font tải xong làm đổi chiều cao -> kiểm tra lại
+document.addEventListener('load', e => { if (e.target && e.target.closest && e.target.closest('#previewArea')) scheduleCheck(500); }, true);
+window.addEventListener('resize', () => scheduleCheck(500));
+
 let tmr;
 function renderChat() {
   const v = id => $(id) ? $(id).value : '';
-  const n = +v('screenCount') || 3;
   const parts = v('scriptInput').split(/^\s*===\s*$/m);
   _scriptLines = v('scriptInput').split('\n');
   _scan = scanScript(v('scriptInput'), currentPreset || 'default');
@@ -5931,16 +6705,16 @@ function renderChat() {
     bodyBg = `background-image:linear-gradient(${layer},${layer}),${bgImgCss};background-size:cover;background-position:center;background-repeat:no-repeat`;
   } else bodyBg = `background-image:${bgImgCss};background-size:cover;background-position:center;background-repeat:no-repeat`;
 
-  const renderedCount = Math.min(n, parts.length);
+  const renderedCount = parts.length;
   if ($('mobileScreenBadge')) $('mobileScreenBadge').textContent = renderedCount;
   setTimeout(updateExportLabel, 0);
 
   const isLight = themeMode === 'light';
-  const headerIconColor = (preset === 'telegram' || preset === 'zalo') ? fg : preset === 'discord' ? (isLight ? '#4e5058' : '#b5bac1') : ic;
+  const headerIconColor = (preset === 'telegram' || preset === 'zalo' || preset === 'whatsapp' || preset === 'instagram' || preset === 'line' || preset === 'kakao' || preset === 'x') ? fg : preset === 'discord' ? (isLight ? '#4e5058' : '#b5bac1') : ic;
   const headerActionsHTML = headerActions(preset, headerIconColor);
   const backIcon = preset === 'gi' ? GI_BACK_SVG : preset === 'discord'
     ? svgLine('arrowLeft', headerIconColor, '', 64)
-    : (preset === 'telegram' || preset === 'zalo')
+    : (preset === 'telegram' || preset === 'zalo' || preset === 'whatsapp' || preset === 'x')
       ? svgLine('arrowLeft', headerIconColor, '', 56)
       : svgLine('back', headerIconColor, '', 56);
   const fontKey = v('fontFamily') || 'auto';
@@ -5996,7 +6770,7 @@ function renderChat() {
 
     w.innerHTML = `
       <div class="phone-card-head">
-        <span class="screen-label">Màn hình ${i + 1}</span>
+        <span class="screen-label">Màn hình ${i + 1}<span class="chk-badge" hidden></span></span>
         <span class="card-acts">
           <button type="button" class="btn-export" onclick="copyPNG(${i})" title="Sao chép ảnh vào clipboard" aria-label="Sao chép ảnh ${i + 1}"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Sao chép</button>
           <button type="button" class="btn-export" onclick="exportPNG(${i})">Xuất ảnh ${i + 1}</button>
@@ -6011,14 +6785,18 @@ function renderChat() {
         </div>
       </div>`;
     area.appendChild(w);
+    if (i < renderedCount - 1 && typeof phoneInsBtn === 'function') area.appendChild(phoneInsBtn(i));
   }
+  if (typeof chatLangApply === 'function') chatLangApply();
 
   applyResponsiveScale();
   giFitShapes();
   hsrFitSelect();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { giFitShapes(); hsrFitSelect(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { giFitShapes(); hsrFitSelect(); scheduleCheck(100); });
+  scheduleCheck();
 
   if (!isBooting) {
+    if (typeof histSchedule === 'function') histSchedule();
     setSaveBadge('saving', 'Đang lưu...');
     clearTimeout(tmr);
     tmr = setTimeout(saveDraftNow, 350);
@@ -6049,17 +6827,6 @@ document.addEventListener('error', e => {
 
 /* ================= KHỞI TẠO ================= */
 (async function () {
-  const s = $('screenCount');
-  if (s) {
-    for (let i = 1; i <= 30; i++) {
-      const o = document.createElement('option');
-      o.value = i;
-      o.textContent = i + ' Màn hình';
-      if (i === 3) o.selected = true;
-      s.appendChild(o);
-    }
-  }
-
   let restoredFromBrowser = false;
   let st = SAVED;
 
@@ -6077,6 +6844,7 @@ document.addEventListener('error', e => {
 
   isBooting = false;
   renderChat();
+  histCommit();
 
   if (SAVED) {
     await saveDraftNow();
@@ -6133,30 +6901,73 @@ document.addEventListener('error', e => {
      rồi thêm integrity="sha512-<hash>" vào đúng thẻ <script> ở đầu file (đã có crossorigin="anonymous"). -->
 
 <script>
-/* ===== TOUR HƯỚNG DẪN: tự bật lần đầu, nút ➤ ở header để xem lại, Bỏ qua / Esc để thoát ===== */
+/* ===== TOUR HƯỚNG DẪN: tự bật lần đầu, nút la bàn ở header để xem lại, Bỏ qua / Esc để thoát =====
+   Ngôn ngữ của tour theo nút EN/VI (window.uiLang). Riêng bước 1 (đổi ngôn ngữ) luôn hiện CẢ HAI ngôn ngữ
+   và cho phép bấm thử nút EN/VI ngay trong vùng được làm sáng. Mỗi bước: vi:[tiêu đề, nội dung], en:[title, text]. */
 (function () {
   const KEY = 'cms_tour_seen_v1';
   const seen = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
   const mark = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
+  const lang = () => (typeof window.uiLang === 'function' && window.uiLang() === 'en') ? 'en' : 'vi';
+  const LBL = {
+    vi: { skip: 'Bỏ qua', back: 'Quay lại', next: 'Tiếp', start: 'Bắt đầu', done: 'Xong', x: 'Bỏ qua tour', xt: 'Bỏ qua (Esc)', dlg: 'Tour hướng dẫn' },
+    en: { skip: 'Skip', back: 'Back', next: 'Next', start: 'Start', done: 'Done', x: 'Skip tour', xt: 'Skip (Esc)', dlg: 'Guided tour' }
+  };
   const STEPS = [
-    { title: 'Chào mừng đến Chat Mockup Studio', text: 'Tạo ảnh chat giả từ kịch bản chỉ trong vài bước. Tour này ngắn thôi, bạn có thể <b>Bỏ qua</b> bất cứ lúc nào (hoặc bấm Esc).' },
-    { sel: '#visEd, .script-wrap', tab: 'script', view: 'edit', mode: 'visual', title: '1. Soạn tin nhắn', text: 'Chọn nhân vật, loại tin (chữ, ảnh, gọi, react…) rồi nhập nội dung. Kết quả hiện ngay ở khung xem trước bên phải.' },
-    { sel: '#visBar', tab: 'script', view: 'edit', mode: 'visual', title: 'Trực quan ↔ Script', text: 'Chuyển sang <b>Script</b> để viết nhanh dạng chữ: <code>[Tên]: nội dung</code>. Dùng <code>===</code> để tách sang màn hình mới.' },
-    { sel: '.script-wrap', tab: 'script', view: 'edit', mode: 'script', title: 'Cách dùng Script', text: 'Mỗi dòng là một tin nhắn: <code>[Tên]: nội dung</code>. Dòng <code>===</code> tách sang màn mới, dòng <code>[Hôm nay 09:00]</code> là mốc thời gian. Thêm <code>[react: ❤️]</code>, <code>[reply: 1]</code>, <code>[unsent]</code>… vào cuối dòng để thêm hiệu ứng.' },
-    { sel: '#pane-script .line .btn', tab: 'script', view: 'edit', mode: 'script', title: 'Bảng cú pháp', text: 'Nút <b>Hướng dẫn</b> liệt kê toàn bộ cú pháp: react, reply, ảnh, tin thu hồi, poll… bấm vào thẻ để chèn nhanh.' },
-    { sel: '.tab-btn[data-tab="chars"]', tab: 'chars', view: 'edit', title: '2. Nhân vật & ảnh', text: 'Đặt tên, màu, avatar và bên trái/phải cho từng nhân vật. Kho ảnh để dùng trong kịch bản nằm ở cùng tab này.' },
-    { sel: '#presetGrid', tab: 'theme', view: 'edit', title: '3. Chọn giao diện', text: 'Joylada, Fake Chat, Messenger, Telegram, Zalo, Discord và các game. Cũng chỉnh được sáng/tối, màu, nền, font.' },
-    { sel: '.preview-toolbar', view: 'preview', title: 'Xem trước', text: 'Thu phóng, đổi nhanh giao diện, hoặc bật <b>Chỉ khung chat</b> để ẩn header và thanh nhập.' },
-    { sel: '#btnAll', view: 'edit', tab: 'script', title: '4. Xuất ảnh', text: 'Xuất tất cả các màn thành ảnh (ZIP hoặc từng ảnh). Nút bên cạnh để chọn khoảng màn cần xuất. Có thể xuất riêng từng màn ngay dưới mỗi khung.' },
-    { sel: '#tourBtn', view: 'edit', title: 'Xong rồi!', text: 'Mọi thay đổi tự động lưu trong trình duyệt. Bấm nút ➤ này bất cứ lúc nào để xem lại tour.' }
+    { bi: true, live: true, sel: '#langBtn', view: 'edit',
+      vi: ['Đổi ngôn ngữ', 'Bấm nút <b>EN</b> / <b>VI</b> ở đầu bảng soạn thảo để đổi ngôn ngữ của <b>toàn bộ giao diện</b> và khung chat. Nút hiện ngôn ngữ sẽ chuyển sang. Bạn có thể bấm thử ngay.'],
+      en: ['Change language', 'Press the <b>EN</b> / <b>VI</b> button at the top of the editor to switch the <b>whole interface</b> and the chat frame. It shows the language you will switch to. Try it now.'] },
+    { vi: ['Chào mừng đến Fandom Chat Studio', 'Tạo ảnh chat giả từ kịch bản chỉ trong vài bước. Tour này ngắn thôi, bạn có thể <b>Bỏ qua</b> bất cứ lúc nào (hoặc bấm Esc).'],
+      en: ['Welcome to Fandom Chat Studio', 'Create fake chat screenshots from a script in just a few steps. This tour is short, and you can <b>Skip</b> it at any time (or press Esc).'] },
+    { sel: '#visEd, .script-wrap', tab: 'script', view: 'edit', mode: 'visual',
+      vi: ['1. Soạn tin nhắn', 'Chọn nhân vật, loại tin (chữ, ảnh, gọi, react…) rồi nhập nội dung. Kết quả hiện ngay ở khung xem trước bên phải.'],
+      en: ['1. Write messages', 'Pick a character and a message type (text, image, call, reaction…), then type the content. The result appears instantly in the preview on the right.'] },
+    { sel: '#visBar', tab: 'script', view: 'edit', mode: 'visual',
+      vi: ['Trực quan ↔ Script', 'Chuyển sang <b>Script</b> để viết nhanh dạng chữ: <code>[Tên]: nội dung</code>. Dùng <code>===</code> để tách sang màn hình mới.'],
+      en: ['Visual ↔ Script', 'Switch to <b>Script</b> to write quickly as text: <code>[Name]: text</code>. Use <code>===</code> to start a new screen.'] },
+    { sel: '.script-wrap', tab: 'script', view: 'edit', mode: 'script',
+      vi: ['Cách dùng Script', 'Mỗi dòng là một tin nhắn: <code>[Tên]: nội dung</code>. Dòng <code>===</code> tách sang màn mới, dòng <code>[Hôm nay 09:00]</code> là mốc thời gian. Thêm <code>[react: ❤️]</code>, <code>[reply: 1]</code>, <code>[unsent]</code>… vào cuối dòng để thêm hiệu ứng.'],
+      en: ['Using Script', 'Each line is one message: <code>[Name]: text</code>. A <code>===</code> line starts a new screen, and a line like <code>[Today 09:00]</code> is a time marker. Add <code>[react: ❤️]</code>, <code>[reply: 1]</code>, <code>[unsent]</code>… at the end of a line for extra effects.'] },
+    { sel: '#guideBtn', tab: 'script', view: 'edit', mode: 'script',
+      vi: ['Bảng cú pháp', 'Nút <b>?</b> ở thanh Kịch bản liệt kê toàn bộ cú pháp: react, reply, ảnh, tin thu hồi, poll… bấm vào thẻ để chèn nhanh.'],
+      en: ['Syntax guide', 'The <b>?</b> button on the Script bar lists all the syntax: react, reply, images, unsent messages, polls… click a tag to insert it quickly.'] },
+    { sel: '.tab-btn[data-tab="chars"]', tab: 'chars', view: 'edit',
+      vi: ['2. Nhân vật & ảnh', 'Đặt tên, màu, avatar và bên trái/phải cho từng nhân vật. Kho ảnh để dùng trong kịch bản nằm ở cùng tab này.'],
+      en: ['2. Characters & images', 'Set the name, color, avatar and left/right side for each character. The image library for use in scripts is in the same tab.'] },
+    { sel: '#presetGrid', tab: 'theme', view: 'edit',
+      vi: ['3. Chọn giao diện', 'Joylada, Fake Chat, các game, Messenger, Telegram, Zalo, Discord, iMessage, WhatsApp, Instagram, LINE, KakaoTalk và X. Cũng chỉnh được sáng/tối, màu, nền, font.'],
+      en: ['3. Choose a theme', 'Joylada, Fake Chat, the games, Messenger, Telegram, Zalo, Discord, iMessage, WhatsApp, Instagram, LINE, KakaoTalk and X. You can also adjust light/dark, colors, background and fonts.'] },
+    { sel: '.preview-toolbar', view: 'preview',
+      vi: ['Xem trước', 'Thu phóng, đổi nhanh giao diện, hoặc bật <b>Chỉ khung chat</b> để ẩn header và thanh nhập.'],
+      en: ['Preview', 'Zoom, quickly switch themes, or turn on <b>Chat frame only</b> to hide the header and input bar.'] },
+    { sel: '#btnAll', view: 'edit', tab: 'script',
+      vi: ['4. Xuất ảnh', 'Xuất tất cả các màn thành ảnh (ZIP hoặc từng ảnh). Nút bên cạnh để chọn khoảng màn cần xuất. Có thể xuất riêng từng màn ngay dưới mỗi khung.'],
+      en: ['4. Export images', 'Export all screens as images (ZIP or separate files). The button next to it lets you choose a range of screens. You can also export each screen separately right below its frame.'] },
+    { sel: '#tourBtn', view: 'edit',
+      vi: ['Xong rồi!', 'Mọi thay đổi tự động lưu trong trình duyệt. Bấm nút <b>la bàn</b> này bất cứ lúc nào để xem lại tour.'],
+      en: ['All done!', 'Every change is auto-saved in your browser. Press this <b>compass</b> button any time to replay the tour.'] }
   ];
   let i = 0, on = false, prevTab = 'script', prevVis = true;
   const $q = id => document.getElementById(id);
   const mobile = () => window.innerWidth <= 900;
+  /* Nhãn nút: bước song ngữ ghi cả hai thứ tiếng, các bước khác theo ngôn ngữ đang chọn */
+  const lb = (k, st) => (st && st.bi) ? LBL.vi[k] + ' · ' + LBL.en[k] : LBL[lang()][k];
+
+  function content(st) {
+    if (st.bi) {
+      return {
+        title: st.vi[0] + ' · ' + st.en[0],
+        html: '<span class="tour-bi"><span class="tour-lg">VI</span>' + st.vi[1] + '</span>' +
+              '<span class="tour-bi"><span class="tour-lg">EN</span>' + st.en[1] + '</span>'
+      };
+    }
+    const c = st[lang()];
+    return { title: c[0], html: c[1] };
+  }
 
   function place() {
     if (!on) return;
-    const st = STEPS[i], spot = $q('tourSpot'), card = $q('tourCard');
+    const st = STEPS[i], spot = $q('tourSpot'), card = $q('tourCard'), blk = document.querySelector('#tourRoot .tour-block');
     let r = null;
     if (st.sel) {
       for (const el of document.querySelectorAll(st.sel)) {
@@ -6165,6 +6976,13 @@ document.addEventListener('error', e => {
       }
     }
     const vw = window.innerWidth, vh = window.innerHeight, pad = 6, cw = card.offsetWidth, ch = card.offsetHeight;
+    /* Bước "live": khoét một lỗ trên lớp chặn để bấm được nút VI/EN đang được làm sáng */
+    if (blk) {
+      if (st.live && r) {
+        const x1 = Math.round(r.left - pad), y1 = Math.round(r.top - pad), x2 = Math.round(r.right + pad), y2 = Math.round(r.bottom + pad);
+        blk.style.clipPath = `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${x1}px ${y1}px, ${x1}px ${y2}px, ${x2}px ${y2}px, ${x2}px ${y1}px, ${x1}px ${y1}px)`;
+      } else blk.style.clipPath = '';
+    }
     if (!r) {
       spot.classList.add('none');
       card.style.left = Math.max(12, (vw - cw) / 2) + 'px';
@@ -6191,11 +7009,17 @@ document.addEventListener('error', e => {
     if (st.view && mobile() && typeof setMobileView === 'function') setMobileView(st.view);
     if (st.tab && typeof switchTab === 'function') switchTab(st.tab);
     if (st.mode && typeof visMode === 'function') visMode(st.mode === 'script' ? 0 : 1);
-    $q('tourTitle').innerHTML = st.title;
-    $q('tourText').innerHTML = st.text;
+    const c = content(st);
+    $q('tourTitle').innerHTML = c.title;
+    $q('tourText').innerHTML = c.html;
     $q('tourDots').innerHTML = STEPS.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('');
     $q('tourPrev').style.visibility = i === 0 ? 'hidden' : 'visible';
-    $q('tourNext').textContent = i === STEPS.length - 1 ? 'Xong' : (i === 0 ? 'Bắt đầu' : 'Tiếp');
+    $q('tourPrev').textContent = lb('back', st);
+    $q('tourNext').textContent = i === STEPS.length - 1 ? lb('done', st) : (i === 1 ? lb('start', st) : lb('next', st));
+    const sk = document.querySelector('#tourCard .tour-skip'); if (sk) sk.textContent = lb('skip', st);
+    const xb = document.querySelector('#tourCard .tour-x');
+    if (xb) { xb.setAttribute('aria-label', lb('x', st)); xb.setAttribute('title', lb('xt', st)); }
+    $q('tourRoot').setAttribute('aria-label', lb('dlg', st));
     const el = st.sel && [...document.querySelectorAll(st.sel)].find(e => e.getBoundingClientRect().width > 4);
     if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     place();
@@ -6212,6 +7036,7 @@ document.addEventListener('error', e => {
   window.endTour = function () {
     if (!on) return;
     on = false; mark();
+    const blk = document.querySelector('#tourRoot .tour-block'); if (blk) blk.style.clipPath = '';
     $q('tourRoot').hidden = true;
     if (typeof switchTab === 'function') switchTab(prevTab);
     if (typeof visMode === 'function') visMode(prevVis ? 1 : 0);
@@ -6230,6 +7055,8 @@ document.addEventListener('error', e => {
     $q('tourNext').focus();
   };
   window.addEventListener('resize', place);
+  /* Đổi ngôn ngữ giữa chừng (bấm thử ở bước 1): vẽ lại thẻ tour theo ngôn ngữ mới */
+  document.addEventListener('cms-lang', () => { if (on) { show(); setTimeout(place, 200); } });
   document.addEventListener('keydown', e => {
     if (!on) return;
     if (e.key === 'Escape') { e.preventDefault(); window.endTour(); }
@@ -6237,6 +7064,693 @@ document.addEventListener('error', e => {
     else if (e.key === 'ArrowLeft') { e.preventDefault(); window.tourGo(-1); }
   }, true);
   window.addEventListener('load', () => setTimeout(() => window.startTour(false), 900));
+})();
+</script>
+<script>
+/* ===== GIAO DIỆN VI/EN TOÀN CỤC =====
+   - Nguồn ngôn ngữ duy nhất: ô ẩn #chatLang (đã nằm trong FIELDS → tự lưu / hoàn tác / xuất project).
+   - Bản gốc của giao diện là tiếng Việt. Khi chọn EN, mọi chữ (nút, nhãn, tooltip, placeholder, toast, hộp xác nhận,
+     trình soạn trực quan, bảng cú pháp…) được dịch tại chỗ; chọn lại VI thì khôi phục đúng chữ gốc.
+   - Chữ sinh ra sau này (render lại, toast, modal…) được MutationObserver dịch ngay trước khi vẽ.
+   - Không đụng tới: ô script, khung xem trước chat (.phone-mockup, do chatLangApply lo), tour (tự song ngữ), nội dung bạn tự gõ.
+   - Thêm chữ mới: bổ sung vào EN (khớp nguyên văn) hoặc RE (có số / biến). */
+(function () {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const curLang = () => (el('chatLang') && el('chatLang').value === 'en') ? 'en' : 'vi';
+  const norm = s => String(s).replace(/\s+/g, ' ').trim();
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const VI_CH = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
+
+  /* ---------- 1. Khớp nguyên văn (đã chuẩn hoá khoảng trắng) ---------- */
+  const EN = {
+    /* Header / xuất */
+    'Bỏ qua': 'Skip', 'Bỏ qua tour': 'Skip tour', 'Bỏ qua (Esc)': 'Skip (Esc)', 'Quay lại': 'Back', 'Tiếp': 'Next',
+    'Đã lưu tự động': 'Auto-saved', 'Dữ liệu tự động lưu vào trình duyệt': 'Data is auto-saved in your browser',
+    'Mọi thay đổi tự động lưu vào trình duyệt': 'All changes are auto-saved in your browser',
+    'Đã khôi phục từ bộ nhớ trình duyệt': 'Restored from browser storage',
+    'Đang lưu...': 'Saving...', 'Không thể lưu tạm': 'Can’t auto-save',
+    'Trình duyệt đang chặn lưu trữ hoặc đầy bộ nhớ': 'The browser is blocking storage, or storage is full',
+    'Xem tour hướng dẫn nhanh': 'Take the quick tour', 'Tour hướng dẫn': 'Guided tour',
+    'Hoàn tác (Ctrl+Z)': 'Undo (Ctrl+Z)', 'Hoàn tác': 'Undo',
+    'Làm lại (Ctrl+Shift+Z / Ctrl+Y)': 'Redo (Ctrl+Shift+Z / Ctrl+Y)', 'Làm lại': 'Redo',
+    'Đặt lại mặc định': 'Reset to default', 'Lưu': 'Save', 'Lưu project (Ctrl+S)': 'Save project (Ctrl+S)', 'Lưu project': 'Save project',
+    'Xuất tất cả': 'Export all',
+    'Xuất các màn đã chọn · Ctrl+Enter: xuất màn đang xem': 'Export the selected screens · Ctrl+Enter: export the screen in view',
+    'Xuất các màn đã chọn (cùng tuỳ chọn ZIP / khoảng màn ở nút Xuất tất cả phía trên)': 'Export the selected screens (same ZIP / range options as Export all above)',
+    'Tuỳ chọn xuất': 'Export options', 'Chế độ xuất': 'Export mode', 'Từng ảnh': 'Separate images',
+    'Màn cần xuất': 'Screens to export', 'Để trống = tất cả · vd 2-4, 6': 'Blank = all · e.g. 2-4, 6',
+    /* Tab */
+    'Kịch bản': 'Script', 'Nhân vật & ảnh': 'Characters & images', 'Giao diện': 'Appearance',
+    /* Tab Kịch bản */
+    'Trạng thái ▾': 'Status ▾', 'Đặt trạng thái cho tin ở dòng đang chọn': 'Set a status for the message on the selected line',
+    'Bỏ trạng thái': 'Clear status', '[Thông báo]': '[Notice]', 'Trực quan': 'Visual',
+    'Nhập kịch bản hội thoại tại đây...': 'Type your conversation script here...',
+    'Hướng dẫn cú pháp': 'Syntax guide', 'Thu gọn / mở rộng ô script': 'Collapse / expand the script box',
+    'Thu gọn hoặc mở rộng ô script': 'Collapse or expand the script box',
+    'Kéo để đổi chiều cao (bấm đúp để đặt lại)': 'Drag to resize (double-click to reset)',
+    'Star Rail: muốn đổi thanh nhập thành các ô chọn đáp án, thêm dòng "Chọn đáp án" ở cuối màn hình đó.': 'Star Rail: to turn the input bar into answer buttons, add a "Choose answer" line at the end of that screen.',
+    'Header & thanh nhập': 'Header & input bar', 'Header & thanh nhập liệu': 'Header & input bar',
+    'Cột số bên trái chỉ đánh số các dòng': 'The number column on the left only numbers lines',
+    'có người gửi': 'with a sender',
+    '(không tính dòng trống, mốc ngày,': '(blank lines, date markers,',
+    ', hệ thống…). Đặt con trỏ vào tin muốn trả lời, rồi bấm số của tin được trả lời để gắn': ', system lines… are not counted). Put the cursor on the message you’re replying from, then click the number of the message being replied to, to attach',
+    '[reply: số]': '[reply: n]',
+    '. Số đỏ = reply đang trỏ sai. Nhấn': '. A red number = a reply pointing at the wrong message. Press',
+    'để dán ảnh thẳng từ clipboard vào kịch bản.': 'to paste an image straight from the clipboard into the script.',
+    'Tự động gán giờ cho tin nhắn': 'Auto-assign times to messages', 'Giờ bắt đầu': 'Start time',
+    'Khoảng cách giữa các tin': 'Gap between messages', 'Ngẫu nhiên 0–2 phút': 'Random 0–2 min',
+    'Cố định 1 phút': 'Fixed 1 min', 'Cố định 2 phút': 'Fixed 2 min', 'Cố định 5 phút': 'Fixed 5 min',
+    'Tin có': 'Messages with',
+    'riêng thì dùng giờ đó, các tin sau tính tiếp từ đó. Dòng thông báo có giờ như': 'use that time, and the following messages continue from it. A notice line with a time like',
+    'cũng đặt lại mốc giờ.': 'also resets the clock.',
+    /* Tab Nhân vật & ảnh */
+    'Nhân vật': 'Characters', 'Bộ nhân vật mẫu': 'Sample character sets',
+    'Đổi luôn sang giao diện tương ứng': 'Also switch to the matching theme',
+    'Nạp nhân vật cùng kịch bản mẫu của game đó. Avatar tự đọc từ thư mục chars/<hi3|gi|hsr>/Tên nhân vật.png (ảnh nhóm: _group.png); thiếu file thì hiện chữ cái màu. Vẫn có thể tải ảnh riêng ở ô avatar.': 'Loads that game’s characters together with its sample script. Avatars are read from chars/<hi3|gi|hsr>/CharacterName.png (group image: _group.png); if a file is missing, a colored letter is shown. You can still upload your own image in the avatar box.',
+    'Ngôn ngữ & chat mẫu': 'Language & sample chat',
+    'VI/EN đổi toàn bộ giao diện (menu, nút, hướng dẫn) và các chữ cố định trong khung chat (Sent, Reply, Poll, Message…). Khi đổi, chat mẫu và các bộ HI3 / Genshin / Star Rail chưa chỉnh sửa sẽ tự nạp script đúng ngôn ngữ; nội dung bạn tự viết được giữ nguyên.': 'VI/EN switches the whole interface (menus, buttons, guides) and the fixed wording inside the chat frame (Sent, Reply, Poll, Message…). When you switch, the sample chat and any unedited HI3 / Genshin / Star Rail set reload their script in the new language automatically; anything you wrote yourself is kept.',
+    'Ngôn ngữ giao diện (VI / EN)': 'Interface language (VI / EN)',
+    'Nạp chat mẫu': 'Load sample chat', 'Tìm nhân vật...': 'Search characters...', '+ Thêm': '+ Add',
+    'Xuất JSON': 'Export JSON', 'Nhập JSON': 'Import JSON', 'Kho ảnh': 'Image library', '+ Tải ảnh lên': '+ Upload images',
+    'Chưa có ảnh nào. Bấm tải lên hoặc dán ảnh (Ctrl+V) vào kịch bản. Bấm vào ảnh để chèn thẻ': 'No images yet. Click upload, or paste an image (Ctrl+V) into the script. Click an image to insert the tag',
+    'Ảnh đã tải lên': 'Uploaded image', 'Tải ảnh lên': 'Upload image', 'Xoá ảnh': 'Remove image',
+    'Bấm để tải avatar': 'Click to upload an avatar', 'Tên': 'Name', 'Phải (Tôi)': 'Right (Me)', 'Trái': 'Left',
+    'Màu bong bóng': 'Bubble color', 'Dán link avatar': 'Paste avatar link', 'Xoá avatar': 'Remove avatar',
+    'Server Tag (tối đa 4 ký tự), APP hoặc BOT': 'Server Tag (up to 4 characters), APP or BOT',
+    'Member tag (vd: Admin)': 'Member tag (e.g. Admin)', 'Chèn tên': 'Insert name',
+    'Lên': 'Move up', 'Xuống': 'Move down', 'Nhân bản': 'Duplicate', 'Xoá': 'Delete',
+    /* Tab Giao diện */
+    'Mẫu giao diện': 'Theme presets',
+    'Mỗi mẫu tự áp màu, font và cỡ chữ của app tương ứng. Bạn vẫn chỉnh lại được ở các mục bên dưới.': 'Each preset applies the colors, font and text size of the matching app. You can still fine-tune them in the sections below.',
+    'Màu & nền': 'Colors & background', 'Chủ đề': 'Mode', 'Nền tối': 'Dark', 'Nền sáng': 'Light',
+    'Nền header / poll': 'Header / poll background', 'Màu icon / poll': 'Icon / poll color', 'Nền chat': 'Chat background',
+    'Màu đơn': 'Solid color', 'Ảnh': 'Image', 'Ảnh + lớp màu phủ': 'Image + color overlay', 'Độ đậm lớp màu': 'Overlay opacity',
+    'Dán link ảnh nền': 'Paste background image link',
+    'Chữ & bong bóng': 'Text & bubbles', 'Kiểu bong bóng': 'Bubble style', 'Đuôi góc trên (Joylada)': 'Top tail (Joylada)',
+    'Bo nhóm (Messenger)': 'Grouped (Messenger)', 'Hiện giờ dưới nhóm tin nhắn': 'Show time under message groups',
+    'Font chữ tin nhắn': 'Message font', 'Theo mẫu giao diện': 'Follow the preset',
+    'Inter (giống iOS)': 'Inter (iOS-like)', 'Roboto (giống Android)': 'Roboto (Android-like)',
+    'gg sans (asset/font/ggsans.woff2, thiếu thì dùng Roboto)': 'gg sans (asset/font/ggsans.woff2, falls back to Roboto)',
+    'DIN (asset/font/din.ttf, thiếu thì dùng Roboto)': 'DIN (asset/font/din.ttf, falls back to Roboto)',
+    'Font hệ thống': 'System font', 'Cỡ chữ tin nhắn (': 'Message text size (',
+    'Tên cuộc hội thoại': 'Conversation name', 'Dòng phụ (trạng thái)': 'Subtitle (status)', 'Trạng thái hoạt động': 'Activity status',
+    'Dùng dòng phụ tự nhập': 'Use the custom subtitle', 'Tự nhập': 'Custom', 'Đang online': 'Online', 'Vắng mặt': 'Away',
+    'Không làm phiền': 'Do Not Disturb', 'Ngoại tuyến': 'Offline', 'Đang nhập': 'Typing',
+    'Số phút trước / số người online': 'Minutes ago / number of people online', 'phút trước': 'min ago', 'người online': 'people online',
+    'Mỗi giao diện tự ra đúng chữ. Muốn đổi riêng từng màn hình, thêm một dòng': 'Each theme shows the right wording automatically. To set it per screen, add a line',
+    'vào màn đó.': 'to that screen.',
+    'Hiện avatar nhóm ở header': 'Show the group avatar in the header', 'Dán link ảnh avatar nhóm': 'Paste group avatar image link',
+    'Chấm xanh đang online': 'Green online dot', 'Chữ đang soạn trong ô nhập': 'Draft text in the input box',
+    'Để trống hiện Aa': 'Leave blank to show Aa', 'Hiển thị': 'Display', 'Chỉ khung chat bên trong': 'Inner chat frame only',
+    'Hiện avatar & tên bên phải': 'Show avatar & name on the right', 'Ẩn tên người gửi (chat 1-1)': 'Hide sender names (1-on-1 chat)',
+    /* Thanh xem trước */
+    'Thu phóng': 'Zoom', 'Thu phóng xem trước': 'Preview zoom', 'Chọn giao diện': 'Choose a theme',
+    'Ẩn header và thanh nhập liệu khi xem & xuất ảnh': 'Hide the header and input bar in the preview and exported images',
+    'Chỉ khung chat': 'Chat frame only', 'Soạn thảo': 'Edit', 'Xem trước (': 'Preview (',
+    'Sao chép ảnh vào clipboard': 'Copy the image to the clipboard', 'Sao chép': 'Copy',
+    /* Hộp thoại */
+    'Xác nhận': 'Confirm', 'Bạn có chắc chắn muốn thực hiện thao tác này?': 'Are you sure you want to do this?',
+    'Hủy': 'Cancel', 'Đồng ý': 'OK', 'Đóng': 'Close', 'Nạp': 'Load', 'Đặt lại': 'Reset',
+    'Đặt lại về mặc định?': 'Reset to default?',
+    'Toàn bộ kịch bản, nhân vật, ảnh tải lên và bản lưu tạm trên trình duyệt sẽ bị xóa để khôi phục về mẫu ban đầu.': 'The whole script, the characters, uploaded images and the browser’s auto-saved copy will be deleted to restore the original sample.',
+    'Danh sách nhân vật và kịch bản hiện tại sẽ được thay bằng bản mẫu của game này.': 'The current characters and script will be replaced with this game’s sample.',
+    'Danh sách nhân vật và kịch bản hiện tại sẽ được thay bằng bản mẫu (giữ nguyên giao diện đang chọn).': 'The current characters and script will be replaced with the sample (the selected theme is kept).',
+    'Nạp chat mẫu tiếng Anh?': 'Load the English sample chat?', 'Nạp chat mẫu tiếng Việt?': 'Load the Vietnamese sample chat?',
+    'Toàn bộ tin nhắn trong màn hình này sẽ bị xoá.': 'All messages in this screen will be deleted.',
+    /* Toast */
+    'Đã chèn cú pháp vào kịch bản': 'Syntax inserted into the script', 'Đã hoàn tác': 'Undone', 'Đã làm lại': 'Redone',
+    'Đã đặt lại về mặc định': 'Reset to default', 'Đã lưu file project HTML': 'Project HTML file saved',
+    'Đã khôi phục nhân vật': 'Character restored', 'File JSON không hợp lệ': 'Invalid JSON file',
+    'Đang xuất, vui lòng đợi...': 'Exporting, please wait...', 'Đang nén...': 'Compressing...',
+    'Khoảng màn không hợp lệ. Ví dụ: 2-4, 6': 'Invalid screen range. Example: 2-4, 6',
+    'Không tải được thư viện ZIP. Hãy chọn "Từng ảnh".': 'Couldn’t load the ZIP library. Choose "Separate images".',
+    'Nén ZIP lỗi, hãy thử chọn "Từng ảnh".': 'ZIP compression failed. Try "Separate images".',
+    'Trình duyệt không hỗ trợ sao chép ảnh. Hãy dùng "Xuất ảnh".': 'Your browser can’t copy images. Use "Export image".',
+    'Đặt con trỏ vào dòng dạng [Tên]: nội dung rồi bấm số': 'Put the cursor on a line like [Name]: text, then click the number',
+    'Khung chat: tiếng Anh (EN)': 'Chat frame: English (EN)', 'Khung chat: tiếng Việt (VI)': 'Chat frame: Vietnamese (VI)',
+    'Đã nạp chat mẫu tiếng Anh': 'English sample chat loaded', 'Đã nạp chat mẫu tiếng Việt': 'Vietnamese sample chat loaded',
+    /* Trình soạn trực quan */
+    'Tin nhắn': 'Message', 'Nội dung tin nhắn': 'Message text', 'Tên ảnh | ảnh 2 ; chú thích': 'Image name | image 2 ; caption',
+    'Tên ảnh bìa': 'Cover image name', 'Thời lượng': 'Duration', 'Tin thoại': 'Voice message', 'Gọi thoại': 'Voice call',
+    'Gọi video': 'Video call', 'Cuộc gọi nhỡ': 'Missed call', 'call hoặc video': 'call or video', 'Tên file': 'File name',
+    'Dung lượng': 'Size', 'Chữ': 'Text', 'Vị trí': 'Location', 'Tên địa điểm': 'Place name', 'Danh bạ': 'Contact', 'SĐT': 'Phone',
+    'Tên miền': 'Domain', 'Tiêu đề': 'Title', 'Mô tả': 'Description', 'Bình chọn': 'Poll', 'Câu hỏi': 'Question',
+    'Tổng vote': 'Total votes', 'Mục 1 - số vote': 'Option 1 - votes', 'Mục 2 - số vote': 'Option 2 - votes',
+    'Mục 3 - số vote': 'Option 3 - votes', 'Mục 4 - số vote': 'Option 4 - votes',
+    'Đang nhập…': 'Typing…', 'Đã thu hồi': 'Unsent', 'Mốc ngày giờ': 'Date / time marker', 'VD: Hôm nay 09:00': 'e.g. Today 09:00',
+    'Sang màn hình mới': 'New screen', 'Thông báo hệ thống': 'System notice', 'Nội dung': 'Content',
+    'Vạch phân cách': 'Divider', 'Chữ trên vạch': 'Text on the divider', 'Ghim': 'Pin', 'Nội dung ghim': 'Pinned text',
+    'Trạng thái': 'Status', 'Thẻ nhiệm vụ (Star Rail)': 'Quest card (Star Rail)', 'Nhãn': 'Label', 'Tên nhiệm vụ': 'Quest name',
+    'Màu #hex': 'Color #hex', 'Chọn đáp án (Star Rail)': 'Choose answer (Star Rail)',
+    'Đáp án 1': 'Answer 1', 'Đáp án 2': 'Answer 2', 'Đáp án 3': 'Answer 3', 'Đáp án 4': 'Answer 4', 'Đáp án 5': 'Answer 5',
+    'Dòng script khác': 'Other script line', 'Dòng script chưa nhận dạng': 'Unrecognized script line',
+    'Chưa có tin nào phía trên để trả lời': 'No messages above to reply to yet', 'Người được trả lời': 'Replying to',
+    'Hoặc tự nhập nội dung được trích dẫn…': 'Or type the quoted text yourself…', 'Tự suy ra tên': 'Detect the name automatically',
+    'Dùng': 'Use', 'Đã xem: tên, tên hoặc số (trống = 1 người)': 'Seen: names, names or a number (blank = 1 person)',
+    'Trả lời': 'Reply', 'Cảm xúc': 'Reaction', 'Đã sửa': 'Edited',
+    'Xoá màn hình này': 'Delete this screen', 'Thêm dòng mới': 'Add line', 'Thêm màn': 'Add screen', 'Thêm màn hình': 'Add screen',
+    '⚠ Bị che hoàn toàn — không hiện trên màn hình': '⚠ Completely hidden — not visible on the screen',
+    '⚠ Hiện không đầy đủ — bị cắt / tràn khỏi màn hình': '⚠ Not fully shown — cut off / overflowing the screen',
+    /* Bảng cú pháp */
+    'Hướng dẫn cú pháp (Bấm vào thẻ để chèn)': 'Syntax guide (click a tag to insert it)', 'Cơ bản': 'Basics',
+    '[Tên]: nội dung': '[Name]: text', 'Tin nhắn thường (tên trùng nhân vật)': 'Regular message (name matches a character)',
+    '[Hôm nay 09:00]': '[Today 09:00]', 'Dòng riêng: thông báo giữa màn hình': 'Standalone line: a notice in the middle of the screen',
+    '! nội dung': '! text', 'Tin gửi lỗi (dấu chấm than đỏ)': 'Failed message (red exclamation mark)',
+    '**đậm**': '**bold**', '[gif: chữ]': '[gif: text]', '_nghiêng_': '_italic_', '@tên': '@name',
+    'Định dạng chữ · 1–3 emoji đứng riêng tự phóng to': 'Text formatting · 1–3 standalone emoji are enlarged automatically',
+    'Gửi kèm': 'Attachments', '[image: Anh1 | Anh2 ; chú thích]': '[image: Anh1 | Anh2 ; caption]',
+    'Ảnh (tối đa 4 ảnh, kèm chú thích)': 'Images (up to 4, with a caption)', 'Tin nhắn thoại': 'Voice message',
+    'Cuộc gọi thoại / video': 'Voice / video call', 'Tệp đính kèm': 'File attachment',
+    '[location: Tên]': '[location: Name]', '[contact: Tên | SĐT]': '[contact: Name | Phone]', 'Vị trí, danh bạ': 'Location, contact',
+    '[link: domain | tiêu đề | mô tả]': '[link: domain | title | description]', 'Link xem trước': 'Link preview',
+    '[mission: nhãn | tên | #màu]': '[mission: label | name | #color]',
+    'Thẻ nhiệm vụ (mỗi thẻ 1 màu, chỉ preset có kiểu nhiệm vụ)': 'Quest card (one color per card; only themes that have a quest style)',
+    'Đổi thanh nhập của màn đó thành nút chọn đáp án (chỉ Star Rail). Tối đa 5 dòng: đáp án dài 2 dòng chiếm 2 chỗ nên phải ít đáp án hơn': 'Turns that screen’s input bar into answer buttons (Star Rail only). Up to 5 rows: an answer that wraps to 2 lines takes 2 slots, so use fewer answers',
+    'Đang soạn tin · Tin thu hồi': 'Typing · Unsent message', 'Gắn vào tin nhắn': 'Attach to a message',
+    '[reply: số tin]': '[reply: msg no.]', '[reply: Tên | nội dung tự nhập]': '[reply: Name | custom quoted text]',
+    'Trả lời tin nhắn có số thứ tự đó (chỉ đếm tin có người gửi, xem cột số bên trái; chỉ reply được tin phía trên; tự lấy tên người gửi; ảnh ghi "Hình ảnh")': 'Replies to the message with that number (only messages with a sender are counted, see the number column on the left; you can only reply to messages above; the sender’s name is picked up automatically; an image is shown as "Photo")',
+    'Thả cảm xúc': 'React with an emoji', '[fwd: Tên]': '[fwd: Name]', 'Giờ · Đã chỉnh sửa · Chuyển tiếp': 'Time · Edited · Forwarded',
+    'Trạng thái của tin · đặt cuối dòng tin, mỗi tin 1 trạng thái · cuộc gọi, thu hồi, poll chỉ có sending/failed · Telegram bỏ qua': 'Message status · put it at the end of the message line, one status per message · calls, unsent messages and polls only support sending/failed · ignored by Telegram',
+    '[translated: nội dung]': '[translated: text]', 'Bản dịch hiện dưới tin gốc': 'The translation is shown under the original message',
+    'Dòng riêng': 'Standalone lines',
+    'Trạng thái hoạt động riêng cho màn hình đó (ghi đè ô ở tab Giao diện)': 'Activity status for that screen only (overrides the setting in the Appearance tab)',
+    '[divider: Tin nhắn mới]': '[divider: New messages]', 'Vạch ngăn': 'Divider', '[pin: nội dung]': '[pin: text]',
+    'Ghim dưới header': 'Pinned under the header', '[poll: Câu hỏi | Tổng | Mục - Vote]': '[poll: Question | Total | Option - Votes]',
+    /* Hệ thống tin nhắn dùng lại ở phần "Màn hình" */
+    'Hình ảnh': 'Photo'
+  };
+
+  /* Nhãn <optgroup> */
+  const OG = { 'Tin nhắn': 'Messages', 'Không có người gửi': 'No sender', 'Khác': 'Other' };
+
+  /* ---------- 2. Khớp theo mẫu (toàn chuỗi) ---------- */
+  const RE = [
+    [/^Đã lưu tự động \((.+)\)$/, 'Auto-saved ($1)'],
+    [/^Trạng thái tin(: .+)?$/, 'Message status$1'],
+    [/^Tin nhắn số (\d+)$/, 'Message no. $1'],
+    [/^Màn hình (\d+)$/, 'Screen $1'],
+    [/^(\d+) tin$/, '$1 msgs'],
+    [/^Xoá màn hình (\d+)$/, 'Delete screen $1'],
+    [/^Đã thêm màn hình (\d+)$/, 'Screen $1 added'],
+    [/^Thêm màn hình sau màn hình (\d+)$/, 'Add a screen after screen $1'],
+    [/^Thêm màn hình mới vào giữa màn hình (\d+) và (\d+)$/, 'Insert a new screen between screens $1 and $2'],
+    [/^Xuất ảnh (\d+)$/, 'Export image $1'],
+    [/^Sao chép ảnh (\d+)$/, 'Copy image $1'],
+    [/^Xem trước \((\d+)\)$/, 'Preview ($1)'],
+    [/^Xuất (\d+) màn \((.*)\)$/, 'Export $1 screens ($2)'],
+    [/^Đang xuất (\d+)\/(\d+)\.\.\.$/, 'Exporting $1/$2...'],
+    [/^Đang chụp màn hình (\d+)\.\.\.$/, 'Capturing screen $1...'],
+    [/^Đã sao chép ảnh màn hình (\d+)$/, 'Copied the image of screen $1'],
+    [/^Đã tải ảnh màn hình (\d+)$/, 'Downloaded the image of screen $1'],
+    [/^Xuất màn (\d+) lỗi: (.+)$/, 'Exporting screen $1 failed: $2'],
+    [/^Sao chép màn (\d+) lỗi: (.+)\. Hãy dùng "Xuất ảnh"\.$/, 'Copying screen $1 failed: $2. Use "Export image".'],
+    [/^Không có màn nào trong khoảng đã chọn \(đang có (\d+) màn\)$/, 'No screens in the selected range (there are $1 screens)'],
+    [/^Đã nạp bộ (.+)$/, 'Loaded the $1 set'],
+    [/^Nạp bộ (.+)\?$/, 'Load the $1 set?'],
+    [/^Đã chuyển sang giao diện (.+)$/, 'Switched to the $1 theme'],
+    [/^Đã chèn \[image: (.+)\]$/, 'Inserted [image: $1]'],
+    [/^Đã xóa "(.+)"$/, 'Deleted "$1"'],
+    [/^Đã nhập (\d+) nhân vật$/, 'Imported $1 characters'],
+    [/^Chỉ reply được tin nằm phía trên \(số nhỏ hơn #(\d+)\)$/, 'You can only reply to a message above (a number lower than #$1)'],
+    [/^Tin #(\d+): reply tới #(\d+) không hợp lệ \(phải là tin có người gửi, nằm phía trên\)$/, 'Message #$1: the reply to #$2 is invalid (it must be a message with a sender, located above)'],
+    [/^Tin #(\d+) không hợp lệ \(phải là tin có người gửi, nằm phía trên\)$/, 'Message #$1 is invalid (it must be a message with a sender, located above)'],
+    [/^Tin #(\d+) · bấm để reply tin này từ dòng đang chọn$/, 'Message #$1 · click to reply to it from the selected line'],
+    [/^Tin #(\d+) \(không reply được: đang nhập \/ thu hồi \/ bình chọn\)$/, 'Message #$1 (can’t be replied to: typing / unsent / poll)'],
+    [/^⚠ (\d+) bị che(?: · (\d+) bị cắt)?$/, (m, a, b) => '⚠ ' + a + ' hidden' + (b ? ' · ' + b + ' cut off' : '')],
+    [/^⚠ (\d+) bị cắt$/, '⚠ $1 cut off'],
+    [/^Xoá màn hình (\d+)$/, 'Delete screen $1']
+  ];
+
+  /* ---------- 3. Thay theo cụm (chuỗi ghép nhiều vế, vd. toast xuất ảnh) ---------- */
+  const PH = [
+    [/(\d+) ảnh ngoài bị chặn CORS, đã thay ảnh trống/g, '$1 external image(s) blocked by CORS were replaced with a blank image'],
+    [/\(hãy tải ảnh lên\)/g, '(upload the images instead)'],
+    [/Đã xuất (\d+)\/(\d+) ảnh/g, 'Exported $1/$2 images'],
+    [/Không xuất được ảnh nào/g, 'No images could be exported'],
+    [/Lỗi ở màn /g, 'Error on screen '],
+    [/Đã sao chép màn (\d+)/g, 'Copied screen $1'],
+    [/Đã tải màn (\d+)/g, 'Downloaded screen $1'],
+    [/không rõ nguyên nhân/g, 'unknown cause'],
+    [/Không tạo được ảnh/g, 'Couldn’t create the image'],
+    [/Bị che: /g, 'Hidden: '], [/Bị cắt: /g, 'Cut off: '], [/Tràn ngang: /g, 'Horizontal overflow: ']
+  ];
+
+  function tr(t) {
+    const n = norm(t);
+    if (!n) return null;
+    if (has(EN, n)) return EN[n];
+    let out = n, hit = false;
+    for (let i = 0; i < RE.length; i++) {            /* mẫu toàn chuỗi (có số / biến) */
+      if (RE[i][0].test(n)) { out = n.replace(RE[i][0], RE[i][1]); hit = true; break; }
+    }
+    const raw = hit ? out : String(t).trim();        /* cụm ghép nhiều vế: giữ nguyên xuống dòng nếu chưa khớp mẫu nào */
+    if (VI_CH.test(raw)) {
+      let o = raw;
+      for (let i = 0; i < PH.length; i++) o = o.replace(PH[i][0], PH[i][1]);
+      if (o !== raw) { out = o; hit = true; }
+    }
+    if (hit) return out;
+    if (typeof window.chatLangTr === 'function') {   /* từ vựng dùng chung với khung chat (Sent, Reply, Poll…) */
+      const c = window.chatLangTr(n);
+      if (c && c !== n) return c;
+    }
+    return null;
+  }
+
+  /* ---------- 4. Dịch DOM tại chỗ, nhớ bản gốc để khôi phục ---------- */
+  const SKIP_TREE = 'script,style,.tour-root,.phone-mockup,#lineNums,.line-nums,.no-i18n';
+  const TN = new WeakMap();          /* text node → {vi, en} */
+  const ATTRS = ['title', 'aria-label', 'placeholder'];
+
+  function textNode(nd, en) {
+    const p = nd.parentElement;
+    if (p && p.closest && p.closest(SKIP_TREE + ',textarea,svg')) return;
+    const cur = nd.nodeValue, r = TN.get(nd);
+    if (r && cur === r.en) {                       /* đang là bản dịch */
+      if (!en) { nd.nodeValue = r.vi; TN.delete(nd); }
+      return;
+    }
+    if (r) TN.delete(nd);                           /* JS đã ghi chữ mới */
+    if (!en) return;
+    const t = cur.trim();
+    if (!t) return;
+    const x = tr(t);
+    if (x == null || x === t) return;
+    const out = cur.replace(t, () => x);
+    if (out === cur) return;
+    TN.set(nd, { vi: cur, en: out });
+    nd.nodeValue = out;
+  }
+  function attrOne(e, a, en) {
+    if (e.closest && e.closest('.tour-root,.phone-mockup,.no-i18n')) return;
+    if (!e.hasAttribute(a)) return;
+    const store = e.__i18n || (e.__i18n = {});
+    const cur = e.getAttribute(a), r = store[a];
+    if (r && cur === r.en) {
+      if (!en) { e.setAttribute(a, r.vi); delete store[a]; }
+      return;
+    }
+    if (r) delete store[a];
+    if (!en || !cur) return;
+    const x = tr(cur);
+    if (x == null || x === cur) return;
+    store[a] = { vi: cur, en: x };
+    e.setAttribute(a, x);
+  }
+  function elemAttrs(e, en) {
+    for (let i = 0; i < ATTRS.length; i++) attrOne(e, ATTRS[i], en);
+    if (e.tagName === 'OPTGROUP' && e.hasAttribute('label')) {   /* nhãn nhóm trong <select> */
+      const store = e.__i18n || (e.__i18n = {}), cur = e.getAttribute('label'), r = store.label;
+      if (r && cur === r.en) { if (!en) { e.setAttribute('label', r.vi); delete store.label; } return; }
+      if (r) delete store.label;
+      if (en && has(OG, cur)) { store.label = { vi: cur, en: OG[cur] }; e.setAttribute('label', OG[cur]); }
+    }
+  }
+  function walk(root, en) {
+    if (!root) return;
+    if (root.nodeType === 3) return textNode(root, en);
+    if (root.nodeType !== 1) return;
+    if (root.closest && root.closest(SKIP_TREE)) return;
+    elemAttrs(root, en);
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode: n => (n.nodeType === 1 && n.matches(SKIP_TREE)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+    });
+    let n;
+    while ((n = tw.nextNode())) { if (n.nodeType === 3) textNode(n, en); else elemAttrs(n, en); }
+  }
+
+  let applied = 'vi', observing = false;
+  const mo = new MutationObserver(list => {
+    if (curLang() !== 'en') return;
+    for (let i = 0; i < list.length; i++) {
+      const m = list[i];
+      if (m.type === 'childList') m.addedNodes.forEach(n => walk(n, true));
+      else if (m.type === 'characterData') textNode(m.target, true);
+      else if (m.type === 'attributes' && m.target.nodeType === 1) attrOne(m.target, m.attributeName, true);
+    }
+  });
+  function observe() {
+    if (observing || !document.body) return;
+    observing = true;
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+  }
+
+  function apply() {
+    const l = curLang();
+    observe();
+    walk(document.body, l === 'en');
+    applied = l;
+    document.documentElement.setAttribute('lang', l);
+    if (typeof updateExportLabel === 'function') { try { updateExportLabel(); } catch (e) {} }
+    document.dispatchEvent(new CustomEvent('cms-lang', { detail: l }));
+  }
+  function ensure() { if (applied !== curLang()) apply(); }
+
+  /* ---------- 5. Chữ mẫu được chèn vào script (nút ? / pill) theo ngôn ngữ đang chọn ---------- */
+  const SNIP = [
+    ['[Tên]: ', '[Name]: '], ['Hôm nay 09:00', 'Today 09:00'],
+    ['Câu hỏi? | 10 | Lựa chọn 1 - 6 | Lựa chọn 2 - 4', 'Question? | 10 | Option 1 - 6 | Option 2 - 4'],
+    ['Câu hỏi? | 12 | Lựa chọn 1 - 7 | Lựa chọn 2 - 5', 'Question? | 12 | Option 1 - 7 | Option 2 - 5'],
+    ['Đã nhận nhiệm vụ | Tên nhiệm vụ', 'Quest accepted | Quest name'],
+    ['Đáp án 1 | Đáp án 2 | Đáp án 3', 'Answer 1 | Answer 2 | Answer 3'], ['Đáp án 1 | Đáp án 2', 'Answer 1 | Answer 2'],
+    ['Hồ Hoàn Kiếm', 'Central Park'], ['Tiêu đề | Mô tả', 'Title | Description'], ['Bản dịch ở đây', 'Translation here'],
+    ['Tin nhắn mới', 'New messages'], ['Nội dung được ghim', 'Pinned message'],
+    ['**đậm** _nghiêng_ `code` @tên', '**bold** _italic_ `code` @name']
+  ];
+  function snippet(s) {
+    if (curLang() !== 'en' || typeof s !== 'string' || !VI_CH.test(s)) return s;
+    let o = s;
+    for (let i = 0; i < SNIP.length; i++) o = o.split(SNIP[i][0]).join(SNIP[i][1]);
+    return o;
+  }
+  /* Giá trị mặc định khi đổi loại dòng trong trình soạn trực quan */
+  const DEF = {
+    'Hôm nay 09:00': 'Today 09:00', 'Quán cà phê': 'Coffee shop', 'Tên|0901234567': 'Name|0901234567',
+    'example.com|Tiêu đề|Mô tả': 'example.com|Title|Description', 'Câu hỏi?|6|Mục A - 3|Mục B - 2|Mục C - 1': 'Question?|6|Option A - 3|Option B - 2|Option C - 1',
+    'Thông báo': 'Notice', 'Tin nhắn mới': 'New messages', 'Nội dung ghim': 'Pinned text',
+    'Đã nhận nhiệm vụ|Tên nhiệm vụ|#b78bef': 'Quest accepted|Quest name|#b78bef', 'Đáp án 1|Đáp án 2': 'Answer 1|Answer 2',
+    'Tai-lieu.pdf|3.4 MB': 'Document.pdf|3.4 MB'
+  };
+  const uiDef = s => (curLang() === 'en' && has(DEF, s)) ? DEF[s] : s;
+
+  /* Bọc hàm chèn để snippet đúng ngôn ngữ (hàm khai báo toàn cục nên gán lại được) */
+  function wrapInsert() {
+    if (typeof window.insertAtCursor === 'function' && !window.insertAtCursor.__i18n) {
+      const orig = window.insertAtCursor;
+      const w = function (t) { return orig.call(this, snippet(t)); };
+      w.__i18n = true;
+      window.insertAtCursor = w;
+    }
+  }
+  wrapInsert();
+
+  window.uiI18n = { tr, apply, ensure, lang: curLang, snippet, get applied() { return applied; } };
+  window.uiTr = t => { const x = tr(t); return x == null ? t : x; };
+  window.uiLang = curLang;
+  window.uiDef = uiDef;
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observe); else observe();
+})();
+</script>
+<script>
+/* ===== NGÔN NGỮ CHAT VI/EN · CHAT MẪU TIẾNG ANH · NÚT THÊM MÀN Ở KHUNG XEM TRƯỚC =====
+   - Nút VI/EN (thanh xem trước + tab Nhân vật) đổi NGÔN NGỮ TOÀN CỤC: giao diện (module UI i18n ở script trước) + các chữ cố định trong khung chat
+     (Sent, Reply, Poll, Message…) + tự nạp script mẫu nếu chưa bị sửa. Nội dung tin nhắn do bạn tự viết giữ nguyên. Giá trị lưu trong ô ẩn #chatLang (có trong FIELDS → lưu / hoàn tác / xuất project).
+   - Dịch chạy sau mỗi lần renderChat (xem chatLangApply), trước khi đo hình bong bóng nên ảnh xuất ra cũng là tiếng Anh. */
+(function () {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const lang = () => (el('chatLang') && el('chatLang').value === 'en') ? 'en' : 'vi';
+
+  /* ---------- 1. Chữ cố định trong khung chat: VI → EN ---------- */
+  const CE = {
+    'Hình ảnh': 'Photo', 'Tin nhắn thoại': 'Voice message', 'Vị trí': 'Location', 'Danh bạ': 'Contact', 'Liên kết': 'Link', 'Tệp': 'File',
+    'Cuộc gọi thoại': 'Voice call', 'Cuộc gọi video': 'Video call', 'Cuộc gọi nhỡ': 'Missed call', 'Cuộc gọi video nhỡ': 'Missed video call',
+    'Cuộc gọi thoại đến': 'Incoming voice call', 'Cuộc gọi thoại đi': 'Outgoing voice call',
+    'Cuộc gọi video đến': 'Incoming video call', 'Cuộc gọi video đi': 'Outgoing video call',
+    'Vị trí được chia sẻ': 'Shared location',
+    'Tin nhắn đã được thu hồi': 'Message recalled', 'Tin nhắn đã bị thu hồi': 'Message unsent',
+    'Vắng mặt': 'Away', 'Không làm phiền': 'Do Not Disturb', 'Ngoại tuyến': 'Offline',
+    'Đang nhập...': 'Typing...', 'đang nhập...': 'typing...', 'trực tuyến': 'online',
+    'truy cập gần đây': 'last seen recently', 'Vừa mới truy cập': 'Last seen recently',
+    'Đang soạn tin nhắn...': 'Typing a message...', 'Hoạt động gần đây': 'Active recently', 'Đang hoạt động': 'Active now',
+    'Bản dịch': 'Translation', '(đã chỉnh sửa)': '(edited)', 'đã chỉnh sửa': 'Edited', '[Lỗi gửi]': '[Failed to send]', 'Đã nhận nhiệm vụ': 'Quest accepted',
+    'Bình chọn': 'Poll', 'Câu đố': 'Quiz', 'Thêm lựa chọn': 'Add an option', 'ĐỔI BÌNH CHỌN': 'CHANGE VOTE', 'BÌNH CHỌN': 'VOTE',
+    'người đã bình chọn': 'people voted',
+    'Chọn một hoặc nhiều câu trả lời': 'Select one or more answers', 'Xóa phiếu bầu': 'Remove vote',
+    'Đã gửi': 'Sent', 'Đã nhận': 'Delivered', 'Đang gửi': 'Sending', 'Gửi không thành công': 'Failed to send',
+    'Gửi': 'Send', 'Phòng': 'Room', 'GỌI LẠI': 'CALL BACK',
+    'Tin nhắn': 'Message', 'Nhắn tin': 'Message', 'Nhập...': 'Type...', 'Nhấn để nhập': 'Tap to type', 'Nhập tin nhắn...': 'Type a message...',
+    '[Ảnh không tìm thấy]': '[Image not found]'
+  };
+  const unit = s => s.replace(/(\d+)\s*phút/, '$1 min').replace(/(\d+)\s*giờ/, '$1 h').replace(/(\d+)\s*ngày/, '$1 d');
+  const CP = [
+    [/^Bạn đã trả lời chính mình$/, 'You replied to yourself'],
+    [/^Bạn đã trả lời$/, 'You replied'],
+    [/^Bạn đã trả lời (.+)$/, 'You replied to $1'],
+    [/^(.+) đã trả lời chính mình$/, '$1 replied to themselves'],
+    [/^(.+) đã trả lời bạn$/, '$1 replied to you'],
+    [/^(.+) đã trả lời (.+)$/, '$1 replied to $2'],
+    [/^(.+) đã trả lời$/, '$1 replied'],
+    [/^đã sửa (.+)$/, 'edited $1'],
+    [/^đã chỉnh sửa · (.+)$/, 'edited · $1'],
+    [/^↪ Chuyển tiếp từ (.+)$/, '↪ Forwarded from $1'],
+    [/^(\d+)\s*người đã bình chọn$/, '$1 votes'],
+    [/^Xem bình chọn \((.*)\)$/, 'View votes ($1)'],
+    [/^(\d+) phiếu$/, '$1 votes'],
+    [/(\d+)\s*giờ còn lại/, '$1h left'],
+    [/^Đã xem (\d+)$/, 'Seen $1'],
+    [/^(\d+) phút (\d+) giây$/, '$1 min $2 sec'],
+    [/^(\d+) Trực tuyến$/, '$1 online'],
+    [/^truy cập (.+) trước$/, (m, a) => 'last seen ' + unit(a) + ' ago'],
+    [/^Truy cập (.+) trước$/, (m, a) => 'Last seen ' + unit(a) + ' ago'],
+    [/^Hoạt động (.+) trước$/, (m, a) => 'Active ' + unit(a) + ' ago'],
+    [/^Nhắn tin #(.+)$/, 'Message #$1']
+  ];
+  function trChat(t) {
+    if (Object.prototype.hasOwnProperty.call(CE, t)) return CE[t];
+    for (const [re, rep] of CP) if (re.test(t)) return t.replace(re, rep);
+    return t;
+  }
+  function syncLangUI() {
+    const cur = lang();
+    document.querySelectorAll('.lang-tg').forEach(lb => {
+      const next = cur === 'vi' ? 'en' : 'vi';
+      lb.textContent = next.toUpperCase();          /* đang VI thì ghi EN, đang EN thì ghi VI */
+      const t = cur === 'vi' ? 'Đổi sang tiếng Anh (EN)' : 'Switch to Vietnamese (VI)';
+      lb.title = t; lb.setAttribute('aria-label', t);
+    });
+    /* Ngôn ngữ giao diện = ngôn ngữ chat: mỗi lần dựng lại (kể cả khi nạp project / hoàn tác) đều đồng bộ */
+    if (window.uiI18n) window.uiI18n.ensure();
+  }
+  /* Gọi trong renderChat sau khi dựng xong các màn, trước giFitShapes/hsrFitSelect */
+  window.chatLangApply = function () {
+    syncLangUI();
+    if (lang() !== 'en') return;
+    document.querySelectorAll('#previewArea .phone-mockup').forEach(root => {
+      const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
+      let n;
+      while ((n = w.nextNode())) nodes.push(n);
+      nodes.forEach(nd => {
+        const raw = nd.nodeValue, t = raw.trim();
+        if (!t) return;
+        const r = trChat(t);
+        if (r !== t) nd.nodeValue = raw.replace(t, () => r);
+      });
+    });
+  };
+  window.chatLangTr = trChat;
+  window.toggleChatLang = function () { window.setChatLang(lang() === 'en' ? 'vi' : 'en'); };
+
+  /* Đổi ngôn ngữ TOÀN CỤC: giao diện + chữ cố định trong khung chat + (nếu chưa bị sửa) script mẫu.
+     - Chat mẫu chung và các bộ HI3 / Genshin / Star Rail còn nguyên bản gốc → tự nạp script đúng ngôn ngữ.
+     - Script bạn đã sửa / tự viết thì giữ nguyên, kèm nút "Nạp chat mẫu" trong thông báo nếu muốn thay. */
+  window.setChatLang = function (l) {
+    l = l === 'en' ? 'en' : 'vi';
+    const inp = el('chatLang');
+    if (!inp) return;
+    if (inp.value === l) { syncLangUI(); return; }
+    const prev = inp.value === 'en' ? 'en' : 'vi';
+    inp.value = l;
+    if (window.uiI18n) window.uiI18n.apply();      /* dịch toàn bộ giao diện ngay lập tức */
+    autoReload(prev, l);
+    renderChat();
+  };
+
+  const nrm = s => String(s == null ? '' : s).replace(/\r/g, '').trim();
+  const SAMPLE_USERS = {vi: ['Tôi', 'Nam', 'Linh'], en: ['Me', 'Alex', 'Lily']};
+  const SAMPLE_TITLE = {vi: 'Nhóm Bạn Thân', en: 'Besties Group'};
+  const sameList = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+  function rebuildVisual() {
+    if (el('visEd') && el('visEd').classList.contains('on') && typeof visMode === 'function') visMode(1);
+  }
+  /* true nếu đã tự nạp lại script theo ngôn ngữ mới */
+  function autoReload(prev, next) {
+    const ta = el('scriptInput');
+    if (!ta) return false;
+    const cur = nrm(ta.value);
+    /* 1) Chat mẫu chung: script + nhân vật + tên nhóm vẫn là bản mẫu của ngôn ngữ cũ */
+    const names = (typeof users !== 'undefined' ? users : []).map(u => u.name);
+    if (cur === nrm(prev === 'en' ? SAMPLE_EN : DEFAULT_SCRIPT) && sameList(names, SAMPLE_USERS[prev])) {
+      loadSample(true);
+      return true;
+    }
+    /* 2) Bộ nhân vật game: chỉ cần script còn nguyên bản (tên nhân vật giữ nguyên ở cả hai ngôn ngữ) */
+    if (typeof CHAR_GROUPS !== 'undefined') {
+      for (const k of Object.keys(CHAR_GROUPS)) {
+        const g = CHAR_GROUPS[k];
+        if (cur !== nrm(prev === 'en' ? (g.scriptEn || g.script) : g.script)) continue;
+        const en = next === 'en';
+        ta.value = (en && g.scriptEn) || g.script;
+        const t = nrm(el('chatTitle') && el('chatTitle').value);
+        if (el('chatTitle') && (t === nrm(g.title) || t === nrm(g.titleEn))) el('chatTitle').value = (en && g.titleEn) || g.title;
+        rebuildVisual();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /* ---------- 2. Chat mẫu tiếng Anh + bản EN cho các bộ HI3 / Genshin / Star Rail ---------- */
+  const SAMPLE_EN = `[Today 09:00]
+
+[Alex]: Hey everyone, quick team sync!
+[Alex]: [call: 08:45]
+[Me]: [reply: 1] Sure thing, joining now
+[Me]: [file: September_Plan.pdf | 3.4 MB] [seen: Alex]
+
+===
+
+[14:30 - System message]
+
+[Lily]: [image: https://picsum.photos/id/1015/600/400]
+[Me]: [react: ❤️] So pretty!
+
+[poll: What should we eat this weekend? | 12 | Thai hotpot - 5 | BBQ - 7]
+
+===
+
+[17:00]
+
+[Lily]: [audio: 00:45]
+[Alex]: So BBQ this weekend then?
+[Me]: [reply: 8] ! Settled then, everyone!
+[Alex]: [unsent]
+[Lily]: [typing]`;
+
+  const GROUP_EN = {
+    hi3: {
+      title: 'Valkyrie',
+      script: `[Today 20:30]
+
+[Kiana]: Captain, who's cooking tonight?!
+[Mei]: I've got dinner covered. No more kitchen disasters, Kiana
+[Bronya]: Bronya confirms: Kiana's rice cooker exploded last time [react: 😂]
+[Kiana]: [reply: 3] That was an accident!!
+
+===
+
+[Today 20:36]
+
+[Captain]: [reply: 2] Mei's cooking, so everyone eats
+[Kiana]: Yeah!! Mei is the best ❤️
+[Seele]: Save me a plate, please [seen: Kiana, Mei]
+[Mei]: Come on over, Seele. I already set one aside
+[Captain]: [react: 👍] We have a meeting after dinner, everyone
+
+===
+
+[Today 21:15]
+
+[Elysia]: Hey everyone~ anyone up for a walk with me tonight? ♪
+[Elysia]: [poll: What should we do tonight? | 6 | Walk with Elysia - 3 | Watch a movie - 2 | Sleep early - 1]
+[Captain]: [reply: 10] [react: 👍] A walk it is!
+[Bronya]: [typing]`
+    },
+    gi: {
+      title: 'Teyvat Travelers',
+      script: `[Today 18:00]
+
+[Paimon]: Traveler! Paimon wants something really yummy today!
+[Paimon]: Can we have Mondstadt roast chicken?? 🍗
+[Venti]: How about apple wine? My treat! [react: 🍎]
+[Zhongli]: My apologies, I seem to have forgotten my Mora.
+
+===
+
+[Today 18:06]
+
+[Traveler]: [reply: 4] Again...?
+[Paimon]: Again!!
+[Klee]: Klee caught some fish! Boom boom~ 💥
+[Xiao]: ...Don't blow things up near here. [seen: Paimon, Zhongli]
+[Traveler]: [react: 😂] Klee, put it down first
+
+===
+
+[Today 19:20]
+
+[Nahida]: Everyone, stop arguing, let's vote~
+[Nahida]: [poll: Where should we eat tonight? | 6 | Mondstadt - 3 | Liyue - 2 | Sumeru - 1]
+[Traveler]: [react: 👍] Mondstadt!
+[Venti]: [typing]`
+    },
+    hsr: {
+      title: 'Astral Express',
+      script: `[Today 22:10]
+
+[March 7th]: Everyone~ the train's almost at the next stop! Stelle, take a photo of me! 📸
+[Stelle]: Sure, hold still
+[Dan Heng]: You've been taking photos all morning.
+[March 7th]: [reply: 3] Hmph! These are memories!! [react: 😤] [seen: March 7th, Dan Heng]
+
+===
+
+[Today 22:40]
+
+[Himeko]: Anyone want coffee? ☕
+[Welt]: One for me, thank you Himeko.
+[Pom-Pom]: Announcement: the train will arrive in 10 minutes. Passengers, please prepare your luggage.
+[Stelle]: [react: ❤️] One more for me too!
+
+===
+
+[Today 22:55]
+
+[Dan Heng]: Is there anything worth seeing at this stop?
+[March 7th]: [reply: 9] Tons! I made a list already
+[mission: Quest accepted | Explore the stopover]
+[Himeko]: Then let's get off the train.
+[select: Go with March 7th | Go with Dan Heng | Stay on the train]`
+    }
+  };
+  if (typeof CHAR_GROUPS !== 'undefined') {
+    Object.keys(GROUP_EN).forEach(k => {
+      if (CHAR_GROUPS[k]) { CHAR_GROUPS[k].titleEn = GROUP_EN[k].title; CHAR_GROUPS[k].scriptEn = GROUP_EN[k].script; }
+    });
+  }
+
+  window.requestLoadSample = function () {
+    const en = lang() === 'en';
+    openConfirm(en ? 'Nạp chat mẫu tiếng Anh?' : 'Nạp chat mẫu tiếng Việt?',
+      'Danh sách nhân vật và kịch bản hiện tại sẽ được thay bằng bản mẫu (giữ nguyên giao diện đang chọn).', 'Nạp', loadSample);
+  };
+  function loadSample(silent) {
+    const en = lang() === 'en', stamp = Date.now();
+    const base = en
+      ? [['Me', 'right', 'https://i.pravatar.cc/150?img=12', '#1e6fd9'], ['Alex', 'left', 'https://i.pravatar.cc/150?img=47', '#8ecbff'], ['Lily', 'left', 'https://i.pravatar.cc/150?img=68', '#ff8fc7']]
+      : [['Tôi', 'right', 'https://i.pravatar.cc/150?img=12', '#1e6fd9'], ['Nam', 'left', 'https://i.pravatar.cc/150?img=47', '#8ecbff'], ['Linh', 'left', 'https://i.pravatar.cc/150?img=68', '#ff8fc7']];
+    users = base.map((u, i) => ({id: 'u_' + stamp + '_' + i, name: u[0], avatar: u[2], side: u[1], color: '#ffffff', accent: u[3]}));
+    applyPresetColors(currentPreset, themeFor(currentPreset));
+    el('scriptInput').value = en ? SAMPLE_EN : DEFAULT_SCRIPT;
+    el('chatTitle').value = SAMPLE_TITLE[en ? 'en' : 'vi'];
+    renderUsersList();
+    renderChat();
+    /* trình soạn trực quan chỉ tự dựng lại khi đổi giao diện → dựng lại tay để khớp script/nhân vật mới */
+    if (el('visEd') && el('visEd').classList.contains('on') && typeof visMode === 'function') visMode(1);
+    if (silent !== true) showToast(en ? 'Đã nạp chat mẫu tiếng Anh' : 'Đã nạp chat mẫu tiếng Việt');
+  }
+
+  /* ---------- 3. Nút "+" giữa các khung xem trước ---------- */
+  window.phoneInsBtn = function (i) {
+    const d = document.createElement('div');
+    d.className = 'phone-ins';
+    d.innerHTML = '<button type="button" title="Thêm màn hình mới giữa màn ' + (i + 1) + ' và màn ' + (i + 2) + '" aria-label="Thêm màn hình sau màn ' + (i + 1) + '" onclick="insertScreenAfter(' + i + ')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>';
+    return d;
+  };
+  window.insertScreenAfter = function (i) {
+    if (!(window.vis && window.vis.insScr)) return;
+    window.vis.insScr(i);
+    setTimeout(() => {
+      const w = document.querySelectorAll('#previewArea .phone-wrapper')[i + 1];
+      if (w && w.scrollIntoView) w.scrollIntoView({behavior: 'smooth', block: 'nearest', inline: 'center'});
+    }, 320);
+  };
+
+  syncLangUI();
+  /* Bản project đã lưu dựng xong lần đầu trước khi script này nạp → dựng lại một lần để có nút "+" và bản dịch */
+  if (typeof isBooting !== 'undefined' && !isBooting && typeof renderChat === 'function') renderChat();
 })();
 </script>
 </body>
