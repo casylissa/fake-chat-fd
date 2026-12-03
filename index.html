@@ -2141,7 +2141,7 @@
   .dc-dot { width: 24px; height: 24px; border-radius: 50%; background: #5a9d64; display: inline-block; flex: none; }
   .phone-mockup.preset-discord .chat-body { gap: 26px; padding: 22px 0; }
   .phone-mockup.preset-discord .dc-group { padding: 0 34px; box-sizing: border-box; }
-  .phone-mockup.preset-discord .dc-group.hl { background: #403d36; box-shadow: inset 7px 0 0 #eab34f; padding-top: 13px; padding-bottom: 13px; margin: -13px 0; }
+  .phone-mockup.preset-discord .dc-group.hl { background: #2b2620; box-shadow: inset 7px 0 0 #eab34f; padding-top: 13px; padding-bottom: 13px; margin: -13px 0; }
   .phone-mockup.preset-discord.light .dc-group.hl { background: #fef3dc; }
   .phone-mockup.preset-discord .dc-row { gap: 34px; }
   .phone-mockup.preset-discord .dc-row.cont { padding-left: 149px; }
@@ -2909,7 +2909,8 @@
   .phone-mockup.preset-instagram.light .sender-name, .phone-mockup.preset-instagram.light .stat, .phone-mockup.preset-instagram.light .system-date-notice { color: #737373; }
   .phone-mockup.preset-instagram:not(.light) .sender-name, .phone-mockup.preset-instagram:not(.light) .stat, .phone-mockup.preset-instagram:not(.light) .system-date-notice { color: #a8a8a8; }
   .phone-mockup.preset-instagram .system-date-notice { background: transparent; border: none; font-size: 25px; font-weight: 500; padding: 6px 20px; margin: 10px 0 2px; }
-  .phone-mockup.preset-instagram .msg-group.right .bubble:not(.media):not(.big):not(.unsent) { background-image: linear-gradient(160deg, #7a5af8 0%, #3797f0 100%) !important; }
+  .phone-mockup.preset-instagram .msg-group.right .bubble:not(.media):not(.big):not(.unsent) { background-image: none !important; color: #ffffff !important; }
+  .phone-mockup.preset-instagram .msg-group.right .bubble.media { --bfg: #ffffff !important; }
   .phone-mockup.preset-instagram .reply-box { background: rgba(120, 120, 128, 0.2); color: inherit; border-radius: 44px; padding: 16px 30px 34px; }
   .phone-mockup.preset-instagram .reply-box b { color: inherit; opacity: 0.7; }
   .phone-mockup.preset-instagram .chat-footer { height: 170px; padding: 0 26px; border-top: none; }
@@ -3148,6 +3149,23 @@
   }
   .phone-ins button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
   .phone-ins button:hover, .phone-ins button:focus-visible { background: var(--accent); border-color: var(--accent); color: #15161e; transform: scale(1.08); }
+  /* ---- Discord mobile: màu & tin thoại đo theo ảnh mẫu 12/2026 ---- */
+  .phone-mockup.preset-discord:not(.light) .chat-header { border-bottom: 2px solid #2a292e; }
+  .phone-mockup.preset-discord:not(.light) .chat-footer { border-top: none; }
+  .phone-mockup.preset-discord:not(.light) .dc-field { background: #252429; height: 165px; border: 2px solid #302f35; }
+  .dc-voice { display: flex; align-items: center; height: 138px; max-width: 100%; box-sizing: border-box; padding: 0 45px 0 22px; border-radius: 69px; background: #252429; margin: 8px 0; flex: none; }
+  .phone-mockup.preset-discord.light .dc-voice { background: #f2f3f5; }
+  .dc-vplay { width: 92px; height: 92px; border-radius: 50%; background: linear-gradient(135deg, #5b63ea, #4b46e0); display: flex; align-items: center; justify-content: center; flex: none; }
+  .dc-vdots { flex: 1; display: flex; align-items: center; justify-content: space-between; min-width: 0; margin: 0 33px 0 35px; overflow: hidden; }
+  .dc-vdots i { width: 6px; height: 6px; border-radius: 50%; background: #b5b6bd; flex: none; }
+  .dc-vdur { font-size: 34px; color: #cfd0d5; flex: none; }
+  .phone-mockup.preset-discord.light .dc-vdur { color: #4e5058; }
+  .phone-mockup.preset-discord .dc-group.dc-pollend { flex-direction: row; gap: 0; }
+  .dc-pe-ic { width: 149px; flex: none; display: flex; flex-direction: column; gap: 9px; padding: 14px 0 0 40px; box-sizing: border-box; }
+  .dc-pe-ic i { height: 7px; width: 38px; border-radius: 4px; background: #cfd0d5; }
+  .dc-pe-ic i:nth-child(2) { width: 20px; }
+  .dc-pe-ic i:nth-child(3) { width: 29px; }
+  .phone-mockup.preset-discord.light .dc-pe-ic i { background: #4e5058; }
 </style>
 </head>
 <body>
@@ -3922,7 +3940,7 @@
   <div class="preview-toolbar">
     <div class="zoom-controls">
       <span>Thu phóng</span>
-      <input type="range" id="zoomRange" aria-label="Thu phóng xem trước" min="22" max="60" value="30" oninput="setZoom(this.value / 100)">
+      <input type="range" id="zoomRange" aria-label="Thu phóng xem trước" min="12" max="60" value="30" oninput="setZoom(this.value / 100)">
       <span class="zoom-val" id="zoomVal">30%</span>
     </div>
     <div class="ml-auto export-group">
@@ -4349,7 +4367,7 @@ const PRESET_CONFIGS = {
   },
   discord: {
     label: 'Discord',
-    dark:  { header: '#323338', icon: '#5865f2', bgType: 'color', bg: '#323338', right: '#c4c9ff', left: '#2ecc71', leftAlt: '#e67e22' },
+    dark:  { header: '#1a1a1e', icon: '#5865f2', bgType: 'color', bg: '#1a1a1e', right: '#c4c9ff', left: '#2ecc71', leftAlt: '#e67e22' },
     light: { header: '#ffffff', icon: '#5865f2', bgType: 'color', bg: '#ffffff', right: '#4752c4', left: '#1f8b4c', leftAlt: '#a84300' },
     bubbleStyle: 'grouped',
     showRightAvatar: true,
@@ -5340,6 +5358,13 @@ function bubbleHTML(c, side) {
     const w = [11,30,17,17,13,8,30,18,20,38,26,9,36,12,13,9,40,53,56,25,38,41,50];
     return {cls: 'zcall zlvoice', html: `<div class="zl-voice"><span class="zl-play">${svgSolid('play', '#ffffff', 'zl-ic', 52)}</span><div class="zl-vmid"><div class="zl-wave"><b></b>${w.map(h => `<i style="height:${h}px"></i>`).join('')}</div><span class="zl-dur">${esc(a)}</span></div><span class="zl-stt"><svg viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 13.5l3-7 3 7M10.2 11h3.6"/></svg></span></div>`};
   }
+  if ((k === 'audio' || k === 'voice') && currentPreset === 'discord') {
+    const m = String(a || '').match(/^(?:(\d+):)?(\d+)$/), sec = m ? (+(m[1] || 0)) * 60 + +m[2] : 3;
+    /* bề rộng theo thời lượng, đo từ ảnh mẫu: 3s=374, 17s=701, 26s=860 */
+    const wd = Math.round(sec <= 3 ? 374 : sec <= 17 ? 374 + (sec - 3) * 327 / 14 : Math.min(860, 701 + (sec - 17) * 159 / 9));
+    const dots = Math.floor((wd - 288) / 17.7) + 1;
+    return {cls: 'dcvoice', html: `<div class="dc-voice" style="width:${wd}px"><span class="dc-vplay">${svgSolid('play', '#ffffff', '', 52)}</span><span class="dc-vdots">${'<i></i>'.repeat(dots)}</span><span class="dc-vdur">${esc(a)}</span></div>`};
+  }
   if (k === 'audio' || k === 'voice') {
     const w = [...Array(22)].map((_, i) => 10 + (Math.abs(Math.sin(i * 1.7 + a.length)) * 42 | 0));
     return {html: `<div class="special-box">${svgSolid('play', 'currentColor', 'special-icon', 52)}<div style="display:flex;align-items:center;gap:6px;height:60px">${w.map(h => `<i style="width:8px;height:${h}px;background:currentColor;border-radius:4px;display:block"></i>`).join('')}</div><span>${esc(a)}</span></div>`};
@@ -6040,6 +6065,8 @@ function discordRow(it, isFirst, history, clock) {
   const showHeader = isFirst || hasReply;
   const contentHTML = isRawMedia
     ? `<div class="dc-media">${b.html}</div>`
+    : b.cls === 'dcvoice'
+    ? b.html
     : isSpecial
     ? `<div class="dc-embed${isFile ? ' dc-file' : ''}${isCallBox ? ' dc-callbox' : ''}">${b.html}</div>`
     : `<div class="dc-text ${b.cls || ''} ${err ? 'err' : ''}">${fw ? `<span style="opacity:.65;font-size:28px">↪ Chuyển tiếp từ ${esc(fw)}<br></span>` : ''}${b.html}${trx ? trHTML(trx) : ''}${ed ? ' <span style="font-size:24px;opacity:.55">(đã chỉnh sửa)</span>' : ''}${err ? ' <b>[Lỗi gửi]</b>' : ''}</div>`;
@@ -6087,7 +6114,11 @@ function missionRender(preset, P, wrap) {
 function syncMissionUI(preset) {
   const on = !!MISSION_PRESETS[preset];
   ['pillMission', 'gpMission'].forEach(id => { const e = $(id); if (e) e.style.display = on ? '' : 'none'; });
-  const ps = $('pillStatus'); if (ps) ps.style.display = preset === 'telegram' ? 'none' : '';
+  const ps = $('pillStatus'); if (ps) {
+    const ok = statusKinds('text', preset);
+    ps.style.display = ok.length ? '' : 'none';
+    [...ps.options].forEach(o => { if (o.value) o.hidden = o.disabled = !ok.includes(o.value); });
+  }
 }
 const HSR_BADGE_SRC = `<svg class="hm-badge" viewBox="0 0 106 160" xmlns="http://www.w3.org/2000/svg"><path d="M1.5,1.5 H104.5 V120 L53,158 L1.5,120 Z" fill="#b98aee" stroke="#fbf5ff" stroke-width="3" stroke-linejoin="miter"/><path d="M9,9 H97 V115 L53,150 L9,115 Z" fill="none" stroke="#f3e8ff" stroke-width="1.6"/><path d="M28,9 A25,24 0 0 0 78,9" fill="none" stroke="#f3e8ff" stroke-width="1.6"/><path d="M53.0,35.0 L61.5,55.3 L83.4,57.1 L66.8,71.5 L71.8,92.9 L53.0,81.5 L34.2,92.9 L39.2,71.5 L22.6,57.1 L44.5,55.3 Z" fill="#fbf5ff" stroke="#fbf5ff" stroke-width="3" stroke-linejoin="round"/><path d="M53.0,50.0 L57.7,61.5 L70.1,62.4 L60.6,70.5 L63.6,82.6 L53.0,76.0 L42.4,82.6 L45.4,70.5 L35.9,62.4 L48.3,61.5 Z" fill="#b98aee" stroke="#b98aee" stroke-width="1.5" stroke-linejoin="round"/><path d="M53.0,58.0 L55.7,64.3 L62.5,64.9 L57.4,69.4 L58.9,76.1 L53.0,72.6 L47.1,76.1 L48.6,69.4 L43.5,64.9 L50.3,64.3 Z" fill="#fbf5ff" stroke="#fbf5ff" stroke-width="1" stroke-linejoin="round"/><circle cx="53" cy="110" r="2.4" fill="#f3e8ff"/><circle cx="53" cy="128" r="7.3" fill="none" stroke="#f3e8ff" stroke-width="1.7"/></svg>`;
 
@@ -6258,6 +6289,7 @@ function buildScreen(txt, bg, ic, styleMode, preset, clock) {
     else if (it.t === 'mission') html += missionRender(preset, it.p, true);
     else if (it.t === 'div') html += `<div class="divider"><span>${esc(it.x)}</span></div>`;
     else if (it.t === 'sys') html += preset === 'gi' ? `<div class="gi-sys">${esc(it.x)}</div>` : `<div class="system-date-notice${preset === 'discord' && /tin nhắn mới|new messages/i.test(it.x) ? ' dc-new' : ''}">${preset === 'discord' && /tin nhắn mới|new messages/i.test(it.x) ? esc(it.x.toUpperCase()) : esc(it.x)}</div>`;
+    else if (preset === 'discord' && /^(Khảo sát|The poll) .+(đã đóng|has closed)/i.test(it.x)) html += dcPollEndHTML(it.x, clock);
     else {
       clock.set(it.x);
       html += preset === 'gi'
@@ -6269,11 +6301,19 @@ function buildScreen(txt, bg, ic, styleMode, preset, clock) {
   return html;
 }
 
+/* Thông báo khảo sát đã đóng (Discord): [Khảo sát <tên> của <người> đã đóng lại! Kết quả là ...] */
+function dcPollEndHTML(text, clock) {
+  let h = esc(text).replace(/^(Khảo sát )(.+?)( của )/, '$1<b>$2</b>$3');
+  const u = users.find(x => x.name && h.includes(esc(x.name)));
+  if (u) h = h.replace(esc(u.name), () => `<b style="color:${u.color}">${esc(u.name)}</b>`);
+  const t = clock.on ? clock.next() : '';
+  return `<div class="dc-group hl dc-pollend"><span class="dc-pe-ic"><i></i><i></i><i></i></span><div class="dc-main"><div class="dc-text">${h}</div>${t ? `<span class="dc-ts">${esc(t)}</span>` : ''}</div></div>`;
+}
+
 function footerPlaceholder(preset) {
   if (preset === 'discord') {
     const raw = ($('chatTitle') && $('chatTitle').value) || 'chung';
-    const slug = raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'chung';
-    return 'Nhắn tin #' + slug;
+    return 'Nhắn #' + (raw.trim().toLowerCase().replace(/\s+/g, '-') || 'chung');
   }
   return (PRESET_CONFIGS[preset] && PRESET_CONFIGS[preset].draftPlaceholder) || 'Aa';
 }
@@ -6477,9 +6517,9 @@ function seenHTML(n, preset) {
    - sent/delivered/seen: chỉ tin thường (chữ, ảnh, file, thoại, sticker...), không áp dụng cho cuộc gọi, tin thu hồi, poll */
 const ST_AFTER_NO = /^(call|videocall|missed|unsent|poll|typing)$/;
 function statusKinds(kind, preset) {
-  if (kind === 'typing' || preset === 'telegram') return [];
+  if (kind === 'typing' || preset === 'telegram' || preset === 'discord') return [];
   const after = !ST_AFTER_NO.test(kind);
-  if (preset === 'discord') return after ? ['seen'] : [];
+  if (['hi3', 'gi', 'hsr'].includes(preset)) return ['sending', 'failed']; /* game: không có đã gửi / đã nhận / đã xem */
   return after ? ['sending', 'sent', 'delivered', 'seen', 'failed'] : ['sending', 'failed'];
 }
 function itemKind(it) {
@@ -7506,7 +7546,8 @@ document.addEventListener('error', e => {
     [/^truy cập (.+) trước$/, (m, a) => 'last seen ' + unit(a) + ' ago'],
     [/^Truy cập (.+) trước$/, (m, a) => 'Last seen ' + unit(a) + ' ago'],
     [/^Hoạt động (.+) trước$/, (m, a) => 'Active ' + unit(a) + ' ago'],
-    [/^Nhắn tin #(.+)$/, 'Message #$1']
+    [/^Nhắn tin #(.+)$/, 'Message #$1'],
+    [/^Nhắn #(.+)$/, 'Message #$1']
   ];
   function trChat(t) {
     if (Object.prototype.hasOwnProperty.call(CE, t)) return CE[t];
@@ -7751,6 +7792,118 @@ document.addEventListener('error', e => {
   syncLangUI();
   /* Bản project đã lưu dựng xong lần đầu trước khi script này nạp → dựng lại một lần để có nút "+" và bản dịch */
   if (typeof isBooting !== 'undefined' && !isBooting && typeof renderChat === 'function') renderChat();
+})();
+</script>
+<style>
+  /* ===== PC: xem trước zigzag 3 màn/hàng, cuộn dọc, kéo bằng chuột ===== */
+  @media (min-width: 900px) {
+    .preview-container { display: grid; align-content: safe center; justify-content: safe center; align-items: center; justify-items: center; gap: 0; padding: 16px; cursor: grab; }
+    .preview-container .phone-ins { align-self: center; justify-self: center; }
+    .preview-container .phone-ins.turn { height: 48px; }
+    /* nút + nằm giữa phần khung máy, không tính thanh tiêu đề phía trên */
+    .preview-container .phone-ins:not(.turn) { margin-top: 40px; }
+    .preview-container.panning, .preview-container.panning * { cursor: grabbing !important; user-select: none !important; }
+    .zoom-val { cursor: pointer; }
+  }
+</style>
+<script>
+(function () {
+  'use strict';
+  const PER = 3, PAD = 16, INS = 48;
+  const area = document.getElementById('previewArea');
+  if (!area) return;
+  const pc = () => window.innerWidth >= 900;
+  const wraps = () => [...area.querySelectorAll(':scope > .phone-wrapper')];
+  let auto = true;   /* true = tự co cho vừa 3 màn; kéo thanh thu phóng thì tắt */
+
+  function place() {
+    const ws = wraps(), ins = [...area.querySelectorAll(':scope > .phone-ins')];
+    if (!pc()) {
+      area.style.gridTemplateColumns = area.style.paddingBottom = '';
+      [...ws, ...ins].forEach(e => { e.style.gridRow = e.style.gridColumn = ''; e.classList.remove('turn'); });
+      return;
+    }
+    const cols = Math.max(1, Math.min(PER, ws.length));
+    area.style.gridTemplateColumns = Array(cols).fill('max-content').join(' ' + INS + 'px ');
+    const col = i => { const r = Math.floor(i / PER), k = i % PER; return (r % 2 ? PER - 1 - k : k) * 2 + 1; };
+    ws.forEach((w, i) => { w.style.gridRow = Math.floor(i / PER) * 2 + 1; w.style.gridColumn = col(i); });
+    ins.forEach((d, i) => {
+      const turn = i % PER === PER - 1, r = Math.floor(i / PER) * 2 + 1;
+      d.classList.toggle('turn', turn);
+      d.style.gridRow = turn ? r + 1 : r;
+      d.style.gridColumn = turn ? col(i) : (col(i) + col(i + 1)) / 2;
+    });
+    /* chừa chỗ cuối để hàng cuối cũng snap được lên đầu */
+    const h = ws.length > PER ? ws[ws.length - 1].offsetHeight : 0;
+    area.style.paddingBottom = h ? Math.max(PAD, area.clientHeight - h - PAD) + 'px' : '';
+  }
+
+  function fit() {
+    if (!pc() || !auto || !area.clientWidth || !area.clientHeight) return;
+    const head = area.querySelector('.phone-card-head');
+    const extra = (head ? head.offsetHeight : 28) + 12;
+    const byW = (area.clientWidth - PAD * 2 - INS * (PER - 1) - 4) / PER / 1080;
+    const byH = (area.clientHeight - PAD * 2 - extra - 2) / 1920;
+    desktopScale = Math.max(0.12, Math.min(0.6, Math.floor(Math.min(byW, byH) * 1000) / 1000));
+    const pct = Math.round(desktopScale * 100);
+    document.getElementById('zoomRange').value = pct;
+    document.getElementById('zoomVal').textContent = pct + '%';
+  }
+
+  const baseScale = window.applyResponsiveScale, baseZoom = window.setZoom;
+  window.applyResponsiveScale = function () { fit(); baseScale(); place(); };
+  window.setZoom = function (s) { auto = false; baseZoom(s); };
+  window.addEventListener('resize', () => window.applyResponsiveScale());
+  if (window.ResizeObserver) new ResizeObserver(() => window.applyResponsiveScale()).observe(area);
+  const zv = document.getElementById('zoomVal');
+  zv.title = 'Bấm để tự vừa 3 màn';
+  zv.addEventListener('click', () => { auto = true; window.applyResponsiveScale(); snap(0); });
+
+  /* Snap về hàng gần nhất; dir = hướng vừa kéo (1 xuống, -1 lên) */
+  function snap(dir, from) {
+    const ws = wraps();
+    const tops = ws.filter((_, i) => i % PER === 0).map(w => w.offsetTop - ws[0].offsetTop);
+    if (tops.length < 2 || ws[0].offsetHeight > area.clientHeight) return;
+    const near = y => tops.reduce((b, t, i) => Math.abs(t - y) < Math.abs(tops[b] - y) ? i : b, 0);
+    let i = near(area.scrollTop);
+    if (dir && from !== undefined && i === near(from)) i = Math.max(0, Math.min(tops.length - 1, i + dir));
+    area.scrollTo({top: tops[i], behavior: 'smooth'});
+  }
+
+  /* Hand tool */
+  let drag = null, moved = false;
+  area.addEventListener('pointerdown', e => {
+    moved = false;
+    if (!pc() || e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button, a, input, select, textarea')) return;
+    const r = area.getBoundingClientRect();
+    if (e.clientX - r.left >= area.clientWidth || e.clientY - r.top >= area.clientHeight) return; /* thanh cuộn */
+    e.preventDefault();
+    drag = {x: e.clientX, y: e.clientY, l: area.scrollLeft, t: area.scrollTop};
+  });
+  window.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!moved && Math.hypot(dx, dy) < 5) return;
+    moved = true;
+    area.classList.add('panning');
+    area.scrollLeft = drag.l - dx;
+    area.scrollTop = drag.t - dy;
+  });
+  const end = () => {
+    if (!drag) return;
+    const d = drag; drag = null;
+    area.classList.remove('panning');
+    const delta = area.scrollTop - d.t;
+    if (moved) snap(Math.abs(delta) > 60 ? Math.sign(delta) : 0, d.t);
+  };
+  window.addEventListener('pointerup', end);
+  window.addEventListener('pointercancel', end);
+  area.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+
+  /* PC: mở sẵn các thẻ trong tab Giao diện */
+  window.addEventListener('load', () => { if (pc()) document.querySelectorAll('#pane-theme details.acc').forEach(d => { d.open = true; }); });
+
+  window.applyResponsiveScale();
 })();
 </script>
 </body>
