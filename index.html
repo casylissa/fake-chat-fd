@@ -1330,7 +1330,7 @@
     line-height: 1.38;
     color: rgba(255, 255, 255, 0.92);
     background: rgba(255, 255, 255, 0.22);
-    padding: 14px 28px 30px;
+    padding: 19px 28px 25px;
     border-radius: 34px;
     margin-bottom: -24px;
     max-width: 640px;
@@ -1603,7 +1603,7 @@
   .phone-mockup.preset-messenger .bubble { padding: 20px 32px; line-height: 1.32; }
   .phone-mockup.preset-messenger .bubble.big { padding: 0 8px; }
   .phone-mockup.preset-messenger .reply-label { font-size: 24px; margin: 0 14px 4px; }
-  .phone-mockup.preset-messenger .reply-box { background: #e4e6eb; color: #65676b; border-radius: 44px; padding: 16px 30px 34px; }
+  .phone-mockup.preset-messenger .reply-box { background: #e4e6eb; color: #65676b; border-radius: 44px; padding: 21px 30px 29px; }
   .phone-mockup.preset-messenger .reply-box b { color: #65676b; opacity: 1; }
   .phone-mockup.preset-messenger:not(.light) .reply-box { background: #3a3b3c; color: #b0b3b8; }
   .phone-mockup.preset-messenger:not(.light) .reply-box b { color: #b0b3b8; }
@@ -2151,6 +2151,12 @@
   .phone-mockup.preset-discord.light .dc-ts { color: #5c5e66; }
   .phone-mockup.preset-discord:not(.light) .dc-text { color: #fefeff; }
   .phone-mockup.preset-discord .dc-text { font-size: var(--fs, 46px); line-height: 1.3; }
+  .phone-mockup.preset-discord .dc-text.err,
+  .phone-mockup.preset-discord:not(.light) .dc-text.err { color: #f23f43; }
+  .phone-mockup.preset-discord .dc-failrow { display: flex; align-items: flex-end; gap: 22px; max-width: 100%; }
+  .phone-mockup.preset-discord .dc-failrow > :first-child { min-width: 0; flex: 0 1 auto; }
+  .phone-mockup.preset-discord .dc-fail-ic { flex: none; width: 58px; height: 58px; display: block; margin-bottom: 4px; }
+  .phone-mockup.preset-discord .dc-fail-ic svg { width: 100%; height: 100%; display: block; }
   .phone-mockup.preset-discord .dc-reply { padding-left: 0; height: 56px; font-size: 32px; color: #d9e8ef; margin-bottom: 0; }
   .phone-mockup.preset-discord .dc-reply::before { left: 57px; top: 28px; width: 86px; height: 28px; border-color: #8b8d94; border-top-left-radius: 16px; }
   .phone-mockup.preset-discord .dc-reply-inner { margin-left: 149px; gap: 14px; }
@@ -2249,6 +2255,22 @@
     color: rgba(255, 255, 255, 0.72) !important;
   }
   .phone-mockup:is(.preset-default, .preset-fakechat) .bubble.unsent .unsent-tx { opacity: 1; }
+  .phone-mockup.preset-default .top-tail-svg.tt-unsent { overflow: visible; }
+  .phone-mockup.preset-default .top-tail-svg.tt-unsent path { stroke: rgba(255, 255, 255, 0.34); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .phone-mockup.light.preset-default .top-tail-svg.tt-unsent path { stroke: rgba(0, 0, 0, 0.2); }
+  /* khoét đoạn viền bong bóng nằm trong vùng đuôi để đuôi liền với viền (giữ nguyên bo góc như tin thường) */
+  .phone-mockup.preset-default.style-top-tail .msg-group.left .bubble.unsent:not(.media):not(.big) {
+    -webkit-mask: linear-gradient(#000, #000), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M40,8%20C28,8%2012,6%200,1%20C5,11%2014,24%2028,29%20L40,29%20Z'/%3E%3C/svg%3E") left -10px top -2px / 40px 30px no-repeat;
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000, #000), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath d='M40,8%20C28,8%2012,6%200,1%20C5,11%2014,24%2028,29%20L40,29%20Z'/%3E%3C/svg%3E") left -10px top -2px / 40px 30px no-repeat;
+    mask-composite: exclude;
+  }
+  .phone-mockup.preset-default.style-top-tail .msg-group.right .bubble.unsent:not(.media):not(.big) {
+    -webkit-mask: linear-gradient(#000, #000), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath transform='matrix(-1 0 0 1 40 0)' d='M40,8%20C28,8%2012,6%200,1%20C5,11%2014,24%2028,29%20L40,29%20Z'/%3E%3C/svg%3E") right -10px top -2px / 40px 30px no-repeat;
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000, #000), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath transform='matrix(-1 0 0 1 40 0)' d='M40,8%20C28,8%2012,6%200,1%20C5,11%2014,24%2028,29%20L40,29%20Z'/%3E%3C/svg%3E") right -10px top -2px / 40px 30px no-repeat;
+    mask-composite: exclude;
+  }
   .phone-mockup.light:is(.preset-default, .preset-fakechat) .bubble.unsent {
     border-color: rgba(0, 0, 0, 0.2);
     color: #65676b !important;
@@ -2394,7 +2416,7 @@
   .phone-mockup:is(.preset-hi3, .preset-gi, .preset-hsr) .avatar-container { width: 80px; height: 80px; }
   .phone-mockup:is(.preset-hi3, .preset-gi, .preset-hsr) .sender-name { font-size: 26px; font-weight: 600; margin-left: 14px; margin-bottom: 2px; }
   .phone-mockup:is(.preset-hi3, .preset-gi, .preset-hsr) .bubble:not(.media):not(.big) { padding: 22px 34px; line-height: 1.36; }
-  .phone-mockup:is(.preset-hi3, .preset-gi, .preset-hsr) .reply-box { border-radius: 30px; padding: 14px 28px 32px; }
+  .phone-mockup:is(.preset-hi3, .preset-gi, .preset-hsr) .reply-box { border-radius: 30px; padding: 19px 28px 27px; }
   .phone-mockup:is(.preset-hi3, .preset-gi, .preset-hsr) .chat-footer { height: 150px; }
   .phone-mockup:is(.preset-hi3, .preset-gi, .preset-hsr) .footer-input-wrapper { height: 88px; font-size: 38px; }
 
@@ -2578,7 +2600,7 @@
 /* HSR: ô trả lời trước đây dùng màu mặc định (chữ trắng trên nền trắng mờ) nên khó đọc trên nền sáng */
 .phone-mockup.preset-hsr .reply-label { color: #6f7681; font-weight: 600; font-size: 28px; }
 .phone-mockup.preset-hsr .reply-box { background: rgba(0, 0, 0, 0.09); color: #3e444c; font-weight: 600; border-radius: 26px; }
-.phone-mockup.preset-hsr .reply-box:not(.reply-img) { padding: 12px 28px 32px; }
+.phone-mockup.preset-hsr .reply-box:not(.reply-img) { padding: 17px 28px 27px; }
 .phone-mockup.preset-hsr .msg-group.left .reply-box { border-radius: 0 26px 26px 26px; }
 .phone-mockup.preset-hsr .msg-group.right .reply-box { border-radius: 26px 0 26px 26px; }
 .phone-mockup.preset-hsr .reply-box b { color: #2b3038; opacity: 1; }
@@ -2855,7 +2877,7 @@
   .phone-mockup.preset-imessage.light .sender-name, .phone-mockup.preset-imessage.light .stat, .phone-mockup.preset-imessage.light .system-date-notice { color: #8e8e93; }
   .phone-mockup.preset-imessage:not(.light) .sender-name, .phone-mockup.preset-imessage:not(.light) .stat, .phone-mockup.preset-imessage:not(.light) .system-date-notice { color: #98989d; }
   .phone-mockup.preset-imessage .system-date-notice { background: transparent; border: none; font-size: 25px; font-weight: 500; padding: 6px 20px; margin: 10px 0 2px; }
-  .phone-mockup.preset-imessage .reply-box { background: rgba(120, 120, 128, 0.2); color: inherit; border-radius: 44px; padding: 16px 30px 34px; }
+  .phone-mockup.preset-imessage .reply-box { background: rgba(120, 120, 128, 0.2); color: inherit; border-radius: 44px; padding: 21px 30px 29px; }
   .phone-mockup.preset-imessage .reply-box b { color: inherit; opacity: 0.7; }
   .phone-mockup.preset-imessage .chat-footer { height: 170px; padding: 0 26px; gap: 20px; border-top: none; }
   .phone-mockup.preset-imessage .cf-circle { background: #e9e9eb; }
@@ -2885,7 +2907,7 @@
   .phone-mockup.preset-whatsapp:not(.light) .system-date-notice { background: #182229; color: #8696a0; }
   .phone-mockup.preset-whatsapp .stat { color: #667781; }
   .phone-mockup.preset-whatsapp:not(.light) .stat { color: #8696a0; }
-  .phone-mockup.preset-whatsapp .reply-box { background: rgba(11, 20, 26, 0.08); color: inherit; border-radius: 22px; padding: 14px 24px 30px; }
+  .phone-mockup.preset-whatsapp .reply-box { background: rgba(11, 20, 26, 0.08); color: inherit; border-radius: 22px; padding: 19px 24px 25px; }
   .phone-mockup.preset-whatsapp:not(.light) .reply-box { background: rgba(255, 255, 255, 0.1); }
   .phone-mockup.preset-whatsapp .reply-box b { color: inherit; opacity: 0.75; }
   .phone-mockup.preset-whatsapp .chat-footer { height: 150px; padding: 0 20px; gap: 16px; border-top: none; }
@@ -2911,7 +2933,7 @@
   .phone-mockup.preset-instagram .system-date-notice { background: transparent; border: none; font-size: 25px; font-weight: 500; padding: 6px 20px; margin: 10px 0 2px; }
   .phone-mockup.preset-instagram .msg-group.right .bubble:not(.media):not(.big):not(.unsent) { background-image: none !important; color: #ffffff !important; }
   .phone-mockup.preset-instagram .msg-group.right .bubble.media { --bfg: #ffffff !important; }
-  .phone-mockup.preset-instagram .reply-box { background: rgba(120, 120, 128, 0.2); color: inherit; border-radius: 44px; padding: 16px 30px 34px; }
+  .phone-mockup.preset-instagram .reply-box { background: rgba(120, 120, 128, 0.2); color: inherit; border-radius: 44px; padding: 21px 30px 29px; }
   .phone-mockup.preset-instagram .reply-box b { color: inherit; opacity: 0.7; }
   .phone-mockup.preset-instagram .chat-footer { height: 170px; padding: 0 26px; border-top: none; }
   .phone-mockup.preset-instagram .footer-input-wrapper { height: 100px; border-radius: 50px; border: 2px solid #dbdbdb; background: transparent; padding: 0 20px 0 18px; gap: 20px; font-size: 40px; color: #8e8e8e; }
@@ -2937,7 +2959,7 @@
   .phone-mockup.preset-line .system-date-notice { background: rgba(0, 0, 0, 0.26); color: #ffffff; border: none; font-size: 24px; font-weight: 500; padding: 6px 28px; }
   .phone-mockup.preset-line .stat { color: rgba(0, 0, 0, 0.55); }
   .phone-mockup.preset-line:not(.light) .stat { color: rgba(255, 255, 255, 0.55); }
-  .phone-mockup.preset-line .reply-box { background: rgba(255, 255, 255, 0.55); color: #333333; border-radius: 30px; padding: 14px 26px 32px; }
+  .phone-mockup.preset-line .reply-box { background: rgba(255, 255, 255, 0.55); color: #333333; border-radius: 30px; padding: 19px 26px 27px; }
   .phone-mockup.preset-line:not(.light) .reply-box { background: rgba(255, 255, 255, 0.12); color: #dddddd; }
   .phone-mockup.preset-line .reply-box b { color: inherit; opacity: 0.75; }
   .phone-mockup.preset-line .chat-footer { height: 150px; padding: 0 22px; gap: 22px; border-top: 1px solid rgba(0, 0, 0, 0.06); }
@@ -2964,7 +2986,7 @@
   .phone-mockup.preset-kakao .system-date-notice { background: rgba(0, 0, 0, 0.2); color: #ffffff; border: none; font-size: 24px; font-weight: 500; padding: 6px 30px; }
   .phone-mockup.preset-kakao .stat { color: rgba(0, 0, 0, 0.55); }
   .phone-mockup.preset-kakao:not(.light) .stat { color: rgba(255, 255, 255, 0.55); }
-  .phone-mockup.preset-kakao .reply-box { background: rgba(0, 0, 0, 0.1); color: inherit; border-radius: 24px; padding: 14px 24px 30px; }
+  .phone-mockup.preset-kakao .reply-box { background: rgba(0, 0, 0, 0.1); color: inherit; border-radius: 24px; padding: 19px 24px 25px; }
   .phone-mockup.preset-kakao:not(.light) .reply-box { background: rgba(255, 255, 255, 0.12); }
   .phone-mockup.preset-kakao .reply-box b { color: inherit; opacity: 0.75; }
   .phone-mockup.preset-kakao .chat-footer { height: 150px; padding: 0 24px; gap: 20px; border-top: 1px solid rgba(0, 0, 0, 0.06); }
@@ -3057,6 +3079,7 @@
     position: fixed; width: min(340px, calc(100vw - 24px)); background: var(--bg-panel); color: var(--text-main);
     border: 1px solid var(--border-strong); border-radius: 16px; padding: 16px 16px 12px;
     box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6); font-family: var(--font-ui);
+    max-height: calc(100vh - 24px); overflow-y: auto;
   }
   .tour-card h4 { font-size: 15px; font-weight: 700; margin: 0 24px 6px 0; }
   .tour-card p { font-size: 13px; line-height: 1.55; color: var(--text-sub); margin: 0; }
@@ -3131,6 +3154,7 @@
   @media (max-width: 899px) { .vins { min-height: 34px; } .vins button { min-height: 32px; padding: 0 14px; font-size: 12px; } }
 
   .vscr.vflash { animation: vflash 1.2s ease-out; }
+  .vr.vflash { animation: vflash 1.4s ease-out; }
   @keyframes vflash { 0% { box-shadow: 0 0 0 2px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
 
   .phone-ins { flex: none; align-self: center; display: flex; align-items: center; justify-content: center; }
@@ -3314,6 +3338,15 @@
 .vr.w-hid{outline:2px solid var(--red)}.vr.w-cut{outline:2px solid var(--amber)}
 .vwn{font-size:12px;font-weight:700;margin-bottom:6px;color:#fca5a5}.vr.w-cut .vwn{color:var(--amber)}
 .chk-badge{margin-left:8px;color:#f87171;font-weight:700}.chk-badge[hidden]{display:none}
+.vsug{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px;padding:8px 10px;border:1px dashed var(--amber);border-radius:10px;background:rgba(245,165,36,.09);color:var(--text-main);font-size:12.5px;line-height:1.4}
+.vsug span{flex:1 1 180px;min-width:0}.vsug.vsug-hl{animation:vflash 1.5s ease-out}
+.vsug button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:1px solid var(--amber);border-radius:8px;background:transparent;color:var(--amber);font-weight:700;cursor:pointer}
+.vtools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.vauto{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;padding:10px 12px;border:1px dashed var(--accent);border-radius:10px;background:var(--accent-soft);font-size:12.5px;line-height:1.4}.vauto[hidden]{display:none}.vauto span{flex:1 1 200px;min-width:0}.vauto button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:1px solid var(--accent);border-radius:8px;background:transparent;color:var(--accent-strong);font-weight:700;cursor:pointer}.vauto button svg{width:16px;height:16px}.vauto .vsug-auto{border-color:var(--border-strong);color:var(--text-sub);font-weight:600}
+.vtools button{flex:1 1 150px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 10px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-input);color:var(--text-sub);font-weight:600;cursor:pointer}
+.vtools button:hover{border-color:var(--accent);color:var(--accent-strong)}.vtools button svg{width:16px;height:16px}
+.vsug .vsug-auto{border-color:var(--border-strong);color:var(--text-sub);font-weight:600}.vsug button svg{width:16px;height:16px}.vsug button:hover{background:rgba(245,165,36,.16)}
+.chk-split{margin-left:8px;padding:2px 9px;border:1px solid var(--amber);border-radius:99px;background:transparent;color:var(--amber);font-size:11.5px;font-weight:700;cursor:pointer}.chk-split[hidden]{display:none}.chk-split:hover{background:rgba(245,165,36,.16)}
 .vadd button{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;min-width:110px;min-height:38px;border:1px dashed var(--accent);border-radius:10px;background:transparent;color:var(--accent-strong);font-weight:600;cursor:pointer}
 @media(max-width:899px){.vr .vb{min-height:40px}.vr select,.vr input[type=text]{min-height:40px;font-size:14px;padding-left:8px;padding-right:8px}.vh select{background-position:right 4px center;padding-right:18px}}
 </style>
@@ -3428,18 +3461,20 @@
     st_sent:sv('<path d="M5 12.5l5 5 9-10"/>'),
     st_delivered:sv('<path d="M1.5 12.5l4.5 4.5 7-9"/><path d="M10 15.5l1.5 1.5 9-10"/>'),
     st_seen:sv('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
-    st_failed:sv('<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/>')
+    st_failed:sv('<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/>'),
+    split:sv('<path d="M3 12h3M10.5 12h3M18 12h3"/><path d="M8 7l4-4 4 4M8 17l4 4 4-4"/>'),
+    join:sv('<path d="M3 12h3M10.5 12h3M18 12h3"/><path d="M8 3l4 4 4-4M8 21l4-4 4 4"/>')
   });
   function build(){
     L=ta().value.split('\n');const nm=names(),sc=SC(L);let h='';
     const groups={};Object.keys(D).forEach(k=>{if(((k==='select'||k==='mission')&&!isHsr()&&!(L.some(l=>parse(l).k===k)&&false))||k==='raw'||k==='brk')return;(groups[D[k].G]=groups[D[k].G]||[]).push(k);});
-    const rowHTML=(ln,i)=>{
+    const rowHTML=(ln,i,m,si)=>{
       let h='';
       const o=parse(ln),T=D[o.k],mt=sc.meta[i],selfN=mt?mt.n:0,canRp=!!T.s&&!NOREP.includes(o.k);
       const opts=Object.keys(groups).map(g=>`<optgroup label="${g}">${groups[g].map(k=>`<option value="${k}"${k===o.k?' selected':''}>${D[k].n}</option>`).join('')}</optgroup>`).join('')+(o.k==='raw'?`<optgroup label="Khác"><option value="raw" selected>Dòng script chưa nhận dạng</option></optgroup>`:'');
       const typeSel=`<select class="vtype" onchange="vis.type(${i},this.value)">${opts}</select>`;
       const who=T.s?`<select class="vwho" onchange="vis.who(${i},this.value)">${nm.map(n=>`<option${n===o.w?' selected':''}>${esc(n)}</option>`).join('')}</select>`:'';
-      const ctl=`<span class="vctl"><button class="vb" onclick="vis.mv(${i},-1)">${IC.up}</button><button class="vb" onclick="vis.mv(${i},1)">${IC.down}</button><button class="vb" onclick="vis.add(${i})">${IC.plus}</button><button class="vb" onclick="vis.del(${i})">${IC.x}</button></span>`;
+      const ctl=`<span class="vctl"><button class="vb" onclick="vis.mv(${i},-1)">${IC.up}</button><button class="vb" onclick="vis.mv(${i},1)">${IC.down}</button>${m===1?`<button class="vb vsplit" title="Tách sang màn mới từ tin này" aria-label="Tách sang màn mới từ tin này" onclick="vis.split(${i})">${IC.split}</button>`:m===2?`<button class="vb vjoin" title="Gắn vào màn trước" aria-label="Gắn vào màn trước" onclick="vis.join(${si})">${IC.join}</button>`:''}<button class="vb" onclick="vis.add(${i})">${IC.plus}</button><button class="vb" onclick="vis.del(${i})">${IC.x}</button></span>`;
       const stK=T.s?statusKinds(o.k,pre()):[],stOn=stK.length>0;
       const stRow=stOn?(stOpen===i?`<div class="vpick">${stK.map(k=>`<button class="vb${o.st===k?' on':''}" style="padding:0 10px;gap:6px" onclick="vis.st(${i},'${k}')">${IC['st_'+k]}<span>${k}</span></button>`).join('')}</div>`:'')+(o.st==='seen'&&stK.includes('seen')?`<div class="vfs vact"><input class="vsn" type="text" value="${esc((o.sn||[]).join(', '))}" placeholder="Đã xem: tên, tên hoặc số (trống = 1 người)" oninput="vis.sn(${i},this)"></div>`:''):'';
       const fl=T.f.map((p,k)=>`<input class="vf" type="text" value="${esc(o.v[k])}" placeholder="${esc(p)}" oninput="vis.fld(${i},this)">`).join('');
@@ -3451,25 +3486,65 @@
     };
     const S=segs();
     S.forEach((g,si)=>{
-      let rows='',cnt=0,last=g.a-1;
+      let rows='',cnt=0,last=g.a-1,first=true;
       for(let i=g.a;i<g.b;i++){
         if(!L[i].trim())continue;
         last=i;if(sc.meta[i])cnt++;
-        rows+=rowHTML(L[i],i);
+        rows+=rowHTML(L[i],i,first?(si>0?2:0):1,si);first=false;
       }
       h+=`<section class="vscr${colS.has(si)?' col':''}" data-s="${si}"><div class="vscr-h" onclick="vis.tg(${si})"><span>Màn hình ${si+1}</span><small>${cnt} tin</small><span class="vscr-bd" hidden></span><span class="vscr-sp"></span>${S.length>1?`<button type="button" class="vscr-x" title="Xoá màn hình này" aria-label="Xoá màn hình ${si+1}" onclick="event.stopPropagation();vis.delScr(${si})">${IC.x}</button>`:''}</div><div class="vscr-b">${rows}<div class="vadd"><button onclick="vis.add(${last})">${IC.plus} Thêm dòng mới</button></div></div></section>`+(si<S.length-1?`<div class="vins"><button type="button" onclick="vis.insScr(${si})" title="Thêm màn hình mới vào giữa màn hình ${si+1} và ${si+2}" aria-label="Thêm màn hình sau màn hình ${si+1}">${IC.plus} Thêm màn</button></div>`:'');
     });
-    box().innerHTML=h+`<div class="vadd vaddscr"><button onclick="vis.addScr()">${IC.plus} Thêm màn hình</button></div>`;
+    box().innerHTML=`<div class="vauto" id="vAuto" hidden></div><div class="vtools"><button type="button" title="Tự tách những màn đang không đủ chỗ cho tới khi vừa" onclick="vis.autoAll()">${IC.split} Tự chia các màn tràn</button><button type="button" title="Bỏ hết các dòng === rồi chia lại để mỗi màn chứa nhiều tin nhất có thể" onclick="vis.reflow()">${IC.join} Chia lại toàn bộ</button></div>`+h+`<div class="vadd vaddscr"><button onclick="vis.addScr()">${IC.plus} Thêm màn hình</button></div>`;
     paint();
     vStuck();
   }
   /* Các màn hình = các đoạn cách nhau bởi dòng === */
-  function segs(){const r=[];let st=0;L.forEach((ln,i)=>{if(/^\s*===\s*$/.test(ln)){r.push({a:st,b:i,brk:i});st=i+1;}});r.push({a:st,b:L.length,brk:-1});return r;}
+  function segs(A){A=A||L;const r=[];let st=0;A.forEach((ln,i)=>{if(/^\s*===\s*$/.test(ln)){r.push({a:st,b:i,brk:i});st=i+1;}});r.push({a:st,b:A.length,brk:-1});return r;}
+  /* Gợi ý điểm ngắt màn cho từng màn bị tràn: trả {n: số tin mở đầu màn mới, i: dòng, bad: số tin bị che/cắt} hoặc null */
+  function pivots(){
+    const chk=(window.chkGet&&window.chkGet())||[];
+    if(!chk.some(r=>r&&(r.hidden.length||r.cut.length)))return [];
+    const A=ta().value.split('\n'),sc=SC(A);
+    return segs(A).map((g,si)=>{
+      const r=chk[si];if(!r)return null;
+      const bs=new Set([...r.hidden,...r.cut].map(x=>x.n).filter(Boolean));
+      if(!r.hidden.length&&!r.cut.length)return null;
+      const all=[];for(let i=g.a;i<g.b;i++){if(sc.meta[i])all.push({n:sc.meta[i].n,i});}
+      if(all.length<2)return null;
+      /* Đi từ trên xuống: tin đầu tiên làm tổng chiều cao vượt khung là chỗ ngắt (các tin phía trên vẫn nằm vừa ở màn này) */
+      let n=0;
+      if(r.items&&r.items.length){
+        const t0=r.items[0].top,o=r.items.findIndex(x=>x.bottom-t0>r.avail+r.tol);
+        if(o>=0){
+          n=r.items[o].n;
+          if(!n){const nx=r.items.slice(o+1).find(x=>x.n);n=nx?nx.n:0;}
+          if(!n){const pv=r.items.slice(0,o).reverse().find(x=>x.n);n=pv?pv.n:0;}
+        }
+      }
+      let j=n?all.findIndex(x=>x.n===n):-1;
+      if(j<0){ /* không đo được: dùng cách cũ, tách ngay trước tin đầu tiên còn thấy được */
+        let k=0;while(k<all.length&&bs.has(all[k].n))k++;
+        if(k>0&&k<all.length&&all.slice(k).every(x=>!bs.has(x.n)))j=k;
+        else{j=all.findIndex(x=>bs.has(x.n));if(j<1)j=1;}
+      }
+      if(j<1)j=1;
+      return {n:all[j].n,i:all[j].i,bad:Math.max(bs.size,1)};
+    });
+  }
+  window.visPivots=pivots;
   /* Cảnh báo tin bị che / bị cắt (kết quả từ checkScreens) — chỉ sửa DOM, không dựng lại để không mất con trỏ đang gõ */
   function paint(){
-    const chk=(window.chkGet&&window.chkGet())||[];
+    const chk=(window.chkGet&&window.chkGet())||[],pv=pivots();
     box().querySelectorAll('.vscr').forEach(sec=>{
       const r=chk[+sec.dataset.s],bd=sec.querySelector('.vscr-bd');
+      {const si=+sec.dataset.s,p=pv[si],body=sec.querySelector(':scope > .vscr-b');let sg=body&&body.querySelector(':scope > .vsug');
+        if(p&&body){const key=si+':'+p.n+':'+p.bad;if(!sg){sg=document.createElement('div');sg.className='vsug';}
+          /* gợi ý nằm ngay phía trên tin đầu tiên không đủ chỗ (chỗ sẽ tách), không nằm đầu màn */
+          const prow=body.querySelector(':scope > .vr[data-n="'+p.n+'"]');
+          if(prow){if(sg.parentNode!==body||sg.nextElementSibling!==prow)body.insertBefore(sg,prow);}else if(sg.parentNode!==body)body.insertBefore(sg,body.firstChild);
+          if(window._vsugFocus===si){window._vsugFocus=-1;sg.classList.add('vsug-hl');if(prow)prow.classList.add('vflash');if(sg.scrollIntoView)sg.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>{sg.classList.remove('vsug-hl');if(prow)prow.classList.remove('vflash');},1600);}
+          if(sg.dataset.k!==key){sg.dataset.k=key;sg.innerHTML=`<span>💡 Từ tin #${p.n} trở xuống không đủ chỗ trong màn hình ${si+1} (${p.bad} tin bị che/cắt). Gợi ý: tách sang màn mới từ tin này.</span><button type="button" onclick="vis.splitN(${p.n})">${IC.split} Tách từ tin #${p.n}</button><button type="button" class="vsug-auto" onclick="vis.autoSplit(${si})">Tự tách đến khi vừa</button>`;}}
+        else if(sg)sg.remove();}
       const nh=r?r.hidden.length:0,nc=r?r.cut.length+r.wide.length:0;
       if(bd){if(nh||nc){bd.hidden=false;bd.textContent='⚠ '+[nh?nh+' bị che':'',nc?nc+' bị cắt':''].filter(Boolean).join(' · ');bd.title=window.chkTitle?chkTitle(r):'';}else{bd.hidden=true;bd.textContent='';}}
       sec.querySelectorAll('.vr[data-n]').forEach(row=>{
@@ -3482,12 +3557,62 @@
         else if(wn)wn.remove();
       });
     });
+    autoPanel();
+  }
+  /* Bảng gợi ý tự chia màn: có màn tràn > 3 tin không hiện được, hoặc màn (không phải màn cuối) trống quá nửa */
+  let autoDismiss='';
+  function autoPanel(){
+    const el=$('vAuto');if(!el)return;
+    const chk=(window.chkGet&&window.chkGet())||[],over=[],empty=[],total=chk.length;
+    chk.forEach((r,i)=>{if(!r)return;
+      if(r.hidden.length+r.cut.length>3)over.push(i+1);
+      else if(i<total-1&&r.empty>0.5)empty.push(i+1);});
+    const sig=over.join(',')+'|'+empty.join(',');
+    if((!over.length&&!empty.length)||sig===autoDismiss){el.hidden=true;el.innerHTML='';el.dataset.k='';return;}
+    if(el.dataset.k===sig&&!el.hidden)return;
+    el.dataset.k=sig;el.hidden=false;
+    const parts=[];
+    if(over.length)parts.push('Màn '+over.join(', ')+' có trên 3 tin không hiện được');
+    if(empty.length)parts.push('Màn '+empty.join(', ')+' còn trống hơn một nửa');
+    el.innerHTML=`<span>💡 ${parts.join('; ')}. Bạn có muốn app tự chia lại các màn?</span>`
+      +(over.length?`<button type="button" onclick="vis.autoAll()">${IC.split} Tách các màn tràn</button>`:'')
+      +(empty.length?`<button type="button" onclick="vis.reflow()">${IC.join} Chia lại toàn bộ</button>`:'')
+      +`<button type="button" class="vsug-auto" onclick="vis.dismissAuto('${sig}')">Để sau</button>`;
   }
   window.visPaint=paint;
   /* Tiêu đề màn hình đang dính mép trên: vuông góc để không lộ nội dung phía sau (class riêng 'vscr-stuck') */
   function vStuck(){const t=box().getBoundingClientRect().top;box().querySelectorAll('.vscr').forEach(sc=>sc.classList.toggle('vscr-stuck',!sc.classList.contains('col')&&sc.getBoundingClientRect().top<t-0.5));}
   box().addEventListener('scroll',vStuck,{passive:true});
   const edit=(i,f)=>{const o=parse(L[i]);f(o);L[i]=ser(o);sync();};
+  const measurable=()=>{const b=document.querySelector('#previewArea .phone-mockup .chat-body');return !!(b&&b.offsetHeight)&&typeof renderChat==='function'&&typeof checkScreens==='function';};
+  /* tách lặp lại: dựng lại bản xem trước, đo, ngắt tại tin đầu tiên không còn chỗ, cho tới khi màn này vừa */
+  function fitScreen(si){
+    let made=0;
+    for(let g=0;g<60;g++){
+      renderChat();checkScreens();
+      const p=pivots()[si];if(!p)break;
+      const A=ta().value.split('\n'),sg=segs(A)[si];if(!sg)break;
+      let f=-1;for(let k=sg.a;k<sg.b;k++){if(A[k].trim()){f=k;break;}}
+      if(p.i<=f)break;
+      L=A;const old=L.slice();L.splice(p.i,0,'===');L=rewire(old,L,k=>k>=p.i?k+1:k);
+      ta().value=L.join('\n');made++;
+    }
+    return made;
+  }
+  /* Sau khi gắn/tách: dựng lại, đo ngay, rồi chạy xuống tin đầu tiên không đủ chỗ của màn si và gợi ý tách từ đó */
+  function chase(si,msg){
+    colS.delete(si);
+    const ok=measurable();
+    if(ok){renderChat();checkScreens();}
+    window._vsugFocus=si;build();
+    if(ok)window._vsugFocus=-1;else setTimeout(()=>{if(window._vsugFocus===si)window._vsugFocus=-1;},2500);
+    const p=(pivots()||[])[si];
+    if(!p){
+      const sec=box().querySelector('.vscr[data-s="'+si+'"]');
+      if(sec){sec.classList.add('vflash');setTimeout(()=>sec.classList.remove('vflash'),1300);if(sec.scrollIntoView)sec.scrollIntoView({block:'nearest',behavior:'smooth'});}
+    }
+    if(typeof showToast==='function')showToast(msg+(p?' · tin #'+p.n+' trở xuống không đủ chỗ, đã gợi ý tách từ đó':''));
+  }
   window.vis={
     type(i,k){const old=L.slice(),o=parse(L[i]),T=D[k],w=o.w||lastWho(i);
       const keep=(o.k==='text'||o.k==='sys'||o.k==='raw')&&T.raw&&o.v[0]&&k!=='date'?o.v[0]:null;
@@ -3518,6 +3643,39 @@
       const sec=box().querySelector('.vscr[data-s="'+(si+1)+'"]');
       if(sec){sec.classList.add('vflash');setTimeout(()=>sec.classList.remove('vflash'),1300);if(sec.scrollIntoView)sec.scrollIntoView({block:'nearest',behavior:'smooth'});}
       if(typeof showToast==='function')showToast('Đã thêm màn hình '+(si+2));},
+    split(i){L=ta().value.split('\n');const S=segs(),si=S.findIndex(g=>i>=g.a&&i<g.b);if(si<0)return;
+      let f=-1;for(let k=S[si].a;k<S[si].b;k++){if(L[k].trim()){f=k;break;}}
+      if(i<=f)return;
+      const old=L.slice();L.splice(i,0,'===');L=rewire(old,L,k=>k>=i?k+1:k);
+      const nc=[...colS].map(x=>x>si?x+1:x);colS.clear();nc.forEach(x=>colS.add(x));
+      sync();chase(si+1,'Đã tách sang màn hình '+(si+2));},
+    join(si){L=ta().value.split('\n');const S=segs();if(si<1||si>=S.length)return;
+      const b=S[si-1].brk;if(b<0)return;
+      const old=L.slice();L.splice(b,1);L=rewire(old,L,k=>k===b?-1:(k>b?k-1:k));
+      const nc=[...colS].filter(x=>x!==si).map(x=>x>si?x-1:x);colS.clear();nc.forEach(x=>colS.add(x));
+      sync();chase(si-1,'Đã gắn vào màn hình '+si);},
+    autoSplit(si){
+      if(!measurable()){window.vis.splitN((pivots()[si]||{}).n);return;}
+      const made=fitScreen(si);colS.clear();sync();build();
+      if(made&&typeof showToast==='function')showToast('Đã tách thêm '+made+' màn hình');},
+    autoAll(){
+      if(!measurable()){if(typeof showToast==='function')showToast('Cần mở khung xem trước để đo');return;}
+      let made=0;
+      for(let si=0;si<segs(ta().value.split('\n')).length&&si<80;si++)made+=fitScreen(si);
+      colS.clear();sync();build();
+      if(typeof showToast==='function')showToast(made?'Đã tách thêm '+made+' màn hình':'Các màn đều đã vừa, không cần tách');},
+    reflow(){
+      const go=()=>{
+        if(!measurable()){if(typeof showToast==='function')showToast('Cần mở khung xem trước để đo');return;}
+        const old=ta().value.split('\n');let cnt=0;const pos=old.map(l=>/^\s*===\s*$/.test(l)?(cnt++,-1):old.indexOf(l)>=0?0:0);
+        const keep=[],map=new Map();old.forEach((l,i)=>{if(/^\s*===\s*$/.test(l))map.set(i,-1);else{map.set(i,keep.length);keep.push(l);}});
+        L=rewire(old,keep,k=>map.has(k)?map.get(k):-1);
+        ta().value=L.join('\n');
+        window.vis.autoAll();
+      };
+      if(typeof openConfirm==='function')openConfirm('Chia lại toàn bộ các màn?','Mọi dòng === hiện có sẽ bị bỏ, rồi app tự chia lại để mỗi màn chứa được nhiều tin nhất.','Chia lại',go);else go();},
+    dismissAuto(sig){autoDismiss=sig;autoPanel();},
+    splitN(n){if(!n)return;L=ta().value.split('\n');const sc=SC(L);for(let i=0;i<L.length;i++){if(sc.meta[i]&&sc.meta[i].n===n){window.vis.split(i);return;}}},
     delScr(si){const S=segs();if(S.length<2)return;const g=S[si];let a=g.a,b=g.b;
       if(g.brk>=0)b=g.brk+1;else if(a>0)a=a-1;
       const go=()=>{const old=L.slice(),n=b-a;L.splice(a,n);L=rewire(old,L,k=>k>=a&&k<b?-1:(k>=b?k-n:k));colS.clear();sync();build();};
@@ -3537,7 +3695,7 @@
       const hint=document.createElement('div');hint.className='hint';
       hint.textContent='Star Rail: muốn đổi thanh nhập thành các ô chọn đáp án, thêm dòng "Chọn đáp án" ở cuối màn hình đó.';
       hd.querySelector('.acc-body').appendChild(hint);
-      hd.querySelector('summary').textContent='Header & thanh nhập';hd.open=false;
+      hd.querySelector('summary').textContent='Header & thanh nhập';hd.open=false;hd.id='accHeaderBar';
       bar.parentNode.insertBefore(hd,bar);
     }
     /* Khối Script: thanh tiêu đề (icon hướng dẫn + thu gọn), nút chèn nhanh, ô soạn, tay kéo đổi chiều cao */
@@ -3565,28 +3723,67 @@
 </script>
 <div class="script-wrap"><div class="line-nums" id="lineNums" aria-hidden="true"></div><textarea id="scriptInput" wrap="off" spellcheck="false" oninput="renderChatDeb()" onscroll="$('lineNums').scrollTop=this.scrollTop" placeholder="Nhập kịch bản hội thoại tại đây...">[Hôm nay 09:00]
 
-[Nam]: Hi mọi người, họp nhóm chút nhé!
-[Nam]: [call: 08:45]
-[Tôi]: [reply: 1] Ok anh, em vào liền
-[Tôi]: [file: Ke_Hoach_Thang_9.pdf | 3.4 MB] [seen: Nam]
+[pin: Họp nhóm 14:00 · phòng 3B]
+[Nam]: Hôm nay họp lúc 14:00 nhé cả nhà! ☀️
+[Nam]: Nhớ đọc `Ke_Hoach.pdf` và **xác nhận** trước 12h
+[Tôi]: [reply: 1] Dạ em nhớ rồi, em đọc xong từ _tối qua_ ạ [seen: Nam]
+[Linh]: @Nam em đến sớm 15 phút được không? [react: 👍]
 
 ===
 
-[14:30 - Tin nhắn hệ thống]
+[09:30]
 
-[Linh]: [image: https://picsum.photos/id/1015/600/400]
-[Tôi]: [react: ❤️] Đẹp quá!
+[Tôi]: 😂😂
+[Linh]: [fwd: Nam] Lịch tuần: T2 họp · T4 báo cáo · T6 tổng kết
+[Tôi]: Hasta luego, mọi người! [translated: Hẹn gặp lại mọi người!] [edited] [time: 09:45] [sent]
 
-[poll: Cuối tuần này ăn gì? | 12 | Lẩu Thái - 5 | Nướng BBQ - 7]
+===
+
+[11:20]
+
+[Linh]: [image: https://picsum.photos/id/1015/600/400 | https://picsum.photos/id/1025/600/400 ; Cảnh hôm qua]
+[Nam]: [video: https://picsum.photos/id/1043/600/400 | 01:23]
+
+===
+
+[12:10]
+
+[Tôi]: [audio: 00:45]
+[Nam]: [file: Ke_Hoach.pdf | 3.4 MB]
+[Linh]: [sticker: 🦊]
+
+===
+
+[13:05]
+
+[Nam]: [location: Hồ Hoàn Kiếm, Hà Nội]
+[Linh]: [contact: Chị Mai | 0912 345 678]
+[Tôi]: [link: example.com | Thực đơn tiệc | Chọn món trước khi đặt bàn]
+
+===
+
+[15:40]
+
+[Linh]: [gif: Cảm ơn nhé!]
+[Nam]: [missed: call]
+[Nam]: [videocall: 12:45]
 
 ===
 
 [17:00]
 
-[Linh]: [audio: 00:45]
-[Nam]: Vậy cuối tuần mình đi nướng nhé?
-[Tôi]: [reply: 8] ! Chốt lịch vậy nhé mọi người!
+[status: offline 4m]
+[divider: Tin nhắn mới]
+[Linh]: Cuối tuần này mình đi đâu nhỉ?
+[poll: Cuối tuần này đi đâu? | 12 | Lẩu Thái - 5 | Nướng BBQ - 7]
+
+===
+
+[17:20]
+
+[Tôi]: [reply: 19] Em vote nướng BBQ! [delivered]
 [Nam]: [unsent]
+[Tôi]: ! Chốt lịch rồi nhé mọi người! [failed]
 [Linh]: [typing]</textarea></div>
       <div class="hint">Cột số bên trái chỉ đánh số các dòng <b>có người gửi</b> (không tính dòng trống, mốc ngày, <code>===</code>, hệ thống…). Đặt con trỏ vào tin muốn trả lời, rồi bấm số của tin được trả lời để gắn <code>[reply: số]</code>. Số đỏ = reply đang trỏ sai. Nhấn <code>Ctrl+V</code> để dán ảnh thẳng từ clipboard vào kịch bản.</div>
 
@@ -4113,7 +4310,7 @@
       </div>
       <div class="gp-row" onclick="pickSyntax(' [sent]')">
         <div class="gp-codes"><code>[sending]</code> <code>[sent]</code> <code>[delivered]</code> <code>[seen]</code> <code>[seen: Nam, Linh]</code> <code>[seen: 3]</code> <code>[failed]</code></div>
-        <span>Trạng thái của tin · đặt cuối dòng tin, mỗi tin 1 trạng thái · cuộc gọi, thu hồi, poll chỉ có sending/failed · Telegram bỏ qua</span>
+        <span>Trạng thái của tin · đặt cuối dòng tin, mỗi tin 1 trạng thái · cuộc gọi, thu hồi, poll chỉ có sending/failed · Telegram bỏ qua · Discord chỉ nhận failed (chữ đỏ; tệp, ảnh, cuộc gọi có dấu ! đỏ ở cuối)</span>
       </div>
 
       <div class="gp-row" onclick="pickSyntax(' [translated: Bản dịch ở đây]')">
@@ -4151,28 +4348,67 @@ const FIELDS = ['chatPreset','bubbleStyle','headerBgColor','iconColor','bgType',
 
 const DEFAULT_SCRIPT = `[Hôm nay 09:00]
 
-[Nam]: Hi mọi người, họp nhóm chút nhé!
-[Nam]: [call: 08:45]
-[Tôi]: [reply: 1] Ok anh, em vào liền
-[Tôi]: [file: Ke_Hoach_Thang_9.pdf | 3.4 MB] [seen: Nam]
+[pin: Họp nhóm 14:00 · phòng 3B]
+[Nam]: Hôm nay họp lúc 14:00 nhé cả nhà! ☀️
+[Nam]: Nhớ đọc \`Ke_Hoach.pdf\` và **xác nhận** trước 12h
+[Tôi]: [reply: 1] Dạ em nhớ rồi, em đọc xong từ _tối qua_ ạ [seen: Nam]
+[Linh]: @Nam em đến sớm 15 phút được không? [react: 👍]
 
 ===
 
-[14:30 - Tin nhắn hệ thống]
+[09:30]
 
-[Linh]: [image: https://picsum.photos/id/1015/600/400]
-[Tôi]: [react: ❤️] Đẹp quá!
+[Tôi]: 😂😂
+[Linh]: [fwd: Nam] Lịch tuần: T2 họp · T4 báo cáo · T6 tổng kết
+[Tôi]: Hasta luego, mọi người! [translated: Hẹn gặp lại mọi người!] [edited] [time: 09:45] [sent]
 
-[poll: Cuối tuần này ăn gì? | 12 | Lẩu Thái - 5 | Nướng BBQ - 7]
+===
+
+[11:20]
+
+[Linh]: [image: https://picsum.photos/id/1015/600/400 | https://picsum.photos/id/1025/600/400 ; Cảnh hôm qua]
+[Nam]: [video: https://picsum.photos/id/1043/600/400 | 01:23]
+
+===
+
+[12:10]
+
+[Tôi]: [audio: 00:45]
+[Nam]: [file: Ke_Hoach.pdf | 3.4 MB]
+[Linh]: [sticker: 🦊]
+
+===
+
+[13:05]
+
+[Nam]: [location: Hồ Hoàn Kiếm, Hà Nội]
+[Linh]: [contact: Chị Mai | 0912 345 678]
+[Tôi]: [link: example.com | Thực đơn tiệc | Chọn món trước khi đặt bàn]
+
+===
+
+[15:40]
+
+[Linh]: [gif: Cảm ơn nhé!]
+[Nam]: [missed: call]
+[Nam]: [videocall: 12:45]
 
 ===
 
 [17:00]
 
-[Linh]: [audio: 00:45]
-[Nam]: Vậy cuối tuần mình đi nướng nhé?
-[Tôi]: [reply: 8] ! Chốt lịch vậy nhé mọi người!
+[status: offline 4m]
+[divider: Tin nhắn mới]
+[Linh]: Cuối tuần này mình đi đâu nhỉ?
+[poll: Cuối tuần này đi đâu? | 12 | Lẩu Thái - 5 | Nướng BBQ - 7]
+
+===
+
+[17:20]
+
+[Tôi]: [reply: 19] Em vote nướng BBQ! [delivered]
 [Nam]: [unsent]
+[Tôi]: ! Chốt lịch rồi nhé mọi người! [failed]
 [Linh]: [typing]`;
 
 const DEFAULT_USERS = [
@@ -5693,12 +5929,16 @@ function giFitShapes() {
   });
 }
 
-function topTailSVG(side, color, preset) {
+function topTailSVG(side, color, preset, unsent) {
   if (preset === 'gi') {
     return `<svg class="top-tail-svg" viewBox="0 0 40 30" style="transform:scaleX(-1);"><path d="M40,0 L6,2 C0,3 1,5 6,7 C20,12 34,20 40,30 Z" fill="${color}"/></svg>`;
   }
   // Dùng chung một dáng đuôi (kiểu Chat Story) cho Mặc định và Chat Story
   const flip = side === 'right' ? 'transform:scaleX(-1);' : '';
+  if (unsent) {
+    // Tin thu hồi: cùng hình đuôi như tin thường nhưng chỉ vẽ nét viền (bong bóng viền rỗng)
+    return `<svg class="top-tail-svg tt-unsent" viewBox="0 0 40 30" style="${flip}"><path d="M40,8 C28,8 12,6 0,1 C4.0,8.9 10.4,18.7 19.8,24.9" fill="none"/></svg>`;
+  }
   return `<svg class="top-tail-svg" viewBox="0 0 40 30" style="${flip}"><path d="M40,8 C28,8 12,6 0,1 C5,11 14,24 28,29 L40,29 Z" fill="${color}"/></svg>`;
 }
 
@@ -5975,7 +6215,7 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
     }
   }
 
-  const hasTopTail = (isTopTail && preset !== 'gi' && (cls.includes('first') || cls === 'only')) && !/media|big|zcall|unsent/.test(b.cls || '') && preset !== 'telegram';
+  const hasTopTail = (isTopTail && preset !== 'gi' && Boolean(u)) && !/media|big|zcall/.test(b.cls || '') && preset !== 'telegram';
   const hasTgTail = preset === 'telegram' && !isMediaOrBig && (cls.includes('last') || cls === 'only');
   const showAvatar = side === 'left' || showRightAv;
   const tailOK = !isMediaOrBig && !isZcall && !/unsent/.test(b.cls || '');
@@ -6017,7 +6257,7 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
       ${fw ? `<div class="tag">↪ Chuyển tiếp từ ${esc(fw)}</div>` : ''}
       ${hasReply && !inlineReply ? `<div class="reply-label">${REPLY_ARROW_SVG}<span>${esc(replyAttr + (replyMediaLabel(reply) ? ' - ' + replyMediaLabel(reply) : ''))}</span></div>${replyHTML(reply)}` : ''}
       <div class="bubble-box">
-        ${hasTopTail ? topTailSVG(side, u.color, preset) : ''}
+        ${hasTopTail ? topTailSVG(side, u.color, preset, /unsent/.test(b.cls || '')) : ''}
         ${hasTgTail ? tgBottomTailSVG(side, u.color) : ''}
         ${tailKind ? appTailSVG(tailKind, side, u.color) : ''}
         <div class="bubble ${b.cls || ''}${tailCls}" style="${st}">${insideHeaderHTML}${inlineReplyHTML}${b.html}${trx && !isMediaOrBig ? trHTML(trx) : ''}${inlineStamp}</div>
@@ -6035,6 +6275,7 @@ function discordRow(it, isFirst, history, clock) {
   const u = it.u;
   let c = it.c.trim(), err = false, reply = null, reacts = [];
   if (c[0] === '!') { err = true; c = c.slice(1).trim(); }
+  if (it.st === 'failed') err = true; /* [failed] cũng làm tin đỏ như dấu ! */
   c = c.replace(/\[reply:\s*([^\]]*)\]\s*/i, (_, t) => { reply = resolveReply(t, it.n); return ''; });
   let tm = '', fw = '', ed = false;
   c = c.replace(/\[time:\s*([^\]]*)\]\s*/i, (_, t) => { tm = t; return ''; })
@@ -6071,6 +6312,11 @@ function discordRow(it, isFirst, history, clock) {
     ? `<div class="dc-embed${isFile ? ' dc-file' : ''}${isCallBox ? ' dc-callbox' : ''}">${b.html}</div>`
     : `<div class="dc-text ${b.cls || ''} ${err ? 'err' : ''}">${fw ? `<span style="opacity:.65;font-size:28px">↪ Chuyển tiếp từ ${esc(fw)}<br></span>` : ''}${b.html}${trx ? trHTML(trx) : ''}${ed ? ' <span style="font-size:24px;opacity:.55">(đã chỉnh sửa)</span>' : ''}${err ? ' <b>[Lỗi gửi]</b>' : ''}</div>`;
 
+  const isTextBox = !(isRawMedia || b.cls === 'dcvoice' || isSpecial);
+  const contentOut = (err && !isTextBox)
+    ? `<div class="dc-failrow">${contentHTML}<span class="dc-fail-ic" title="Gửi không thành công"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f23f43"/><path d="M12 7v6.2M12 16.4v.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></span></div>`
+    : contentHTML;
+
   const reactsHTML = reacts.length
     ? `<div class="dc-reacts">${reacts.map(r => `<span class="dc-react-chip ${u.side === 'left' ? 'me' : ''}">${esc(r)} ${u.side === 'left' ? 2 : 1}</span>`).join('')}</div>`
     : '';
@@ -6081,7 +6327,7 @@ function discordRow(it, isFirst, history, clock) {
       ${showHeader ? avHTML(u, 'dc-av') : ''}
       <div class="dc-main">
         ${showHeader ? `<div class="dc-head"><span class="dc-name" style="color:${u.color}">${esc(u.name)}</span>${badgeHTML(u, 'discord')}<span class="dc-ts">${esc(tsText)}</span></div>` : ''}
-        ${contentHTML}
+        ${contentOut}
         ${reactsHTML}
       </div>
     </div>
@@ -6517,7 +6763,8 @@ function seenHTML(n, preset) {
    - sent/delivered/seen: chỉ tin thường (chữ, ảnh, file, thoại, sticker...), không áp dụng cho cuộc gọi, tin thu hồi, poll */
 const ST_AFTER_NO = /^(call|videocall|missed|unsent|poll|typing)$/;
 function statusKinds(kind, preset) {
-  if (kind === 'typing' || preset === 'telegram' || preset === 'discord') return [];
+  if (preset === 'discord') return /^(typing|unsent|poll)$/.test(kind) ? [] : ['failed']; /* Discord: chỉ [failed]: chữ đỏ, còn tệp/ảnh/gọi có dấu ! đỏ ở cuối */
+  if (kind === 'typing' || preset === 'telegram') return [];
   const after = !ST_AFTER_NO.test(kind);
   if (['hi3', 'gi', 'hsr'].includes(preset)) return ['sending', 'failed']; /* game: không có đã gửi / đã nhận / đã xem */
   return after ? ['sending', 'sent', 'delivered', 'seen', 'failed'] : ['sending', 'failed'];
@@ -6669,10 +6916,12 @@ function checkScreens() {
   const res = [];
   document.querySelectorAll('#previewArea .phone-mockup').forEach((ph, i) => {
     const body = ph.querySelector('.chat-body');
-    const r = {hidden: [], cut: [], wide: []};
+    const r = {hidden: [], cut: [], wide: [], items: [], avail: 0, tol: 0};
     if (!body || !body.offsetHeight) { res.push(_chk[i] || r); return; } // đang ẩn (tab Xem trước trên điện thoại) -> giữ kết quả cũ
     res.push(r);
     const b = body.getBoundingClientRect(), sc = b.height / body.offsetHeight || 1, tol = 2 * sc;
+    const cs = getComputedStyle(body);
+    r.avail = b.height - ((parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0)) * sc; r.tol = tol; // chiều cao còn dùng được cho tin nhắn
     const items = [];
     [...body.children].forEach(c => {
       if (c.classList.contains('msg-group')) c.querySelectorAll(':scope > .msg-row').forEach(x => items.push(x));
@@ -6682,10 +6931,16 @@ function checkScreens() {
       const e = el.getBoundingClientRect();
       if (!e.height) return;
       const info = {n: +el.dataset.n || 0, label: checkLabel(el)};
+      r.items.push({n: info.n, top: e.top, bottom: e.bottom});
       if (e.bottom <= b.top + tol || e.top >= b.bottom - tol) r.hidden.push(info);
       else if (e.top < b.top - tol || e.bottom > b.bottom + tol) r.cut.push(info);
       else if (e.right > b.right + tol || e.left < b.left - tol) r.wide.push(info);
     });
+    // tỉ lệ diện tích trống của màn (0..1): phần chiều cao còn dùng được mà không có tin nào
+    if (r.items.length && r.avail > 0) {
+      const lb = Math.max(...r.items.map(x => x.bottom)), t0 = Math.min(...r.items.map(x => x.top));
+      r.empty = Math.max(0, 1 - (lb - t0) / r.avail);
+    } else r.empty = r.avail > 0 ? 1 : 0;
   });
   _chk = res;
   paintCheck();
@@ -6704,6 +6959,13 @@ function paintCheck() {
     bd.hidden = false;
     bd.textContent = '⚠ ' + [nh ? nh + ' bị che' : '', nc ? nc + ' bị cắt' : ''].filter(Boolean).join(' · ');
     bd.title = chkTitle(r);
+  });
+  const pvs = typeof window.visPivots === 'function' ? window.visPivots() : [];
+  document.querySelectorAll('#previewArea .phone-wrapper').forEach((w, i) => {
+    const sb = w.querySelector('.chk-split'), p = pvs[i];
+    if (!sb) return;
+    if (p) { sb.hidden = false; sb.dataset.n = p.n; sb.title = 'Tách sang màn mới từ tin #' + p.n; }
+    else { sb.hidden = true; sb.title = ''; }
   });
   if (typeof window.visPaint === 'function') window.visPaint();
 }
@@ -6810,7 +7072,7 @@ function renderChat() {
 
     w.innerHTML = `
       <div class="phone-card-head">
-        <span class="screen-label">Màn hình ${i + 1}<span class="chk-badge" hidden></span></span>
+        <span class="screen-label">Màn hình ${i + 1}<span class="chk-badge" hidden></span><button type="button" class="chk-split" hidden onclick="vis.splitN(+this.dataset.n)">✂ Tách màn</button></span>
         <span class="card-acts">
           <button type="button" class="btn-export" onclick="copyPNG(${i})" title="Sao chép ảnh vào clipboard" aria-label="Sao chép ảnh ${i + 1}"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Sao chép</button>
           <button type="button" class="btn-export" onclick="exportPNG(${i})">Xuất ảnh ${i + 1}</button>
@@ -6953,43 +7215,98 @@ document.addEventListener('error', e => {
     vi: { skip: 'Bỏ qua', back: 'Quay lại', next: 'Tiếp', start: 'Bắt đầu', done: 'Xong', x: 'Bỏ qua tour', xt: 'Bỏ qua (Esc)', dlg: 'Tour hướng dẫn' },
     en: { skip: 'Skip', back: 'Back', next: 'Next', start: 'Start', done: 'Done', x: 'Skip tour', xt: 'Skip (Esc)', dlg: 'Guided tour' }
   };
+  /* Gộp nhiều ý vào một thẻ: mỗi ý một khối, ngăn cách bằng đường nét đứt */
+  const S = (...parts) => parts.map(p => '<span class="tour-bi">' + p + '</span>').join('');
   const STEPS = [
     { bi: true, live: true, sel: '#langBtn', view: 'edit',
       vi: ['Đổi ngôn ngữ', 'Bấm nút <b>EN</b> / <b>VI</b> ở đầu bảng soạn thảo để đổi ngôn ngữ của <b>toàn bộ giao diện</b> và khung chat. Nút hiện ngôn ngữ sẽ chuyển sang. Bạn có thể bấm thử ngay.'],
       en: ['Change language', 'Press the <b>EN</b> / <b>VI</b> button at the top of the editor to switch the <b>whole interface</b> and the chat frame. It shows the language you will switch to. Try it now.'] },
-    { vi: ['Chào mừng đến Fandom Chat Studio', 'Tạo ảnh chat giả từ kịch bản chỉ trong vài bước. Tour này ngắn thôi, bạn có thể <b>Bỏ qua</b> bất cứ lúc nào (hoặc bấm Esc).'],
-      en: ['Welcome to Fandom Chat Studio', 'Create fake chat screenshots from a script in just a few steps. This tour is short, and you can <b>Skip</b> it at any time (or press Esc).'] },
+    { vi: ['Chào mừng đến Fandom Chat Studio', 'Tạo ảnh chat giả từ kịch bản. Tour này đi qua các tính năng <b>không hiển nhiên</b> (tách/gắn màn, cảnh báo tin bị che, reply, xuất ảnh…). Bạn có thể <b>Bỏ qua</b> bất cứ lúc nào (hoặc bấm Esc) và mở lại bằng nút la bàn.'],
+      en: ['Welcome to Fandom Chat Studio', 'Create fake chat screenshots from a script. This tour covers the <b>less obvious</b> features (splitting/joining screens, hidden-message warnings, replies, exporting…). You can <b>Skip</b> at any time (or press Esc) and replay it with the compass button.'] },
+    { sel: '#rawBtn', tab: 'script', view: 'edit', mode: 'script',
+      vi: ['Dán script thô', S(
+        'Bấm nút <b>dán</b> (cạnh dấu <b>?</b>) rồi dán đoạn chat thô, app tự chuyển thành script có thẻ: <code>Linh: ahhkdj</code> thành <code>[Linh]: ahhkdj</code>.',
+        'Nhận ra cả <b>file</b>, <b>cuộc gọi</b>, ảnh, voice…: <code>File Context 10mb</code>, <code>Cuộc gọi 10p</code>. Dòng <code>---</code> sang màn mới. Xem trước kết quả rồi bấm <b>Chuyển &amp; áp dụng</b>, có nút <b>Hoàn tác</b> ngay sau đó.')],
+      en: ['Paste raw script', S(
+        'Press the <b>paste</b> button (next to the <b>?</b>) and paste a raw chat; the app converts it to a tagged script: <code>Lily: ahhkdj</code> becomes <code>[Lily]: ahhkdj</code>.',
+        'It also recognizes <b>files</b>, <b>calls</b>, images, voice…: <code>File Context 10mb</code>, <code>Call 10m</code>. A <code>---</code> line starts a new screen. Check the preview, then press <b>Convert &amp; apply</b>; an <b>Undo</b> button follows.')] },
     { sel: '#visEd, .script-wrap', tab: 'script', view: 'edit', mode: 'visual',
-      vi: ['1. Soạn tin nhắn', 'Chọn nhân vật, loại tin (chữ, ảnh, gọi, react…) rồi nhập nội dung. Kết quả hiện ngay ở khung xem trước bên phải.'],
-      en: ['1. Write messages', 'Pick a character and a message type (text, image, call, reaction…), then type the content. The result appears instantly in the preview on the right.'] },
-    { sel: '#visBar', tab: 'script', view: 'edit', mode: 'visual',
-      vi: ['Trực quan ↔ Script', 'Chuyển sang <b>Script</b> để viết nhanh dạng chữ: <code>[Tên]: nội dung</code>. Dùng <code>===</code> để tách sang màn hình mới.'],
-      en: ['Visual ↔ Script', 'Switch to <b>Script</b> to write quickly as text: <code>[Name]: text</code>. Use <code>===</code> to start a new screen.'] },
+      vi: ['1. Soạn tin nhắn', S(
+        'Mỗi hàng là một tin: chọn <b>loại tin</b> (chữ, ảnh, gọi, bình chọn…), <b>người gửi</b> rồi nhập nội dung. Kết quả hiện ngay ở khung xem trước bên phải.',
+        '<b>Trực quan ↔ Script:</b> hai chế độ sửa cùng một kịch bản, đổi qua lại thoải mái. <b>Script</b> viết nhanh dạng chữ; <b>Trực quan</b> sửa bằng nút và ô chọn.',
+        '<b>Header &amp; thanh nhập:</b> bấm để mở, đặt <b>tên cuộc hội thoại</b>, dòng phụ/trạng thái hoạt động, chữ đang soạn trong ô nhập, và nạp nhanh <b>chat mẫu</b> hoặc bộ nhân vật HI3 / Genshin / Star Rail. Mục này mặc định thu gọn.')],
+      en: ['1. Write messages', S(
+        'Each row is one message: pick the <b>type</b> (text, image, call, poll…), the <b>sender</b>, then type the content. The result appears instantly in the preview on the right.',
+        '<b>Visual ↔ Script:</b> two ways to edit the same script; switch freely. <b>Script</b> is fast text; <b>Visual</b> uses buttons and dropdowns.',
+        '<b>Header &amp; input bar:</b> click to open, set the <b>conversation name</b>, the subtitle/activity status, the draft text in the input bar, and quickly load the <b>sample chat</b> or the HI3 / Genshin / Star Rail character sets. Collapsed by default.')] },
     { sel: '.script-wrap', tab: 'script', view: 'edit', mode: 'script',
-      vi: ['Cách dùng Script', 'Mỗi dòng là một tin nhắn: <code>[Tên]: nội dung</code>. Dòng <code>===</code> tách sang màn mới, dòng <code>[Hôm nay 09:00]</code> là mốc thời gian. Thêm <code>[react: ❤️]</code>, <code>[reply: 1]</code>, <code>[unsent]</code>… vào cuối dòng để thêm hiệu ứng.'],
-      en: ['Using Script', 'Each line is one message: <code>[Name]: text</code>. A <code>===</code> line starts a new screen, and a line like <code>[Today 09:00]</code> is a time marker. Add <code>[react: ❤️]</code>, <code>[reply: 1]</code>, <code>[unsent]</code>… at the end of a line for extra effects.'] },
-    { sel: '#guideBtn', tab: 'script', view: 'edit', mode: 'script',
-      vi: ['Bảng cú pháp', 'Nút <b>?</b> ở thanh Kịch bản liệt kê toàn bộ cú pháp: react, reply, ảnh, tin thu hồi, poll… bấm vào thẻ để chèn nhanh.'],
-      en: ['Syntax guide', 'The <b>?</b> button on the Script bar lists all the syntax: react, reply, images, unsent messages, polls… click a tag to insert it quickly.'] },
+      vi: ['Cách dùng Script', S(
+        'Mỗi dòng là một tin: <code>[Tên]: nội dung</code>. Dòng <code>===</code> tách sang màn mới, dòng <code>[Hôm nay 09:00]</code> là mốc thời gian. Thêm <code>[react: ❤️]</code>, <code>[reply: 1]</code>, <code>[unsent]</code>… vào dòng để thêm hiệu ứng. Các nút tròn phía trên ô soạn chèn nhanh những thẻ này.',
+        '<b>Cột số &amp; reply:</b> cột số bên trái chỉ đánh số các dòng <b>có người gửi</b> (không tính dòng trống, mốc ngày, <code>===</code>, hệ thống). Đặt con trỏ vào tin muốn trả lời, rồi <b>bấm số</b> của tin được trả lời để gắn <code>[reply: số]</code>. Số <b>màu đỏ</b> = reply đang trỏ sai tin.',
+        '<b>Bảng cú pháp:</b> nút <b>?</b> liệt kê toàn bộ cú pháp: react, reply, ảnh, video, tin thu hồi, poll, trạng thái gửi… bấm vào thẻ để chèn nhanh.')],
+      en: ['Using Script', S(
+        'Each line is one message: <code>[Name]: text</code>. A <code>===</code> line starts a new screen, and a line like <code>[Today 09:00]</code> is a time marker. Add <code>[react: ❤️]</code>, <code>[reply: 1]</code>, <code>[unsent]</code>… to a line for extra effects. The pill buttons above the box insert these tags quickly.',
+        '<b>Number column &amp; replies:</b> the left column numbers only lines that <b>have a sender</b> (not blank lines, date markers, <code>===</code>, system lines). Put the cursor in the message that replies, then <b>click the number</b> of the message being replied to to add <code>[reply: n]</code>. A <b>red</b> number = a reply pointing at the wrong message.',
+        '<b>Syntax guide:</b> the <b>?</b> button lists all the syntax: react, reply, image, video, unsent messages, polls, delivery status… click a tag to insert it quickly.')] },
+    { sel: '#visEd .vr', tab: 'script', view: 'edit', mode: 'visual',
+      vi: ['Nút trên tin &amp; màn hình', S(
+        '<b>Mỗi tin:</b> <b>↑ ↓</b> đổi chỗ tin, <b>+</b> thêm dòng ngay dưới, <b>×</b> xoá. Hàng dưới có nút <b>trả lời</b> (chọn tin phía trên hoặc tự nhập nội dung trích dẫn), <b>cảm xúc</b>, <b>đã sửa</b> và <b>trạng thái gửi</b> (đang gửi / đã gửi / đã xem / lỗi, tuỳ giao diện). Số <code>#n</code> là số tin dùng cho reply.',
+        '<b>Màn hình:</b> mỗi khối là một màn hình (các tin giữa hai dòng <code>===</code>). Bấm tiêu đề để <b>thu gọn / mở</b>, <b>×</b> để xoá cả màn. Nút <b>Thêm màn</b> giữa hai màn chèn một màn mới vào giữa.')],
+      en: ['Message buttons &amp; screens', S(
+        '<b>Each message:</b> <b>↑ ↓</b> move a message, <b>+</b> adds a row right below, <b>×</b> deletes. The row below has <b>reply</b> (pick a message above or type your own quote), <b>reaction</b>, <b>edited</b> and <b>delivery status</b> (sending / sent / seen / failed, depending on the theme). <code>#n</code> is the message number used by replies.',
+        '<b>Screens:</b> each block is one screen (the messages between two <code>===</code> lines). Click the title to <b>collapse / expand</b>, <b>×</b> deletes the whole screen. The <b>Add screen</b> button between two screens inserts a new one in between.')] },
+    { sel: '#visEd .vsplit, #visEd .vjoin', tab: 'script', view: 'edit', mode: 'visual',
+      vi: ['Tách / gắn &amp; tự chia màn', S(
+        '<b>Tách / gắn:</b> nút này <b>tách</b> kịch bản sang màn mới bắt đầu từ tin đó. Với <b>tin đầu tiên của một màn</b> (từ màn 2 trở đi) nút tự đổi thành <b>gắn vào màn trước</b>. Sau mỗi lần gắn hoặc tách, app đo lại và <b>chạy xuống tin đầu tiên không đủ chỗ</b>, gợi ý tách tiếp từ đó.',
+        '<b>Tự chia màn:</b> <b>Tự chia các màn tràn</b> chỉ tách những màn đang thiếu chỗ. <b>Chia lại toàn bộ</b> bỏ hết dòng <code>===</code> rồi chia lại để mỗi màn chứa nhiều tin nhất. Khi có màn <b>trên 3 tin không hiện được</b> hoặc <b>trống hơn một nửa</b>, một bảng gợi ý tự hiện ngay phía trên; bấm <b>Để sau</b> để ẩn.')],
+      en: ['Split / join &amp; auto-split', S(
+        '<b>Split / join:</b> this button <b>splits</b> the script into a new screen starting at that message. On the <b>first message of a screen</b> (screen 2 onwards) it becomes <b>join with previous screen</b>. After each join or split the app re-measures and <b>jumps to the first message that does not fit</b>, suggesting the next split from there.',
+        '<b>Auto-split:</b> <b>Split overflowing screens</b> only splits screens that lack space. <b>Re-split everything</b> removes all <code>===</code> lines and re-splits so each screen holds as many messages as possible. When a screen has <b>more than 3 hidden messages</b> or is <b>more than half empty</b>, a suggestion panel appears right above; click <b>Later</b> to hide it.')] },
+    { sel: '#previewArea .phone-wrapper .screen-label', view: 'preview',
+      vi: ['Cảnh báo tin bị che / bị cắt', 'Cạnh tên mỗi màn, <b>⚠ n bị che · n bị cắt</b> báo có tin không hiện đủ trong khung. Bấm <b>✂ Tách màn</b> để tách từ tin đầu tiên bị tràn. Trong tab Trực quan, tin <b>viền đỏ</b> = bị che hoàn toàn, <b>viền vàng</b> = bị cắt.'],
+      en: ['Hidden / cut-off warnings', 'Next to each screen name, <b>⚠ n hidden · n cut</b> warns that some messages do not fully fit in the frame. Click <b>✂ Split screen</b> to split from the first overflowing message. In the Visual tab, a <b>red outline</b> = completely hidden, a <b>yellow outline</b> = cut off.'] },
     { sel: '.tab-btn[data-tab="chars"]', tab: 'chars', view: 'edit',
-      vi: ['2. Nhân vật & ảnh', 'Đặt tên, màu, avatar và bên trái/phải cho từng nhân vật. Kho ảnh để dùng trong kịch bản nằm ở cùng tab này.'],
-      en: ['2. Characters & images', 'Set the name, color, avatar and left/right side for each character. The image library for use in scripts is in the same tab.'] },
+      vi: ['2. Nhân vật &amp; kho ảnh', S(
+        'Mỗi nhân vật có tên, <b>màu bong bóng</b>, avatar (dán link hoặc tải ảnh), bên <b>Phải (Tôi)</b> / <b>Trái</b> và tag thành viên. Có nút lên/xuống, nhân bản, xoá; nhập/xuất danh sách bằng JSON.',
+        '<b>Kho ảnh:</b> tải ảnh lên rồi <b>bấm vào ảnh</b> để chèn thẻ <code>[image: Anh1]</code>. Cũng có thể <b>dán ảnh (Ctrl+V)</b> thẳng vào ô kịch bản.')],
+      en: ['2. Characters &amp; image library', S(
+        'Each character has a name, <b>bubble color</b>, avatar (paste a link or upload), a <b>Right (Me)</b> / <b>Left</b> side and a member tag. There are up/down, duplicate and delete buttons; import/export the list as JSON.',
+        '<b>Image library:</b> upload images, then <b>click an image</b> to insert an <code>[image: Anh1]</code> tag. You can also <b>paste an image (Ctrl+V)</b> straight into the script box.')] },
     { sel: '#presetGrid', tab: 'theme', view: 'edit',
-      vi: ['3. Chọn giao diện', 'Joylada, Fake Chat, các game, Messenger, Telegram, Zalo, Discord, iMessage, WhatsApp, Instagram, LINE, KakaoTalk và X. Cũng chỉnh được sáng/tối, màu, nền, font.'],
-      en: ['3. Choose a theme', 'Joylada, Fake Chat, the games, Messenger, Telegram, Zalo, Discord, iMessage, WhatsApp, Instagram, LINE, KakaoTalk and X. You can also adjust light/dark, colors, background and fonts.'] },
+      vi: ['3. Giao diện', S(
+        'Joylada, Fake Chat, các game, Messenger, Telegram, Zalo, Discord, iMessage, WhatsApp, Instagram, LINE, KakaoTalk và X. Một số giao diện có thẻ riêng (ví dụ Star Rail có <code>[mission]</code> và <code>[select]</code>).',
+        '<b>Tuỳ chỉnh:</b> bên dưới các mẫu có <b>Màu &amp; nền</b>, <b>Chữ &amp; bong bóng</b> (font, cỡ chữ…) và <b>Hiển thị</b> (ẩn tên người gửi cho chat 1-1, ẩn avatar bên phải).')],
+      en: ['3. Theme', S(
+        'Joylada, Fake Chat, the games, Messenger, Telegram, Zalo, Discord, iMessage, WhatsApp, Instagram, LINE, KakaoTalk and X. Some themes have their own tags (for example Star Rail has <code>[mission]</code> and <code>[select]</code>).',
+        '<b>Customize:</b> below the themes: <b>Colors &amp; background</b>, <b>Text &amp; bubbles</b> (font, size…) and <b>Display</b> (hide sender names for 1-on-1 chats, hide the right-side avatar).')] },
     { sel: '.preview-toolbar', view: 'preview',
-      vi: ['Xem trước', 'Thu phóng, đổi nhanh giao diện, hoặc bật <b>Chỉ khung chat</b> để ẩn header và thanh nhập.'],
-      en: ['Preview', 'Zoom, quickly switch themes, or turn on <b>Chat frame only</b> to hide the header and input bar.'] },
+      vi: ['Xem trước', S(
+        'Thu phóng, đổi nhanh giao diện, hoặc bật <b>Chỉ khung chat</b> để ẩn header và thanh nhập khi xem và xuất ảnh.',
+        '<b>Từng màn:</b> dưới mỗi khung có <b>sao chép ảnh</b> vào clipboard để dán thẳng vào Messenger / Zalo / Photoshop, hoặc <b>Xuất ảnh n</b> cho riêng màn đó.')],
+      en: ['Preview', S(
+        'Zoom, quickly switch themes, or turn on <b>Chat frame only</b> to hide the header and input bar in the preview and exports.',
+        '<b>Per screen:</b> under each frame, <b>copy the image</b> to the clipboard to paste straight into Messenger / Zalo / Photoshop, or <b>Export image n</b> for that screen only.')] },
     { sel: '#btnAll', view: 'edit', tab: 'script',
-      vi: ['4. Xuất ảnh', 'Xuất tất cả các màn thành ảnh (ZIP hoặc từng ảnh). Nút bên cạnh để chọn khoảng màn cần xuất. Có thể xuất riêng từng màn ngay dưới mỗi khung.'],
-      en: ['4. Export images', 'Export all screens as images (ZIP or separate files). The button next to it lets you choose a range of screens. You can also export each screen separately right below its frame.'] },
-    { sel: '#tourBtn', view: 'edit',
-      vi: ['Xong rồi!', 'Mọi thay đổi tự động lưu trong trình duyệt. Bấm nút <b>la bàn</b> này bất cứ lúc nào để xem lại tour.'],
-      en: ['All done!', 'Every change is auto-saved in your browser. Press this <b>compass</b> button any time to replay the tour.'] }
+      vi: ['4. Xuất ảnh', S(
+        'Xuất các màn đã chọn thành ảnh. <b>Ctrl+Enter</b> xuất riêng màn đang xem.',
+        '<b>Tuỳ chọn xuất:</b> chọn <b>ZIP (1 file)</b> hay <b>từng ảnh</b>, và ô <b>Màn cần xuất</b> để chỉ xuất một số màn, ví dụ <code>2-4, 6</code>. Để trống = tất cả.')],
+      en: ['4. Export images', S(
+        'Export the selected screens as images. <b>Ctrl+Enter</b> exports only the screen in view.',
+        '<b>Export options:</b> choose <b>ZIP (1 file)</b> or <b>separate images</b>, and use the <b>Screens to export</b> box to export only some, for example <code>2-4, 6</code>. Empty = all.')] },
+    { sel: '.head-btns', view: 'edit',
+      vi: ['Hoàn tác, lưu &amp; xem lại tour', S(
+        '<b>Hoàn tác:</b> <b>Ctrl+Z</b> hoàn tác, <b>Ctrl+Shift+Z</b> hoặc <b>Ctrl+Y</b> làm lại. Nút vòng tròn bên phải <b>đặt lại mặc định</b> (có hỏi xác nhận).',
+        '<b>Lưu project:</b> mọi thay đổi tự lưu trong trình duyệt. Bấm <b>Lưu</b> (Ctrl+S) để tải về file <code>chat-mockup-project.html</code>, mở file đó bất kỳ lúc nào để làm tiếp, kể cả trên máy khác.',
+        'Bấm nút <b>la bàn</b> bất cứ lúc nào để xem lại tour. Xong rồi!')],
+      en: ['Undo, save &amp; replay tour', S(
+        '<b>Undo:</b> <b>Ctrl+Z</b> undoes, <b>Ctrl+Shift+Z</b> or <b>Ctrl+Y</b> redoes. The circular-arrow button on the right <b>resets to default</b> (it asks first).',
+        '<b>Save project:</b> every change is auto-saved in the browser. Click <b>Save</b> (Ctrl+S) to download a <code>chat-mockup-project.html</code> file; open it any time to continue, even on another device.',
+        'Press the <b>compass</b> button any time to replay the tour. All done!')] }
   ];
   let i = 0, on = false, prevTab = 'script', prevVis = true;
   const $q = id => document.getElementById(id);
   const mobile = () => window.innerWidth <= 900;
+  const qsa = sel => { try { return [...document.querySelectorAll(sel)]; } catch (e) { return []; } };
   /* Nhãn nút: bước song ngữ ghi cả hai thứ tiếng, các bước khác theo ngôn ngữ đang chọn */
   const lb = (k, st) => (st && st.bi) ? LBL.vi[k] + ' · ' + LBL.en[k] : LBL[lang()][k];
 
@@ -7010,7 +7327,7 @@ document.addEventListener('error', e => {
     const st = STEPS[i], spot = $q('tourSpot'), card = $q('tourCard'), blk = document.querySelector('#tourRoot .tour-block');
     let r = null;
     if (st.sel) {
-      for (const el of document.querySelectorAll(st.sel)) {
+      for (const el of qsa(st.sel)) {
         const b = el.getBoundingClientRect();
         if (b.width > 4 && b.height > 4) { r = b; break; }
       }
@@ -7060,7 +7377,7 @@ document.addEventListener('error', e => {
     const xb = document.querySelector('#tourCard .tour-x');
     if (xb) { xb.setAttribute('aria-label', lb('x', st)); xb.setAttribute('title', lb('xt', st)); }
     $q('tourRoot').setAttribute('aria-label', lb('dlg', st));
-    const el = st.sel && [...document.querySelectorAll(st.sel)].find(e => e.getBoundingClientRect().width > 4);
+    const el = st.sel && qsa(st.sel).find(e => e.getBoundingClientRect().width > 4);
     if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     place();
     setTimeout(place, 120);
@@ -7249,7 +7566,7 @@ document.addEventListener('error', e => {
     'Hoặc tự nhập nội dung được trích dẫn…': 'Or type the quoted text yourself…', 'Tự suy ra tên': 'Detect the name automatically',
     'Dùng': 'Use', 'Đã xem: tên, tên hoặc số (trống = 1 người)': 'Seen: names, names or a number (blank = 1 person)',
     'Trả lời': 'Reply', 'Cảm xúc': 'Reaction', 'Đã sửa': 'Edited',
-    'Xoá màn hình này': 'Delete this screen', 'Thêm dòng mới': 'Add line', 'Thêm màn': 'Add screen', 'Thêm màn hình': 'Add screen',
+    'Xoá màn hình này': 'Delete this screen', 'Tách sang màn mới từ tin này': 'Start a new screen from this message', '✂ Tách màn': '✂ Split screen', 'Tự tách đến khi vừa': 'Auto-split until it fits', 'Thêm dòng mới': 'Add line', 'Thêm màn': 'Add screen', 'Thêm màn hình': 'Add screen',
     '⚠ Bị che hoàn toàn — không hiện trên màn hình': '⚠ Completely hidden — not visible on the screen',
     '⚠ Hiện không đầy đủ — bị cắt / tràn khỏi màn hình': '⚠ Not fully shown — cut off / overflowing the screen',
     /* Bảng cú pháp */
@@ -7271,7 +7588,7 @@ document.addEventListener('error', e => {
     '[reply: số tin]': '[reply: msg no.]', '[reply: Tên | nội dung tự nhập]': '[reply: Name | custom quoted text]',
     'Trả lời tin nhắn có số thứ tự đó (chỉ đếm tin có người gửi, xem cột số bên trái; chỉ reply được tin phía trên; tự lấy tên người gửi; ảnh ghi "Hình ảnh")': 'Replies to the message with that number (only messages with a sender are counted, see the number column on the left; you can only reply to messages above; the sender’s name is picked up automatically; an image is shown as "Photo")',
     'Thả cảm xúc': 'React with an emoji', '[fwd: Tên]': '[fwd: Name]', 'Giờ · Đã chỉnh sửa · Chuyển tiếp': 'Time · Edited · Forwarded',
-    'Trạng thái của tin · đặt cuối dòng tin, mỗi tin 1 trạng thái · cuộc gọi, thu hồi, poll chỉ có sending/failed · Telegram bỏ qua': 'Message status · put it at the end of the message line, one status per message · calls, unsent messages and polls only support sending/failed · ignored by Telegram',
+    'Trạng thái của tin · đặt cuối dòng tin, mỗi tin 1 trạng thái · cuộc gọi, thu hồi, poll chỉ có sending/failed · Telegram bỏ qua · Discord chỉ nhận failed (chữ đỏ; tệp, ảnh, cuộc gọi có dấu ! đỏ ở cuối)': 'Message status · put it at the end of the message line, one status per message · calls, unsent messages and polls only support sending/failed · ignored by Telegram · Discord only accepts failed (red text; files, images and calls get a red ! at the end)',
     '[translated: nội dung]': '[translated: text]', 'Bản dịch hiện dưới tin gốc': 'The translation is shown under the original message',
     'Dòng riêng': 'Standalone lines',
     'Trạng thái hoạt động riêng cho màn hình đó (ghi đè ô ở tab Giao diện)': 'Activity status for that screen only (overrides the setting in the Appearance tab)',
@@ -7293,6 +7610,11 @@ document.addEventListener('error', e => {
     [/^(\d+) tin$/, '$1 msgs'],
     [/^Xoá màn hình (\d+)$/, 'Delete screen $1'],
     [/^Đã thêm màn hình (\d+)$/, 'Screen $1 added'],
+    [/^Đã tách sang màn hình (\d+)$/, 'Split into screen $1'],
+    [/^Đã tách thêm (\d+) màn hình$/, 'Added $1 more screens'],
+    [/^Tách từ tin #(\d+)$/, 'Split from #$1'],
+    [/^Tách sang màn mới từ tin #(\d+)$/, 'Start a new screen from message #$1'],
+    [/^💡 Màn hình (\d+) không đủ chỗ cho (\d+) tin\. Gợi ý: tách sang màn mới từ tin #(\d+)\.$/, '💡 Screen $1 has no room for $2 messages. Suggestion: start a new screen from message #$3.'],
     [/^Thêm màn hình sau màn hình (\d+)$/, 'Add a screen after screen $1'],
     [/^Thêm màn hình mới vào giữa màn hình (\d+) và (\d+)$/, 'Insert a new screen between screens $1 and $2'],
     [/^Xuất ảnh (\d+)$/, 'Export image $1'],
@@ -7636,28 +7958,67 @@ document.addEventListener('error', e => {
   /* ---------- 2. Chat mẫu tiếng Anh + bản EN cho các bộ HI3 / Genshin / Star Rail ---------- */
   const SAMPLE_EN = `[Today 09:00]
 
-[Alex]: Hey everyone, quick team sync!
-[Alex]: [call: 08:45]
-[Me]: [reply: 1] Sure thing, joining now
-[Me]: [file: September_Plan.pdf | 3.4 MB] [seen: Alex]
+[pin: Team sync 2:00 PM · Room 3B]
+[Alex]: Team sync is at 2:00 PM today, everyone! ☀️
+[Alex]: Please read \`Plan.pdf\` and **confirm** before noon
+[Me]: [reply: 1] Got it, I finished reading it _last night_ [seen: Alex]
+[Lily]: @Alex can I come 15 minutes early? [react: 👍]
 
 ===
 
-[14:30 - System message]
+[09:30]
 
-[Lily]: [image: https://picsum.photos/id/1015/600/400]
-[Me]: [react: ❤️] So pretty!
+[Me]: 😂😂
+[Lily]: [fwd: Alex] This week: Mon sync · Wed report · Fri wrap-up
+[Me]: Hasta luego, everyone! [translated: See you later, everyone!] [edited] [time: 09:45] [sent]
 
-[poll: What should we eat this weekend? | 12 | Thai hotpot - 5 | BBQ - 7]
+===
+
+[11:20]
+
+[Lily]: [image: https://picsum.photos/id/1015/600/400 | https://picsum.photos/id/1025/600/400 ; Yesterday's view]
+[Alex]: [video: https://picsum.photos/id/1043/600/400 | 01:23]
+
+===
+
+[12:10]
+
+[Me]: [audio: 00:45]
+[Alex]: [file: Plan.pdf | 3.4 MB]
+[Lily]: [sticker: 🦊]
+
+===
+
+[13:05]
+
+[Alex]: [location: Hoan Kiem Lake, Hanoi]
+[Lily]: [contact: Aunt Mai | +84 912 345 678]
+[Me]: [link: example.com | Party menu | Pick your dishes before booking a table]
+
+===
+
+[15:40]
+
+[Lily]: [gif: Thank you!]
+[Alex]: [missed: call]
+[Alex]: [videocall: 12:45]
 
 ===
 
 [17:00]
 
-[Lily]: [audio: 00:45]
-[Alex]: So BBQ this weekend then?
-[Me]: [reply: 8] ! Settled then, everyone!
+[status: offline 4m]
+[divider: New messages]
+[Lily]: Where should we go this weekend?
+[poll: Where should we go this weekend? | 12 | Thai hotpot - 5 | BBQ - 7]
+
+===
+
+[17:20]
+
+[Me]: [reply: 19] I vote BBQ! [delivered]
 [Alex]: [unsent]
+[Me]: ! BBQ it is, everyone! [failed]
 [Lily]: [typing]`;
 
   const GROUP_EN = {
@@ -7910,5 +8271,381 @@ document.addEventListener('error', e => {
   window.applyResponsiveScale();
 })();
 </script>
+<!-- DÁN SCRIPT THÔ -> TỰ PHIÊN SANG SCRIPT CÓ THẺ -->
+<style>
+#rawModal .guide-modal{max-width:720px}
+#rawModal .rw-body{display:flex;flex-direction:column;gap:8px}
+#rawModal .rw-lab{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--text-sub)}
+#rawModal .rw-acts{display:flex;gap:6px;flex:none}
+#rawIn,#rawOut{width:100%;min-height:130px;resize:vertical;box-sizing:border-box;background:var(--bg-input);color:var(--text-main);border:1px solid var(--border-strong);border-radius:10px;padding:10px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow:auto}
+#rawOut{min-height:150px;color:var(--text-sub)}
+#rawModal .rw-opts{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--text-sub)}
+#rawModal .rw-opts label{display:flex;align-items:center;gap:8px;cursor:pointer}
+#rawModal .rw-modes{display:flex;flex-wrap:wrap;gap:6px 14px}
+#rawModal .rw-stat{font-weight:500;color:var(--text-muted);text-align:right}
+#rawModal .rw-warn{display:block;margin-top:2px;color:var(--amber,#f59e0b)}
+#rawModal .rw-cheat summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--text-sub)}
+#rawModal .rw-cheat ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;line-height:1.7;color:var(--text-sub)}
+#rawModal .rw-cheat code,#rawModal .hint code{background:var(--bg-input);border-radius:5px;padding:1px 5px;font-size:12px;color:var(--accent-strong)}
+#rawModal .rw-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--border)}
+#rawApply:disabled{opacity:.4;cursor:default}
+#visBar #rawBtnV{flex:none;width:46px;padding:0;display:grid;place-items:center}
+#rawBtnV svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:900px){#rawModal{align-items:flex-end;padding:0}#rawModal .guide-modal{max-width:100%;max-height:90vh;border-bottom-left-radius:0;border-bottom-right-radius:0}}
+</style>
+<div class="modal-backdrop no-i18n" id="rawModal" onclick="if(event.target===this)cmsRawClose()">
+  <div class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="rawTitle">
+    <div class="gm-head">
+      <h3 id="rawTitle" data-k="title"></h3>
+      <button type="button" class="gm-close" onclick="cmsRawClose()" aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="gm-body rw-body">
+      <p class="hint" data-k="hint" data-html style="margin:0"></p>
+      <div class="rw-lab"><span data-k="inL"></span><span class="rw-acts"><button type="button" class="pill" data-k="ex" onclick="cmsRawExample()"></button><button type="button" class="pill" data-k="clr" onclick="cmsRawClear()"></button></span></div>
+      <textarea id="rawIn" wrap="off" spellcheck="false" oninput="cmsRawPreview()"></textarea>
+      <div class="rw-opts">
+        <div class="rw-modes">
+          <label><input type="radio" name="rawMode" value="replace" checked><span data-k="mReplace"></span></label>
+          <label><input type="radio" name="rawMode" value="append"><span data-k="mAppend"></span></label>
+          <label><input type="radio" name="rawMode" value="screen"><span data-k="mScreen"></span></label>
+        </div>
+        <label><input type="checkbox" id="rawNew" checked><span data-k="oNew"></span></label>
+        <label><input type="checkbox" id="rawSplit" checked><span data-k="oSplit"></span></label>
+      </div>
+      <div class="rw-lab"><span data-k="outL"></span></div>
+      <textarea id="rawOut" wrap="off" spellcheck="false" readonly></textarea>
+      <div class="rw-stat" id="rawStat" style="text-align:left"></div>
+      <details class="rw-cheat"><summary data-k="cheatT"></summary><ul data-k="cheatB" data-html></ul></details>
+    </div>
+    <div class="rw-foot">
+      <button type="button" class="btn btn-ghost sm" data-k="cancel" onclick="cmsRawClose()"></button>
+      <button type="button" class="btn btn-purple sm" id="rawApply" data-k="apply" onclick="cmsRawApply()"></button>
+    </div>
+  </div>
+</div>
+<script>
+/* ===== Bộ chuyển script thô -> script có thẻ (hàm thuần, không đụng DOM) ===== */
+function cmsRawConvert(raw, ctx) {
+  ctx = ctx || {};
+  const known = ctx.names || [], meName = ctx.me || '', imgCount = ctx.imageCount || 0;
+  const fold = s => String(s).replace(/[^\u0000-\u007f]/g, c => c === 'đ' ? 'd' : c === 'Đ' ? 'D' : c.normalize('NFD').charAt(0));
+  const key = s => fold(s).toLowerCase().replace(/\s+/g, ' ').trim();
+  const pad = n => String(n).padStart(2, '0');
+  const fmt = sec => { sec = Math.round(sec); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60; return h ? h + ':' + pad(m) + ':' + pad(s) : pad(m) + ':' + pad(s); };
+  const clean = s => String(s).replace(/[\[\]|]/g, ' ').replace(/\s+/g, ' ').trim();
+  const map = new Map(); known.forEach(n => { const k = key(n); if (k && !map.has(k)) map.set(k, n); });
+  const created = [], warns = {};
+  const stats = { msgs: 0, notices: 0, screens: 1, file: 0, image: 0, video: 0, voice: 0, call: 0, missed: 0, other: 0 };
+  let imgN = 0, warnedNoDur = false, warnedNoImg = false;
+
+  /* thời lượng: 10p, 10 phút, 1h5p, 90s, 10:30, 1:02:03 */
+  function dur(rest, bare) {
+    const f = fold(rest).toLowerCase();
+    let m = f.match(/(\d{1,3}):(\d{2})(?::(\d{2}))?/);
+    if (m) {
+      const a = +m[1], b = +m[2], s = m[3] !== undefined ? a * 3600 + b * 60 + +m[3] : a * 60 + b;
+      return { dur: fmt(s), rem: (rest.slice(0, m.index) + ' ' + rest.slice(m.index + m[0].length)).replace(/\s+/g, ' ').trim() };
+    }
+    const re = /(\d+(?:[.,]\d+)?)\s*(gio|tieng|hours?|hrs?|h|g|phut|minutes?|mins?|min|ph|p|m|giay|seconds?|secs?|s)(?![a-z])/g;
+    let tot = 0, ok = false, rem = '', last = 0, x;
+    while ((x = re.exec(f))) {
+      const n = parseFloat(x[1].replace(',', '.')), u = x[2];
+      tot += n * (/^(gio|tieng|hour|hrs?|h|g)/.test(u) ? 3600 : /^(giay|sec|second|s)/.test(u) ? 1 : 60);
+      ok = true; rem += rest.slice(last, x.index) + ' '; last = x.index + x[0].length;
+    }
+    if (ok) return { dur: fmt(tot), rem: (rem + rest.slice(last)).replace(/\s+/g, ' ').trim() };
+    const b = f.match(/(^|\s)(\d+)(?=\s|$)/);
+    if (b) {
+      const idx = b.index + b[1].length;
+      return { dur: fmt(+b[2] * (bare === 'm' ? 60 : 1)), rem: (rest.slice(0, idx) + ' ' + rest.slice(idx + b[2].length)).replace(/\s+/g, ' ').trim() };
+    }
+    return { dur: '', rem: rest.trim() };
+  }
+
+  const P = [
+    [/^(cuoc goi video nho|goi video nho|goi video lo|missed video ?call|missed video)(?![a-z])/, 'mv'],
+    [/^(cuoc goi nho|goi nho|goi lo|cuoc goi lo|nho may|missed voice call|missed call|missed)(?![a-z])/, 'mc'],
+    [/^(cuoc goi video|goi video|goi hinh|video ?call)(?![a-z])/, 'vc'],
+    [/^(cuoc goi thoai|cuoc goi|goi thoai|goi dien|voice call|call|goi)(?![a-z])/, 'c'],
+    [/^(tin nhan thoai|ghi am|voice message|voice|audio)(?![a-z])/, 'vo'],
+    [/^(video|clip)(?![a-z])/, 'v'],
+    [/^(tep dinh kem|tai lieu|tap tin|file|tep)(?![a-z])/, 'f'],
+    [/^(hinh anh|image|photo|anh|hinh|img|pic)(?![a-z])/, 'i'],
+    [/^sticker(?![a-z])/, 's'], [/^gif(?![a-z])/, 'g'],
+    [/^(vi tri|dia diem|location)(?![a-z])/, 'l'],
+    [/^(danh ba|lien he|contact)(?![a-z])/, 'ct'],
+    [/^(link|lien ket|url)(?![a-z])/, 'lk']
+  ];
+  const UNIT = { k: 'KB', kb: 'KB', m: 'MB', mb: 'MB', g: 'GB', gb: 'GB', tb: 'TB', b: 'B' };
+
+  /* Nhận diện tin đính kèm / sự kiện. Trả {tag, kind} hoặc null */
+  function attach(text) {
+    const t = String(text).trim();
+    if (!t) return null;
+    const f = fold(t).toLowerCase();
+    if (/^(dang soan( tin)?|dang nhap|typing)(\.{1,3}|…)?$/.test(f)) return { tag: '[typing]', kind: 'other' };
+    if (/^(thu hoi|da thu hoi|tin (nhan )?da thu hoi|unsent)$/.test(f)) return { tag: '[unsent]', kind: 'other' };
+    if (/^https?:\/\/\S+$/i.test(t)) return { tag: '[link: ' + t.replace(/^https?:\/\//i, '') + ']', kind: 'other' };
+    let m = null, kind = '';
+    for (const p of P) { if ((m = f.match(p[0]))) { kind = p[1]; break; } }
+    if (!m) return null;
+    const rest = t.slice(m[0].length).replace(/^[\s:：\-–]+/, '').trim();
+    switch (kind) {
+      case 'mv': return rest ? null : { tag: '[missed: video]', kind: 'missed' };
+      case 'mc': return rest ? null : { tag: '[missed: call]', kind: 'missed' };
+      case 'vc': case 'c': {
+        const d = dur(rest, 'm'); if (d.rem) return null;
+        if (!d.dur && !warnedNoDur) { warnedNoDur = true; warns.noDur = true; }
+        return { tag: '[' + (kind === 'vc' ? 'videocall' : 'call') + ': ' + (d.dur || '00:00') + ']', kind: 'call' };
+      }
+      case 'vo': { const d = dur(rest, 's'); if (d.rem) return null; return { tag: '[voice: ' + (d.dur || '00:15') + ']', kind: 'voice' }; }
+      case 'v': {
+        const d = dur(rest, 's'); if (/\s/.test(d.rem)) return null;
+        if (!imgCount && !warnedNoImg) { warnedNoImg = true; warns.noImg = true; }
+        return { tag: '[video: ' + (clean(d.rem) || 'Anh1') + ' | ' + (d.dur || '00:30') + ']', kind: 'video' };
+      }
+      case 'f': {
+        const rf = fold(rest).toLowerCase();
+        const sm = rf.match(/(\d+(?:[.,]\d+)?)\s*(kb|mb|gb|tb|b|k|m|g)(?![a-z])/);
+        let name = rest, size = '';
+        if (sm) { size = sm[1].replace(',', '.') + ' ' + UNIT[sm[2]]; name = rest.slice(0, sm.index) + ' ' + rest.slice(sm.index + sm[0].length); }
+        name = clean(name);
+        if (!size && name.split(' ').length > 3) return null;
+        return { tag: '[file: ' + (name || 'Tai-lieu.pdf') + (size ? ' | ' + size : '') + ']', kind: 'file' };
+      }
+      case 'i': {
+        if (!imgCount && !warnedNoImg) { warnedNoImg = true; warns.noImg = true; }
+        if (!rest) { const n = imgCount ? (imgN++ % imgCount) + 1 : ++imgN; return { tag: '[image: Anh' + n + ']', kind: 'image' }; }
+        if (/^\d+(?:\s*[,;+&\s]\s*\d+)*$/.test(rest)) {
+          const ns = rest.split(/[^\d]+/).filter(Boolean).slice(0, 4);
+          return { tag: '[image: ' + ns.map(n => 'Anh' + +n).join(' | ') + ']', kind: 'image' };
+        }
+        if (/^(anh\s*\d+|https?:\/\/\S+)/i.test(fold(rest))) return { tag: '[image: ' + rest.split(/[,;\s]+/).filter(Boolean).slice(0, 4).join(' | ') + ']', kind: 'image' };
+        return null;
+      }
+      case 's': return rest.length > 12 ? null : { tag: '[sticker: ' + (clean(rest) || '🦊') + ']', kind: 'other' };
+      case 'g': return rest.length > 30 ? null : { tag: '[gif: ' + (clean(rest) || 'haha') + ']', kind: 'other' };
+      case 'l': return rest && rest.length <= 80 ? { tag: '[location: ' + clean(rest) + ']', kind: 'other' } : null;
+      case 'ct': {
+        if (!rest) return null;
+        const pm = rest.match(/(\+?\d[\d .\-]{7,}\d)\s*$/);
+        return { tag: '[contact: ' + (pm ? clean(rest.slice(0, pm.index)) + ' | ' + pm[1].trim() : clean(rest)) + ']', kind: 'other' };
+      }
+      case 'lk': return rest && rest.length <= 100 && !/\s/.test(rest) ? { tag: '[link: ' + rest.replace(/^https?:\/\//i, '') + ']', kind: 'other' } : null;
+    }
+    return null;
+  }
+
+  function notice(t) {
+    const f = fold(t).toLowerCase().trim(), tm = '\\d{1,2}[:h]\\d{2}(?:\\s?(?:am|pm))?';
+    const ok = new RegExp('^' + tm + '$').test(f)
+      || new RegExp('^(hom nay|hom qua|hom kia|today|yesterday|thu (hai|ba|tu|nam|sau|bay)|chu nhat|(mon|tues|wednes|thurs|fri|satur|sun)day)(\\s+' + tm + ')?$').test(f)
+      || new RegExp('^\\d{1,2}[\\/.\\-]\\d{1,2}(?:[\\/.\\-]\\d{2,4})?(\\s+' + tm + ')?$').test(f);
+    return ok ? '[' + t.trim().replace(/(\d{1,2})h(\d{2})/, '$1:$2') + ']' : null;
+  }
+
+  const ME = /^(toi|me|minh|tui|i|myself|ban than)$/;
+  const KW = /^(file|tep|tai lieu|tap tin|anh|hinh|hinh anh|image|photo|video|clip|voice|audio|call|goi|cuoc goi|ghi am|sticker|gif|vi tri|dia diem|location|contact|danh ba|lien he|link|url)( .*)?$/;
+  function resolve(c) {
+    const k = key(c);
+    if (!k) return null;
+    if (map.has(k)) return map.get(k);
+    if (ME.test(k) && meName) return meName;
+    const words = c.trim().split(/\s+/);
+    if (words.length > 3 || c.length > 20 || /^\d+$/.test(c.trim()) || /[?!.,;]/.test(c)) return null;
+    if (words.length > 1 && !words.every(w => /\d/.test(w[0]) || w[0] !== w[0].toLowerCase())) return null;
+    const nn = c.trim().replace(/[\[\]]/g, '');
+    map.set(k, nn); created.push(nn);
+    return nn;
+  }
+
+  const out = [];
+  let last = '', lastReal = '';
+  const push = s => { out.push(s); if (s) lastReal = s; };
+  const count = a => { stats.msgs++; stats[a.kind] = (stats[a.kind] || 0) + 1; };
+  function emitMsg(nm, body) {
+    body = body.trim();
+    if (!body) return;
+    const a = attach(body);
+    if (a) { push('[' + nm + ']: ' + a.tag); count(a); } else { push('[' + nm + ']: ' + body); stats.msgs++; }
+  }
+
+  const lines = String(raw || '').replace(/\r/g, '').normalize('NFC').split('\n');
+  for (const ln of lines) {
+    const line = ln.trim();
+    if (!line) continue;
+    if (/^[-=*_~]{3,}$/.test(line.replace(/\s+/g, ''))) {
+      if (out.length && lastReal !== '===') { push(''); push('==='); push(''); stats.screens++; }
+      last = ''; continue;
+    }
+    if (/^\[[^\]]*\]/.test(line)) {                       /* đã là cú pháp có thẻ: giữ nguyên */
+      const m = line.match(/^\[([^\]]+)\]\s*:/);
+      if (m) { const k = key(m[1]); if (map.has(k)) last = map.get(k); stats.msgs++; } else stats.notices++;
+      push(line); continue;
+    }
+    let who = null, body = line;
+    const sm = line.match(/^([^:：\[\]]{1,40}?)\s*[:：]\s*(.*)$/);
+    if (sm && !/^\d{1,2}$/.test(sm[1].trim()) && !/^https?$/i.test(sm[1].trim())) {
+      const cand = sm[1].trim(), k = key(cand);
+      if (map.has(k) || ME.test(k)) { who = resolve(cand); body = sm[2]; }
+      else if (KW.test(k)) {
+        const a = attach(line) || attach(cand + ' ' + sm[2]);
+        if (a) { if (last) push('[' + last + ']: ' + a.tag); else push(a.tag); count(a); continue; }
+      } else { who = resolve(cand); if (who) body = sm[2]; }
+    }
+    if (who) { last = who; emitMsg(who, body); continue; }
+    const a = attach(line);
+    if (a) { if (last) push('[' + last + ']: ' + a.tag); else push(a.tag); count(a); continue; }
+    const tn = notice(line);
+    if (tn) { push(tn); stats.notices++; continue; }
+    if (last) emitMsg(last, line);
+    else { push('[' + line + ']'); stats.notices++; warns.noSender = true; }
+  }
+  return { text: out.join('\n').replace(/\n{3,}/g, '\n\n').trim(), stats, newNames: created.slice(), warns };
+}
+if (typeof module !== 'undefined') module.exports = cmsRawConvert;
+
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const lang = () => ($('chatLang') && $('chatLang').value === 'en') ? 'en' : 'vi';
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const D = {
+    vi: {
+      title: 'Dán script thô', btn: 'Dán script thô (tự chuyển sang script có thẻ)',
+      hint: 'Dán đoạn chat thô, app tự chuyển thành script có thẻ. Mỗi dòng là <code>Tên: nội dung</code>. File, cuộc gọi, ảnh… viết ngắn gọn như <code>File Context 10mb</code>, <code>Cuộc gọi 10p</code>.',
+      inL: 'Script thô', outL: 'Kết quả (xem trước)', ex: 'Ví dụ', clr: 'Xoá',
+      mReplace: 'Thay toàn bộ kịch bản', mAppend: 'Thêm vào cuối', mScreen: 'Thêm vào cuối, sang màn mới',
+      oNew: 'Tự thêm nhân vật mới (tên chưa có trong danh sách)', oSplit: 'Tự chia màn cho vừa khung sau khi áp dụng (cần mở khung xem trước)',
+      cheatT: 'Các dạng được nhận ra',
+      cheatB: '<li><code>Tên: nội dung</code> → tin nhắn. Dòng không có tên → tin tiếp theo của người trước</li>'
+        + '<li><code>File Báo cáo 3.4mb</code> → <code>[file: Báo cáo | 3.4 MB]</code></li>'
+        + '<li><code>Cuộc gọi 10p</code>, <code>Gọi video 1h5p</code>, <code>Cuộc gọi nhỡ</code>, <code>Gọi video nhỡ</code></li>'
+        + '<li><code>Ảnh</code>, <code>Ảnh 2</code>, <code>Ảnh 1,2,3</code> (lấy từ Kho ảnh: Anh1, Anh2…) · <code>Video 1:23</code> · <code>Voice 0:45</code></li>'
+        + '<li><code>Sticker 🦊</code> · <code>Vị trí Hồ Gươm</code> · <code>Danh bạ Nam 0901234567</code> · <code>Link example.com</code></li>'
+        + '<li><code>Đang soạn</code> → <code>[typing]</code> · <code>Thu hồi</code> → <code>[unsent]</code></li>'
+        + '<li><code>09:30</code>, <code>Hôm nay 09:00</code> → mốc thời gian · <code>---</code> → sang màn mới</li>'
+        + '<li>Dòng đã có thẻ như <code>[Nam]: [react: ❤️]</code> được giữ nguyên</li>',
+      cancel: 'Huỷ', apply: 'Chuyển & áp dụng',
+      ph: 'Linh: ahhkdj\nNam: 8ehekke\nFile Context 10mb\nCuộc gọi 10p',
+      sample: 'Linh: ahhkdj\nNam: 8ehekke\nFile Context 10mb\nCuộc gọi 10p\nLinh: ok nhé\nẢnh\n---\nHôm nay 09:00\nNam: sáng nay họp lúc mấy giờ?\nLinh: 9h\nVoice 0:45',
+      st: (s, n) => s.msgs + ' tin · ' + s.screens + ' màn' + (s.file ? ' · ' + s.file + ' tệp' : '') + (s.call ? ' · ' + s.call + ' cuộc gọi' : '') + (s.missed ? ' · ' + s.missed + ' gọi nhỡ' : '') + (s.image ? ' · ' + s.image + ' ảnh' : '') + (s.video ? ' · ' + s.video + ' video' : '') + (s.voice ? ' · ' + s.voice + ' thoại' : '') + (n.length ? ' · nhân vật mới: ' + n.join(', ') : ''),
+      wDur: '⚠ Có cuộc gọi chưa ghi thời lượng nên đặt 00:00 (ví dụ: Cuộc gọi 10p).',
+      wImg: '⚠ Kho ảnh đang trống: tin ảnh/video sẽ chưa hiện hình cho tới khi bạn tải ảnh lên (tab Nhân vật).',
+      wNoSender: '⚠ Có dòng chưa có người gửi nên được đặt làm thông báo giữa màn hình. Hãy thêm "Tên: " ở đầu dòng.',
+      done: 'Đã chuyển script thô', empty: 'Chưa có nội dung để chuyển'
+    },
+    en: {
+      title: 'Paste raw script', btn: 'Paste raw script (auto-convert to tagged script)',
+      hint: 'Paste a raw chat and the app converts it to a tagged script. One line per message: <code>Name: text</code>. Files, calls, images… can be short, like <code>File Context 10mb</code> or <code>Call 10m</code>.',
+      inL: 'Raw script', outL: 'Result (preview)', ex: 'Example', clr: 'Clear',
+      mReplace: 'Replace the whole script', mAppend: 'Append to the end', mScreen: 'Append as a new screen',
+      oNew: 'Add new characters automatically (names not in the list yet)', oSplit: 'Auto-split screens to fit after applying (needs the preview open)',
+      cheatT: 'Recognized forms',
+      cheatB: '<li><code>Name: text</code> → a message. A line without a name → the previous person next message</li>'
+        + '<li><code>File Report 3.4mb</code> → <code>[file: Report | 3.4 MB]</code></li>'
+        + '<li><code>Call 10m</code>, <code>Video call 1h5m</code>, <code>Missed call</code>, <code>Missed video call</code></li>'
+        + '<li><code>Image</code>, <code>Image 2</code>, <code>Image 1,2,3</code> (from the Image library: Anh1, Anh2…) · <code>Video 1:23</code> · <code>Voice 0:45</code></li>'
+        + '<li><code>Sticker 🦊</code> · <code>Location Central Park</code> · <code>Contact Alex 0901234567</code> · <code>Link example.com</code></li>'
+        + '<li><code>Typing</code> → <code>[typing]</code> · <code>Unsent</code> → <code>[unsent]</code></li>'
+        + '<li><code>09:30</code>, <code>Today 09:00</code> → time marker · <code>---</code> → new screen</li>'
+        + '<li>Lines that already have tags like <code>[Alex]: [react: ❤️]</code> are kept as-is</li>',
+      cancel: 'Cancel', apply: 'Convert & apply',
+      ph: 'Lily: ahhkdj\nAlex: 8ehekke\nFile Context 10mb\nCall 10m',
+      sample: 'Lily: ahhkdj\nAlex: 8ehekke\nFile Context 10mb\nCall 10m\nLily: ok then\nImage\n---\nToday 09:00\nAlex: what time is the meeting?\nLily: 9\nVoice 0:45',
+      st: (s, n) => s.msgs + ' messages · ' + s.screens + ' screens' + (s.file ? ' · ' + s.file + ' files' : '') + (s.call ? ' · ' + s.call + ' calls' : '') + (s.missed ? ' · ' + s.missed + ' missed' : '') + (s.image ? ' · ' + s.image + ' images' : '') + (s.video ? ' · ' + s.video + ' videos' : '') + (s.voice ? ' · ' + s.voice + ' voice' : '') + (n.length ? ' · new characters: ' + n.join(', ') : ''),
+      wDur: '⚠ Some calls have no duration, so 00:00 is used (for example: Call 10m).',
+      wImg: '⚠ The Image library is empty: image/video messages stay blank until you upload images (Characters tab).',
+      wNoSender: '⚠ Some lines have no sender, so they became centered notices. Add "Name: " at the start of the line.',
+      done: 'Raw script converted', empty: 'Nothing to convert yet'
+    }
+  };
+  const T = k => D[lang()][k];
+
+  function applyLang() {
+    const root = $('rawModal');
+    if (!root) return;
+    root.querySelectorAll('[data-k]').forEach(e => { const v = T(e.dataset.k); if (typeof v !== 'string') return; if (e.hasAttribute('data-html')) e.innerHTML = v; else e.textContent = v; });
+    $('rawIn').placeholder = T('ph');
+    ['rawBtn', 'rawBtnV'].forEach(id => { const b = $(id); if (b) { b.title = T('btn'); b.setAttribute('aria-label', T('btn')); } });
+  }
+  function ctxNow() {
+    const u = (typeof users !== 'undefined' && users) || [];
+    const me = (u.find(x => x.side === 'right') || {}).name || '';
+    return { names: u.map(x => x.name), me, imageCount: (typeof images !== 'undefined' && images) ? images.length : 0 };
+  }
+  window.cmsRawPreview = function () {
+    const r = cmsRawConvert($('rawIn').value, ctxNow());
+    $('rawOut').value = r.text;
+    let h = r.text ? esc(T('st')(r.stats, r.newNames)) : '';
+    if (r.warns.noDur) h += '<span class="rw-warn">' + esc(T('wDur')) + '</span>';
+    if (r.warns.noImg && (r.stats.image || r.stats.video)) h += '<span class="rw-warn">' + esc(T('wImg')) + '</span>';
+    if (r.warns.noSender) h += '<span class="rw-warn">' + esc(T('wNoSender')) + '</span>';
+    $('rawStat').innerHTML = h;
+    $('rawApply').disabled = !r.text.trim();
+    return r;
+  };
+  window.cmsRawOpen = function () {
+    applyLang();
+    $('rawModal').classList.add('open');
+    window.cmsRawPreview();
+    setTimeout(() => { try { $('rawIn').focus(); } catch (e) {} }, 60);
+  };
+  window.cmsRawClose = function () { $('rawModal').classList.remove('open'); };
+  window.cmsRawExample = function () { $('rawIn').value = T('sample'); window.cmsRawPreview(); };
+  window.cmsRawClear = function () { $('rawIn').value = ''; window.cmsRawPreview(); $('rawIn').focus(); };
+
+  window.cmsRawApply = function () {
+    const res = window.cmsRawPreview();
+    if (!res.text.trim()) { if (typeof showToast === 'function') showToast(T('empty')); return; }
+    const ta = $('scriptInput'); if (!ta) return;
+    const old = ta.value, oldUsers = users.length;
+    if ($('rawNew').checked) res.newNames.forEach((n, i) => users.push({ id: 'u_' + Date.now() + '_' + i, name: n, avatar: '', side: 'left', color: '#33333e' }));
+    const mode = (document.querySelector('input[name=rawMode]:checked') || {}).value || 'replace';
+    let nv = res.text;
+    if (mode === 'append') nv = old.replace(/\s+$/, '') + '\n' + res.text;
+    else if (mode === 'screen') nv = old.replace(/\s+$/, '') + '\n\n===\n\n' + res.text;
+    ta.value = nv;
+    const refresh = () => {
+      if (typeof renderUsersList === 'function') renderUsersList();
+      if (typeof renderChat === 'function') renderChat();
+      if ($('visEd') && $('visEd').classList.contains('on') && typeof visMode === 'function') visMode(1);
+    };
+    if (typeof switchTab === 'function') switchTab('script');
+    refresh();
+    window.cmsRawClose();
+    if (typeof showToast === 'function') showToast(T('done'), { fn: () => { ta.value = old; users.splice(oldUsers); refresh(); } });
+    if ($('rawSplit').checked && window.vis && typeof window.vis.autoAll === 'function') setTimeout(() => { try { window.vis.autoAll(); } catch (e) {} }, 500);
+  };
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('rawModal') && $('rawModal').classList.contains('open')) { e.preventDefault(); window.cmsRawClose(); } });
+  document.addEventListener('cms-lang', () => { applyLang(); if ($('rawModal').classList.contains('open')) window.cmsRawPreview(); });
+
+  /* Nút trên thanh tiêu đề khối Kịch bản, ngay cạnh dấu ? */
+  const ICON = '<svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11v6"/><path d="M9 14l3 3 3-3"/></svg>';
+  function mount() {
+    /* Bên Script: cạnh dấu ? trên thanh "Kịch bản". Bên Trực quan: cuối thanh "Trực quan | Script" (thanh Kịch bản bị ẩn ở chế độ Trực quan) */
+    let a = !!$('rawBtn'), v = !!$('rawBtnV');
+    const g = $('guideBtn');
+    if (!a && g) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'sb-ic no-i18n'; b.id = 'rawBtn'; b.innerHTML = ICON; b.onclick = window.cmsRawOpen;
+      g.parentNode.insertBefore(b, g); a = true;
+    }
+    const bar = $('visBar');
+    if (!v && bar) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'no-i18n'; b.id = 'rawBtnV'; b.innerHTML = ICON; b.onclick = window.cmsRawOpen;
+      bar.appendChild(b); v = true;
+    }
+    if (a || v) applyLang();
+    return a && v;
+  }
+  let tries = 0;
+  const iv = setInterval(() => { if (mount() || ++tries > 40) clearInterval(iv); }, 150);
+  applyLang();
+})();
+</script>
+
 </body>
 </html>
