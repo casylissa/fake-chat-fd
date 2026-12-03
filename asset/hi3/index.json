@@ -1,11 +1,13 @@
-
 {
-  "game": "honkai_impact_3rd",
+  "game": "hi3",
+  "game_id": "honkai_impact_3rd",
   "game_name": "Honkai Impact 3rd",
+  "asset_dir": "asset/hi3",
   "wiki_url": "https://honkaiimpact3.fandom.com",
   "total_characters": 93,
   "total_playable": 40,
   "total_npcs": 53,
+  "total_avatars": 196,
   "groups": {
     "negentropy": {
       "name": "Negentropy (Anti-Entropy)",
@@ -416,7 +418,8 @@
       "avatars": [
         "elysia.png",
         "miss_pink_elf.png",
-        "herrscher_of_human_ego.png"
+        "herrscher_of_human_ego.png",
+        "hi_love_elf.png"
       ]
     },
     "mobius": {
