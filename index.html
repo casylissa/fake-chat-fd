@@ -237,6 +237,39 @@
     transition: 0.15s;
   }
   .mini:hover { background: var(--bg-hover); color: var(--text-main); }
+  .mini-n { font-size: 11px; color: var(--text-sub); min-width: 30px; text-align: center; }
+  .cs-title { font-size: 11.5px; color: var(--text-sub); margin: 2px 2px 0; }
+
+  /* ===== Crop avatar & Thư viện ảnh nhân vật ===== */
+  .crop-cv { width: min(320px, 100%); aspect-ratio: 1; align-self: center; border-radius: 14px; background: #000; touch-action: none; cursor: grab; display: block; }
+  .crop-cv:active { cursor: grabbing; }
+  .crop-zoom { display: flex; align-items: center; gap: 10px; color: var(--text-sub); font-size: 11.5px; }
+  .crop-zoom input { flex: 1; accent-color: var(--accent); }
+  .cl-modal { max-width: 560px; height: min(680px, 88vh); max-height: 88vh; }
+  .cl-tabs { display: flex; gap: 6px; padding: 10px 16px 0; overflow-x: auto; flex-shrink: 0; scrollbar-width: none; }
+  .cl-tabs::-webkit-scrollbar { display: none; }
+  .cl-tab { flex-shrink: 0; background: var(--bg-input); color: var(--text-sub); border: 1px solid var(--border); padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.15s; white-space: nowrap; }
+  .cl-tab:hover { background: var(--bg-hover); color: var(--text-main); }
+  .cl-tab.active { background: var(--accent); border-color: var(--accent); color: #15161e; }
+  .cl-tab small { opacity: 0.7; font-weight: 500; margin-left: 4px; }
+  .cl-bar { padding: 10px 16px 0; flex-shrink: 0; }
+  .cl-body { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .cl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
+  .cl-tile { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 5px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; cursor: pointer; color: var(--text-sub); font-size: 10.5px; line-height: 1.25; text-align: center; transition: 0.15s; }
+  .cl-tile:hover { border-color: var(--accent); background: var(--bg-hover); color: var(--text-main); }
+  .cl-tile.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .cl-th { position: relative; width: 100%; aspect-ratio: 1; border-radius: 9px; overflow: hidden; background: #33333e; display: grid; place-items: center; font-weight: 700; font-size: 20px; color: #fff; }
+  .cl-th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .cl-nm { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-word; }
+  .cl-n { position: absolute; top: 8px; right: 8px; background: rgba(0, 0, 0, 0.7); color: #fff; font-style: normal; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px; z-index: 1; }
+  .cl-sel { background: var(--bg-surface); border: 1px solid var(--accent); border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .cl-sel-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--text-main); font-weight: 600; }
+  .cl-empty { color: var(--text-sub); font-size: 12.5px; line-height: 1.6; text-align: center; padding: 28px 8px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .gp-row { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-input); font-size: 13px; cursor: pointer; }
+  .gp-row.fixed { cursor: default; opacity: 0.85; }
+  .gp-row .gp-name { flex: 1; min-width: 0; }
+  .gp-row .gp-n { font-size: 11.5px; color: var(--text-sub); }
+  .gp-tag { font-size: 10.5px; padding: 1px 6px; border-radius: 99px; background: var(--accent); color: #15161e; font-weight: 700; margin-left: 6px; }
   .mini.del:hover { color: var(--red); border-color: rgba(248, 113, 113, 0.45); background: rgba(248, 113, 113, 0.1); }
   .mini .ico { width: 14px; height: 14px; }
 
@@ -3819,7 +3852,7 @@
           <button type="button" class="btn btn-ghost" onclick="requestLoadGroup('hsr')">Star Rail</button>
         </div>
         <label class="chk"><input type="checkbox" id="groupSwitchPreset" checked> Đổi luôn sang giao diện tương ứng</label>
-        <div class="hint">Nạp nhân vật cùng kịch bản mẫu của game đó. Danh sách nhân vật tự đọc từ asset/&lt;hi3|gi|hsr&gt;/index.json, avatar lấy theo tên file trong index.json (ảnh nhóm: _group.png); thiếu file thì hiện chữ cái màu. Vẫn có thể tải ảnh riêng ở ô avatar.</div>
+        <div class="hint">Nạp nhân vật cùng kịch bản mẫu của game đó. Danh sách nhân vật tự đọc từ chars/&lt;hi3|gi|hsr&gt;/index.json, avatar lấy theo tên file trong index.json (ảnh nhóm: _group.png); thiếu file thì hiện chữ cái màu. Vẫn có thể tải ảnh riêng ở ô avatar. Khi nạp sẽ gợi ý chỉ nạp vài nhóm; sau đó gõ vào ô tìm kiếm để nạp thêm nhân vật từ bộ đã nạp, và dùng nút ‹ › ở mỗi nhân vật để đổi avatar khác.</div>
         <div class="card-title" style="margin-top:12px">Ngôn ngữ &amp; chat mẫu</div>
         <div class="user-row">
           <button type="button" class="grow btn btn-ghost" onclick="requestLoadSample()">Nạp chat mẫu</button>
@@ -3831,6 +3864,7 @@
         <button type="button" class="btn btn-purple" onclick="addUser()">+ Thêm</button>
       </div>
       <div class="col8" id="usersList"></div>
+      <div class="col8" id="charSuggest" style="margin-top:8px"></div>
       <div class="user-row" style="margin-top:4px">
         <button type="button" class="grow btn btn-ghost sm" onclick="exportUsers()">
           <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -4210,6 +4244,55 @@
       <button type="button" class="btn btn-ghost sm" onclick="closeConfirm()">Hủy</button>
       <button type="button" class="btn btn-danger sm" id="confirmOkBtn" onclick="runConfirmed()">Đồng ý</button>
     </div>
+  </div>
+</div>
+
+<!-- MODAL CHỌN NHÓM NHÂN VẬT KHI NẠP BỘ -->
+<div class="modal-backdrop" id="groupPickModal" onclick="if(event.target===this)closeGroupPick()">
+  <div class="confirm-modal" role="dialog" aria-modal="true" style="max-width:440px;width:100%">
+    <h3 id="gpTitle">Chọn nhóm nhân vật</h3>
+    <p id="gpMsg"></p>
+    <div id="gpList" style="max-height:46vh;overflow:auto;display:flex;flex-direction:column;gap:6px;margin:10px 0"></div>
+    <div class="confirm-actions">
+      <button type="button" class="btn btn-ghost sm" onclick="closeGroupPick()">Hủy</button>
+      <button type="button" class="btn btn-ghost sm" id="gpAllBtn" onclick="gpConfirm(true)">Nạp tất cả</button>
+      <button type="button" class="btn btn-purple sm" id="gpOkBtn" onclick="gpConfirm(false)">Nạp</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CẮT ẢNH AVATAR -->
+<div class="modal-backdrop" id="cropModal" onclick="if(event.target===this)cropCancel()">
+  <div class="confirm-modal" role="dialog" aria-modal="true" style="max-width:380px;width:100%">
+    <h3>Cắt ảnh avatar</h3>
+    <p>Kéo ảnh để căn vị trí, cuộn chuột / kẹp hai ngón / thanh trượt để phóng to. Vòng nét đứt là vùng hiển thị khi avatar bo tròn.</p>
+    <canvas id="cropCanvas" class="crop-cv" width="320" height="320"
+      onpointerdown="cropDown(event)" onpointermove="cropMove(event)" onpointerup="cropUp(event)" onpointercancel="cropUp(event)" onwheel="cropWheel(event)"></canvas>
+    <div class="crop-zoom">
+      <span>Thu</span>
+      <input type="range" id="cropZoom" min="100" max="400" value="100" oninput="cropZoomSlider(this.value)" aria-label="Phóng to">
+      <span>Phóng</span>
+    </div>
+    <div class="confirm-actions">
+      <button type="button" class="btn btn-ghost sm" onclick="cropCancel()">Hủy</button>
+      <button type="button" class="btn btn-ghost sm" onclick="cropSkip()" title="Dùng cả ảnh, không cắt">Không cắt</button>
+      <button type="button" class="btn btn-purple sm" onclick="cropOk()">Cắt &amp; dùng</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL THƯ VIỆN ẢNH NHÂN VẬT (đọc chars/<game>/index.json như bộ nạp) -->
+<div class="modal-backdrop" id="charLibModal" onclick="if(event.target===this)closeCharLib()">
+  <div class="guide-modal cl-modal" role="dialog" aria-modal="true">
+    <div class="gm-head">
+      <h3 id="clTitle">Thư viện ảnh nhân vật</h3>
+      <button type="button" class="gm-close" onclick="closeCharLib()" aria-label="Đóng">
+        <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="cl-tabs" id="clTabs"></div>
+    <div class="cl-bar"><input type="text" id="clSearch" placeholder="Tìm nhân vật hoặc nhóm..." oninput="clSearchInput()"></div>
+    <div class="cl-body" id="clBody"></div>
   </div>
 </div>
 
@@ -5178,14 +5261,18 @@ function renderUsersList() {
         <button class="btn btn-ghost sm" type="button" onclick="imgfPick(this)" title="Tải ảnh lên" aria-label="Tải ảnh lên">
           <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         </button>
+        <button class="btn btn-ghost sm" type="button" onclick="openCharLib(${i})" title="Thư viện ảnh nhân vật" aria-label="Thư viện ảnh nhân vật">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        </button>
         <button class="btn btn-ghost sm x" type="button" onclick="updateUser(${i},'avatar','',true)" title="Xoá avatar" aria-label="Xoá avatar">
           <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
         <input type="file" accept="image/*" hidden onchange="uploadAvatar(${i},this)">
       </div>
       ${supports(currentPreset, 'badge') ? `<div class="user-row"><input type="text" value="${esc(u.badge || '')}" maxlength="12" placeholder="${currentPreset === 'discord' ? 'Server Tag (tối đa 4 ký tự), APP hoặc BOT' : 'Member tag (vd: Admin)'}" oninput="updateUser(${i},'badge',this.value)"></div>` : ''}
-      <div class="user-row">
+      <div class="user-row" style="flex-wrap:wrap">
         <button type="button" class="mini" onclick="insertAtCursor('\\n[${esc(u.name).replace(/'/g, "\\'")}]: ')">Chèn tên</button>
+        ${Array.isArray(u.avs) && u.avs.length > 1 ? `<button type="button" class="mini" title="Ava trước" aria-label="Ava trước" onclick="cycleAvatar(${i},-1)">‹</button><span class="mini-n" title="Đổi sang avatar khác của nhân vật này">${(u.avi || 0) + 1}/${u.avs.length}</span><button type="button" class="mini" title="Ava tiếp" aria-label="Ava tiếp" onclick="cycleAvatar(${i},1)">›</button>` : ''}
         <span style="flex:1"></span>
         <button type="button" class="mini" title="Lên" onclick="moveUser(${i},-1)" aria-label="Lên">
           <svg class="ico" viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
@@ -5202,6 +5289,7 @@ function renderUsersList() {
       </div>`;
     box.appendChild(d);
   });
+  renderCharSuggest();
 }
 
 function updateUser(i, k, v, redraw) {
@@ -5213,8 +5301,13 @@ function updateUser(i, k, v, redraw) {
 }
 async function uploadAvatar(i, inp) {
   const f = inp.files[0];
+  inp.value = '';
   if (!f) return;
-  users[i].avatar = await toDataURL(f, 300);
+  const r = await cropImage(f, 400);       // null = huỷ, 'skip' = dùng nguyên ảnh
+  if (r === null) return;
+  const u = users[i];
+  if (!u) return;
+  u.avatar = r === 'skip' ? await toDataURL(f, 400) : r;
   renderUsersList();
   renderChat();
 }
@@ -5266,7 +5359,8 @@ function importUsers(inp) {
         side: x.side === 'right' ? 'right' : 'left',
         color: x.color || '#33333e',
         accent: x.accent || '',
-        badge: x.badge || ''
+        badge: x.badge || '',
+        ...(x.src ? {src: String(x.src), cid: x.cid, avs: Array.isArray(x.avs) ? x.avs.map(String) : undefined, avi: x.avi | 0} : {})
       }));
       users = users.concat(add);
       renderUsersList();
@@ -5287,9 +5381,9 @@ function svgAvatar(text, color) {
   return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
 }
 
-/* Thư mục cạnh file HTML: asset/<hi3|gi|hsr>/index.json + ảnh theo tên file trong đó.
-   Ảnh nhóm: asset/<game>/_group.png. Thiếu file thì tự hiện chữ cái màu. */
-const CHAR_DIR = 'asset';
+/* Thư mục cạnh file HTML: chars/<hi3|gi|hsr>/index.json + ảnh theo tên file trong đó.
+   Ảnh nhóm: chars/<game>/_group.png. Thiếu file thì tự hiện chữ cái màu. */
+const CHAR_DIR = 'chars';
 const charImg = (folder, name) => [CHAR_DIR, folder, name + '.png'].map(encodeURIComponent).join('/');
 
 const CHAR_GROUPS = {
@@ -5383,12 +5477,11 @@ const CHAR_GROUPS = {
 };
 
 function requestLoadGroup(key) {
-  const g = CHAR_GROUPS[key];
-  if (!g) return;
-  openConfirm(`Nạp bộ ${g.label}?`, 'Danh sách nhân vật và kịch bản hiện tại sẽ được thay bằng bản mẫu của game này.', 'Nạp', () => loadGroup(key));
+  if (!CHAR_GROUPS[key]) return;
+  loadGroup(key); // hộp chọn nhóm có kèm cảnh báo sẽ thay nhân vật + kịch bản hiện tại
 }
 
-/* Danh sách nhân vật đọc từ asset/<hi3|gi|hsr>/index.json (avatar = tên file trong cùng thư mục).
+/* Danh sách nhân vật đọc từ chars/<hi3|gi|hsr>/index.json (avatar = tên file trong cùng thư mục).
    Mở bằng file:// thì trình duyệt chặn fetch → hỏi chọn tay file index.json. */
 async function fetchCharIndex(key) {
   const url = [CHAR_DIR, key, 'index.json'].map(encodeURIComponent).join('/');
@@ -5417,36 +5510,122 @@ function pickCharIndexFile() {
 const validCharIndex = d => !!(d && d.characters && typeof d.characters === 'object' && Object.keys(d.characters).length);
 
 let _groupLoading = false;
+const _charIdx = {};   // key -> nội dung index.json đã đọc (để tìm & nạp thêm nhân vật)
+const _charTried = {}; // key -> 1 đang đọc, 2 đã đọc xong
+const charAvatarUrl = (key, file) => file ? [CHAR_DIR, key, file].map(encodeURIComponent).join('/') : '';
+function makeCharUser(key, id, c, uid, side, color) {
+  const avs = Array.isArray(c.avatars) ? c.avatars.map(String) : [];
+  return {id: uid, name: String(c.name), avatar: charAvatarUrl(key, avs[0]), side, color, accent: '', src: key, cid: id, avs, avi: 0};
+}
+
+/* ---------- Hộp chọn nhóm khi nạp bộ: gợi ý nhóm phủ nhiều nhân vật của chat mẫu nhất ---------- */
+let _gp = null;
+function scriptCharIds(d, g) {
+  const chars = d.characters, byName = new Map();
+  Object.keys(chars).forEach(id => { if (chars[id] && chars[id].name) byName.set(String(chars[id].name).toLowerCase(), id); });
+  const must = [];
+  const add = id => { if (id && chars[id] && !must.includes(id)) must.push(id); };
+  add(g.me);
+  const re = /^\s*\[([^\]\n]+)\]:/gm; let m;
+  while ((m = re.exec(g.script || ''))) add(byName.get(m[1].trim().toLowerCase()));
+  return must;
+}
+function pickGroups(key, d, g) {
+  return new Promise(resolve => {
+    const chars = d.characters;
+    const ids = Object.keys(chars).filter(id => chars[id] && chars[id].name);
+    const must = scriptCharIds(d, g);
+    const groups = Object.entries(d.groups || {}).map(([gid, gr]) => ({
+      gid, name: gr.name || gid, members: (gr.members || []).filter(x => ids.includes(x))
+    })).filter(x => x.members.length);
+    // gợi ý tối đa 2 nhóm, mỗi lần chọn nhóm phủ thêm được nhiều nhân vật chat mẫu nhất
+    const remain = new Set(must), sug = new Set();
+    for (let k = 0; k < 2; k++) {
+      let best = null, gain = 0;
+      groups.forEach(gr => {
+        if (sug.has(gr.gid)) return;
+        const n = gr.members.filter(x => remain.has(x)).length;
+        if (n > gain || (n === gain && n > 0 && best && gr.members.length < best.members.length)) { best = gr; gain = n; }
+      });
+      if (!best || !gain) break;
+      sug.add(best.gid);
+      best.members.forEach(x => remain.delete(x));
+    }
+    groups.sort((a, b) => (sug.has(b.gid) - sug.has(a.gid)));
+    _gp = {resolve, key, d, g, ids, must, groups, sug};
+    $('gpTitle').textContent = `Nạp bộ ${g.label}`;
+    $('gpMsg').textContent = `Bộ có ${ids.length} nhân vật. Chỉ nên nạp vài nhóm cho nhẹ, cần thêm thì tìm ở ô tìm kiếm sau. Danh sách nhân vật và kịch bản hiện tại sẽ được thay bằng bản mẫu của game này.`;
+    $('gpAllBtn').textContent = `Nạp tất cả (${ids.length})`;
+    $('gpList').innerHTML = `<div class="gp-row fixed"><input type="checkbox" checked disabled><span class="gp-name">Nhân vật trong chat mẫu</span><span class="gp-n">${must.length}</span></div>` +
+      groups.map((gr, i) => {
+        const cov = gr.members.filter(x => must.includes(x)).length;
+        return `<label class="gp-row"><input type="checkbox" data-gi="${i}" ${sug.has(gr.gid) ? 'checked' : ''} onchange="gpUpdate()"><span class="gp-name">${esc(gr.name)}${sug.has(gr.gid) ? '<span class="gp-tag">Gợi ý</span>' : ''}</span><span class="gp-n">${gr.members.length}${cov ? ` · ${cov} trong chat mẫu` : ''}</span></label>`;
+      }).join('');
+    gpUpdate();
+    $('groupPickModal').classList.add('open');
+  });
+}
+function gpSelected() {
+  const set = new Set(_gp.must);
+  document.querySelectorAll('#gpList input[data-gi]').forEach(cb => {
+    if (cb.checked) _gp.groups[+cb.dataset.gi].members.forEach(x => set.add(x));
+  });
+  return _gp.ids.filter(id => set.has(id));
+}
+function gpUpdate() {
+  if (!_gp) return;
+  const n = gpSelected().length;
+  $('gpOkBtn').textContent = `Nạp (${n})`;
+  $('gpOkBtn').disabled = n === 0;
+}
+function gpConfirm(all) {
+  if (!_gp) return;
+  const res = all ? _gp.ids.slice() : gpSelected();
+  const r = _gp.resolve; _gp = null;
+  $('groupPickModal').classList.remove('open');
+  r(res);
+}
+function closeGroupPick() {
+  if (!_gp) return;
+  const r = _gp.resolve; _gp = null;
+  $('groupPickModal').classList.remove('open');
+  r(null);
+}
+
 async function loadGroup(key) {
   const g = CHAR_GROUPS[key];
   if (!g || _groupLoading) return;
   _groupLoading = true;
   try {
     let d = await fetchCharIndex(key);
+    if (!validCharIndex(d)) d = _charIdx[key];
     if (!validCharIndex(d)) {
       showToast(`Không đọc được ${CHAR_DIR}/${key}/index.json. Hãy chọn file index.json của bộ này`);
       d = await pickCharIndexFile();
     }
     if (!validCharIndex(d)) { showToast('Chưa nạp được danh sách nhân vật (index.json lỗi hoặc chưa chọn)'); return; }
+    _charIdx[key] = d; _charTried[key] = 2;
+
+    const pickedIds = await pickGroups(key, d, g);
+    if (!pickedIds) return;
 
     const stamp = Date.now();
     const palette = PRESET_CONFIGS[g.preset][themeFor(g.preset)];
-    const entries = Object.entries(d.characters).filter(([, c]) => c && c.name);
+    const entries = pickedIds.map(id => [id, d.characters[id]]);
     entries.sort((a, b) => (b[0] === g.me) - (a[0] === g.me));
     const meIdx = entries.some(([id]) => id === g.me) ? 0 : -1;
     let leftIdx = 0;
     users = entries.map(([id, c], i) => {
       const right = i === (meIdx < 0 ? 0 : meIdx);
       const color = right ? palette.right : (leftIdx++ === 0 ? palette.left : palette.leftAlt);
-      const file = Array.isArray(c.avatars) && c.avatars[0] ? c.avatars[0] : '';
-      const avatar = file ? [CHAR_DIR, key, file].map(encodeURIComponent).join('/') : '';
-      return {id: 'u_' + stamp + '_' + i, name: String(c.name), avatar, side: right ? 'right' : 'left', color, accent: ''};
+      return makeCharUser(key, id, c, 'u_' + stamp + '_' + i, right ? 'right' : 'left', color);
     });
     const en = $('chatLang') && $('chatLang').value === 'en';
     $('scriptInput').value = (en && g.scriptEn) || g.script;
     $('chatTitle').value = (en && g.titleEn) || g.title;
     $('groupAvatarUrl').value = charImg(key, '_group');
     imgfSync($('groupAvatarUrl'));
+    filter = ''; if ($('userSearch')) $('userSearch').value = '';
     if ($('groupSwitchPreset') && $('groupSwitchPreset').checked) {
       applyPreset(g.preset);
     } else {
@@ -5454,9 +5633,312 @@ async function loadGroup(key) {
       renderUsersList();
       renderChat();
     }
-    showToast(`Đã nạp bộ ${g.label}`);
+    showToast(`Đã nạp bộ ${g.label} (${users.length} nhân vật)`);
   } finally { _groupLoading = false; }
 }
+
+/* ---------- Đổi avatar khác của cùng nhân vật (danh sách avatars trong index.json) ---------- */
+function cycleAvatar(i, dir) {
+  const u = users[i];
+  if (!u || !Array.isArray(u.avs) || u.avs.length < 2) return;
+  const n = u.avs.length;
+  u.avi = (((u.avi || 0) + dir) % n + n) % n;
+  u.avatar = charAvatarUrl(u.src, u.avs[u.avi]);
+  renderUsersList();
+  renderChat();
+}
+
+/* ---------- Tìm nhân vật chưa nạp trong các bộ đã nạp, bấm để thêm ---------- */
+function pickIndexFor(key) {
+  pickCharIndexFile().then(d => {
+    if (!validCharIndex(d)) { showToast('File index.json không hợp lệ hoặc chưa chọn'); return; }
+    _charIdx[key] = d; _charTried[key] = 2;
+    renderCharSuggest();
+  });
+}
+function renderCharSuggest() {
+  const box = $('charSuggest');
+  if (!box) return;
+  const q = filter.trim().toLowerCase();
+  const keys = [...new Set(users.map(u => u.src).filter(k => k && CHAR_GROUPS[k]))];
+  if (!q || !keys.length) { box.innerHTML = ''; return; }
+  keys.forEach(k => {
+    if (_charIdx[k] || _charTried[k]) return;
+    _charTried[k] = 1;
+    fetchCharIndex(k).then(d => { if (validCharIndex(d)) _charIdx[k] = d; _charTried[k] = 2; renderCharSuggest(); });
+  });
+  const LIMIT = 20;
+  let html = '', total = 0;
+  keys.forEach(k => {
+    const d = _charIdx[k];
+    if (!d) {
+      if (_charTried[k] === 2) html += `<button type="button" class="btn btn-ghost sm" onclick="pickIndexFor('${k}')">Chọn index.json của ${esc(CHAR_GROUPS[k].label)} để tìm thêm nhân vật</button>`;
+      return;
+    }
+    const gname = id => ((d.characters[id].groups) || []).map(x => (d.groups && d.groups[x] && d.groups[x].name) || x).join(' ').toLowerCase();
+    const hits = Object.keys(d.characters).filter(id => {
+      const c = d.characters[id];
+      if (!c || !c.name || users.some(u => u.src === k && u.cid === id)) return false;
+      return String(c.name).toLowerCase().includes(q) || id.toLowerCase().includes(q) || gname(id).includes(q);
+    });
+    total += hits.length;
+    hits.slice(0, LIMIT).forEach(id => {
+      const c = d.characters[id], av = charAvatarUrl(k, (c.avatars || [])[0]);
+      const ph = `<div class="u-av" style="background:#33333e;color:#fff">${esc(String(c.name)[0])}</div>`;
+      html += `<div class="user-item"><div class="user-row">${av ? `<img class="u-av" src="${esc(av)}" data-nm="${esc(String(c.name)[0])}" data-cl="#33333e" style="cursor:default">` : ph}<span style="flex:1;min-width:0">${esc(c.name)} <small style="color:var(--text-sub)">${esc(CHAR_GROUPS[k].label)}${c.is_npc ? ' · NPC' : ''}</small></span><button type="button" class="mini" onclick="addCharFromIndex('${k}','${esc(id)}')">+ Thêm</button></div></div>`;
+    });
+    if (hits.length > LIMIT) html += `<div class="hint">…còn ${hits.length - LIMIT} kết quả nữa, gõ rõ hơn để lọc.</div>`;
+  });
+  box.innerHTML = html ? `<div class="cs-title">Nạp thêm từ bộ đã nạp</div>` + html : '';
+}
+function addCharFromIndex(key, id) {
+  const d = _charIdx[key], c = d && d.characters[id];
+  if (!c || users.some(u => u.src === key && u.cid === id)) return;
+  const pal = (PRESET_CONFIGS[currentPreset] || PRESET_CONFIGS.default)[themeFor(currentPreset) === 'light' ? 'light' : 'dark'];
+  const leftCount = users.filter(u => u.side !== 'right').length;
+  users.push(makeCharUser(key, id, c, 'u_' + Date.now() + '_' + id, 'left', leftCount === 0 ? pal.left : pal.leftAlt));
+  renderUsersList();
+  renderChat();
+  showToast(`Đã thêm "${c.name}"`);
+}
+
+/* ================= CẮT ẢNH AVATAR ================= */
+let _crop = null;
+const CROP_S = 320;
+function cropImage(file, out) {
+  return new Promise(resolve => {
+    const url = URL.createObjectURL(file);
+    const im = new Image();
+    im.onerror = () => { URL.revokeObjectURL(url); showToast('Không đọc được ảnh này'); resolve(null); };
+    im.onload = () => {
+      if (!im.naturalWidth || !im.naturalHeight) { URL.revokeObjectURL(url); resolve('skip'); return; }
+      _crop = {im, url, out: out || 400, base: Math.max(CROP_S / im.naturalWidth, CROP_S / im.naturalHeight),
+        z: 1, cx: CROP_S / 2, cy: CROP_S / 2, ptr: new Map(), resolve};
+      $('cropZoom').value = 100;
+      cropDraw();
+      $('cropModal').classList.add('open');
+    };
+    im.src = url;
+  });
+}
+function cropClamp() {
+  const c = _crop, s = c.base * c.z, hw = c.im.naturalWidth * s / 2, hh = c.im.naturalHeight * s / 2;
+  c.cx = Math.min(hw, Math.max(CROP_S - hw, c.cx));
+  c.cy = Math.min(hh, Math.max(CROP_S - hh, c.cy));
+}
+function cropDraw() {
+  const c = _crop;
+  if (!c) return;
+  cropClamp();
+  const S = CROP_S, g = $('cropCanvas').getContext('2d'), s = c.base * c.z;
+  const w = c.im.naturalWidth * s, h = c.im.naturalHeight * s;
+  g.clearRect(0, 0, S, S);
+  g.fillStyle = '#fff'; g.fillRect(0, 0, S, S);
+  g.drawImage(c.im, c.cx - w / 2, c.cy - h / 2, w, h);
+  g.save();
+  g.lineWidth = 2; g.setLineDash([6, 5]);
+  g.strokeStyle = 'rgba(255,255,255,0.95)';
+  g.beginPath(); g.arc(S / 2, S / 2, S / 2 - 2, 0, Math.PI * 2); g.stroke();
+  g.strokeStyle = 'rgba(0,0,0,0.5)'; g.lineDashOffset = 5.5; g.stroke();
+  g.restore();
+}
+function cropZoomTo(zn, px, py) {
+  const c = _crop;
+  zn = Math.min(4, Math.max(1, zn));
+  const k = zn / c.z;
+  c.cx = px - (px - c.cx) * k;
+  c.cy = py - (py - c.cy) * k;
+  c.z = zn;
+  $('cropZoom').value = Math.round(zn * 100);
+  cropDraw();
+}
+function cropZoomSlider(v) { if (_crop) cropZoomTo(v / 100, CROP_S / 2, CROP_S / 2); }
+function cropXY(e) {
+  const r = $('cropCanvas').getBoundingClientRect();
+  return {x: (e.clientX - r.left) * CROP_S / r.width, y: (e.clientY - r.top) * CROP_S / r.height};
+}
+function cropDown(e) {
+  if (!_crop) return;
+  $('cropCanvas').setPointerCapture(e.pointerId);
+  _crop.ptr.set(e.pointerId, cropXY(e));
+}
+function cropMove(e) {
+  const c = _crop;
+  if (!c || !c.ptr.has(e.pointerId)) return;
+  const prev = c.ptr.get(e.pointerId), cur = cropXY(e);
+  if (c.ptr.size === 1) {
+    c.cx += cur.x - prev.x; c.cy += cur.y - prev.y;
+    c.ptr.set(e.pointerId, cur);
+    cropDraw();
+  } else if (c.ptr.size === 2) {
+    const other = [...c.ptr.entries()].find(([id]) => id !== e.pointerId)[1];
+    const d0 = Math.hypot(prev.x - other.x, prev.y - other.y), d1 = Math.hypot(cur.x - other.x, cur.y - other.y);
+    c.ptr.set(e.pointerId, cur);
+    if (d0 > 4) cropZoomTo(c.z * d1 / d0, (cur.x + other.x) / 2, (cur.y + other.y) / 2);
+  }
+}
+function cropUp(e) { if (_crop) _crop.ptr.delete(e.pointerId); }
+function cropWheel(e) {
+  if (!_crop) return;
+  e.preventDefault();
+  const p = cropXY(e);
+  cropZoomTo(_crop.z * (e.deltaY < 0 ? 1.08 : 1 / 1.08), p.x, p.y);
+}
+function cropFinish(v) {
+  const c = _crop;
+  if (!c) return;
+  _crop = null;
+  $('cropModal').classList.remove('open');
+  URL.revokeObjectURL(c.url);
+  c.resolve(v);
+}
+function cropCancel() { cropFinish(null); }
+function cropSkip() { cropFinish('skip'); }
+function cropOk() {
+  const c = _crop;
+  if (!c) return;
+  cropClamp();
+  const o = c.out, k = o / CROP_S, s = c.base * c.z * k;
+  const w = c.im.naturalWidth * s, h = c.im.naturalHeight * s;
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = o;
+  const g = cv.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, o, o);
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(c.im, c.cx * k - w / 2, c.cy * k - h / 2, w, h);
+  cropFinish(cv.toDataURL('image/jpeg', 0.9));
+}
+
+/* ================= THƯ VIỆN ẢNH NHÂN VẬT (đọc chars/<game>/index.json như bộ nạp) ================= */
+let _cl = null, _clLast = '';
+function openCharLib(i) {
+  const u = users[i];
+  if (!u) return;
+  const keys = Object.keys(CHAR_GROUPS);
+  const key = CHAR_GROUPS[u.src] ? u.src : (CHAR_GROUPS[_clLast] ? _clLast : keys[0]);
+  _cl = {uid: u.id, key, sel: null, lim: 60, st: {}};
+  $('clSearch').value = '';
+  $('charLibModal').classList.add('open');
+  clTab(key);
+}
+function closeCharLib() {
+  _cl = null;
+  $('charLibModal').classList.remove('open');
+}
+async function clEnsure(key) {
+  if (validCharIndex(_charIdx[key])) return;
+  const cl = _cl;
+  cl.st[key] = 'loading';
+  clRender();
+  const d = await fetchCharIndex(key);
+  if (validCharIndex(d)) { _charIdx[key] = d; _charTried[key] = 2; cl.st[key] = 'ok'; }
+  else cl.st[key] = 'fail';
+  if (_cl === cl) clRender();
+}
+function clTab(key) {
+  if (!_cl) return;
+  _cl.key = key; _cl.sel = null; _cl.lim = 60;
+  clRender();
+  if (!validCharIndex(_charIdx[key]) && _cl.st[key] !== 'fail') clEnsure(key);
+}
+async function clPickFile(key) {
+  const d = await pickCharIndexFile();
+  if (!validCharIndex(d)) { showToast('File index.json không hợp lệ hoặc chưa chọn'); return; }
+  _charIdx[key] = d; _charTried[key] = 2;
+  if (_cl) { _cl.st[key] = 'ok'; clRender(); }
+  renderCharSuggest();
+}
+function clSearchInput() { if (_cl) { _cl.lim = 60; _cl.sel = null; clRender(); } }
+function clRender() {
+  if (!_cl) return;
+  const cl = _cl, key = cl.key, d = _charIdx[key];
+  const u = users.find(x => x.id === cl.uid);
+  $('clTabs').innerHTML = Object.keys(CHAR_GROUPS).map(k => {
+    const n = validCharIndex(_charIdx[k]) ? Object.keys(_charIdx[k].characters).length : 0;
+    return `<button type="button" class="cl-tab ${k === key ? 'active' : ''}" data-tab="${k}">${esc(CHAR_GROUPS[k].label)}${n ? `<small>${n}</small>` : ''}</button>`;
+  }).join('');
+  const body = $('clBody');
+  if (!validCharIndex(d)) {
+    if (cl.st[key] === 'fail') {
+      body.innerHTML = `<div class="cl-empty"><div>Không đọc được ${esc(CHAR_DIR)}/${esc(key)}/index.json.<br>Nếu mở file bằng file:// thì trình duyệt chặn đọc tự động, hãy chọn tay file index.json của bộ này.</div><button type="button" class="btn btn-purple sm" data-pickfile="${key}">Chọn index.json của ${esc(CHAR_GROUPS[key].label)}</button></div>`;
+    } else {
+      body.innerHTML = `<div class="cl-empty">Đang đọc ${esc(CHAR_DIR)}/${esc(key)}/index.json…</div>`;
+    }
+    return;
+  }
+  const q = $('clSearch').value.trim().toLowerCase();
+  const chars = d.characters;
+  const gname = c => (c.groups || []).map(x => (d.groups && d.groups[x] && d.groups[x].name) || x).join(' ').toLowerCase();
+  const ids = Object.keys(chars).filter(id => {
+    const c = chars[id];
+    if (!c || !c.name) return false;
+    return !q || String(c.name).toLowerCase().includes(q) || id.toLowerCase().includes(q) || gname(c).includes(q);
+  });
+  const avsOf = c => Array.isArray(c.avatars) ? c.avatars.map(String).filter(Boolean) : [];
+  const thumb = (name, file) => `<span class="cl-th">${esc(String(name)[0] || '?')}<img loading="lazy" src="${esc(charAvatarUrl(key, file))}" alt="" onerror="this.remove()"></span>`;
+  let html = '';
+  if (cl.sel && chars[cl.sel]) {
+    const c = chars[cl.sel], avs = avsOf(c);
+    html += `<div class="cl-sel"><div class="cl-sel-h"><span>Chọn ảnh của ${esc(c.name)}</span><button type="button" class="mini" data-back="1">Đóng</button></div><div class="cl-grid">` +
+      avs.map((f, ai) => `<button type="button" class="cl-tile ${u && u.src === key && u.cid === cl.sel && (u.avi || 0) === ai ? 'on' : ''}" data-cid="${esc(cl.sel)}" data-av="${ai}" title="${esc(f)}">${thumb(c.name, f)}<span class="cl-nm">${ai + 1}/${avs.length}</span></button>`).join('') +
+      `</div></div>`;
+  }
+  if (!ids.length) {
+    html += `<div class="cl-empty">Không có nhân vật nào khớp.</div>`;
+  } else {
+    html += `<div class="cl-grid">` + ids.slice(0, cl.lim).map(id => {
+      const c = chars[id], avs = avsOf(c);
+      return `<button type="button" class="cl-tile ${u && u.src === key && u.cid === id ? 'on' : ''}" data-cid="${esc(id)}">${avs.length > 1 ? `<i class="cl-n">${avs.length}</i>` : ''}${thumb(c.name, avs[0] || '')}<span class="cl-nm">${esc(c.name)}</span></button>`;
+    }).join('') + `</div>`;
+    if (ids.length > cl.lim) html += `<button type="button" class="btn btn-ghost sm" data-more="1">Hiện thêm (còn ${ids.length - cl.lim})</button>`;
+  }
+  const keep = body.scrollTop;
+  body.innerHTML = html;
+  body.scrollTop = keep;
+}
+function clApply(key, id, ai) {
+  if (!_cl) return;
+  const d = _charIdx[key], c = d && d.characters[id];
+  const u = users.find(x => x.id === _cl.uid);
+  if (!c || !u) return;
+  const avs = Array.isArray(c.avatars) ? c.avatars.map(String).filter(Boolean) : [];
+  if (!avs[ai]) { showToast('Nhân vật này chưa có ảnh trong index.json'); return; }
+  u.avatar = charAvatarUrl(key, avs[ai]);
+  u.src = key; u.cid = id; u.avs = avs; u.avi = ai;
+  _clLast = key;
+  closeCharLib();
+  renderUsersList();
+  renderChat();
+  showToast(`Đã đặt avatar "${c.name}"`);
+}
+(function () {
+  const bind = () => {
+    $('clTabs').addEventListener('click', e => {
+      const t = e.target.closest('[data-tab]');
+      if (t) clTab(t.dataset.tab);
+    });
+    $('clBody').addEventListener('click', e => {
+      if (!_cl) return;
+      const t = e.target.closest('[data-cid],[data-more],[data-back],[data-pickfile]');
+      if (!t) return;
+      if (t.dataset.pickfile) return clPickFile(t.dataset.pickfile);
+      if (t.dataset.more) { _cl.lim += 60; return clRender(); }
+      if (t.dataset.back) { _cl.sel = null; return clRender(); }
+      const id = t.dataset.cid, c = (_charIdx[_cl.key] || {characters: {}}).characters[id];
+      if (!c) return;
+      const n = Array.isArray(c.avatars) ? c.avatars.filter(Boolean).length : 0;
+      if (t.dataset.av !== undefined) return clApply(_cl.key, id, +t.dataset.av);
+      if (n > 1) { _cl.sel = id; clRender(); $('clBody').scrollTop = 0; }
+      else clApply(_cl.key, id, 0);
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (_crop) cropCancel();
+    else if (_cl) closeCharLib();
+  });
+})();
 
 /* ================= KHO ẢNH ================= */
 async function addImages(files, insert) {
@@ -7506,7 +7988,7 @@ document.addEventListener('error', e => {
     /* Tab Nhân vật & ảnh */
     'Nhân vật': 'Characters', 'Bộ nhân vật mẫu': 'Sample character sets',
     'Đổi luôn sang giao diện tương ứng': 'Also switch to the matching theme',
-    'Nạp nhân vật cùng kịch bản mẫu của game đó. Danh sách nhân vật tự đọc từ asset/<hi3|gi|hsr>/index.json, avatar lấy theo tên file trong index.json (ảnh nhóm: _group.png); thiếu file thì hiện chữ cái màu. Vẫn có thể tải ảnh riêng ở ô avatar.': 'Loads that game’s characters together with its sample script. The character list is read from asset/<hi3|gi|hsr>/index.json and avatars use the file names listed there (group image: _group.png); if a file is missing, a colored letter is shown. You can still upload your own image in the avatar box.',
+    'Nạp nhân vật cùng kịch bản mẫu của game đó. Danh sách nhân vật tự đọc từ chars/<hi3|gi|hsr>/index.json, avatar lấy theo tên file trong index.json (ảnh nhóm: _group.png); thiếu file thì hiện chữ cái màu. Vẫn có thể tải ảnh riêng ở ô avatar. Khi nạp sẽ gợi ý chỉ nạp vài nhóm; sau đó gõ vào ô tìm kiếm để nạp thêm nhân vật từ bộ đã nạp, và dùng nút ‹ › ở mỗi nhân vật để đổi avatar khác.': 'Loads that game’s characters together with its sample script. The character list is read from chars/<hi3|gi|hsr>/index.json and avatars use the file names listed there (group image: _group.png); if a file is missing, a colored letter is shown. You can still upload your own image in the avatar box. When loading, it suggests loading only a few groups; afterwards, type in the search box to add more characters from the loaded set, and use the ‹ › buttons on each character to switch to another avatar.',
     'Ngôn ngữ & chat mẫu': 'Language & sample chat',
     'VI/EN đổi toàn bộ giao diện (menu, nút, hướng dẫn) và các chữ cố định trong khung chat (Sent, Reply, Poll, Message…). Khi đổi, chat mẫu và các bộ HI3 / Genshin / Star Rail chưa chỉnh sửa sẽ tự nạp script đúng ngôn ngữ; nội dung bạn tự viết được giữ nguyên.': 'VI/EN switches the whole interface (menus, buttons, guides) and the fixed wording inside the chat frame (Sent, Reply, Poll, Message…). When you switch, the sample chat and any unedited HI3 / Genshin / Star Rail set reload their script in the new language automatically; anything you wrote yourself is kept.',
     'Ngôn ngữ giao diện (VI / EN)': 'Interface language (VI / EN)',
@@ -7617,7 +8099,19 @@ document.addEventListener('error', e => {
     '[divider: Tin nhắn mới]': '[divider: New messages]', 'Vạch ngăn': 'Divider', '[pin: nội dung]': '[pin: text]',
     'Ghim dưới header': 'Pinned under the header', '[poll: Câu hỏi | Tổng | Mục - Vote]': '[poll: Question | Total | Option - Votes]',
     /* Hệ thống tin nhắn dùng lại ở phần "Màn hình" */
-    'Hình ảnh': 'Photo'
+    'Chọn nhóm nhân vật': 'Choose character groups', 'Nạp tất cả': 'Load all',
+    'Nhân vật trong chat mẫu': 'Characters in the sample chat', 'Gợi ý': 'Suggested',
+    'Nạp thêm từ bộ đã nạp': 'Add more from the loaded set',
+    'Ava trước': 'Previous avatar', 'Ava tiếp': 'Next avatar',
+    'Đổi sang avatar khác của nhân vật này': 'Switch to another avatar of this character',
+    'File index.json không hợp lệ hoặc chưa chọn': 'The index.json file is invalid or wasn’t selected',
+    'Hình ảnh': 'Photo',
+    'Cắt ảnh avatar': 'Crop avatar', 'Hủy': 'Cancel', 'Không cắt': 'Skip crop', 'Cắt & dùng': 'Crop & use',
+    'Dùng cả ảnh, không cắt': 'Use the whole image, no crop', 'Thu': 'Out', 'Phóng': 'In', 'Phóng to': 'Zoom',
+    'Kéo ảnh để căn vị trí, cuộn chuột / kẹp hai ngón / thanh trượt để phóng to. Vòng nét đứt là vùng hiển thị khi avatar bo tròn.': 'Drag to position, scroll / pinch / use the slider to zoom. The dashed ring is the visible area when the avatar is round.',
+    'Thư viện ảnh nhân vật': 'Character image library', 'Tìm nhân vật hoặc nhóm...': 'Search character or group...',
+    'Không đọc được ảnh này': 'Could not read this image',
+    'Nhân vật này chưa có ảnh trong index.json': 'This character has no image in index.json'
   };
 
   /* Nhãn <optgroup> */
@@ -7650,6 +8144,18 @@ document.addEventListener('error', e => {
     [/^Xuất màn (\d+) lỗi: (.+)$/, 'Exporting screen $1 failed: $2'],
     [/^Sao chép màn (\d+) lỗi: (.+)\. Hãy dùng "Xuất ảnh"\.$/, 'Copying screen $1 failed: $2. Use "Export image".'],
     [/^Không có màn nào trong khoảng đã chọn \(đang có (\d+) màn\)$/, 'No screens in the selected range (there are $1 screens)'],
+    [/^Đã nạp bộ (.+) \((\d+) nhân vật\)$/, 'Loaded the $1 set ($2 characters)'],
+    [/^Nạp bộ (.+)$/, 'Load the $1 set'],
+    [/^Bộ có (\d+) nhân vật\. Chỉ nên nạp vài nhóm cho nhẹ, cần thêm thì tìm ở ô tìm kiếm sau\. Danh sách nhân vật và kịch bản hiện tại sẽ được thay bằng bản mẫu của game này\.$/, 'This set has $1 characters. Load only a few groups to keep things light; you can search for more afterwards. The current characters and script will be replaced with this game’s sample.'],
+    [/^Nạp tất cả \((\d+)\)$/, 'Load all ($1)'],
+    [/^Nạp \((\d+)\)$/, 'Load ($1)'],
+    [/^(\d+) · (\d+) trong chat mẫu$/, '$1 · $2 in the sample chat'],
+    [/^Chọn index\.json của (.+) để tìm thêm nhân vật$/, 'Select the index.json of $1 to find more characters'],
+    [/^…còn (\d+) kết quả nữa, gõ rõ hơn để lọc\.$/, '…$1 more results, type more to narrow down.'],
+    [/^Đã thêm "(.+)"$/, 'Added "$1"'],
+    [/^Đã đặt avatar "(.+)"$/, 'Avatar set to "$1"'],
+    [/^Chọn ảnh của (.+)$/, 'Pick an image of $1'],
+    [/^Hiện thêm \(còn (\d+)\)$/, 'Show more ($1 left)'],
     [/^Đã nạp bộ (.+)$/, 'Loaded the $1 set'],
     [/^Nạp bộ (.+)\?$/, 'Load the $1 set?'],
     [/^Đã chuyển sang giao diện (.+)$/, 'Switched to the $1 theme'],
