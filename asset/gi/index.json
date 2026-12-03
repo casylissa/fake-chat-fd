@@ -1,11 +1,13 @@
-
 {
-  "game": "genshin_impact",
+  "game": "genshin",
+  "game_id": "genshin_impact",
   "game_name": "Genshin Impact",
+  "asset_dir": "asset/gi",
   "wiki_url": "https://genshin-impact.fandom.com",
-  "total_characters": 189,
+  "total_characters": 191,
   "total_playable": 110,
-  "total_npcs": 79,
+  "total_npcs": 81,
+  "total_avatars": 216,
   "groups": {
     "archons": {
       "name": "The Seven (Archons)",
@@ -257,7 +259,9 @@
         "lauma",
         "flins",
         "nefer",
-        "skirk"
+        "skirk",
+        "aino",
+        "jahoda"
       ]
     },
     "four_shades_celestia": {
@@ -2379,6 +2383,28 @@
       ],
       "avatars": [
         "och_kan.png"
+      ]
+    },
+    "aino": {
+      "name": "Aino",
+      "wiki_page": "Aino",
+      "is_npc": true,
+      "groups": [
+        "nod_krai_khaenriah"
+      ],
+      "avatars": [
+        "aino.png"
+      ]
+    },
+    "jahoda": {
+      "name": "Jahoda",
+      "wiki_page": "Jahoda",
+      "is_npc": true,
+      "groups": [
+        "nod_krai_khaenriah"
+      ],
+      "avatars": [
+        "jahoda.png"
       ]
     }
   }
