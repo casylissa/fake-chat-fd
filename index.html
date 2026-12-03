@@ -7799,7 +7799,11 @@ document.addEventListener('error', e => {
   @media (min-width: 900px) {
     .preview-container { display: grid; align-content: safe center; justify-content: safe center; align-items: center; justify-items: center; gap: 0; padding: 16px; cursor: grab; }
     .preview-container .phone-ins { align-self: center; justify-self: center; }
-    .preview-container .phone-ins.turn { height: 48px; }
+    .preview-container .phone-ins.turn { height: 64px; justify-self: stretch; position: relative; }
+    /* nét chéo chữ Z: từ dưới màn cuối hàng trên về đầu hàng dưới */
+    .preview-container .phone-ins.turn::before { content: ""; position: absolute; left: 12%; right: 12%; top: 6px; bottom: 6px; background: var(--border-strong);
+      clip-path: polygon(100% 0, 100% 2px, 0 100%, 0 calc(100% - 2px)); }
+    .preview-container .phone-ins.turn button { position: relative; }
     /* nút + nằm giữa phần khung máy, không tính thanh tiêu đề phía trên */
     .preview-container .phone-ins:not(.turn) { margin-top: 40px; }
     .preview-container.panning, .preview-container.panning * { cursor: grabbing !important; user-select: none !important; }
@@ -7825,13 +7829,13 @@ document.addEventListener('error', e => {
     }
     const cols = Math.max(1, Math.min(PER, ws.length));
     area.style.gridTemplateColumns = Array(cols).fill('max-content').join(' ' + INS + 'px ');
-    const col = i => { const r = Math.floor(i / PER), k = i % PER; return (r % 2 ? PER - 1 - k : k) * 2 + 1; };
+    const col = i => { const k = i % PER; return k * 2 + 1; };
     ws.forEach((w, i) => { w.style.gridRow = Math.floor(i / PER) * 2 + 1; w.style.gridColumn = col(i); });
     ins.forEach((d, i) => {
       const turn = i % PER === PER - 1, r = Math.floor(i / PER) * 2 + 1;
       d.classList.toggle('turn', turn);
       d.style.gridRow = turn ? r + 1 : r;
-      d.style.gridColumn = turn ? col(i) : (col(i) + col(i + 1)) / 2;
+      d.style.gridColumn = turn ? '1 / -1' : (col(i) + col(i + 1)) / 2;
     });
     /* chừa chỗ cuối để hàng cuối cũng snap được lên đầu */
     const h = ws.length > PER ? ws[ws.length - 1].offsetHeight : 0;
