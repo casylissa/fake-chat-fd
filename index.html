@@ -5289,7 +5289,7 @@ function svgAvatar(text, color) {
 
 /* Thư mục cạnh file HTML: asset/<hi3|gi|hsr>/index.json + ảnh theo tên file trong đó.
    Ảnh nhóm: asset/<game>/_group.png. Thiếu file thì tự hiện chữ cái màu. */
-const CHAR_DIR = 'chars';
+const CHAR_DIR = 'asset';
 const charImg = (folder, name) => [CHAR_DIR, folder, name + '.png'].map(encodeURIComponent).join('/');
 
 const CHAR_GROUPS = {
