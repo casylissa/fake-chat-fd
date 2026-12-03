@@ -3819,7 +3819,7 @@
           <button type="button" class="btn btn-ghost" onclick="requestLoadGroup('hsr')">Star Rail</button>
         </div>
         <label class="chk"><input type="checkbox" id="groupSwitchPreset" checked> Đổi luôn sang giao diện tương ứng</label>
-        <div class="hint">Nạp nhân vật cùng kịch bản mẫu của game đó. Danh sách nhân vật tự đọc từ chars/&lt;hi3|gi|hsr&gt;/index.json, avatar lấy theo tên file trong index.json (ảnh nhóm: _group.png); thiếu file thì hiện chữ cái màu. Vẫn có thể tải ảnh riêng ở ô avatar.</div>
+        <div class="hint">Nạp nhân vật cùng kịch bản mẫu của game đó. Danh sách nhân vật tự đọc từ asset/&lt;hi3|gi|hsr&gt;/index.json, avatar lấy theo tên file trong index.json (ảnh nhóm: _group.png); thiếu file thì hiện chữ cái màu. Vẫn có thể tải ảnh riêng ở ô avatar.</div>
         <div class="card-title" style="margin-top:12px">Ngôn ngữ &amp; chat mẫu</div>
         <div class="user-row">
           <button type="button" class="grow btn btn-ghost" onclick="requestLoadSample()">Nạp chat mẫu</button>
@@ -5287,8 +5287,8 @@ function svgAvatar(text, color) {
   return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
 }
 
-/* Thư mục cạnh file HTML: chars/<hi3|gi|hsr>/index.json + ảnh theo tên file trong đó.
-   Ảnh nhóm: chars/<game>/_group.png. Thiếu file thì tự hiện chữ cái màu. */
+/* Thư mục cạnh file HTML: asset/<hi3|gi|hsr>/index.json + ảnh theo tên file trong đó.
+   Ảnh nhóm: asset/<game>/_group.png. Thiếu file thì tự hiện chữ cái màu. */
 const CHAR_DIR = 'chars';
 const charImg = (folder, name) => [CHAR_DIR, folder, name + '.png'].map(encodeURIComponent).join('/');
 
@@ -5388,7 +5388,7 @@ function requestLoadGroup(key) {
   openConfirm(`Nạp bộ ${g.label}?`, 'Danh sách nhân vật và kịch bản hiện tại sẽ được thay bằng bản mẫu của game này.', 'Nạp', () => loadGroup(key));
 }
 
-/* Danh sách nhân vật đọc từ chars/<hi3|gi|hsr>/index.json (avatar = tên file trong cùng thư mục).
+/* Danh sách nhân vật đọc từ asset/<hi3|gi|hsr>/index.json (avatar = tên file trong cùng thư mục).
    Mở bằng file:// thì trình duyệt chặn fetch → hỏi chọn tay file index.json. */
 async function fetchCharIndex(key) {
   const url = [CHAR_DIR, key, 'index.json'].map(encodeURIComponent).join('/');
@@ -7506,7 +7506,7 @@ document.addEventListener('error', e => {
     /* Tab Nhân vật & ảnh */
     'Nhân vật': 'Characters', 'Bộ nhân vật mẫu': 'Sample character sets',
     'Đổi luôn sang giao diện tương ứng': 'Also switch to the matching theme',
-    'Nạp nhân vật cùng kịch bản mẫu của game đó. Danh sách nhân vật tự đọc từ chars/<hi3|gi|hsr>/index.json, avatar lấy theo tên file trong index.json (ảnh nhóm: _group.png); thiếu file thì hiện chữ cái màu. Vẫn có thể tải ảnh riêng ở ô avatar.': 'Loads that game’s characters together with its sample script. The character list is read from chars/<hi3|gi|hsr>/index.json and avatars use the file names listed there (group image: _group.png); if a file is missing, a colored letter is shown. You can still upload your own image in the avatar box.',
+    'Nạp nhân vật cùng kịch bản mẫu của game đó. Danh sách nhân vật tự đọc từ asset/<hi3|gi|hsr>/index.json, avatar lấy theo tên file trong index.json (ảnh nhóm: _group.png); thiếu file thì hiện chữ cái màu. Vẫn có thể tải ảnh riêng ở ô avatar.': 'Loads that game’s characters together with its sample script. The character list is read from asset/<hi3|gi|hsr>/index.json and avatars use the file names listed there (group image: _group.png); if a file is missing, a colored letter is shown. You can still upload your own image in the avatar box.',
     'Ngôn ngữ & chat mẫu': 'Language & sample chat',
     'VI/EN đổi toàn bộ giao diện (menu, nút, hướng dẫn) và các chữ cố định trong khung chat (Sent, Reply, Poll, Message…). Khi đổi, chat mẫu và các bộ HI3 / Genshin / Star Rail chưa chỉnh sửa sẽ tự nạp script đúng ngôn ngữ; nội dung bạn tự viết được giữ nguyên.': 'VI/EN switches the whole interface (menus, buttons, guides) and the fixed wording inside the chat frame (Sent, Reply, Poll, Message…). When you switch, the sample chat and any unedited HI3 / Genshin / Star Rail set reload their script in the new language automatically; anything you wrote yourself is kept.',
     'Ngôn ngữ giao diện (VI / EN)': 'Interface language (VI / EN)',
