@@ -1,11 +1,13 @@
-
 {
-  "game": "honkai_star_rail",
+  "game": "hsr",
+  "game_id": "honkai_star_rail",
   "game_name": "Honkai: Star Rail",
+  "asset_dir": "asset/hsr",
   "wiki_url": "https://honkai-star-rail.fandom.com",
-  "total_characters": 110,
-  "total_playable": 68,
-  "total_npcs": 42,
+  "total_characters": 114,
+  "total_playable": 70,
+  "total_npcs": 44,
+  "total_avatars": 124,
   "groups": {
     "astral_express": {
       "name": "Astral Express",
@@ -108,7 +110,8 @@
         "dan_shu",
         "tail",
         "huaiyan",
-        "cirrus"
+        "cirrus",
+        "baiheng"
       ]
     },
     "high_cloud_quintet": {
@@ -117,7 +120,8 @@
         "jing_yuan",
         "dan_heng",
         "blade",
-        "jingliu"
+        "jingliu",
+        "baiheng"
       ]
     },
     "ipc_ten_stonehearts": {
@@ -198,7 +202,8 @@
         "cyrene",
         "lygus",
         "krateros",
-        "caenis"
+        "caenis",
+        "mem"
       ]
     }
   },
@@ -969,6 +974,24 @@
         "cyrene.png"
       ]
     },
+    "saber": {
+      "name": "Saber",
+      "wiki_page": "Saber",
+      "is_npc": false,
+      "groups": [],
+      "avatars": [
+        "saber.png"
+      ]
+    },
+    "archer": {
+      "name": "Archer",
+      "wiki_page": "Archer",
+      "is_npc": false,
+      "groups": [],
+      "avatars": [
+        "archer.png"
+      ]
+    },
     "pom_pom": {
       "name": "Pom-Pom",
       "wiki_page": "Pom-Pom",
@@ -1163,6 +1186,18 @@
       ],
       "avatars": [
         "huaiyan.png"
+      ]
+    },
+    "baiheng": {
+      "name": "Baiheng",
+      "wiki_page": "Baiheng",
+      "is_npc": true,
+      "groups": [
+        "xianzhou_alliance",
+        "high_cloud_quintet"
+      ],
+      "avatars": [
+        "baiheng.png"
       ]
     },
     "skott": {
@@ -1427,6 +1462,17 @@
       ],
       "avatars": [
         "caenis.png"
+      ]
+    },
+    "mem": {
+      "name": "Mem",
+      "wiki_page": "Mem",
+      "is_npc": true,
+      "groups": [
+        "amphoreus_chrysos_heirs"
+      ],
+      "avatars": [
+        "mem.png"
       ]
     }
   }
