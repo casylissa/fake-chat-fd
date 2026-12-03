@@ -209,14 +209,13 @@
   },
   "characters": {
     "trailblazer": {
-      "name": "Trailblazer",
+      "name": "Trailblazer", "Stelle", "Caelus",
       "wiki_page": "Trailblazer",
       "is_npc": false,
       "groups": [
         "astral_express"
       ],
       "avatars": [
-        "trailblazer.png",
         "caelus_destruction.png",
         "caelus_preservation.png",
         "caelus_harmony.png",
