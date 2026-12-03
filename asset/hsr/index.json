@@ -209,7 +209,7 @@
   },
   "characters": {
     "trailblazer": {
-      "name": "Trailblazer", "Stelle", "Caelus",
+      "name": "Trailblazer", 
       "wiki_page": "Trailblazer",
       "is_npc": false,
       "groups": [
