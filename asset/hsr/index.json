@@ -1,1 +1,1433 @@
 
+{
+  "game": "honkai_star_rail",
+  "game_name": "Honkai: Star Rail",
+  "wiki_url": "https://honkai-star-rail.fandom.com",
+  "total_characters": 110,
+  "total_playable": 68,
+  "total_npcs": 42,
+  "groups": {
+    "astral_express": {
+      "name": "Astral Express",
+      "members": [
+        "trailblazer",
+        "march_7th",
+        "dan_heng",
+        "himeko",
+        "welt",
+        "pom_pom",
+        "sunday",
+        "mikhail",
+        "tiernan",
+        "razalina"
+      ]
+    },
+    "stellaron_hunters": {
+      "name": "Stellaron Hunters",
+      "members": [
+        "kafka",
+        "blade",
+        "silver_wolf",
+        "firefly",
+        "elio"
+      ]
+    },
+    "herta_space_station": {
+      "name": "Herta Space Station",
+      "members": [
+        "herta",
+        "asta",
+        "arlan",
+        "peppy"
+      ]
+    },
+    "genius_society": {
+      "name": "Genius Society",
+      "members": [
+        "herta",
+        "ruan_mei",
+        "screwllum",
+        "stephen_lloyd",
+        "polka_kakamond",
+        "chadwick"
+      ]
+    },
+    "intelligentsia_guild": {
+      "name": "Intelligentsia Guild",
+      "members": [
+        "dr_ratio",
+        "anaxa",
+        "chadwick"
+      ]
+    },
+    "jarilo_vi_belobog": {
+      "name": "Jarilo-VI (Belobog)",
+      "members": [
+        "bronya",
+        "seele",
+        "gepard",
+        "serval",
+        "natasha",
+        "pela",
+        "clara",
+        "sampo",
+        "hook",
+        "luka",
+        "lynx",
+        "cocolia",
+        "oleg",
+        "svarog",
+        "dunn",
+        "julian",
+        "cyrille",
+        "pascal"
+      ]
+    },
+    "xianzhou_alliance": {
+      "name": "The Xianzhou Alliance",
+      "members": [
+        "jing_yuan",
+        "yanqing",
+        "bailu",
+        "tingyun",
+        "yukong",
+        "qingque",
+        "sushang",
+        "fu_xuan",
+        "jingliu",
+        "guinaifen",
+        "huohuo",
+        "hanya",
+        "xueyi",
+        "yunli",
+        "jiaoqiu",
+        "feixiao",
+        "moze",
+        "lingsha",
+        "diting",
+        "dan_shu",
+        "tail",
+        "huaiyan",
+        "cirrus"
+      ]
+    },
+    "high_cloud_quintet": {
+      "name": "High-Cloud Quintet",
+      "members": [
+        "jing_yuan",
+        "dan_heng",
+        "blade",
+        "jingliu"
+      ]
+    },
+    "ipc_ten_stonehearts": {
+      "name": "Interastral Peace Corporation (IPC)",
+      "members": [
+        "topaz_and_numby",
+        "aventurine",
+        "jade",
+        "diamond",
+        "obsidian",
+        "sapphire",
+        "opal",
+        "pearl",
+        "sugilite",
+        "skott",
+        "oswaldo_schneider"
+      ]
+    },
+    "penacony": {
+      "name": "Penacony (The Family & Guests)",
+      "members": [
+        "robin",
+        "sunday",
+        "gallagher",
+        "misha",
+        "black_swan",
+        "sparkle",
+        "acheron",
+        "siobhan",
+        "mr_reca",
+        "mikhail"
+      ]
+    },
+    "masked_fools": {
+      "name": "Masked Fools",
+      "members": [
+        "sampo",
+        "sparkle"
+      ]
+    },
+    "galaxy_rangers": {
+      "name": "Galaxy Rangers",
+      "members": [
+        "boothill",
+        "rappa",
+        "acheron"
+      ]
+    },
+    "knights_of_beauty": {
+      "name": "Knights of Beauty",
+      "members": [
+        "argenti"
+      ]
+    },
+    "annihilation_gang": {
+      "name": "Annihilation Gang (Ever-Flame Mansion)",
+      "members": [
+        "duke_inferno",
+        "constance",
+        "caterina",
+        "dubra",
+        "akash"
+      ]
+    },
+    "amphoreus_chrysos_heirs": {
+      "name": "Amphoreus (Chrysos Heirs)",
+      "members": [
+        "aglaea",
+        "tribbie",
+        "mydei",
+        "castorice",
+        "anaxa",
+        "hyacine",
+        "cipher",
+        "phainon",
+        "hysilens",
+        "cerydra",
+        "cyrene",
+        "lygus",
+        "krateros",
+        "caenis"
+      ]
+    }
+  },
+  "characters": {
+    "trailblazer": {
+      "name": "Trailblazer",
+      "wiki_page": "Trailblazer",
+      "is_npc": false,
+      "groups": [
+        "astral_express"
+      ],
+      "avatars": [
+        "trailblazer.png",
+        "trailblazer_caelus.png",
+        "trailblazer_stelle.png"
+      ]
+    },
+    "march_7th": {
+      "name": "March 7th",
+      "wiki_page": "March 7th",
+      "is_npc": false,
+      "groups": [
+        "astral_express"
+      ],
+      "avatars": [
+        "march_7th.png",
+        "march_7th_the_hunt.png",
+        "evernight.png"
+      ]
+    },
+    "dan_heng": {
+      "name": "Dan Heng",
+      "wiki_page": "Dan Heng",
+      "is_npc": false,
+      "groups": [
+        "astral_express",
+        "high_cloud_quintet"
+      ],
+      "avatars": [
+        "dan_heng.png",
+        "dan_heng_imbibitor_lunae.png",
+        "dan_heng_permansor_terrae.png"
+      ]
+    },
+    "himeko": {
+      "name": "Himeko",
+      "wiki_page": "Himeko",
+      "is_npc": false,
+      "groups": [
+        "astral_express"
+      ],
+      "avatars": [
+        "himeko.png"
+      ]
+    },
+    "welt": {
+      "name": "Welt",
+      "wiki_page": "Welt",
+      "is_npc": false,
+      "groups": [
+        "astral_express"
+      ],
+      "avatars": [
+        "welt.png"
+      ]
+    },
+    "kafka": {
+      "name": "Kafka",
+      "wiki_page": "Kafka",
+      "is_npc": false,
+      "groups": [
+        "stellaron_hunters"
+      ],
+      "avatars": [
+        "kafka.png"
+      ]
+    },
+    "silver_wolf": {
+      "name": "Silver Wolf",
+      "wiki_page": "Silver Wolf",
+      "is_npc": false,
+      "groups": [
+        "stellaron_hunters"
+      ],
+      "avatars": [
+        "silver_wolf.png"
+      ]
+    },
+    "arlan": {
+      "name": "Arlan",
+      "wiki_page": "Arlan",
+      "is_npc": false,
+      "groups": [
+        "herta_space_station"
+      ],
+      "avatars": [
+        "arlan.png"
+      ]
+    },
+    "asta": {
+      "name": "Asta",
+      "wiki_page": "Asta",
+      "is_npc": false,
+      "groups": [
+        "herta_space_station"
+      ],
+      "avatars": [
+        "asta.png"
+      ]
+    },
+    "herta": {
+      "name": "Herta",
+      "wiki_page": "Herta",
+      "is_npc": false,
+      "groups": [
+        "herta_space_station",
+        "genius_society"
+      ],
+      "avatars": [
+        "herta.png",
+        "the_herta.png"
+      ]
+    },
+    "bronya": {
+      "name": "Bronya",
+      "wiki_page": "Bronya",
+      "is_npc": false,
+      "groups": [
+        "jarilo_vi_belobog"
+      ],
+      "avatars": [
+        "bronya.png"
+      ]
+    },
+    "seele": {
+      "name": "Seele",
+      "wiki_page": "Seele",
+      "is_npc": false,
+      "groups": [
+        "jarilo_vi_belobog"
+      ],
+      "avatars": [
+        "seele.png"
+      ]
+    },
+    "serval": {
+      "name": "Serval",
+      "wiki_page": "Serval",
+      "is_npc": false,
+      "groups": [
+        "jarilo_vi_belobog"
+      ],
+      "avatars": [
+        "serval.png"
+      ]
+    },
+    "gepard": {
+      "name": "Gepard",
+      "wiki_page": "Gepard",
+      "is_npc": false,
+      "groups": [
+        "jarilo_vi_belobog"
+      ],
+      "avatars": [
+        "gepard.png"
+      ]
+    },
+    "natasha": {
+      "name": "Natasha",
+      "wiki_page": "Natasha",
+      "is_npc": false,
+      "groups": [
+        "jarilo_vi_belobog"
+      ],
+      "avatars": [
+        "natasha.png"
+      ]
+    },
+    "pela": {
+      "name": "Pela",
+      "wiki_page": "Pela",
+      "is_npc": false,
+      "groups": [
+        "jarilo_vi_belobog"
+      ],
+      "avatars": [
+        "pela.png"
+      ]
+    },
+    "clara": {
+      "name": "Clara",
+      "wiki_page": "Clara",
+      "is_npc": false,
+      "groups": [
+        "jarilo_vi_belobog"
+      ],
+      "avatars": [
+        "clara.png"
+      ]
+    },
+    "sampo": {
+      "name": "Sampo",
+      "wiki_page": "Sampo",
+      "is_npc": false,
+      "groups": [
+        "jarilo_vi_belobog",
+        "masked_fools"
+      ],
+      "avatars": [
+        "sampo.png"
+      ]
+    },
+    "hook": {
+      "name": "Hook",
+      "wiki_page": "Hook",
+      "is_npc": false,
+      "groups": [
+        "jarilo_vi_belobog"
+      ],
+      "avatars": [
+        "hook.png"
+      ]
+    },
+    "luka": {
+      "name": "Luka",
+      "wiki_page": "Luka",
+      "is_npc": false,
+      "groups": [
+        "jarilo_vi_belobog"
+      ],
+      "avatars": [
+        "luka.png"
+      ]
+    },
+    "lynx": {
+      "name": "Lynx",
+      "wiki_page": "Lynx",
+      "is_npc": false,
+      "groups": [
+        "jarilo_vi_belobog"
+      ],
+      "avatars": [
+        "lynx.png"
+      ]
+    },
+    "jing_yuan": {
+      "name": "Jing Yuan",
+      "wiki_page": "Jing Yuan",
+      "is_npc": false,
+      "groups": [
+        "xianzhou_alliance",
+        "high_cloud_quintet"
+      ],
+      "avatars": [
+        "jing_yuan.png"
+      ]
+    },
+    "yanqing": {
+      "name": "Yanqing",
+      "wiki_page": "Yanqing",
+      "is_npc": false,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "yanqing.png"
+      ]
+    },
+    "bailu": {
+      "name": "Bailu",
+      "wiki_page": "Bailu",
+      "is_npc": false,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "bailu.png"
+      ]
+    },
+    "tingyun": {
+      "name": "Tingyun",
+      "wiki_page": "Tingyun",
+      "is_npc": false,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "tingyun.png",
+        "fugue.png"
+      ]
+    },
+    "yukong": {
+      "name": "Yukong",
+      "wiki_page": "Yukong",
+      "is_npc": false,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "yukong.png"
+      ]
+    },
+    "qingque": {
+      "name": "Qingque",
+      "wiki_page": "Qingque",
+      "is_npc": false,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "qingque.png"
+      ]
+    },
+    "sushang": {
+      "name": "Sushang",
+      "wiki_page": "Sushang",
+      "is_npc": false,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "sushang.png"
+      ]
+    },
+    "luocha": {
+      "name": "Luocha",
+      "wiki_page": "Luocha",
+      "is_npc": false,
+      "groups": [],
+      "avatars": [
+        "luocha.png"
+      ]
+    },
+    "blade": {
+      "name": "Blade",
+      "wiki_page": "Blade",
+      "is_npc": false,
+      "groups": [
+        "stellaron_hunters",
+        "high_cloud_quintet"
+      ],
+      "avatars": [
+        "blade.png"
+      ]
+    },
+    "fu_xuan": {
+      "name": "Fu Xuan",
+      "wiki_page": "Fu Xuan",
+      "is_npc": false,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "fu_xuan.png"
+      ]
+    },
+    "jingliu": {
+      "name": "Jingliu",
+      "wiki_page": "Jingliu",
+      "is_npc": false,
+      "groups": [
+        "xianzhou_alliance",
+        "high_cloud_quintet"
+      ],
+      "avatars": [
+        "jingliu.png"
+      ]
+    },
+    "guinaifen": {
+      "name": "Guinaifen",
+      "wiki_page": "Guinaifen",
+      "is_npc": false,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "guinaifen.png"
+      ]
+    },
+    "huohuo": {
+      "name": "Huohuo",
+      "wiki_page": "Huohuo",
+      "is_npc": false,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "huohuo.png"
+      ]
+    },
+    "hanya": {
+      "name": "Hanya",
+      "wiki_page": "Hanya",
+      "is_npc": false,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "hanya.png"
+      ]
+    },
+    "xueyi": {
+      "name": "Xueyi",
+      "wiki_page": "Xueyi",
+      "is_npc": false,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "xueyi.png"
+      ]
+    },
+    "topaz_and_numby": {
+      "name": "Topaz & Numby",
+      "wiki_page": "Topaz & Numby",
+      "is_npc": false,
+      "groups": [
+        "ipc_ten_stonehearts"
+      ],
+      "avatars": [
+        "topaz_and_numby.png",
+        "topaz.png"
+      ]
+    },
+    "argenti": {
+      "name": "Argenti",
+      "wiki_page": "Argenti",
+      "is_npc": false,
+      "groups": [
+        "knights_of_beauty"
+      ],
+      "avatars": [
+        "argenti.png"
+      ]
+    },
+    "ruan_mei": {
+      "name": "Ruan Mei",
+      "wiki_page": "Ruan Mei",
+      "is_npc": false,
+      "groups": [
+        "genius_society"
+      ],
+      "avatars": [
+        "ruan_mei.png"
+      ]
+    },
+    "dr_ratio": {
+      "name": "Dr. Ratio",
+      "wiki_page": "Dr. Ratio",
+      "is_npc": false,
+      "groups": [
+        "intelligentsia_guild"
+      ],
+      "avatars": [
+        "dr_ratio.png"
+      ]
+    },
+    "black_swan": {
+      "name": "Black Swan",
+      "wiki_page": "Black Swan",
+      "is_npc": false,
+      "groups": [
+        "penacony"
+      ],
+      "avatars": [
+        "black_swan.png"
+      ]
+    },
+    "sparkle": {
+      "name": "Sparkle",
+      "wiki_page": "Sparkle",
+      "is_npc": false,
+      "groups": [
+        "penacony",
+        "masked_fools"
+      ],
+      "avatars": [
+        "sparkle.png"
+      ]
+    },
+    "misha": {
+      "name": "Misha",
+      "wiki_page": "Misha",
+      "is_npc": false,
+      "groups": [
+        "penacony"
+      ],
+      "avatars": [
+        "misha.png"
+      ]
+    },
+    "acheron": {
+      "name": "Acheron",
+      "wiki_page": "Acheron",
+      "is_npc": false,
+      "groups": [
+        "penacony",
+        "galaxy_rangers"
+      ],
+      "avatars": [
+        "acheron.png"
+      ]
+    },
+    "aventurine": {
+      "name": "Aventurine",
+      "wiki_page": "Aventurine",
+      "is_npc": false,
+      "groups": [
+        "ipc_ten_stonehearts"
+      ],
+      "avatars": [
+        "aventurine.png"
+      ]
+    },
+    "gallagher": {
+      "name": "Gallagher",
+      "wiki_page": "Gallagher",
+      "is_npc": false,
+      "groups": [
+        "penacony"
+      ],
+      "avatars": [
+        "gallagher.png"
+      ]
+    },
+    "robin": {
+      "name": "Robin",
+      "wiki_page": "Robin",
+      "is_npc": false,
+      "groups": [
+        "penacony"
+      ],
+      "avatars": [
+        "robin.png"
+      ]
+    },
+    "boothill": {
+      "name": "Boothill",
+      "wiki_page": "Boothill",
+      "is_npc": false,
+      "groups": [
+        "galaxy_rangers"
+      ],
+      "avatars": [
+        "boothill.png"
+      ]
+    },
+    "firefly": {
+      "name": "Firefly",
+      "wiki_page": "Firefly",
+      "is_npc": false,
+      "groups": [
+        "stellaron_hunters"
+      ],
+      "avatars": [
+        "firefly.png",
+        "sam.png"
+      ]
+    },
+    "jade": {
+      "name": "Jade",
+      "wiki_page": "Jade",
+      "is_npc": false,
+      "groups": [
+        "ipc_ten_stonehearts"
+      ],
+      "avatars": [
+        "jade.png"
+      ]
+    },
+    "yunli": {
+      "name": "Yunli",
+      "wiki_page": "Yunli",
+      "is_npc": false,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "yunli.png"
+      ]
+    },
+    "jiaoqiu": {
+      "name": "Jiaoqiu",
+      "wiki_page": "Jiaoqiu",
+      "is_npc": false,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "jiaoqiu.png"
+      ]
+    },
+    "feixiao": {
+      "name": "Feixiao",
+      "wiki_page": "Feixiao",
+      "is_npc": false,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "feixiao.png"
+      ]
+    },
+    "moze": {
+      "name": "Moze",
+      "wiki_page": "Moze",
+      "is_npc": false,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "moze.png"
+      ]
+    },
+    "lingsha": {
+      "name": "Lingsha",
+      "wiki_page": "Lingsha",
+      "is_npc": false,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "lingsha.png"
+      ]
+    },
+    "rappa": {
+      "name": "Rappa",
+      "wiki_page": "Rappa",
+      "is_npc": false,
+      "groups": [
+        "galaxy_rangers"
+      ],
+      "avatars": [
+        "rappa.png"
+      ]
+    },
+    "sunday": {
+      "name": "Sunday",
+      "wiki_page": "Sunday",
+      "is_npc": false,
+      "groups": [
+        "astral_express",
+        "penacony"
+      ],
+      "avatars": [
+        "sunday.png"
+      ]
+    },
+    "aglaea": {
+      "name": "Aglaea",
+      "wiki_page": "Aglaea",
+      "is_npc": false,
+      "groups": [
+        "amphoreus_chrysos_heirs"
+      ],
+      "avatars": [
+        "aglaea.png"
+      ]
+    },
+    "tribbie": {
+      "name": "Tribbie",
+      "wiki_page": "Tribbie",
+      "is_npc": false,
+      "groups": [
+        "amphoreus_chrysos_heirs"
+      ],
+      "avatars": [
+        "tribbie.png"
+      ]
+    },
+    "mydei": {
+      "name": "Mydei",
+      "wiki_page": "Mydei",
+      "is_npc": false,
+      "groups": [
+        "amphoreus_chrysos_heirs"
+      ],
+      "avatars": [
+        "mydei.png"
+      ]
+    },
+    "castorice": {
+      "name": "Castorice",
+      "wiki_page": "Castorice",
+      "is_npc": false,
+      "groups": [
+        "amphoreus_chrysos_heirs"
+      ],
+      "avatars": [
+        "castorice.png"
+      ]
+    },
+    "anaxa": {
+      "name": "Anaxa",
+      "wiki_page": "Anaxa",
+      "is_npc": false,
+      "groups": [
+        "intelligentsia_guild",
+        "amphoreus_chrysos_heirs"
+      ],
+      "avatars": [
+        "anaxa.png"
+      ]
+    },
+    "hyacine": {
+      "name": "Hyacine",
+      "wiki_page": "Hyacine",
+      "is_npc": false,
+      "groups": [
+        "amphoreus_chrysos_heirs"
+      ],
+      "avatars": [
+        "hyacine.png"
+      ]
+    },
+    "cipher": {
+      "name": "Cipher",
+      "wiki_page": "Cipher",
+      "is_npc": false,
+      "groups": [
+        "amphoreus_chrysos_heirs"
+      ],
+      "avatars": [
+        "cipher.png"
+      ]
+    },
+    "phainon": {
+      "name": "Phainon",
+      "wiki_page": "Phainon",
+      "is_npc": false,
+      "groups": [
+        "amphoreus_chrysos_heirs"
+      ],
+      "avatars": [
+        "phainon.png"
+      ]
+    },
+    "hysilens": {
+      "name": "Hysilens",
+      "wiki_page": "Hysilens",
+      "is_npc": false,
+      "groups": [
+        "amphoreus_chrysos_heirs"
+      ],
+      "avatars": [
+        "hysilens.png"
+      ]
+    },
+    "cerydra": {
+      "name": "Cerydra",
+      "wiki_page": "Cerydra",
+      "is_npc": false,
+      "groups": [
+        "amphoreus_chrysos_heirs"
+      ],
+      "avatars": [
+        "cerydra.png"
+      ]
+    },
+    "cyrene": {
+      "name": "Cyrene",
+      "wiki_page": "Cyrene",
+      "is_npc": false,
+      "groups": [
+        "amphoreus_chrysos_heirs"
+      ],
+      "avatars": [
+        "cyrene.png"
+      ]
+    },
+    "pom_pom": {
+      "name": "Pom-Pom",
+      "wiki_page": "Pom-Pom",
+      "is_npc": true,
+      "groups": [
+        "astral_express"
+      ],
+      "avatars": [
+        "pom_pom.png"
+      ]
+    },
+    "peppy": {
+      "name": "Peppy",
+      "wiki_page": "Peppy",
+      "is_npc": true,
+      "groups": [
+        "herta_space_station"
+      ],
+      "avatars": [
+        "peppy.png"
+      ]
+    },
+    "screwllum": {
+      "name": "Screwllum",
+      "wiki_page": "Screwllum",
+      "is_npc": true,
+      "groups": [
+        "genius_society"
+      ],
+      "avatars": [
+        "screwllum.png"
+      ]
+    },
+    "stephen_lloyd": {
+      "name": "Stephen Lloyd",
+      "wiki_page": "Stephen Lloyd",
+      "is_npc": true,
+      "groups": [
+        "genius_society"
+      ],
+      "avatars": [
+        "stephen_lloyd.png"
+      ]
+    },
+    "polka_kakamond": {
+      "name": "Polka Kakamond",
+      "wiki_page": "Polka Kakamond",
+      "is_npc": true,
+      "groups": [
+        "genius_society"
+      ],
+      "avatars": [
+        "polka_kakamond.png"
+      ]
+    },
+    "cocolia": {
+      "name": "Cocolia",
+      "wiki_page": "Cocolia",
+      "is_npc": true,
+      "groups": [
+        "jarilo_vi_belobog"
+      ],
+      "avatars": [
+        "cocolia.png"
+      ]
+    },
+    "oleg": {
+      "name": "Oleg",
+      "wiki_page": "Oleg",
+      "is_npc": true,
+      "groups": [
+        "jarilo_vi_belobog"
+      ],
+      "avatars": [
+        "oleg.png"
+      ]
+    },
+    "svarog": {
+      "name": "Svarog",
+      "wiki_page": "Svarog",
+      "is_npc": true,
+      "groups": [
+        "jarilo_vi_belobog"
+      ],
+      "avatars": [
+        "svarog.png"
+      ]
+    },
+    "dunn": {
+      "name": "Dunn",
+      "wiki_page": "Dunn",
+      "is_npc": true,
+      "groups": [
+        "jarilo_vi_belobog"
+      ],
+      "avatars": [
+        "dunn.png"
+      ]
+    },
+    "julian": {
+      "name": "Julian",
+      "wiki_page": "Julian",
+      "is_npc": true,
+      "groups": [
+        "jarilo_vi_belobog"
+      ],
+      "avatars": [
+        "julian.png"
+      ]
+    },
+    "cyrille": {
+      "name": "Cyrille",
+      "wiki_page": "Cyrille",
+      "is_npc": true,
+      "groups": [
+        "jarilo_vi_belobog"
+      ],
+      "avatars": [
+        "cyrille.png"
+      ]
+    },
+    "pascal": {
+      "name": "Pascal",
+      "wiki_page": "Pascal",
+      "is_npc": true,
+      "groups": [
+        "jarilo_vi_belobog"
+      ],
+      "avatars": [
+        "pascal.png"
+      ]
+    },
+    "diting": {
+      "name": "Diting",
+      "wiki_page": "Diting",
+      "is_npc": true,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "diting.png"
+      ]
+    },
+    "dan_shu": {
+      "name": "Dan Shu",
+      "wiki_page": "Dan Shu",
+      "is_npc": true,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "dan_shu.png"
+      ]
+    },
+    "phantylia": {
+      "name": "Phantylia",
+      "wiki_page": "Phantylia",
+      "is_npc": true,
+      "groups": [],
+      "avatars": [
+        "phantylia.png"
+      ]
+    },
+    "cirrus": {
+      "name": "Cirrus",
+      "wiki_page": "Cirrus",
+      "is_npc": true,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "cirrus.png"
+      ]
+    },
+    "tail": {
+      "name": "Tail",
+      "wiki_page": "Tail",
+      "is_npc": true,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "tail.png"
+      ]
+    },
+    "huaiyan": {
+      "name": "Huaiyan",
+      "wiki_page": "Huaiyan",
+      "is_npc": true,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "huaiyan.png"
+      ]
+    },
+    "skott": {
+      "name": "Skott",
+      "wiki_page": "Skott",
+      "is_npc": true,
+      "groups": [
+        "ipc_ten_stonehearts"
+      ],
+      "avatars": [
+        "skott.png"
+      ]
+    },
+    "hoolay": {
+      "name": "Hoolay",
+      "wiki_page": "Hoolay",
+      "is_npc": true,
+      "groups": [],
+      "avatars": [
+        "hoolay.png"
+      ]
+    },
+    "mikhail": {
+      "name": "Mikhail Char Legwork",
+      "wiki_page": "Mikhail Char Legwork",
+      "is_npc": true,
+      "groups": [
+        "astral_express",
+        "penacony"
+      ],
+      "avatars": [
+        "mikhail.png"
+      ]
+    },
+    "tiernan": {
+      "name": "Tiernan",
+      "wiki_page": "Tiernan",
+      "is_npc": true,
+      "groups": [
+        "astral_express"
+      ],
+      "avatars": [
+        "tiernan.png"
+      ]
+    },
+    "razalina": {
+      "name": "Razalina",
+      "wiki_page": "Razalina",
+      "is_npc": true,
+      "groups": [
+        "astral_express"
+      ],
+      "avatars": [
+        "razalina.png"
+      ]
+    },
+    "siobhan": {
+      "name": "Siobhan",
+      "wiki_page": "Siobhan",
+      "is_npc": true,
+      "groups": [
+        "penacony"
+      ],
+      "avatars": [
+        "siobhan.png"
+      ]
+    },
+    "chadwick": {
+      "name": "Chadwick",
+      "wiki_page": "Chadwick",
+      "is_npc": true,
+      "groups": [
+        "genius_society",
+        "intelligentsia_guild"
+      ],
+      "avatars": [
+        "chadwick.png"
+      ]
+    },
+    "mr_reca": {
+      "name": "Mr. Reca",
+      "wiki_page": "Mr. Reca",
+      "is_npc": true,
+      "groups": [
+        "penacony"
+      ],
+      "avatars": [
+        "mr_reca.png"
+      ]
+    },
+    "obsidian": {
+      "name": "Obsidian",
+      "wiki_page": "Obsidian",
+      "is_npc": true,
+      "groups": [
+        "ipc_ten_stonehearts"
+      ],
+      "avatars": [
+        "obsidian.png"
+      ]
+    },
+    "sapphire": {
+      "name": "Sapphire",
+      "wiki_page": "Sapphire",
+      "is_npc": true,
+      "groups": [
+        "ipc_ten_stonehearts"
+      ],
+      "avatars": [
+        "sapphire.png"
+      ]
+    },
+    "opal": {
+      "name": "Opal",
+      "wiki_page": "Opal",
+      "is_npc": true,
+      "groups": [
+        "ipc_ten_stonehearts"
+      ],
+      "avatars": [
+        "opal.png"
+      ]
+    },
+    "pearl": {
+      "name": "Pearl",
+      "wiki_page": "Pearl",
+      "is_npc": true,
+      "groups": [
+        "ipc_ten_stonehearts"
+      ],
+      "avatars": [
+        "pearl.png"
+      ]
+    },
+    "sugilite": {
+      "name": "Sugilite",
+      "wiki_page": "Sugilite",
+      "is_npc": true,
+      "groups": [
+        "ipc_ten_stonehearts"
+      ],
+      "avatars": [
+        "sugilite.png"
+      ]
+    },
+    "diamond": {
+      "name": "Diamond",
+      "wiki_page": "Diamond",
+      "is_npc": true,
+      "groups": [
+        "ipc_ten_stonehearts"
+      ],
+      "avatars": [
+        "diamond.png"
+      ]
+    },
+    "elio": {
+      "name": "Elio",
+      "wiki_page": "Elio",
+      "is_npc": true,
+      "groups": [
+        "stellaron_hunters"
+      ],
+      "avatars": [
+        "elio.png"
+      ]
+    },
+    "duke_inferno": {
+      "name": "Duke Inferno",
+      "wiki_page": "Duke Inferno",
+      "is_npc": true,
+      "groups": [
+        "annihilation_gang"
+      ],
+      "avatars": [
+        "duke_inferno.png"
+      ]
+    },
+    "constance": {
+      "name": "Constance",
+      "wiki_page": "Constance",
+      "is_npc": true,
+      "groups": [
+        "annihilation_gang"
+      ],
+      "avatars": [
+        "constance.png"
+      ]
+    },
+    "caterina": {
+      "name": "Caterina",
+      "wiki_page": "Caterina",
+      "is_npc": true,
+      "groups": [
+        "annihilation_gang"
+      ],
+      "avatars": [
+        "caterina.png"
+      ]
+    },
+    "dubra": {
+      "name": "Dubra",
+      "wiki_page": "Dubra",
+      "is_npc": true,
+      "groups": [
+        "annihilation_gang"
+      ],
+      "avatars": [
+        "dubra.png"
+      ]
+    },
+    "akash": {
+      "name": "Akash",
+      "wiki_page": "Akash",
+      "is_npc": true,
+      "groups": [
+        "annihilation_gang"
+      ],
+      "avatars": [
+        "akash.png"
+      ]
+    },
+    "oswaldo_schneider": {
+      "name": "Oswaldo Schneider",
+      "wiki_page": "Oswaldo Schneider",
+      "is_npc": true,
+      "groups": [
+        "ipc_ten_stonehearts"
+      ],
+      "avatars": [
+        "oswaldo_schneider.png"
+      ]
+    },
+    "lygus": {
+      "name": "Lygus",
+      "wiki_page": "Lygus",
+      "is_npc": true,
+      "groups": [
+        "amphoreus_chrysos_heirs"
+      ],
+      "avatars": [
+        "lygus.png"
+      ]
+    },
+    "krateros": {
+      "name": "Krateros",
+      "wiki_page": "Krateros",
+      "is_npc": true,
+      "groups": [
+        "amphoreus_chrysos_heirs"
+      ],
+      "avatars": [
+        "krateros.png"
+      ]
+    },
+    "caenis": {
+      "name": "Caenis",
+      "wiki_page": "Caenis",
+      "is_npc": true,
+      "groups": [
+        "amphoreus_chrysos_heirs"
+      ],
+      "avatars": [
+        "caenis.png"
+      ]
+    }
+  }
+}
