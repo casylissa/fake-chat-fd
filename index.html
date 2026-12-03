@@ -2543,7 +2543,7 @@
 .phone-mockup.preset-hsr .hsr-emoji svg { width: 60px; height: 60px; }
 .phone-mockup.preset-hsr .hsr-send { height: 84px; padding: 0 64px; border-radius: 42px; background: #f1f1f1; border: 2px solid #cfcfcf; color: #222222; font-size: 38px; font-weight: 600; display: flex; align-items: center; flex-shrink: 0; }
 .phone-mockup.preset-hsr .chat-footer.hsr-sel { height: auto; flex-direction: column; align-items: stretch; gap: 18px; padding: 32px 54px 72px; background: transparent; box-shadow: inset 0 0 0 100vmax rgba(0, 0, 0, 0.07); border-top: 2px solid rgba(70, 76, 88, 0.38); }
-.phone-mockup.preset-hsr .hsr-opt { background: #eeeded; color: #15171b; text-align: center; font-size: var(--fs); font-weight: 500; line-height: 1.25; padding: 12px 24px; border: none; border-radius: 3px; box-shadow: 0 2px 0 rgba(60, 64, 72, 0.22), 0 5px 9px rgba(0, 0, 0, 0.09); }
+.phone-mockup.preset-hsr .hsr-opt { background: #eeeded; color: #15171b; text-align: center; font-size: var(--fs); font-weight: 700; line-height: 1.25; padding: 12px 24px; border: none; border-radius: 3px; box-shadow: 0 2px 0 rgba(60, 64, 72, 0.22), 0 5px 9px rgba(0, 0, 0, 0.09); }
   .bubble.mission { border-radius: 0 40px 0 0 !important; overflow: visible !important; }
   .hsr-mission-wrap { align-self: center; width: 100%; max-width: 918px; margin: 40px 0 14px; }
   .hsr-mission { width: 100%; position: relative; background: #f7f7f7; color: #111; border-top-right-radius: 46px; box-shadow: 0 6px 10px rgba(0, 0, 0, 0.16); }
@@ -2630,7 +2630,7 @@
   /* [R-14] ================= FONT RIÊNG CHO TỪNG GIAO DIỆN (đường dẫn tương đối: asset/...) ================= */
   @font-face { font-family: 'GenshinFont'; src: url('asset/font/genshin.ttf') format('truetype'); font-display: swap; }
   @font-face { font-family: 'GG Sans Local'; src: url('asset/font/ggsans.woff2') format('woff2'), url('asset/font/ggsans.ttf') format('truetype'), url('asset/font/gg-sans.ttf') format('truetype'), local('gg sans'), local('ggsans'); font-display: swap; }
-  @font-face { font-family: 'DIN Local'; src: local('DIN'), local('DIN Pro'), local('DIN Next'), local('DINPro'), url('asset/font/din.ttf') format('truetype'), url('asset/font/DIN.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'DIN Local'; src: url('asset/font/din.otf') format('opentype'), url('asset/font/DIN.otf') format('opentype'), local('DIN'), local('DIN Pro'), local('DIN Next'), local('DINPro'), url('asset/font/din.ttf') format('truetype'), url('asset/font/DIN.ttf') format('truetype'); font-display: swap; }
 
   /* [R-15] ===== TELEGRAM v4: theo ảnh mẫu (Android) ===== */
   .phone-mockup.preset-telegram .tg-hd { justify-content: space-between; }
@@ -3819,7 +3819,7 @@
           <button type="button" class="btn btn-ghost" onclick="requestLoadGroup('hsr')">Star Rail</button>
         </div>
         <label class="chk"><input type="checkbox" id="groupSwitchPreset" checked> Đổi luôn sang giao diện tương ứng</label>
-        <div class="hint">Nạp nhân vật cùng kịch bản mẫu của game đó. Avatar tự đọc từ thư mục chars/&lt;hi3|gi|hsr&gt;/Tên nhân vật.png (ảnh nhóm: _group.png); thiếu file thì hiện chữ cái màu. Vẫn có thể tải ảnh riêng ở ô avatar.</div>
+        <div class="hint">Nạp nhân vật cùng kịch bản mẫu của game đó. Danh sách nhân vật tự đọc từ chars/&lt;hi3|gi|hsr&gt;/index.json, avatar lấy theo tên file trong index.json (ảnh nhóm: _group.png); thiếu file thì hiện chữ cái màu. Vẫn có thể tải ảnh riêng ở ô avatar.</div>
         <div class="card-title" style="margin-top:12px">Ngôn ngữ &amp; chat mẫu</div>
         <div class="user-row">
           <button type="button" class="grow btn btn-ghost" onclick="requestLoadSample()">Nạp chat mẫu</button>
@@ -4054,7 +4054,7 @@
             <option value="roboto">Roboto (giống Android)</option>
             <option value="ggsans">gg sans (asset/font/ggsans.woff2, thiếu thì dùng Roboto)</option>
             <option value="genshin">Genshin (asset/font/genshin.ttf)</option>
-            <option value="din">DIN (asset/font/din.ttf, thiếu thì dùng Roboto)</option>
+            <option value="din">DIN (asset/font/din.otf, thiếu thì dùng Roboto)</option>
             <option value="system">Font hệ thống</option>
           </select>
         </div>
@@ -5287,7 +5287,7 @@ function svgAvatar(text, color) {
   return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
 }
 
-/* Ảnh nhân vật đọc từ thư mục cạnh file HTML: chars/<hi3|gi|hsr>/<Tên nhân vật>.png
+/* Thư mục cạnh file HTML: chars/<hi3|gi|hsr>/index.json + ảnh theo tên file trong đó.
    Ảnh nhóm: chars/<game>/_group.png. Thiếu file thì tự hiện chữ cái màu. */
 const CHAR_DIR = 'chars';
 const charImg = (folder, name) => [CHAR_DIR, folder, name + '.png'].map(encodeURIComponent).join('/');
@@ -5295,31 +5295,23 @@ const charImg = (folder, name) => [CHAR_DIR, folder, name + '.png'].map(encodeUR
 const CHAR_GROUPS = {
   hi3: {
     label: 'Honkai Impact 3rd', preset: 'hi3', title: 'Phòng chat Valkyrie', avatar: ['HI3', '#1e6fd9'],
-    users: [
-      {name: 'Captain', side: 'right', accent: '#1e6fd9'},
-      {name: 'Kiana', side: 'left', accent: '#8ecbff'},
-      {name: 'Mei', side: 'left', accent: '#9b59d6'},
-      {name: 'Bronya', side: 'left', accent: '#8e9bb8'},
-      {name: 'Seele', side: 'left', accent: '#4a6fe0'},
-      {name: 'Elysia', side: 'left', accent: '#ff8fc7'},
-      {name: 'Kevin', side: 'left', accent: '#d9c36a'}
-    ],
+    me: 'murata_himeko',
     script: `[Hôm nay 20:30]
 
-[Kiana]: Captain ơi, hôm nay ai nấu cơm vậy?!
-[Mei]: Chị nấu rồi, đừng phá bếp nữa nhé Kiana
-[Bronya]: Bronya xác nhận: lần trước nồi cơm của Kiana đã nổ [react: 😂]
-[Kiana]: [reply: 3] Đó là tai nạn mà!!
+[Kiana Kaslana]: Captain ơi, hôm nay ai nấu cơm vậy?!
+[Raiden Mei]: Chị nấu rồi, đừng phá bếp nữa nhé Kiana
+[Bronya Zaychik]: Bronya xác nhận: lần trước nồi cơm của Kiana đã nổ [react: 😂]
+[Kiana Kaslana]: [reply: 3] Đó là tai nạn mà!!
 
 ===
 
 [Hôm nay 20:36]
 
-[Captain]: [reply: 2] Mei nấu đó, ai cũng được ăn
-[Kiana]: Yeah!! Mei là nhất ❤️
-[Seele]: Cho tớ một phần nhé [seen: Kiana, Mei]
-[Mei]: Seele cứ qua, chị để phần sẵn rồi
-[Captain]: [react: 👍] Cả nhà ăn xong còn họp nhé
+[Murata Himeko]: [reply: 2] Mei nấu đó, ai cũng được ăn
+[Kiana Kaslana]: Yeah!! Mei là nhất ❤️
+[Seele Vollerei]: Cho tớ một phần nhé [seen: Kiana Kaslana, Raiden Mei]
+[Raiden Mei]: Seele cứ qua, chị để phần sẵn rồi
+[Murata Himeko]: [react: 👍] Cả nhà ăn xong còn họp nhé
 
 ===
 
@@ -5327,20 +5319,12 @@ const CHAR_GROUPS = {
 
 [Elysia]: Mọi người ơi~ tối nay ai đi dạo cùng chị không? ♪
 [Elysia]: [poll: Tối nay làm gì? | 6 | Đi dạo cùng Elysia - 3 | Xem phim - 2 | Ngủ sớm - 1]
-[Captain]: [reply: 10] [react: 👍] Chốt đi dạo nhé!
-[Bronya]: [typing]`
+[Murata Himeko]: [reply: 10] [react: 👍] Chốt đi dạo nhé!
+[Bronya Zaychik]: [typing]`
   },
   gi: {
     label: 'Genshin Impact', preset: 'gi', title: 'Hội Lữ Khách Teyvat', avatar: ['GI', '#d3bc8e'],
-    users: [
-      {name: 'Traveler', side: 'right', accent: '#e0b85c'},
-      {name: 'Paimon', side: 'left', accent: '#7fd1ff'},
-      {name: 'Venti', side: 'left', accent: '#3fc9b5'},
-      {name: 'Zhongli', side: 'left', accent: '#d9a441'},
-      {name: 'Klee', side: 'left', accent: '#e5533d'},
-      {name: 'Xiao', side: 'left', accent: '#3f9d8f'},
-      {name: 'Nahida', side: 'left', accent: '#8bc34a'}
-    ],
+    me: 'traveler',
     script: `[Hôm nay 18:00]
 
 [Paimon]: Traveler! Hôm nay Paimon muốn ăn món gì đó thật ngon!
@@ -5369,18 +5353,11 @@ const CHAR_GROUPS = {
   },
   hsr: {
     label: 'Honkai: Star Rail', preset: 'hsr', title: 'Astral Express', avatar: ['HSR', '#2b2d35'],
-    users: [
-      {name: 'Stelle', side: 'right', accent: '#4a5fd0'},
-      {name: 'March 7th', side: 'left', accent: '#f48fb1'},
-      {name: 'Dan Heng', side: 'left', accent: '#4db6ac'},
-      {name: 'Himeko', side: 'left', accent: '#e53935'},
-      {name: 'Welt', side: 'left', accent: '#8d6e63'},
-      {name: 'Pom-Pom', side: 'left', accent: '#ffb74d'}
-    ],
+    me: 'trailblazer',
     script: `[Hôm nay 22:10]
 
 [March 7th]: Mọi người ơi~ tàu sắp đến trạm tiếp theo rồi nè! Stelle, chụp cho tớ một tấm đi! 📸
-[Stelle]: Được thôi, đứng yên nha
+[Trailblazer]: Được thôi, đứng yên nha
 [Dan Heng]: Cậu chụp cả buổi sáng rồi còn gì.
 [March 7th]: [reply: 3] Hứ! Đây là kỷ niệm mà!! [react: 😤] [seen: March 7th, Dan Heng]
 
@@ -5391,7 +5368,7 @@ const CHAR_GROUPS = {
 [Himeko]: Ai muốn cà phê không? ☕
 [Welt]: Cho tôi một ly, cảm ơn Himeko.
 [Pom-Pom]: Thông báo: tàu sẽ cập bến trong 10 phút. Xin hành khách chuẩn bị hành lý.
-[Stelle]: [react: ❤️] Cho tớ một ly nữa nha
+[Trailblazer]: [react: ❤️] Cho tớ một ly nữa nha
 
 ===
 
@@ -5411,29 +5388,74 @@ function requestLoadGroup(key) {
   openConfirm(`Nạp bộ ${g.label}?`, 'Danh sách nhân vật và kịch bản hiện tại sẽ được thay bằng bản mẫu của game này.', 'Nạp', () => loadGroup(key));
 }
 
-function loadGroup(key) {
-  const g = CHAR_GROUPS[key];
-  if (!g) return;
-  const stamp = Date.now();
-  const palette = PRESET_CONFIGS[g.preset][themeFor(g.preset)];
-  let leftIdx = 0;
-  users = g.users.map((u, i) => {
-    const color = u.side === 'right' ? palette.right : (leftIdx++ === 0 ? palette.left : palette.leftAlt);
-    return {id: 'u_' + stamp + '_' + i, name: u.name, avatar: charImg(key, u.name), side: u.side, color, accent: u.accent};
+/* Danh sách nhân vật đọc từ chars/<hi3|gi|hsr>/index.json (avatar = tên file trong cùng thư mục).
+   Mở bằng file:// thì trình duyệt chặn fetch → hỏi chọn tay file index.json. */
+async function fetchCharIndex(key) {
+  const url = [CHAR_DIR, key, 'index.json'].map(encodeURIComponent).join('/');
+  try {
+    const r = await fetch(url, {cache: 'no-cache'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } catch (e) { return null; }
+}
+function pickCharIndexFile() {
+  return new Promise(resolve => {
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = '.json,application/json';
+    inp.onchange = () => {
+      const f = inp.files[0];
+      if (!f) return resolve(null);
+      const r = new FileReader();
+      r.onload = () => { try { resolve(JSON.parse(r.result)); } catch (e) { resolve(null); } };
+      r.onerror = () => resolve(null);
+      r.readAsText(f);
+    };
+    inp.addEventListener('cancel', () => resolve(null));
+    inp.click();
   });
-  const en = $('chatLang') && $('chatLang').value === 'en';
-  $('scriptInput').value = (en && g.scriptEn) || g.script;
-  $('chatTitle').value = (en && g.titleEn) || g.title;
-  $('groupAvatarUrl').value = charImg(key, '_group');
-  imgfSync($('groupAvatarUrl'));
-  if ($('groupSwitchPreset') && $('groupSwitchPreset').checked) {
-    applyPreset(g.preset);
-  } else {
-    applyPresetColors(currentPreset, themeFor(currentPreset));
-    renderUsersList();
-    renderChat();
-  }
-  showToast(`Đã nạp bộ ${g.label}`);
+}
+const validCharIndex = d => !!(d && d.characters && typeof d.characters === 'object' && Object.keys(d.characters).length);
+
+let _groupLoading = false;
+async function loadGroup(key) {
+  const g = CHAR_GROUPS[key];
+  if (!g || _groupLoading) return;
+  _groupLoading = true;
+  try {
+    let d = await fetchCharIndex(key);
+    if (!validCharIndex(d)) {
+      showToast(`Không đọc được ${CHAR_DIR}/${key}/index.json. Hãy chọn file index.json của bộ này`);
+      d = await pickCharIndexFile();
+    }
+    if (!validCharIndex(d)) { showToast('Chưa nạp được danh sách nhân vật (index.json lỗi hoặc chưa chọn)'); return; }
+
+    const stamp = Date.now();
+    const palette = PRESET_CONFIGS[g.preset][themeFor(g.preset)];
+    const entries = Object.entries(d.characters).filter(([, c]) => c && c.name);
+    entries.sort((a, b) => (b[0] === g.me) - (a[0] === g.me));
+    const meIdx = entries.some(([id]) => id === g.me) ? 0 : -1;
+    let leftIdx = 0;
+    users = entries.map(([id, c], i) => {
+      const right = i === (meIdx < 0 ? 0 : meIdx);
+      const color = right ? palette.right : (leftIdx++ === 0 ? palette.left : palette.leftAlt);
+      const file = Array.isArray(c.avatars) && c.avatars[0] ? c.avatars[0] : '';
+      const avatar = file ? [CHAR_DIR, key, file].map(encodeURIComponent).join('/') : '';
+      return {id: 'u_' + stamp + '_' + i, name: String(c.name), avatar, side: right ? 'right' : 'left', color, accent: ''};
+    });
+    const en = $('chatLang') && $('chatLang').value === 'en';
+    $('scriptInput').value = (en && g.scriptEn) || g.script;
+    $('chatTitle').value = (en && g.titleEn) || g.title;
+    $('groupAvatarUrl').value = charImg(key, '_group');
+    imgfSync($('groupAvatarUrl'));
+    if ($('groupSwitchPreset') && $('groupSwitchPreset').checked) {
+      applyPreset(g.preset);
+    } else {
+      applyPresetColors(currentPreset, themeFor(currentPreset));
+      renderUsersList();
+      renderChat();
+    }
+    showToast(`Đã nạp bộ ${g.label}`);
+  } finally { _groupLoading = false; }
 }
 
 /* ================= KHO ẢNH ================= */
@@ -7484,7 +7506,7 @@ document.addEventListener('error', e => {
     /* Tab Nhân vật & ảnh */
     'Nhân vật': 'Characters', 'Bộ nhân vật mẫu': 'Sample character sets',
     'Đổi luôn sang giao diện tương ứng': 'Also switch to the matching theme',
-    'Nạp nhân vật cùng kịch bản mẫu của game đó. Avatar tự đọc từ thư mục chars/<hi3|gi|hsr>/Tên nhân vật.png (ảnh nhóm: _group.png); thiếu file thì hiện chữ cái màu. Vẫn có thể tải ảnh riêng ở ô avatar.': 'Loads that game’s characters together with its sample script. Avatars are read from chars/<hi3|gi|hsr>/CharacterName.png (group image: _group.png); if a file is missing, a colored letter is shown. You can still upload your own image in the avatar box.',
+    'Nạp nhân vật cùng kịch bản mẫu của game đó. Danh sách nhân vật tự đọc từ chars/<hi3|gi|hsr>/index.json, avatar lấy theo tên file trong index.json (ảnh nhóm: _group.png); thiếu file thì hiện chữ cái màu. Vẫn có thể tải ảnh riêng ở ô avatar.': 'Loads that game’s characters together with its sample script. The character list is read from chars/<hi3|gi|hsr>/index.json and avatars use the file names listed there (group image: _group.png); if a file is missing, a colored letter is shown. You can still upload your own image in the avatar box.',
     'Ngôn ngữ & chat mẫu': 'Language & sample chat',
     'VI/EN đổi toàn bộ giao diện (menu, nút, hướng dẫn) và các chữ cố định trong khung chat (Sent, Reply, Poll, Message…). Khi đổi, chat mẫu và các bộ HI3 / Genshin / Star Rail chưa chỉnh sửa sẽ tự nạp script đúng ngôn ngữ; nội dung bạn tự viết được giữ nguyên.': 'VI/EN switches the whole interface (menus, buttons, guides) and the fixed wording inside the chat frame (Sent, Reply, Poll, Message…). When you switch, the sample chat and any unedited HI3 / Genshin / Star Rail set reload their script in the new language automatically; anything you wrote yourself is kept.',
     'Ngôn ngữ giao diện (VI / EN)': 'Interface language (VI / EN)',
@@ -7509,7 +7531,7 @@ document.addEventListener('error', e => {
     'Font chữ tin nhắn': 'Message font', 'Theo mẫu giao diện': 'Follow the preset',
     'Inter (giống iOS)': 'Inter (iOS-like)', 'Roboto (giống Android)': 'Roboto (Android-like)',
     'gg sans (asset/font/ggsans.woff2, thiếu thì dùng Roboto)': 'gg sans (asset/font/ggsans.woff2, falls back to Roboto)',
-    'DIN (asset/font/din.ttf, thiếu thì dùng Roboto)': 'DIN (asset/font/din.ttf, falls back to Roboto)',
+    'DIN (asset/font/din.otf, thiếu thì dùng Roboto)': 'DIN (asset/font/din.otf, falls back to Roboto)',
     'Font hệ thống': 'System font', 'Cỡ chữ tin nhắn (': 'Message text size (',
     'Tên cuộc hội thoại': 'Conversation name', 'Dòng phụ (trạng thái)': 'Subtitle (status)', 'Trạng thái hoạt động': 'Activity status',
     'Dùng dòng phụ tự nhập': 'Use the custom subtitle', 'Tự nhập': 'Custom', 'Đang online': 'Online', 'Vắng mặt': 'Away',
@@ -8026,20 +8048,20 @@ document.addEventListener('error', e => {
       title: 'Valkyrie',
       script: `[Today 20:30]
 
-[Kiana]: Captain, who's cooking tonight?!
-[Mei]: I've got dinner covered. No more kitchen disasters, Kiana
-[Bronya]: Bronya confirms: Kiana's rice cooker exploded last time [react: 😂]
-[Kiana]: [reply: 3] That was an accident!!
+[Kiana Kaslana]: Captain, who's cooking tonight?!
+[Raiden Mei]: I've got dinner covered. No more kitchen disasters, Kiana
+[Bronya Zaychik]: Bronya confirms: Kiana's rice cooker exploded last time [react: 😂]
+[Kiana Kaslana]: [reply: 3] That was an accident!!
 
 ===
 
 [Today 20:36]
 
-[Captain]: [reply: 2] Mei's cooking, so everyone eats
-[Kiana]: Yeah!! Mei is the best ❤️
-[Seele]: Save me a plate, please [seen: Kiana, Mei]
-[Mei]: Come on over, Seele. I already set one aside
-[Captain]: [react: 👍] We have a meeting after dinner, everyone
+[Murata Himeko]: [reply: 2] Mei's cooking, so everyone eats
+[Kiana Kaslana]: Yeah!! Mei is the best ❤️
+[Seele Vollerei]: Save me a plate, please [seen: Kiana Kaslana, Raiden Mei]
+[Raiden Mei]: Come on over, Seele. I already set one aside
+[Murata Himeko]: [react: 👍] We have a meeting after dinner, everyone
 
 ===
 
@@ -8047,8 +8069,8 @@ document.addEventListener('error', e => {
 
 [Elysia]: Hey everyone~ anyone up for a walk with me tonight? ♪
 [Elysia]: [poll: What should we do tonight? | 6 | Walk with Elysia - 3 | Watch a movie - 2 | Sleep early - 1]
-[Captain]: [reply: 10] [react: 👍] A walk it is!
-[Bronya]: [typing]`
+[Murata Himeko]: [reply: 10] [react: 👍] A walk it is!
+[Bronya Zaychik]: [typing]`
     },
     gi: {
       title: 'Teyvat Travelers',
@@ -8083,7 +8105,7 @@ document.addEventListener('error', e => {
       script: `[Today 22:10]
 
 [March 7th]: Everyone~ the train's almost at the next stop! Stelle, take a photo of me! 📸
-[Stelle]: Sure, hold still
+[Trailblazer]: Sure, hold still
 [Dan Heng]: You've been taking photos all morning.
 [March 7th]: [reply: 3] Hmph! These are memories!! [react: 😤] [seen: March 7th, Dan Heng]
 
@@ -8094,7 +8116,7 @@ document.addEventListener('error', e => {
 [Himeko]: Anyone want coffee? ☕
 [Welt]: One for me, thank you Himeko.
 [Pom-Pom]: Announcement: the train will arrive in 10 minutes. Passengers, please prepare your luggage.
-[Stelle]: [react: ❤️] One more for me too!
+[Trailblazer]: [react: ❤️] One more for me too!
 
 ===
 
