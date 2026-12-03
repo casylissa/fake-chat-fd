@@ -21,6 +21,8 @@
      [R-12] V3: HI3 / Genshin / Star Rail
      [R-13] Ảnh/video theo giao diện   [R-14] Font riêng (asset/font/*)
      [R-15] Telegram v4/v5             [R-16] Tiện ích mới (undo toast, a11y)
+     [R-17] Badge cạnh tên, bản dịch, trạng thái gửi (Giai đoạn 1)
+      [R-18] Quy hoạch UI mới + class tiện ích (cuối vùng CSS)
      Ghi chú: các !important tập trung ở R-11 → R-15 (ghi đè preset). Khi sửa preset
      hãy sửa trong đúng vùng của preset đó thay vì thêm rule ghi đè mới ở cuối.
      ========================================================================== */
@@ -312,7 +314,7 @@
   /* ================= 4 TAB ĐIỀU HƯỚNG ================= */
   .tabs-nav {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 4px;
     padding: 10px 12px;
     border-bottom: 1px solid var(--border);
@@ -563,6 +565,7 @@
   .line-nums i { display: block; font-style: normal; height: var(--lh); opacity: 0.45; border-radius: 5px; padding-right: 2px; }
   .line-nums i.m { opacity: 1; color: var(--accent-strong); font-weight: 700; cursor: pointer; }
   .line-nums i.m:hover { background: var(--accent-soft); }
+  .line-nums i.m.bad { color: var(--red); text-decoration: underline wavy var(--red); text-underline-offset: 3px; }
   textarea#scriptInput {
     flex: 1;
     min-width: 0;
@@ -806,6 +809,22 @@
     gap: 5px;
     transition: 0.15s;
   }
+  .card-acts { display: flex; align-items: center; gap: 6px; }
+  .btn-export svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .preview-foot {
+    flex: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--bg-panel);
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 5;
+  }
+  .preview-foot > .btn { min-width: 220px; justify-content: center; }
+  .preview-foot .pop { top: auto; bottom: calc(100% + 8px); right: 0; }
   .btn-export:hover {
     background: var(--accent);
     border-color: var(--accent);
@@ -1152,8 +1171,7 @@
 
   /* Chế độ Chỉ khung chat bên trong: ẩn header, thanh nhập liệu, watermark & mở rộng toàn màn hình */
   .phone-mockup.inner-only .chat-header,
-  .phone-mockup.inner-only .chat-footer,
-  .phone-mockup.inner-only .wm {
+  .phone-mockup.inner-only .chat-footer {
     display: none !important;
   }
   .phone-mockup.inner-only .chat-body {
@@ -1520,7 +1538,6 @@
   .divider { display: flex; align-items: center; gap: 20px; font-size: 28px; opacity: 0.7; }
   .divider:before, .divider:after { content: ""; flex: 1; height: 2px; background: currentColor; opacity: 0.4; }
   .online { position: absolute; right: 2px; bottom: 2px; width: 28px; height: 28px; border-radius: 50%; background: #31d158; border: 5px solid #181825; }
-  .wm { position: absolute; right: 24px; bottom: 168px; font-size: 22px; opacity: 0.45; color: #fff; letter-spacing: 2px; pointer-events: none; }
 
   /* ==========================================================================
      [R-06] 1. MESSENGER (iOS)
@@ -2078,27 +2095,65 @@
   }
   .phone-mockup.preset-discord.light .footer-input-wrapper { background: #ebedef; color: #5c5e66; }
   .dc-send { width: 86px; height: 86px; }
+  /* ===== Discord: giao diện mobile mới (2026) ===== */
+  .phone-mockup.preset-discord .chat-header { height: 176px; padding: 0 40px 0 30px; border-bottom: none; box-shadow: none; }
+  .phone-mockup.preset-discord .header-left { gap: 30px; align-items: center; }
+  .phone-mockup.preset-discord .chat-header-title { font-size: 48px; font-weight: 700; color: #ffffff; display: flex; align-items: center; gap: 14px; line-height: 1.15; }
+  .phone-mockup.preset-discord .chat-header-title::before { content: "#"; font-size: 54px; font-weight: 600; margin-right: 2px; }
+  .phone-mockup.preset-discord .dc-hash { display: none; }
+  .dc-chev { display: inline-flex; opacity: 0.8; }
+  .phone-mockup.preset-discord .chat-header-sub { display: flex; align-items: center; gap: 16px; font-size: 33px; font-weight: 400; opacity: 1; color: #d1d2d7; margin-top: 2px; }
+  .phone-mockup.preset-discord.light .chat-header-sub { color: #5c5e66; }
+  .phone-mockup.preset-discord.light .chat-header-title { color: #060607; }
+  .dc-dot { width: 24px; height: 24px; border-radius: 50%; background: #5a9d64; display: inline-block; flex: none; }
+  .phone-mockup.preset-discord .chat-body { gap: 26px; padding: 22px 0; }
+  .phone-mockup.preset-discord .dc-group { padding: 0 34px; box-sizing: border-box; }
+  .phone-mockup.preset-discord .dc-group.hl { background: #403d36; box-shadow: inset 7px 0 0 #eab34f; padding-top: 13px; padding-bottom: 13px; margin: -13px 0; }
+  .phone-mockup.preset-discord.light .dc-group.hl { background: #fef3dc; }
+  .phone-mockup.preset-discord .dc-row { gap: 34px; }
+  .phone-mockup.preset-discord .dc-row.cont { padding-left: 149px; }
+  .phone-mockup.preset-discord .dc-av { width: 115px; height: 115px; font-size: 50px; margin-top: 2px; }
+  .phone-mockup.preset-discord .dc-name { font-size: 46px; font-weight: 600; }
+  .phone-mockup.preset-discord .dc-ts { font-size: 32px; color: #bdbec3; }
+  .phone-mockup.preset-discord.light .dc-ts { color: #5c5e66; }
+  .phone-mockup.preset-discord:not(.light) .dc-text { color: #fefeff; }
+  .phone-mockup.preset-discord .dc-text { font-size: var(--fs, 46px); line-height: 1.3; }
+  .phone-mockup.preset-discord .dc-reply { padding-left: 0; height: 56px; font-size: 32px; color: #d9e8ef; margin-bottom: 0; }
+  .phone-mockup.preset-discord .dc-reply::before { left: 57px; top: 28px; width: 86px; height: 28px; border-color: #8b8d94; border-top-left-radius: 16px; }
+  .phone-mockup.preset-discord .dc-reply-inner { margin-left: 149px; gap: 14px; }
+  .phone-mockup.preset-discord .dc-reply-av { width: 44px; height: 44px; }
+  .phone-mockup.preset-discord .system-date-notice { font-size: 28px; font-weight: 600; color: #bdbec3; margin: 14px 34px; align-self: stretch; }
+  .phone-mockup.preset-discord .system-date-notice.dc-new { color: #eb9e8c; letter-spacing: 0.5px; font-weight: 700; font-size: 34px; }
+  .phone-mockup.preset-discord .system-date-notice.dc-new::before,
+  .phone-mockup.preset-discord .system-date-notice.dc-new::after { background: #4e434b; }
+  .dc-media .imgs.n1 { max-width: 860px; }
+  .dc-media .imgs.n1 img { max-width: 860px; border-radius: 46px; }
+  .dc-media .imgs { border-radius: 46px; }
+  .phone-mockup.preset-discord .chat-footer { height: 220px; padding: 0 46px 24px; align-items: center; }
+  .dc-field { flex: 1; display: flex; align-items: center; gap: 34px; height: 160px; border-radius: 52px; background: #3b3c41; padding: 0 44px 0 52px; box-sizing: border-box; min-width: 0; }
+  .phone-mockup.preset-discord.light .dc-field { background: #ebedef; }
+  .phone-mockup.preset-discord .dc-field .footer-input-wrapper { flex: 1; height: auto; background: transparent; padding: 0; border-radius: 0; font-size: 44px; color: #bbbcc1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; display: block; }
+  .phone-mockup.preset-discord.light .dc-field .footer-input-wrapper { color: #5c5e66; }
 
   /* ==========================================================================
      [R-10] Chủ đề Nền Sáng (Light)
      ========================================================================== */
   .phone-mockup.light { color: #111111; background: #ffffff; --ink: #111111; --react-bg: #f0f2f5; }
-  .phone-mockup.light.preset-default .sender-name, .phone-mockup.light.preset-messenger .sender-name { color: #65676b; }
-  .phone-mockup.light.preset-default .reply-label { color: #646a78; }
-  .phone-mockup.light.preset-default .reply-box {
+  .phone-mockup.light:is(.preset-default, .preset-fakechat) .sender-name, .phone-mockup.light.preset-messenger .sender-name { color: #65676b; }
+  .phone-mockup.light:is(.preset-default, .preset-fakechat) .reply-label { color: #646a78; }
+  .phone-mockup.light:is(.preset-default, .preset-fakechat) .reply-box {
     color: #1f232b;
     background: rgba(0, 0, 0, 0.11);
   }
-  .phone-mockup.light.preset-default .reply-box b { color: #111111; }
-  .phone-mockup.light.preset-default .system-date-notice { background: rgba(255, 255, 255, 0.94); color: #222; border-color: rgba(0, 0, 0, 0.12); }
-  .phone-mockup.light.preset-default .footer-input-wrapper { background: rgba(0, 0, 0, 0.08); color: rgba(0, 0, 0, 0.5); }
+  .phone-mockup.light:is(.preset-default, .preset-fakechat) .reply-box b { color: #111111; }
+  .phone-mockup.light:is(.preset-default, .preset-fakechat) .system-date-notice { background: rgba(255, 255, 255, 0.94); color: #222; border-color: rgba(0, 0, 0, 0.12); }
+  .phone-mockup.light:is(.preset-default, .preset-fakechat) .footer-input-wrapper { background: rgba(0, 0, 0, 0.08); color: rgba(0, 0, 0, 0.5); }
   .phone-mockup.light .chat-header,
   .phone-mockup.light .chat-footer,
   .phone-mockup.light .pinbar { border-color: rgba(0, 0, 0, 0.1); }
   .phone-mockup.light .card,
   .phone-mockup.light .cap { background: rgba(0, 0, 0, 0.07); }
   .phone-mockup.light .reacts { color: #111111; }
-  .phone-mockup.light .wm { color: #000000; }
   .phone-mockup.light .poll-container-center { border-color: rgba(0, 0, 0, 0.1); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
   .phone-mockup.light .poll-header-info { border-bottom-color: rgba(0, 0, 0, 0.1); }
   .phone-mockup.light .poll-progress-bg { background: rgba(0, 0, 0, 0.09); }
@@ -2127,6 +2182,72 @@
   .phone-mockup.preset-story .msg-group.left .top-tail-svg { left: -10px; }
   .phone-mockup.preset-story .msg-group.right .top-tail-svg { right: -10px; }
   .phone-mockup.light.preset-story .bubble:not(.media):not(.big) { box-shadow: 0 2px 6px rgba(40, 30, 80, 0.12); }
+
+  /* ===== JOYLADA: avatar to; tin gộp nhóm chỉ hiện 1 avatar + tên ở trên cùng, tin tách rời hiện từng avatar ===== */
+  .phone-mockup.preset-default .msg-group { max-width: 88%; gap: 18px; }
+  .phone-mockup.preset-default .msg-row { gap: 24px; }
+  .phone-mockup.preset-default .avatar-container { width: 120px; height: 120px; margin-top: 0; visibility: hidden !important; }
+  .phone-mockup.preset-default .msg-row.first .avatar-container,
+  .phone-mockup.preset-default .msg-row.only .avatar-container { visibility: visible !important; }
+  .phone-mockup.preset-default .sender-name { font-size: 28px; margin: 0 6px 6px; }
+  .phone-mockup.preset-default .chat-body { gap: 34px; }
+
+  /* ===== FAKE CHAT: bo nhóm (kiểu cũ của Mặc định), avatar tăng nhẹ ===== */
+  .phone-mockup.preset-fakechat .avatar-container { width: 96px; height: 96px; }
+  .phone-mockup.preset-fakechat .msg-row { gap: 18px; }
+
+  /* ===== MESSENGER: react luôn nằm bên phải bong bóng ===== */
+  .phone-mockup.preset-messenger .msg-group.right .reacts { left: auto; right: 14px; }
+
+  /* ==========================================================================
+     TIN NHẮN THU HỒI: mỗi giao diện một kiểu riêng
+     ========================================================================== */
+  .bubble.unsent { font-style: normal; }
+  .unsent-tx { opacity: 0.62; }
+  .phone-mockup:is(.preset-telegram, .preset-hi3, .preset-hsr) .bubble.unsent .unsent-tx { opacity: 0.42; }
+  .phone-mockup:not(.ff-roboto) .bubble.unsent, .phone-mockup:not(.ff-roboto) .bubble.unsent .unsent-tx { font-weight: 400 !important; }
+  /* Joylada / Fake Chat: bong bóng viền rỗng, chữ xám */
+  .phone-mockup:is(.preset-default, .preset-fakechat) .bubble.unsent {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 3px solid rgba(255, 255, 255, 0.34);
+    color: rgba(255, 255, 255, 0.72) !important;
+  }
+  .phone-mockup:is(.preset-default, .preset-fakechat) .bubble.unsent .unsent-tx { opacity: 1; }
+  .phone-mockup.light:is(.preset-default, .preset-fakechat) .bubble.unsent {
+    border-color: rgba(0, 0, 0, 0.2);
+    color: #65676b !important;
+  }
+  /* Messenger (theo app thật): bong bóng nền tím nhạt, chữ xám nghiêng, không viền */
+  .phone-mockup.preset-messenger .bubble.unsent {
+    background: color-mix(in srgb, var(--hl, #5347e5) 14%, #ffffff) !important;
+    box-shadow: none !important;
+    border: none;
+    font-style: italic;
+    color: color-mix(in srgb, var(--hl, #5347e5) 35%, #7d7f8a) !important;
+  }
+  .phone-mockup.preset-messenger:not(.light) .bubble.unsent { background: color-mix(in srgb, var(--hl, #5347e5) 24%, #18191a) !important; color: color-mix(in srgb, var(--hl, #5347e5) 30%, #a8abaf) !important; }
+  .phone-mockup.preset-messenger .bubble.unsent .unsent-tx { opacity: 1; }
+  /* Zalo: bong bóng trung tính, chữ xám, không nghiêng */
+  .phone-mockup.preset-zalo .bubble.unsent { background: #ffffff !important; color: #8794a8 !important; box-shadow: 0 2px 3px rgba(40, 70, 110, 0.1) !important; }
+  .phone-mockup.preset-zalo:not(.light) .bubble.unsent { background: #2c2c2c !important; color: #8b8f96 !important; box-shadow: none !important; }
+  .phone-mockup.preset-zalo .bubble.unsent .unsent-tx { opacity: 1; }
+  /* Telegram / Discord / game: giữ bong bóng gốc, chữ nhạt + nghiêng */
+  .phone-mockup:is(.preset-telegram, .preset-discord, .preset-hi3, .preset-gi, .preset-hsr) .bubble.unsent,
+  .phone-mockup.preset-discord .dc-text.unsent { font-style: italic; }
+
+  /* ===== REACT kiểu sáng: chip trắng + đổ bóng để không lẫn vào nền / bong bóng ===== */
+  .phone-mockup.light .reacts,
+  .phone-mockup.light.preset-messenger .reacts,
+  .phone-mockup.light.preset-zalo .reacts,
+  .phone-mockup.light.preset-telegram .reacts {
+    background: #ffffff;
+    box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.1), 0 3px 8px rgba(0, 0, 0, 0.26);
+  }
+  .phone-mockup.preset-hsr .reacts { box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.1), 0 3px 8px rgba(0, 0, 0, 0.26); }
+
+  /* React không đè lên giờ gửi */
+  .bubble-wrapper.hasr .tm { margin-top: 24px; }
 
   /* ---------- ZALO: sát ảnh chụp thật ---------- */
   .phone-mockup.preset-zalo .chat-header-title { font-size: 43px; font-weight: 600; }
@@ -2356,7 +2477,16 @@
   }
   .phone-mockup.preset-hsr .system-date-notice::before,
   .phone-mockup.preset-hsr .system-date-notice::after { content: ""; flex: 1; height: 2px; background: currentColor; opacity: 0.35; }
-  .phone-mockup.preset-hsr .chat-footer { display: none; }
+  /* HSR: thanh nhập (ô nhập + emoji + Gửi) và chế độ chọn đáp án [select: ...] */
+.phone-mockup.preset-hsr .chat-footer.hsr-bar { background: #262626; border-top: 2px solid #4b4b4b; padding: 0 40px; gap: 24px; }
+.phone-mockup.preset-hsr .hsr-in { flex: 1; min-width: 0; height: 84px; border-radius: 42px; background: #151515; border: 2px solid #c9c9c9; padding: 0 34px; display: flex; align-items: center; font-size: 38px; color: rgba(255, 255, 255, 0.4); }
+.phone-mockup.preset-hsr .hsr-in .ft-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.phone-mockup.preset-hsr .hsr-in .dr { color: #ffffff; }
+.phone-mockup.preset-hsr .hsr-emoji { width: 84px; height: 84px; border-radius: 50%; background: #eeeeee; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.phone-mockup.preset-hsr .hsr-emoji svg { width: 60px; height: 60px; }
+.phone-mockup.preset-hsr .hsr-send { height: 84px; padding: 0 64px; border-radius: 42px; background: #f1f1f1; border: 2px solid #cfcfcf; color: #222222; font-size: 38px; font-weight: 600; display: flex; align-items: center; flex-shrink: 0; }
+.phone-mockup.preset-hsr .chat-footer.hsr-sel { height: auto; flex-direction: column; align-items: stretch; gap: 18px; padding: 32px 54px 72px; background: transparent; box-shadow: inset 0 0 0 100vmax rgba(0, 0, 0, 0.07); border-top: 2px solid rgba(70, 76, 88, 0.38); }
+.phone-mockup.preset-hsr .hsr-opt { background: #eeeded; color: #15171b; text-align: center; font-size: var(--fs); font-weight: 500; line-height: 1.25; padding: 12px 24px; border: none; border-radius: 3px; box-shadow: 0 2px 0 rgba(60, 64, 72, 0.22), 0 5px 9px rgba(0, 0, 0, 0.09); }
   .bubble.mission { border-radius: 0 40px 0 0 !important; overflow: visible !important; }
   .hsr-mission-wrap { align-self: center; width: 100%; max-width: 918px; margin: 40px 0 14px; }
   .hsr-mission { width: 100%; position: relative; background: #f7f7f7; color: #111; border-top-right-radius: 46px; box-shadow: 0 6px 10px rgba(0, 0, 0, 0.16); }
@@ -2410,6 +2540,13 @@
   .phone-mockup.preset-hsr .msg-group.right .bubble.media { border-radius: 34px 0 34px 34px !important; box-shadow: 2px 3px 0 #9ea0a1; }
   .phone-mockup.preset-hsr .bubble.media .imgs, .phone-mockup.preset-hsr .bubble.media .vid { border-radius: 4px 24px 24px 24px; overflow: hidden; }
   .phone-mockup.preset-hsr .bubble.media .cap { background: transparent; padding: 14px 20px 6px; font-weight: 600; }
+/* HSR: ô trả lời trước đây dùng màu mặc định (chữ trắng trên nền trắng mờ) nên khó đọc trên nền sáng */
+.phone-mockup.preset-hsr .reply-label { color: #6f7681; font-weight: 600; font-size: 28px; }
+.phone-mockup.preset-hsr .reply-box { background: rgba(0, 0, 0, 0.09); color: #3e444c; font-weight: 600; border-radius: 26px; }
+.phone-mockup.preset-hsr .reply-box:not(.reply-img) { padding: 12px 28px 32px; }
+.phone-mockup.preset-hsr .msg-group.left .reply-box { border-radius: 0 26px 26px 26px; }
+.phone-mockup.preset-hsr .msg-group.right .reply-box { border-radius: 26px 0 26px 26px; }
+.phone-mockup.preset-hsr .reply-box b { color: #2b3038; opacity: 1; }
   /* Discord: ảnh đứng thẳng hàng với chữ, bo góc, không khung embed */
   .dc-media { max-width: 100%; }
   .dc-media .imgs { width: 100%; max-width: 100%; gap: 6px; border-radius: 26px; overflow: hidden; }
@@ -2523,25 +2660,82 @@
   .phone-mockup.preset-telegram .bubble.tgfile .tg-reply { margin: 16px 28px 0; }
 
   /* poll */
-  .phone-mockup.preset-telegram .bubble.tgpoll { width: 800px; max-width: 100%; box-sizing: border-box; padding: 26px 34px 24px; }
-  .tgp-q { font-size: 42px; font-weight: 700; line-height: 1.25; }
-  .tgp-sub { margin-top: 6px; display: flex; align-items: center; gap: 10px; font-size: 35px; line-height: 1.2; color: var(--tgs); }
-  .tgp-av { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: #fff; }
-  .tgp-sub .tgp-av + .tgp-av { margin-left: -26px; }
-  .tgp-opt { display: flex; gap: 22px; margin-top: 28px; align-items: flex-start; }
-  .tgp-l { flex: none; width: 104px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
-  .tgp-l b { font-size: 34px; font-weight: 700; line-height: 1; }
-  .tgp-ck { width: 44px; height: 44px; border-radius: 50%; background: var(--pa); display: flex; align-items: center; justify-content: center; }
+  .phone-mockup.preset-telegram .bubble.tgpoll { width: 900px; max-width: 100%; box-sizing: border-box; padding: 28px 32px 24px; }
+  .tgp-desc { font-size: 45px; line-height: 1.25; margin-bottom: 20px; }
+  .tgp-q { font-size: 45px; font-weight: 700; line-height: 1.25; }
+  .tgp-sub { margin-top: 8px; display: flex; align-items: center; gap: 20px; font-size: 37px; line-height: 1.25; color: var(--tgs); }
+  .tgp-av { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex: none; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: #fff; }
+  .tgp-opt { display: flex; margin: 40px 0 0 -16px; align-items: flex-start; height: 90px; }
+  .tgp-l { flex: none; width: 126px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .tgp-l b { width: 94px; text-align: right; font-size: 38px; font-weight: 700; line-height: 52px; }
+  .tgp-ck { width: 41px; height: 41px; margin-left: 45px; border-radius: 12px; background: var(--pa); display: flex; align-items: center; justify-content: center; }
   .tgp-ck.off { visibility: hidden; }
-  .tgp-m { flex: 1; min-width: 0; padding-top: 2px; }
-  .tgp-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 40px; line-height: 1.2; }
-  .tgp-cnt { display: inline-flex; align-items: center; gap: 12px; font-size: 34px; font-weight: 600; }
-  .tgp-cnt .tgp-av { width: 42px; height: 42px; }
-  .tgp-bar { height: 14px; border-radius: 7px; background: var(--pt); margin-top: 14px; overflow: hidden; }
-  .tgp-bar > div { height: 100%; min-width: 14px; border-radius: 7px; background: var(--pa); }
-  .tgp-foot { margin-top: 30px; text-align: center; font-size: 36px; font-weight: 700; line-height: 1.3; color: var(--pa); padding-bottom: 6px; }
-  .phone-mockup.preset-telegram .bubble.tgpoll .tg-meta { right: 30px; bottom: 22px; }
+  .tgp-m { flex: 1; min-width: 0; margin-right: 22px; }
+  .tgp-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 45px; line-height: 52px; height: 52px; }
+  .tgp-cnt { display: inline-flex; align-items: center; gap: 12px; font-size: 34px; }
+  .tgp-cnt .tgp-av { width: 52px; height: 52px; }
+  .tgp-bar { height: 14px; border-radius: 7px; background: var(--pt); margin-top: 18px; overflow: hidden; }
+  .tgp-bar > div { height: 100%; min-width: 15px; border-radius: 7px; background: var(--pa); }
+  .tgp-add { display: flex; margin: 36px 0 0 -16px; font-size: 45px; line-height: 52px; color: var(--tgs); }
+  .tgp-add i { width: 126px; padding-left: 45px; box-sizing: border-box; font-style: normal; font-size: 66px; font-weight: 300; }
+  .tgp-foot { margin-top: 82px; text-align: center; font-size: 38px; font-weight: 700; line-height: 1.3; color: var(--pa); padding-bottom: 20px; }
+  .phone-mockup.preset-telegram.light .msg-group.right .tgp-foot { color: #66a85b; }
+  .phone-mockup.preset-telegram .bubble.tgpoll .tg-meta { font-size: 37px; }
+  .tgp-opt + .tgp-foot { margin-top: 45px; }
+  .phone-mockup.preset-telegram .bubble.tgpoll .tg-meta { right: 22px; bottom: 18px; }
+  .phone-mockup.preset-telegram.light .msg-group.right .bubble.tgpoll { --pa: #87c37b; --pt: #e5efd4; }
+  .phone-mockup.preset-telegram.light .tgp-opt.wrong { --pa: #e26563; }
+  .phone-mockup.preset-telegram:not(.light) .msg-group.right .bubble.tgpoll { --pa: #ffffff; --pt: rgba(255,255,255,.1); --tgs: #ffffff; }
+  .phone-mockup.preset-telegram:not(.light) .tgp-ck svg path { stroke: #4a78d8; }
 
+
+  /* ===== VOICE/FILE ZALO, POLL MESSENGER + ZALO: số đo ảnh thật (tối), sáng dùng chung bố cục ===== */
+  .phone-mockup.preset-zalo .bubble.zlvoice { width: 767px; max-width: 100%; box-sizing: border-box; }
+  .zl-voice { display: flex; align-items: flex-start; height: 185px; padding: 35px 35px 0; box-sizing: border-box; text-align: left; }
+  .zl-play { flex: none; width: 115px; height: 115px; border-radius: 50%; background: #2d65f8; display: flex; align-items: center; justify-content: center; }
+  .zl-vmid { flex: 1; min-width: 0; margin-left: 46px; }
+  .zl-wave { display: flex; align-items: center; justify-content: space-between; height: 75px; width: 400px; max-width: 100%; }
+  .zl-wave b { width: 9px; height: 75px; border-radius: 5px; background: #ccdcf6; }
+  .zl-wave i { width: 9px; border-radius: 5px; background: #4a4a4a; }
+  .zl-dur { display: block; margin-top: 12px; font-size: 33px; font-weight: 600; line-height: 1.2; opacity: .5; }
+  .zl-stt { flex: none; width: 92px; height: 92px; margin: 11px 0 0 auto; border-radius: 24px; background: #3d3d3d; color: #9a9a9a; display: flex; align-items: center; justify-content: center; }
+  .zl-stt svg { width: 62px; height: 62px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+  .zl-file { display: flex; align-items: center; gap: 36px; height: 197px; padding: 0 36px 0 54px; box-sizing: border-box; text-align: left; }
+  .zl-fic { flex: none; width: 89px; height: 113px; }
+  .zl-ftx { min-width: 0; }
+  .zl-ftx b { display: block; font-size: 43px; font-weight: 500; line-height: 1.25; white-space: nowrap; }
+  .zl-ftx span { display: block; margin-top: 8px; font-size: 33px; line-height: 1.25; opacity: .5; }
+  .phone-mockup.preset-zalo.light .zl-wave b { background: #2d65f8; }
+  .phone-mockup.preset-zalo.light .zl-wave i { background: rgba(0,0,0,.22); }
+  .phone-mockup.preset-zalo.light .zl-stt { background: rgba(0,0,0,.07); color: #6b7280; }
+
+  .ap-av { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex: none; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: #fff; }
+  .ms-poll { align-self: center; width: 776px; margin: 20px auto; padding: 82px 40px 34px; box-sizing: border-box; border-radius: 52px; background: #333333; color: #e4e6eb; text-align: left; flex: none; }
+  .msp-q { text-align: center; font-size: 47px; line-height: 1.2; margin-bottom: 48px; }
+  .msp-opt { margin-bottom: 45px; }
+  .msp-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 43px; line-height: 50px; min-height: 50px; }
+  .ap-voters { display: flex; align-items: center; flex: none; }
+  .ms-poll .ap-voters .ap-av + .ap-av { margin-left: -12px; }
+  .ap-voters em { margin-left: -8px; height: 46px; padding: 0 14px; border-radius: 23px; background: rgba(128,128,128,.3); font-style: normal; font-size: 34px; line-height: 46px; }
+  .msp-bar { height: 22px; margin-top: 22px; border-radius: 11px; background: #444444; overflow: hidden; }
+  .msp-bar > div { height: 100%; border-radius: 11px; background: #5649e1; }
+  .msp-btn { height: 103px; margin: 82px -6px 0; border-radius: 30px; background: #575757; display: flex; align-items: center; justify-content: center; font-size: 43px; }
+  .phone-mockup.preset-messenger.light .ms-poll { background: #f0f0f0 !important; color: #050505 !important; }
+  .phone-mockup.preset-zalo:not(.light) .zalo-pill { background: #222222; color: #ffffff; }
+  .phone-mockup.preset-messenger.light .msp-bar { background: rgba(0,0,0,.1); }
+  .phone-mockup.preset-messenger.light .msp-btn { background: rgba(0,0,0,.08); }
+
+  .zl-poll { align-self: center; width: 848px; margin: 20px auto; padding: 38px 35px 35px; box-sizing: border-box; border-radius: 40px; background: #2c2c2c; color: #ffffff; text-align: left; flex: none; }
+  .zlp-q { font-size: 46px; font-weight: 700; line-height: 1.3; }
+  .zlp-sub { display: flex; align-items: center; gap: 10px; margin: 12px 0 30px; font-size: 36px; color: #3b8cf7; }
+  .zlp-sub svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.4; }
+  .zlp-opt { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 94px; margin-bottom: 12px; padding: 0 34px; box-sizing: border-box; border: 3px solid transparent; border-radius: 28px; background: #333333; font-size: 40px; }
+  .zlp-opt.on { background: #304465; border-color: #254580; }
+  .zlp-n { display: flex; align-items: center; gap: 14px; font-size: 36px; opacity: .85; }
+  .zlp-btn { height: 94px; margin-top: 30px; border-radius: 47px; background: #444444; display: flex; align-items: center; justify-content: center; font-size: 38px; font-weight: 700; }
+  .phone-mockup.preset-zalo.light .zlp-opt { background: rgba(0,0,0,.05); }
+  .phone-mockup.preset-zalo.light .zlp-opt.on { background: rgba(0,104,255,.14); border-color: #0068ff; }
+  .phone-mockup.preset-zalo.light .zlp-btn { background: rgba(0,0,0,.08); }
   /* [R-16] ================= TIỆN ÍCH MỚI: toast hoàn tác, a11y, mobile ================= */
   .toast.has-action { pointer-events: auto; display: flex; align-items: center; gap: 12px; }
   .toast .toast-undo {
@@ -2558,11 +2752,91 @@
     .control-panel input:not([type=range]):not([type=color]):not([type=checkbox]):not([type=radio]),
     .control-panel select { font-size: 16px; }
   }
+
+  /* [R-17] ================= Giai đoạn 1: badge cạnh tên, bản dịch, trạng thái gửi ================= */
+  .tr-box { display: block; margin-top: 14px; padding-top: 12px; border-top: 2px solid rgba(127,127,127,.35); font-size: .86em; line-height: 1.3; opacity: .92; }
+  .tr-lb { display: block; font-size: .7em; font-weight: 600; opacity: .6; margin-bottom: 4px; letter-spacing: .02em; }
+  .stat-fail span { color: #ff3b30; }
+  .dc-tag { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 14px; border-radius: 12px; background: #4e5058; color: #f2f3f5; font-size: 28px; font-weight: 700; line-height: 1; align-self: center; flex: none; }
+  .phone-mockup.preset-discord.light .dc-tag { background: #e3e5e8; color: #313338; }
+  .dc-tag-ic { width: 22px; height: 22px; border-radius: 6px; background: currentColor; opacity: .8; display: inline-block; }
+  .dc-tag.dc-app { background: #5865f2; color: #ffffff; }
+  .dc-tag.dc-app svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+  .tg-tag { display: inline-block; margin-left: 14px; padding: 2px 14px; border-radius: 999px; background: rgba(127,127,127,.18); font-size: 24px; font-weight: 500; color: var(--tgs, #8696a0); vertical-align: 2px; }
+
+/* ===== [R-18] Quy hoạch UI: menu, popover, accordion, tiêu đề mục ===== */
+.grow{flex:1}.col8{display:flex;flex-direction:column;gap:8px}.ml-auto{margin-left:auto}.muted{color:var(--text-muted)}
+.panel-head .head-actions{flex-direction:column;align-items:stretch}
+.head-row{display:flex;align-items:center;gap:8px}
+.menu-wrap{position:relative;flex-shrink:0}
+.pop{position:absolute;right:0;top:calc(100% + 6px);z-index:60;min-width:190px;background:var(--bg-panel);border:1px solid var(--border-strong);border-radius:var(--radius-lg);padding:6px;display:flex;flex-direction:column;gap:2px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.pop-wide{min-width:250px;padding:12px;gap:10px}
+.pop-wide select{width:100%}
+.pop>button{background:transparent;border:0;color:var(--text-main);text-align:left;padding:9px 10px;border-radius:8px;font:inherit;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.pop>button:hover{background:var(--bg-hover)}
+.pop>button.danger{color:#ff7b8a}
+.pop kbd{color:var(--text-muted);font-size:11px;font-family:inherit}
+.acc{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg)}
+.acc>summary{list-style:none;cursor:pointer;padding:13px 14px;font-size:12.5px;font-weight:700;color:var(--text-main);display:flex;align-items:center;justify-content:space-between}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--text-muted);border-bottom:2px solid var(--text-muted);transform:rotate(45deg);transition:transform .15s}
+.acc[open]>summary::after{transform:rotate(-135deg)}
+.acc-body{padding:2px 14px 14px;display:flex;flex-direction:column;gap:12px}
+.sec-title{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);padding:2px 2px 0}
+
+
+  /* ===== TOUR HƯỚNG DẪN ===== */
+  .head-btns { display: flex; gap: 6px; align-items: center; }
+  #tourBtn { padding: 6px 8px; }
+  .tour-root { position: fixed; inset: 0; z-index: 10000; }
+  .tour-root[hidden] { display: none; }
+  .tour-block { position: absolute; inset: 0; }
+  .tour-spot {
+    position: fixed; border-radius: 12px; pointer-events: none;
+    box-shadow: 0 0 0 9999px rgba(8, 9, 14, 0.72), 0 0 0 3px var(--accent);
+    transition: left .25s ease, top .25s ease, width .25s ease, height .25s ease;
+  }
+  .tour-spot.none { box-shadow: 0 0 0 9999px rgba(8, 9, 14, 0.72); width: 0 !important; height: 0 !important; left: 50% !important; top: 50% !important; }
+  .tour-card {
+    position: fixed; width: min(340px, calc(100vw - 24px)); background: var(--bg-panel); color: var(--text-main);
+    border: 1px solid var(--border-strong); border-radius: 16px; padding: 16px 16px 12px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6); font-family: var(--font-ui);
+  }
+  .tour-card h4 { font-size: 15px; font-weight: 700; margin: 0 24px 6px 0; }
+  .tour-card p { font-size: 13px; line-height: 1.55; color: var(--text-sub); margin: 0; }
+  .tour-card p b { color: var(--text-main); font-weight: 600; }
+  .tour-card code { background: var(--bg-input); border-radius: 5px; padding: 1px 5px; font-size: 12px; color: var(--accent-strong); }
+  .tour-x { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 8px; border: none; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 18px; line-height: 1; }
+  .tour-x:hover { background: var(--bg-hover); color: var(--text-main); }
+  .tour-foot { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+  .tour-dots { display: flex; gap: 5px; flex: 1; }
+  .tour-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); }
+  .tour-dots i.on { background: var(--accent); width: 16px; border-radius: 4px; }
+  .tour-skip { background: none; border: none; color: var(--text-muted); font-size: 12px; cursor: pointer; padding: 6px 4px; font-family: inherit; }
+  .tour-skip:hover { color: var(--text-main); text-decoration: underline; }
 </style>
 </head>
 <body>
 
 <div class="toast" id="toast"></div>
+
+<!-- TOUR HƯỚNG DẪN -->
+<div class="tour-root" id="tourRoot" hidden role="dialog" aria-modal="true" aria-label="Tour hướng dẫn">
+  <div class="tour-block"></div>
+  <div class="tour-spot" id="tourSpot"></div>
+  <div class="tour-card" id="tourCard">
+    <button type="button" class="tour-x" onclick="endTour()" aria-label="Bỏ qua tour" title="Bỏ qua (Esc)">×</button>
+    <h4 id="tourTitle"></h4>
+    <p id="tourText"></p>
+    <div class="tour-foot">
+      <button type="button" class="tour-skip" onclick="endTour()">Bỏ qua</button>
+      <div class="tour-dots" id="tourDots"></div>
+      <button type="button" class="btn btn-ghost sm" id="tourPrev" onclick="tourGo(-1)">Quay lại</button>
+      <button type="button" class="btn btn-purple sm" id="tourNext" onclick="tourGo(1)">Tiếp</button>
+    </div>
+  </div>
+</div>
+
 
 <!-- BẢNG ĐIỀU KHIỂN BÊN TRÁI -->
 <div class="control-panel">
@@ -2580,33 +2854,42 @@
           </div>
         </div>
       </div>
-      <button type="button" class="btn btn-ghost sm" onclick="openResetConfirm()" title="Đặt lại về mặc định" aria-label="Đặt lại về mặc định">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-        <span>Mặc định</span>
-      </button>
+      <div class="head-btns">
+      <button type="button" class="btn btn-ghost sm" id="tourBtn" onclick="startTour(true)" title="Xem tour hướng dẫn nhanh" aria-label="Xem tour hướng dẫn nhanh"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg></button>
+      <div class="menu-wrap">
+        <button type="button" class="btn btn-ghost sm" onclick="toggleMenu('menuPop',event)" aria-label="Menu" aria-haspopup="true"><svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+        <div class="pop" id="menuPop" hidden>
+          <button type="button" onclick="closeMenus();exportProjectHTML()">Lưu project <kbd>Ctrl+S</kbd></button>
+          <button type="button" onclick="closeMenus();startTour(true)">Tour hướng dẫn</button>
+          <button type="button" class="danger" onclick="closeMenus();openResetConfirm()">Đặt lại mặc định</button>
+        </div>
+      </div>
+      </div>
     </div>
-
     <div class="head-actions">
-      <button type="button" class="btn btn-ghost" onclick="exportProjectHTML()" title="Tải file project HTML để mở lại sau (Ctrl+S)" aria-label="Tải file project HTML để mở lại sau (Ctrl+S)">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-        <span>Lưu project</span>
-      </button>
-      <button type="button" id="btnAll" class="btn btn-purple" style="flex:1" onclick="exportAll()" title="Xuất các màn đã chọn · Ctrl+Enter: xuất màn đang xem" aria-label="Xuất các màn đã chọn · Ctrl+Enter: xuất màn đang xem">
+      <div class="head-row">
+      <button type="button" id="btnAll" data-export-all class="grow btn btn-purple" onclick="exportAll()" title="Xuất các màn đã chọn · Ctrl+Enter: xuất màn đang xem" aria-label="Xuất các màn đã chọn · Ctrl+Enter: xuất màn đang xem">
         <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span>Xuất tất cả</span>
       </button>
-      <select id="exportMode" aria-label="Chế độ xuất">
+        <div class="menu-wrap">
+          <button type="button" class="btn btn-ghost" onclick="toggleMenu('exportPop',event)" title="Tuỳ chọn xuất" aria-label="Tuỳ chọn xuất" aria-haspopup="true"><svg class="ico" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg></button>
+          <div class="pop pop-wide" id="exportPop" hidden>
+      <select id="exportMode" aria-label="Chế độ xuất" onchange="syncExportOpts('exportMode')">
         <option value="zip">ZIP (1 file)</option>
         <option value="files">Từng ảnh</option>
       </select>
-    </div>
     <label class="export-range" for="exportRange">
       <span>Màn cần xuất</span>
-      <input type="text" id="exportRange" inputmode="numeric" autocomplete="off" placeholder="Để trống = tất cả · vd 2-4, 6" oninput="updateExportLabel()">
+      <input type="text" id="exportRange" inputmode="numeric" autocomplete="off" placeholder="Để trống = tất cả · vd 2-4, 6" oninput="syncExportOpts('exportRange')">
     </label>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- 4 TAB ĐIỀU HƯỚNG -->
+  <!-- 3 TAB ĐIỀU HƯỚNG -->
   <div class="tabs-nav" role="tablist">
     <button type="button" class="tab-btn active" data-tab="script" onclick="switchTab('script')">
       <svg class="ico" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><polyline points="14 3 14 8 19 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
@@ -2614,11 +2897,7 @@
     </button>
     <button type="button" class="tab-btn" data-tab="chars" onclick="switchTab('chars')">
       <svg class="ico" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      <span class="tab-label">Nhân vật <span class="tab-count" id="userCount">3</span></span>
-    </button>
-    <button type="button" class="tab-btn" data-tab="images" onclick="switchTab('images')">
-      <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-      <span class="tab-label">Kho ảnh <span class="tab-count" id="imgCount">0</span></span>
+      <span class="tab-label">Nhân vật &amp; ảnh <span class="tab-count" id="userCount">3</span></span>
     </button>
     <button type="button" class="tab-btn" data-tab="theme" onclick="switchTab('theme')">
       <svg class="ico" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
@@ -2641,7 +2920,7 @@
         <div class="quick-bar" id="charQuickBar"></div>
         <div class="quick-bar">
           <button type="button" class="pill" onclick="insertAtCursor('\n===\n')">===</button>
-          <button type="button" class="pill" onclick="insertAtCursor('[reply: 3] ')">[reply: ]</button>
+          <button type="button" class="pill" onclick="insertAtCursor('[reply: 1] ')">[reply: ]</button>
           <button type="button" class="pill" onclick="insertAtCursor(' [react: ❤️]')">[react: ❤️]</button>
           <button type="button" class="pill" onclick="insertAtCursor('\n[seen]')">[seen]</button>
           <button type="button" class="pill" onclick="insertAtCursor('[image: Anh1]')">[image: ]</button>
@@ -2650,16 +2929,202 @@
           <button type="button" class="pill" onclick="insertAtCursor('\n[Hôm nay 09:00]\n')">[Thông báo]</button>
           <button type="button" class="pill" onclick="insertAtCursor('[unsent]')">[unsent]</button>
           <button type="button" class="pill" id="pillMission" style="display:none" onclick="insertAtCursor('\n[mission: Đã nhận nhiệm vụ | Tên nhiệm vụ | #b78bef]\n')">[mission: ]</button>
+          <button type="button" class="pill" id="pillSelect" hidden onclick="insertAtCursor('\n[select: Đáp án 1 | Đáp án 2]\n')">[select: ]</button>
           <button type="button" class="pill" onclick="insertAtCursor('[typing]')">[typing]</button>
         </div>
       </div>
 
-      <div class="script-wrap"><div class="line-nums" id="lineNums" aria-hidden="true"></div><textarea id="scriptInput" wrap="off" spellcheck="false" oninput="renderChatDeb()" onscroll="$('lineNums').scrollTop=this.scrollTop" placeholder="Nhập kịch bản hội thoại tại đây...">[Hôm nay 09:00]
+      <style>
+#visBar{display:flex;gap:6px;margin-bottom:8px}
+#visBar button{flex:1;min-height:38px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-input);color:var(--text-sub);font-weight:600;cursor:pointer}
+#visBar button.on{background:var(--accent-soft);color:var(--accent-strong);border-color:var(--accent)}
+#visEd{display:none;max-height:60vh;overflow:auto;padding:4px 2px}
+#visEd.on{display:block}
+.vr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--bg-surface);border:1px solid var(--border);border-radius:12px;padding:8px;margin-bottom:6px}
+.vr select{width:auto;min-width:96px;flex:0 0 auto}
+.vr input[type=text]{flex:1;min-width:140px}
+.vr .vb{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-input);color:var(--text-main);cursor:pointer}
+.vr .vch{flex:1 0 100%;display:flex;gap:4px;flex-wrap:wrap}.vr .vb.on{background:var(--accent-soft);border-color:var(--accent)}.vt{font-weight:700;color:var(--accent-strong);white-space:nowrap}.vr.typ input.vf{flex:1 1 120px}.vadd button{flex:0 1 auto}.vr.sep{background:transparent;border:1px dashed var(--accent);justify-content:center;color:var(--accent-strong);font-weight:700}
+.vr.raw input{font-family:ui-monospace,monospace;font-size:12px}
+.vr.sel{flex-direction:column;align-items:stretch}
+.vr.sel .vsel{display:grid;grid-template-columns:1fr;gap:6px}
+.vr.sel small{color:var(--text-muted)}
+.vadd{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.vadd button{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;min-width:110px;min-height:38px;border:1px dashed var(--accent);border-radius:10px;background:transparent;color:var(--accent-strong);font-weight:600;cursor:pointer}
+@media(max-width:899px){.vr .vb{min-height:40px}.vr select,.vr input[type=text]{min-height:40px;font-size:14px;padding-left:8px;padding-right:8px}.vh select{background-position:right 4px center;padding-right:18px}}
+</style>
+<style>
+.vr{display:block!important;padding:10px!important}
+.vr.vs{border-left:4px solid var(--accent)}.vr.vn{border-left:4px solid var(--amber);background:rgba(245,165,36,.06)}
+.vh{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;margin-bottom:6px}
+.vh .vtype{flex:1 1 0;min-width:0;font-weight:700}.vh .vwho{flex:0 0 auto;width:24%;min-width:0}.vh .vtype{font-size:13px!important;padding-right:14px!important}.vctl{display:flex;gap:3px;flex:none}.vctl .vb{min-width:30px!important;min-height:30px!important;width:30px;height:30px;padding:0;font-size:14px}.vfs .vi{min-width:40px!important;width:40px;padding:0;flex:none}
+.vpick{flex:1 0 100%;display:flex;gap:4px;flex-wrap:wrap;padding:6px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-panel)}
+.vrp{display:flex;align-items:center;gap:6px;margin-top:6px;padding:6px 8px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:6px;color:var(--text-sub)}.vrp span{flex:1;min-width:0;display:flex;gap:6px;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.vpl{display:flex;flex-direction:column;gap:4px;margin-top:6px}.vpl button{text-align:left;padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-input);color:var(--text-main);cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.vfs{display:flex;flex-wrap:wrap;gap:6px}.vfs .vf{flex:1 1 140px}
+.vidx{flex:none;font-weight:800;font-size:12px;color:var(--accent-strong);min-width:26px;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace}
+.vrp.bad{border-left-color:var(--red);background:rgba(248,113,113,.12);color:#fca5a5}.vpl{max-height:260px;overflow:auto}.vcr{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}.vcr select{flex:0 0 auto}.vcr input[type=text]{flex:1 1 150px}
+</style>
+<div id="visBar"><button type="button" id="vbV" class="on" onclick="visMode(1)">Trực quan</button><button type="button" id="vbS" onclick="visMode(0)">Script</button></div>
+<div id="visEd" class="on"></div>
+<script>
+(function(){
+  const $=id=>document.getElementById(id), ta=()=>$('scriptInput'), box=()=>$('visEd');
+  const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+  const names=()=>(users||[]).map(u=>u.name);
+  const isHsr=()=>typeof currentPreset!=='undefined'&&currentPreset==='hsr';
+  let L=[],rxOpen=-1,rpOpen=-1;
+  const pre=()=>typeof currentPreset!=='undefined'?currentPreset:'default';
+  const SC=lines=>scanScript(lines.join('\n'),pre());
+  const NOREP=['typing','unsent','poll'];
+  const sv=d=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const IC={up:sv('<path d="M12 19V5M5 12l7-7 7 7"/>'),down:sv('<path d="M12 5v14M19 12l-7 7-7-7"/>'),plus:sv('<path d="M12 5v14M5 12h14"/>'),x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),smile:sv('<circle cx="12" cy="12" r="9"/><path d="M8 14.5c1 1.5 2.5 2.3 4 2.3s3-.8 4-2.3"/><path d="M9 9.5h.01M15 9.5h.01"/>'),reply:sv('<path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/>'),edit:sv('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>')};
+  const sync=()=>{ta().value=L.join('\n');ta().dispatchEvent(new Event('input',{bubbles:true}));};
+  /* s=1: có người gửi | raw=1: 1 ô nhập nguyên văn | G: nhóm trong menu */
+  const D={
+    text:{i:'💬',n:'Tin nhắn',G:'Tin nhắn',s:1,f:['Nội dung tin nhắn'],raw:1,d:''},
+    image:{i:'🖼',n:'Ảnh',G:'Tin nhắn',s:1,f:['Tên ảnh | ảnh 2 ; chú thích'],raw:1,d:'Anh1'},
+    video:{i:'🎬',n:'Video',G:'Tin nhắn',s:1,f:['Tên ảnh bìa','Thời lượng'],d:'Anh1|01:23'},
+    voice:{i:'🎤',n:'Tin thoại',G:'Tin nhắn',s:1,f:['Thời lượng'],d:'00:12'},
+    call:{i:'📞',n:'Gọi thoại',G:'Tin nhắn',s:1,f:['Thời lượng'],d:'08:45'},
+    videocall:{i:'📹',n:'Gọi video',G:'Tin nhắn',s:1,f:['Thời lượng'],d:'12:45'},
+    missed:{i:'📵',n:'Cuộc gọi nhỡ',G:'Tin nhắn',s:1,f:['call hoặc video'],d:'call'},
+    file:{i:'📎',n:'File',G:'Tin nhắn',s:1,f:['Tên file','Dung lượng'],d:'Tai-lieu.pdf|3.4 MB'},
+    sticker:{i:'🦊',n:'Sticker',G:'Tin nhắn',s:1,f:['Emoji'],d:'🦊'},
+    gif:{i:'🎞',n:'GIF',G:'Tin nhắn',s:1,f:['Chữ'],d:'Haha'},
+    location:{i:'📍',n:'Vị trí',G:'Tin nhắn',s:1,f:['Tên địa điểm'],d:'Quán cà phê'},
+    contact:{i:'👤',n:'Danh bạ',G:'Tin nhắn',s:1,f:['Tên','SĐT'],d:'Tên|0901234567'},
+    link:{i:'🔗',n:'Link',G:'Tin nhắn',s:1,f:['Tên miền','Tiêu đề','Mô tả'],d:'example.com|Tiêu đề|Mô tả'},
+    poll:{i:'📊',n:'Bình chọn',G:'Tin nhắn',s:1,f:['Câu hỏi','Tổng vote','Mục 1 - số vote','Mục 2 - số vote','Mục 3 - số vote','Mục 4 - số vote'],d:'Câu hỏi?|6|Mục A - 3|Mục B - 2|Mục C - 1'},
+    typing:{i:'✍',n:'Đang nhập…',G:'Tin nhắn',s:1,f:[],d:''},
+    unsent:{i:'↩',n:'Đã thu hồi',G:'Tin nhắn',s:1,f:[],d:''},
+    date:{i:'🕘',n:'Mốc ngày giờ',G:'Không có người gửi',f:['VD: Hôm nay 09:00'],raw:1,d:'Hôm nay 09:00'},
+    brk:{i:'📱',n:'Sang màn hình mới',G:'Không có người gửi',f:[],d:''},
+    sys:{i:'⚠️',n:'Thông báo hệ thống',G:'Không có người gửi',f:['Nội dung'],raw:1,d:'Thông báo'},
+    divider:{i:'➖',n:'Vạch phân cách',G:'Không có người gửi',f:['Chữ trên vạch'],raw:1,d:'Tin nhắn mới'},
+    pin:{i:'📌',n:'Ghim',G:'Không có người gửi',f:['Nội dung ghim'],raw:1,d:'Nội dung ghim'},
+    status:{i:'🟢',n:'Trạng thái',G:'Không có người gửi',f:['online / offline 4m / idle / typing'],raw:1,d:'online'},
+    seen:{i:'👁',n:'Đã xem',G:'Không có người gửi',f:['Tên, tên (để trống = tất cả)'],raw:1,d:''},
+    mission:{i:'🏷',n:'Thẻ nhiệm vụ (Star Rail)',G:'Không có người gửi',f:['Nhãn','Tên nhiệm vụ','Màu #hex'],d:'Đã nhận nhiệm vụ|Tên nhiệm vụ|#b78bef'},
+    select:{i:'🔘',n:'Chọn đáp án (Star Rail)',G:'Không có người gửi',f:['Đáp án 1','Đáp án 2','Đáp án 3','Đáp án 4','Đáp án 5'],d:'Đáp án 1|Đáp án 2'},
+    raw:{i:'📝',n:'Dòng script khác',G:'Khác',f:['Script'],raw:1,d:''}
+  };
+  const SA=['divider','pin','status','seen','mission','select'];
+  function parse(ln){
+    if(/^\s*===\s*$/.test(ln)) return {k:'brk',v:[]};
+    if(/^\s*!\s/.test(ln)) return {k:'sys',v:[ln.replace(/^\s*!\s*/,'')]};
+    let t=ln.match(/^\[(\w+)(?::\s*(.*))?\]\s*$/);
+    if(t&&SA.includes(t[1].toLowerCase())){const k=t[1].toLowerCase();return {k,v:D[k].raw?[t[2]||'']:(t[2]||'').split('|').map(x=>x.trim())};}
+    if(/^\[[^\]]+\]\s*$/.test(ln)&&!t) return {k:'date',v:[ln.trim().slice(1,-1)]};
+    const m=ln.match(/^\[([^\]]+)\]:\s?(.*)$/);
+    if(m&&names().includes(m[1])){
+      let body=m[2],re=0,rt='';
+      body=body.replace(/\[reply:\s*([^\]]*)\]\s*/i,(x,a)=>{a=a.trim();const q=a.match(/^#?(\d+)$/);if(q)re=+q[1];else rt=a;return '';});
+      t=body.match(/^\[(\w+)(?::\s*(.*))?\]\s*$/);
+      if(t&&D[t[1]]&&D[t[1]].s&&t[1]!=='text') return {k:t[1],w:m[1],v:D[t[1]].raw?[t[2]||'']:(t[2]||'').split('|').map(x=>x.trim()),re,rt};
+      const rx=(body.match(/\[react:\s*([^\]]+)\]/)||[])[1],ed=/\[edited\]/.test(body);
+      const tx=body.replace(/\s*\[react:[^\]]*\]/,'').replace(/\s*\[edited\]/,'');return {k:'text',w:m[1],v:[tx],rx,ed,re,rt};
+    }
+    return {k:'raw',v:[ln]};
+  }
+  function ser(o){
+    const T=D[o.k],v=o.v.slice(),rp=o.re?'[reply: '+o.re+'] ':(o.rt?'[reply: '+o.rt+'] ':'');
+    if(o.k==='text') return '['+o.w+']: '+rp+v[0]+(o.rx?' [react: '+o.rx+']':'')+(o.ed?' [edited]':'');
+    if(o.k==='raw') return v[0];
+    if(o.k==='brk') return '===';
+    if(o.k==='sys') return '! '+v[0];
+    if(o.k==='date') return '['+v[0]+']';
+    while(v.length&&!v[v.length-1])v.pop();
+    const body=v.length?': '+v.join(T.raw?'':' | '):'';
+    return T.s?'['+o.w+']: '+rp+'['+o.k+body+']':'['+o.k+body+']';
+  }
+  /* [reply: n] = số thứ tự tin nhắn có người gửi → phải cập nhật khi thêm/xóa/đổi chỗ/đổi loại dòng.
+     map(oldLine) → newLine (hoặc -1 nếu dòng bị xóa). Reply trỏ tới tin không còn là tin có người gửi sẽ bị gỡ. */
+  function rewire(oldL,newL,map){
+    const so=SC(oldL),sn=SC(newL);
+    const conv=n=>{const e=so.msgs[n-1];if(!e)return 0;const ni=map(e.line);if(ni<0||ni>=newL.length)return 0;const mt=sn.meta[ni];return mt?mt.n:0;};
+    return newL.map(l=>{let drop=false;const r=l.replace(/\[reply:\s*#?(\d+)\]/i,(m,n)=>{const q=conv(+n);if(!q){drop=true;return '';}return '[reply: '+q+']';});return drop?r.replace(/^(\[[^\]]+\]:)\s{2,}/,'$1 '):r;});
+  }
+  const lab=k=>{const q=parse(L[k]);return (q.w?q.w+': ':'')+(q.k==='text'?q.v[0]:D[q.k].n);};
+  function replyUI(o,i,sc,selfN){
+    let h='';
+    if(o.re){const e=sc.msgs[o.re-1],ok=e&&replyTargetByMsg(o.re,selfN,sc);
+      h+=`<div class="vrp${ok?'':' bad'}"><span>${IC.reply} ${ok?'#'+o.re+' · '+esc(lab(e.line).slice(0,70)):'Tin #'+o.re+' không hợp lệ (phải là tin có người gửi, nằm phía trên)'}</span><button class="vb" onclick="vis.rp(${i},0)">${IC.x}</button></div>`;}
+    else if(o.rt) h+=`<div class="vrp"><span>${IC.reply} ${esc(o.rt.replace(/^\s*\|\s*/,'').replace(/\s*\|\s*/,' · ').slice(0,70))}</span><button class="vb" onclick="vis.rp(${i},0)">${IC.x}</button></div>`;
+    if(rpOpen===i){const c=[];for(let n=selfN-1;n>=1&&c.length<15;n--){if(replyTargetByMsg(n,selfN,sc))c.push(n);}
+      const rtv=o.rt||'',kk=rtv.indexOf('|'),rn=kk<0?'':rtv.slice(0,kk).trim(),rx=kk<0?rtv:rtv.slice(kk+1).trim();
+      h+=`<div class="vpl">${c.map(n=>`<button onclick="vis.rp(${i},${n})">#${n} · ${esc(lab(sc.msgs[n-1].line).slice(0,70))}</button>`).join('')||'<small>Chưa có tin nào phía trên để trả lời</small>'}</div>`
+        +`<div class="vcr" id="vcr${i}"><select title="Người được trả lời"><option value="">Tự suy ra tên</option>${names().map(n=>`<option${n===rn?' selected':''}>${esc(n)}</option>`).join('')}</select><input type="text" value="${esc(rx)}" placeholder="Hoặc tự nhập nội dung được trích dẫn…" onkeydown="if(event.key==='Enter'){event.preventDefault();vis.rpt(${i})}"><button class="vb" style="padding:0 12px" onclick="vis.rpt(${i})">Dùng</button></div>`;}
+    return h;
+  }
+  const lastWho=i=>{for(let k=i;k>=0;k--){const o=L[k]&&parse(L[k]);if(o&&o.w)return o.w;}return names()[0]||'A';};
+  function build(){
+    L=ta().value.split('\n');const nm=names(),sc=SC(L);let h='';
+    const groups={};Object.keys(D).forEach(k=>{if(((k==='select'||k==='mission')&&!isHsr()&&!(L.some(l=>parse(l).k===k)&&false))||k==='raw')return;(groups[D[k].G]=groups[D[k].G]||[]).push(k);});
+    L.forEach((ln,i)=>{
+      if(!ln.trim())return;
+      const o=parse(ln),T=D[o.k],mt=sc.meta[i],selfN=mt?mt.n:0,canRp=!!T.s&&!NOREP.includes(o.k);
+      const opts=Object.keys(groups).map(g=>`<optgroup label="${g}">${groups[g].map(k=>`<option value="${k}"${k===o.k?' selected':''}>${D[k].n}</option>`).join('')}</optgroup>`).join('')+(o.k==='raw'?`<optgroup label="Khác"><option value="raw" selected>Dòng script chưa nhận dạng</option></optgroup>`:'');
+      const typeSel=`<select class="vtype" onchange="vis.type(${i},this.value)">${opts}</select>`;
+      const who=T.s?`<select class="vwho" onchange="vis.who(${i},this.value)">${nm.map(n=>`<option${n===o.w?' selected':''}>${esc(n)}</option>`).join('')}</select>`:'';
+      const ctl=`<span class="vctl"><button class="vb" onclick="vis.mv(${i},-1)">${IC.up}</button><button class="vb" onclick="vis.mv(${i},1)">${IC.down}</button><button class="vb" onclick="vis.add(${i})">${IC.plus}</button><button class="vb" onclick="vis.del(${i})">${IC.x}</button></span>`;
+      const fl=T.f.map((p,k)=>`<input class="vf" type="text" value="${esc(o.v[k])}" placeholder="${esc(p)}" oninput="vis.fld(${i},this)">`).join('')+(canRp?`<button class="vb vi${(o.re||o.rt)?' on':''}" onclick="vis.rpo(${i})">${IC.reply}</button>`:'')+(o.k==='text'?`<button class="vb vi${o.rx?' on':''}" onclick="vis.rxo(${i})">${IC.smile}</button><button class="vb vi${o.ed?' on':''}" onclick="vis.ed(${i})">${IC.edit}</button>`:'');
+      const ch=(o.k==='text'&&rxOpen===i)?`<div class="vpick">${['❤️','👍','😂','😮','😢','😤','🔥','🎉'].map(e=>`<button class="vb${o.rx===e?' on':''}" onclick="vis.rx(${i},'${e}')">${e}</button>`).join('')}${o.rx?`<button class="vb" onclick="vis.rx(${i},'${o.rx}')">${IC.x}</button>`:''}</div>`:'';
+      const rp=canRp?replyUI(o,i,sc,selfN):'';
+      h+=`<div class="vr ${T.s?'vs':'vn'}"><div class="vh">${selfN?`<span class="vidx" title="Tin nhắn số ${selfN}">#${selfN}</span>`:''}${typeSel}${who}${ctl}</div>${fl?`<div class="vfs">${fl}</div>`:''}${ch}${rp}</div>`;
+    });
+    box().innerHTML=h+`<div class="vadd"><button onclick="vis.add(${L.length-1})">${IC.plus} Thêm dòng mới</button></div>`;
+  }
+  const edit=(i,f)=>{const o=parse(L[i]);f(o);L[i]=ser(o);sync();};
+  window.vis={
+    type(i,k){const old=L.slice(),o=parse(L[i]),T=D[k],w=o.w||lastWho(i);
+      const keep=(o.k==='text'||o.k==='sys'||o.k==='raw')&&T.raw&&o.v[0]&&k!=='date'?o.v[0]:null;
+      const v=keep!=null?[keep]:(T.raw?[T.d]:T.d.split('|'));
+      const keepRp=T.s&&!NOREP.includes(k);
+      L[i]=ser({k,w,v,rx:null,ed:false,re:keepRp?o.re:0,rt:keepRp?o.rt:''});L=rewire(old,L,j=>j);sync();build();},
+    who(i,n){edit(i,o=>{o.w=n;});},
+    fld(i,el){const r=el.closest('.vr');const v=[...r.querySelectorAll('.vf')].map(x=>x.value.trim());edit(i,o=>{o.v=D[o.k].raw?[el.value]:v;});},
+    rpo(i){rpOpen=rpOpen===i?-1:i;build();},
+    rp(i,n){edit(i,o=>{o.re=n;o.rt='';});rpOpen=-1;build();},
+    rpt(i){const row=document.getElementById('vcr'+i);if(!row)return;const nm=row.querySelector('select').value,tx=row.querySelector('input').value.trim().replace(/\]/g,')');if(!tx)return;
+      edit(i,o=>{o.re=0;o.rt=(nm?nm+' | ':(/^#?\d+$/.test(tx)?'| ':''))+tx;});rpOpen=-1;build();},
+    rxo(i){rxOpen=rxOpen===i?-1:i;build();},
+    rx(i,e){edit(i,o=>{o.rx=o.rx===e?null:e;});rxOpen=-1;build();},
+    ed(i){edit(i,o=>{o.ed=!o.ed;});build();},
+    del(i){const old=L.slice();L.splice(i,1);L=rewire(old,L,k=>k===i?-1:(k>i?k-1:k));sync();build();},
+    mv(i,d){const j=i+d;if(j<0||j>=L.length)return;const old=L.slice();[L[i],L[j]]=[L[j],L[i]];L=rewire(old,L,k=>k===i?j:(k===j?i:k));sync();build();},
+    add(i){const old=L.slice();L.splice(i+1,0,'['+lastWho(i)+']: ');L=rewire(old,L,k=>k>i?k+1:k);sync();build();}
+  };
+  window.visMode=function(v){
+    $('visEd').classList.toggle('on',!!v);$('vbV').classList.toggle('on',!!v);$('vbS').classList.toggle('on',!v);
+    const w=document.querySelector('.script-wrap');if(w)w.style.display=v?'none':'';const pb=$('pillSelect')&&$('pillSelect').parentElement;if(pb)pb.style.display=v?'none':'';
+    if(v)build();
+  };
+  window.addEventListener('load',()=>{
+    /* Chuyển nhóm "Header & thanh nhập liệu" sang tab Kịch bản: header ở trên, thanh nhập ở dưới */
+    const hd=[...document.querySelectorAll('details.acc')].find(d=>/Header/.test((d.querySelector('summary')||{}).textContent||''));
+    const bar=$('visBar'), draft=$('draftText');
+    if(hd&&bar&&draft){
+      const df=draft.closest('.f'), nd=document.createElement('details');
+      nd.className='acc';nd.open=true;nd.id='visInputBar';
+      nd.innerHTML='<summary>Thanh nhập</summary><div class="acc-body"></div>';
+      nd.querySelector('.acc-body').appendChild(df);
+      const hint=document.createElement('div');hint.className='hint';
+      hint.textContent='Star Rail: muốn đổi thanh nhập thành các ô chọn đáp án, thêm dòng "Chọn đáp án" ở cuối màn hình đó.';
+      nd.querySelector('.acc-body').appendChild(hint);
+      hd.querySelector('summary').textContent='Header';hd.open=true;
+      bar.parentNode.insertBefore(hd,bar);
+      $('visEd').parentNode.insertBefore(nd,$('visEd').nextSibling);
+    }
+    const pb0=$('pillSelect')&&$('pillSelect').parentElement,sw=document.querySelector('.script-wrap');if(pb0&&sw)sw.parentNode.insertBefore(pb0,sw);
+    visMode(1);const o=window.syncPresetUI;if(o)window.syncPresetUI=function(){const r=o.apply(this,arguments);if($('visEd').classList.contains('on'))build();return r;};});
+})();
+</script>
+<div class="script-wrap"><div class="line-nums" id="lineNums" aria-hidden="true"></div><textarea id="scriptInput" wrap="off" spellcheck="false" oninput="renderChatDeb()" onscroll="$('lineNums').scrollTop=this.scrollTop" placeholder="Nhập kịch bản hội thoại tại đây...">[Hôm nay 09:00]
 
 [Nam]: Hi mọi người, họp nhóm chút nhé!
 [Nam]: [call: 08:45]
 
-[Tôi]: [reply: 3] Ok anh, em vào liền
+[Tôi]: [reply: 1] Ok anh, em vào liền
 [Nam]: 👍
 
 [Tôi]: Em vừa gửi file tài liệu nha.
@@ -2685,7 +3150,7 @@
 [Tôi]: ! Chốt lịch vậy nhé mọi người!
 [Nam]: [unsent]
 [Linh]: [typing]</textarea></div>
-      <div class="hint">Mỗi dòng một tin nhắn, có đánh số dòng bên trái. Số màu sáng là tin nhắn trả lời được: bấm vào số để chèn <code>[reply: số]</code> vào chỗ con trỏ. Nhấn <code>Ctrl+V</code> để dán ảnh thẳng từ clipboard vào kịch bản.</div>
+      <div class="hint">Cột số bên trái chỉ đánh số các dòng <b>có người gửi</b> (không tính dòng trống, mốc ngày, <code>===</code>, seen, hệ thống…). Đặt con trỏ vào tin muốn trả lời, rồi bấm số của tin được trả lời để gắn <code>[reply: số]</code>. Số đỏ = reply đang trỏ sai. Nhấn <code>Ctrl+V</code> để dán ảnh thẳng từ clipboard vào kịch bản.</div>
 
       <div class="card-box">
         <label class="chk"><input type="checkbox" id="autoTime" onchange="renderChat()" checked> Tự động gán giờ cho tin nhắn</label>
@@ -2710,6 +3175,7 @@
 
     <!-- TAB 2: NHÂN VẬT -->
     <div class="tab-pane" id="pane-chars">
+      <div class="sec-title">Nhân vật</div>
       <div class="card-box">
         <div class="card-title">Bộ nhân vật mẫu</div>
         <div class="grid2" style="grid-template-columns:repeat(3,1fr)">
@@ -2724,13 +3190,13 @@
         <input type="text" id="userSearch" placeholder="Tìm nhân vật..." oninput="filter=this.value;renderUsersList()">
         <button type="button" class="btn btn-purple" onclick="addUser()">+ Thêm</button>
       </div>
-      <div id="usersList" style="display:flex;flex-direction:column;gap:8px"></div>
+      <div class="col8" id="usersList"></div>
       <div class="user-row" style="margin-top:4px">
-        <button type="button" class="btn btn-ghost sm" style="flex:1" onclick="exportUsers()">
+        <button type="button" class="grow btn btn-ghost sm" onclick="exportUsers()">
           <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span>Xuất JSON</span>
         </button>
-        <button type="button" class="btn btn-ghost sm" style="flex:1" onclick="$('importUsers').click()">
+        <button type="button" class="grow btn btn-ghost sm" onclick="$('importUsers').click()">
           <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           <span>Nhập JSON</span>
         </button>
@@ -2740,6 +3206,7 @@
 
     <!-- TAB 3: KHO ẢNH -->
     <div class="tab-pane" id="pane-images">
+      <div class="sec-title">Kho ảnh <span class="tab-count" id="imgCount">0</span></div>
       <div class="card-box">
         <button type="button" class="btn btn-purple" onclick="$('imgFile').click()">
           <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -2753,8 +3220,9 @@
 
     <!-- TAB 4: GIAO DIỆN -->
     <div class="tab-pane" id="pane-theme">
-      <div class="card-box">
-        <div class="card-title">Mẫu giao diện</div>
+      <details class="acc" open>
+        <summary>Mẫu giao diện</summary>
+        <div class="acc-body">
         <div class="preset-grid" id="presetGrid">
           <button type="button" class="preset-card active" data-preset="default" onclick="applyPreset('default')">
             <span class="pv" style="--pv-bg:#0b0b10;--pv-h:#181825;--pv-hi:#ffffff;--pv-l:#33333e;--pv-r:#0084ff;--pv-f:#232333">
@@ -2762,7 +3230,15 @@
               <span class="pv-b"><i class="l"></i><i class="r"></i><i class="s"></i><i class="r"></i></span>
               <span class="pv-f"></span>
             </span>
-            <span>Mặc định</span>
+            <span>Joylada</span>
+          </button>
+          <button type="button" class="preset-card" data-preset="fakechat" onclick="applyPreset('fakechat')">
+            <span class="pv" style="--pv-bg:#0b0b10;--pv-h:#181825;--pv-hi:#ffffff;--pv-l:#33333e;--pv-r:#0084ff;--pv-f:#232333">
+              <span class="pv-h"><u></u><b></b></span>
+              <span class="pv-b"><i class="l"></i><i class="r"></i><i class="s"></i><i class="r"></i></span>
+              <span class="pv-f"></span>
+            </span>
+            <span>Fake Chat</span>
           </button>
           <button type="button" class="preset-card" data-preset="messenger" onclick="applyPreset('messenger')">
             <span class="pv" style="--pv-bg:#ffffff;--pv-h:#ffffff;--pv-hi:#0084ff;--pv-l:#f0f0f0;--pv-r:#0084ff;--pv-f:#f0f2f5">
@@ -2822,36 +3298,16 @@
           </button>
         </div>
         <div class="hint">Mỗi mẫu tự áp màu, font và cỡ chữ của app tương ứng. Bạn vẫn chỉnh lại được ở các mục bên dưới.</div>
-      </div>
-
-      <div class="card-box">
-        <div class="card-title">Bong bóng &amp; Chủ đề</div>
-        <div class="line">
-          <label for="bubbleStyle">Kiểu bong bóng</label>
-          <select id="bubbleStyle" onchange="renderChat()">
-            <option value="grouped" selected>Bo nhóm (Messenger)</option>
-            <option value="top-tail">Đuôi góc trên (Joylada)</option>
-          </select>
         </div>
-        <label class="chk" id="showTimesLine"><input type="checkbox" id="showTimes" onchange="renderChat()" checked> Hiện giờ dưới nhóm tin nhắn</label>
+      </details>
+      <details class="acc">
+        <summary>Màu &amp; nền</summary>
+        <div class="acc-body">
         <div class="line">
           <label for="theme">Chủ đề</label>
           <select id="theme" onchange="onThemeChange()">
             <option value="dark" selected>Nền tối</option>
             <option value="light">Nền sáng</option>
-          </select>
-        </div>
-        <div class="line">
-          <label for="fontFamily">Font chữ tin nhắn</label>
-          <select id="fontFamily" onchange="renderChat()">
-            <option value="auto" selected>Theo mẫu giao diện</option>
-            <option value="jakarta">Plus Jakarta Sans</option>
-            <option value="inter">Inter (giống iOS)</option>
-            <option value="roboto">Roboto (giống Android)</option>
-            <option value="ggsans">gg sans (asset/font/ggsans.woff2, thiếu thì dùng Roboto)</option>
-            <option value="genshin">Genshin (asset/font/genshin.ttf)</option>
-            <option value="din">DIN (asset/font/din.ttf, thiếu thì dùng Roboto)</option>
-            <option value="system">Font hệ thống</option>
           </select>
         </div>
         <div class="grid2">
@@ -2870,7 +3326,7 @@
           <input type="color" id="chatBgColor" value="#000000" onchange="renderChat()" style="width:100%;height:34px">
         </div>
         <div class="line" id="bgOpacityGroup" style="display:none">
-          <label for="chatBgOpacity">Độ đậm lớp màu <span id="chatBgOpacityVal" style="color:var(--text-muted)">60%</span></label>
+          <label for="chatBgOpacity">Độ đậm lớp màu <span class="muted" id="chatBgOpacityVal">60%</span></label>
           <input type="range" id="chatBgOpacity" min="0" max="100" value="60" oninput="$('chatBgOpacityVal').textContent=this.value+'%';renderChat()">
         </div>
         <div class="f" id="bgUrlGroup">
@@ -2888,17 +3344,41 @@
             <input type="file" accept="image/*" hidden onchange="imgfLoad(this)">
           </div>
         </div>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>Chữ &amp; bong bóng</summary>
+        <div class="acc-body">
+        <div class="line">
+          <label for="bubbleStyle">Kiểu bong bóng</label>
+          <select id="bubbleStyle" onchange="renderChat()">
+            <option value="top-tail" selected>Đuôi góc trên (Joylada)</option>
+            <option value="grouped">Bo nhóm (Messenger)</option>
+          </select>
+        </div>
+        <label class="chk" id="showTimesLine"><input type="checkbox" id="showTimes" onchange="renderChat()" checked> Hiện giờ dưới nhóm tin nhắn</label>
+        <div class="line">
+          <label for="fontFamily">Font chữ tin nhắn</label>
+          <select id="fontFamily" onchange="renderChat()">
+            <option value="auto" selected>Theo mẫu giao diện</option>
+            <option value="jakarta">Plus Jakarta Sans</option>
+            <option value="inter">Inter (giống iOS)</option>
+            <option value="roboto">Roboto (giống Android)</option>
+            <option value="ggsans">gg sans (asset/font/ggsans.woff2, thiếu thì dùng Roboto)</option>
+            <option value="genshin">Genshin (asset/font/genshin.ttf)</option>
+            <option value="din">DIN (asset/font/din.ttf, thiếu thì dùng Roboto)</option>
+            <option value="system">Font hệ thống</option>
+          </select>
+        </div>
         <div class="line">
           <label for="fontSize">Cỡ chữ tin nhắn (<span id="fsVal">42</span>px)</label>
           <input type="range" id="fontSize" min="34" max="54" value="42" oninput="$('fsVal').textContent=this.value;renderChat()">
         </div>
-        <label class="chk"><input type="checkbox" id="innerOnly" onchange="syncInnerOnly(this.checked)"> Chỉ khung chat bên trong</label>
-        <label class="chk"><input type="checkbox" id="showRightAvatar" onchange="renderChat()" checked> Hiện avatar &amp; tên bên phải</label>
-        <label class="chk"><input type="checkbox" id="hideNames" onchange="renderChat()"> Ẩn tên người gửi (chat 1-1)</label>
-      </div>
-
-      <div class="card-box">
-        <div class="card-title">Header &amp; Thanh nhập liệu</div>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>Header &amp; thanh nhập liệu</summary>
+        <div class="acc-body">
         <div class="f">
           <label for="chatTitle">Tên cuộc hội thoại</label>
           <input type="text" id="chatTitle" value="Nhóm Bạn Thân" oninput="renderChatDeb()">
@@ -2907,6 +3387,24 @@
           <label for="subtitle">Dòng phụ (trạng thái)</label>
           <input type="text" id="subtitle" value="Đang hoạt động" oninput="renderChatDeb()">
         </div>
+        <div class="grid2" id="presenceRow">
+          <div class="f">
+            <label for="presence">Trạng thái hoạt động</label>
+            <select id="presence" onchange="renderChat()">
+              <option value="custom" selected>Tự nhập (dòng phụ)</option>
+              <option value="online">Đang online</option>
+              <option value="idle">Vắng mặt</option>
+              <option value="dnd">Không làm phiền</option>
+              <option value="offline">Ngoại tuyến</option>
+              <option value="typing">Đang nhập</option>
+            </select>
+          </div>
+          <div class="f">
+            <label for="presenceMin">Số phút trước / số người online</label>
+            <input type="text" id="presenceMin" value="4" placeholder="4, 2h, 1d" oninput="renderChatDeb()">
+          </div>
+        </div>
+        <div class="hint">Mỗi giao diện tự ra đúng chữ. Muốn đổi riêng từng màn hình, thêm một dòng <code>[status: offline 4m]</code> vào màn đó.</div>
 
         <label class="chk"><input type="checkbox" id="showGroupAvatar" onchange="syncUI();renderChat()" checked> Hiện avatar nhóm ở header</label>
         <div class="f" id="avatarFields">
@@ -2930,8 +3428,18 @@
           <label for="draftText">Chữ đang soạn trong ô nhập</label>
           <input type="text" id="draftText" placeholder="Để trống hiện Aa" oninput="renderChatDeb()">
         </div>
-        <label class="chk"><input type="checkbox" id="showWm" onchange="renderChat()" checked> Nhãn mockup nhỏ ở góc</label>
-      </div>
+        </div>
+      </details>
+      <details class="acc">
+        <summary>Hiển thị</summary>
+        <div class="acc-body">
+          <div hidden>
+        <label class="chk"><input type="checkbox" id="innerOnly" onchange="syncInnerOnly(this.checked)"> Chỉ khung chat bên trong</label>
+          </div>
+        <label class="chk" id="showRightAvatarRow"><input type="checkbox" id="showRightAvatar" onchange="renderChat()" checked> Hiện avatar &amp; tên bên phải</label>
+        <label class="chk"><input type="checkbox" id="hideNames" onchange="renderChat()"> Ẩn tên người gửi (chat 1-1)</label>
+        </div>
+      </details>
     </div>
   </div>
 </div>
@@ -2944,18 +3452,19 @@
       <input type="range" id="zoomRange" aria-label="Thu phóng xem trước" min="22" max="60" value="30" oninput="setZoom(this.value / 100)">
       <span class="zoom-val" id="zoomVal">30%</span>
     </div>
-    <div class="export-group" style="margin-left:auto">
+    <div class="ml-auto export-group">
       <select id="presetQuick" aria-label="Chọn giao diện" onchange="applyPreset(this.value)">
-        <option value="default" selected>Giao diện: Mặc định</option>
-        <option value="messenger">Giao diện: Messenger</option>
-        <option value="telegram">Giao diện: Telegram</option>
-        <option value="zalo">Giao diện: Zalo</option>
-        <option value="discord">Giao diện: Discord</option>
-        <option value="hi3">Giao diện: Honkai Impact 3rd</option>
-        <option value="gi">Giao diện: Genshin Impact</option>
-        <option value="hsr">Giao diện: Honkai: Star Rail</option>
+        <option value="default" selected>Joylada</option>
+        <option value="fakechat">Fake Chat</option>
+        <option value="messenger">Messenger</option>
+        <option value="telegram">Telegram</option>
+        <option value="zalo">Zalo</option>
+        <option value="discord">Discord</option>
+        <option value="hi3">Honkai Impact 3rd</option>
+        <option value="gi">Genshin Impact</option>
+        <option value="hsr">Honkai: Star Rail</option>
       </select>
-      <label class="toolbar-toggle" id="innerOnlyPill" title="Ẩn header, thanh nhập liệu và watermark khi xem & xuất ảnh">
+      <label class="toolbar-toggle" id="innerOnlyPill" title="Ẩn header và thanh nhập liệu khi xem & xuất ảnh">
         <input type="checkbox" id="innerOnlyQuick" onchange="syncInnerOnly(this.checked)">
         <span>Chỉ khung chat</span>
       </label>
@@ -2963,6 +3472,25 @@
   </div>
 
   <div class="preview-container" id="previewArea"></div>
+  <div class="preview-foot">
+    <button type="button" id="btnAllFoot" data-export-all class="btn btn-purple" onclick="exportAll()" title="Xuất các màn đã chọn (cùng tuỳ chọn ZIP / khoảng màn ở nút Xuất tất cả phía trên)">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>Xuất tất cả</span>
+    </button>
+    <div class="menu-wrap">
+      <button type="button" class="btn btn-ghost" onclick="toggleMenu('exportPopFoot',event)" title="Tuỳ chọn xuất" aria-label="Tuỳ chọn xuất" aria-haspopup="true"><svg class="ico" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg></button>
+      <div class="pop pop-wide" id="exportPopFoot" hidden>
+        <select id="exportModeFoot" aria-label="Chế độ xuất" onchange="syncExportOpts('exportModeFoot')">
+          <option value="zip">ZIP (1 file)</option>
+          <option value="files">Từng ảnh</option>
+        </select>
+        <label class="export-range" for="exportRangeFoot">
+          <span>Màn cần xuất</span>
+          <input type="text" id="exportRangeFoot" inputmode="numeric" autocomplete="off" placeholder="Để trống = tất cả · vd 2-4, 6" oninput="syncExportOpts('exportRangeFoot')">
+        </label>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- ĐIỀU HƯỚNG MOBILE -->
@@ -3062,15 +3590,19 @@
         <div class="gp-codes"><code>[mission: nhãn | tên | #màu]</code> <input type="color" id="missionPick" value="#b78bef" onclick="event.stopPropagation()" style="width:34px;height:24px;padding:0;border:none;background:none;vertical-align:middle"></div>
         <span>Thẻ nhiệm vụ (mỗi thẻ 1 màu, chỉ preset có kiểu nhiệm vụ)</span>
       </div>
+      <div class="gp-row" id="gpSelect" hidden onclick="pickSyntax('\n[select: Đáp án 1 | Đáp án 2 | Đáp án 3]\n')">
+        <div class="gp-codes"><code>[select: A | B | C]</code></div>
+        <span>Đổi thanh nhập của màn đó thành nút chọn đáp án (chỉ Star Rail). Tối đa 5 dòng: đáp án dài 2 dòng chiếm 2 chỗ nên phải ít đáp án hơn</span>
+      </div>
       <div class="gp-row" onclick="pickSyntax('[typing]')">
         <div class="gp-codes"><code>[typing]</code> <code>[unsent]</code></div>
         <span>Đang soạn tin · Tin thu hồi</span>
       </div>
 
       <div class="gp-sec">Gắn vào tin nhắn</div>
-      <div class="gp-row" onclick="pickSyntax('[reply: 3] ')">
-        <div class="gp-codes"><code>[reply: số dòng]</code> <code>[reply: Tên | nội dung]</code></div>
-        <span>Trả lời tin nhắn ở dòng số đó (tự lấy tên người gửi; ảnh ghi "Hình ảnh")</span>
+      <div class="gp-row" onclick="pickSyntax('[reply: 1] ')">
+        <div class="gp-codes"><code>[reply: số tin]</code> <code>[reply: Tên | nội dung tự nhập]</code></div>
+        <span>Trả lời tin nhắn có số thứ tự đó (chỉ đếm tin có người gửi, xem cột số bên trái; chỉ reply được tin phía trên; tự lấy tên người gửi; ảnh ghi "Hình ảnh")</span>
       </div>
       <div class="gp-row" onclick="pickSyntax(' [react: ❤️]')">
         <div class="gp-codes"><code>[react: ❤️]</code></div>
@@ -3081,14 +3613,23 @@
         <span>Giờ · Đã chỉnh sửa · Chuyển tiếp</span>
       </div>
 
+      <div class="gp-row" onclick="pickSyntax(' [translated: Bản dịch ở đây]')">
+        <div class="gp-codes"><code>[translated: nội dung]</code></div>
+        <span>Bản dịch hiện dưới tin gốc</span>
+      </div>
+
       <div class="gp-sec">Dòng riêng</div>
+      <div class="gp-row" onclick="pickSyntax('[status: offline 4m]\n')">
+        <div class="gp-codes"><code>[status: online]</code> <code>[status: offline 4m]</code> <code>[status: idle]</code> <code>[status: typing]</code></div>
+        <span>Trạng thái hoạt động riêng cho màn hình đó (ghi đè ô ở tab Giao diện)</span>
+      </div>
       <div class="gp-row" onclick="pickSyntax('\n[seen]')">
-        <div class="gp-codes"><code>[seen]</code> <code>[seen: Nam, Linh]</code></div>
-        <span>Avatar nhỏ báo đã xem</span>
+        <div class="gp-codes"><code>[seen]</code> <code>[seen: Nam, Linh]</code> <code>[seen: 3]</code></div>
+        <span>Avatar nhỏ báo đã xem · số người đã xem (Zalo hiện chữ)</span>
       </div>
       <div class="gp-row" onclick="pickSyntax('\n[sent]')">
-        <div class="gp-codes"><code>[sent]</code> <code>[delivered]</code></div>
-        <span>Đã gửi · Đã nhận</span>
+        <div class="gp-codes"><code>[sending]</code> <code>[sent]</code> <code>[delivered]</code> <code>[failed]</code></div>
+        <span>Đang gửi · Đã gửi · Đã nhận · Gửi lỗi</span>
       </div>
       <div class="gp-row" onclick="pickSyntax('\n[divider: Tin nhắn mới]\n')">
         <div class="gp-codes"><code>[divider: Tin nhắn mới]</code></div>
@@ -3107,17 +3648,18 @@
 </div>
 
 <script>
+/* MỤC LỤC: trạng thái & tự lưu · preset giao diện · điều hướng/menu/modal · lưu & xuất project · nhân vật & kho ảnh · parser & render 1080x1920 · xuất PNG/ZIP · FEATURES (bật/tắt ô theo preset) · khởi tạo */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SAVED = /*S*/null/*E*/;
-const FIELDS = ['screenCount','chatPreset','bubbleStyle','headerBgColor','iconColor','bgType','chatBgColor','chatBgOpacity','bgUrl','chatTitle','subtitle','showGroupAvatar','groupAvatarUrl','theme','hideNames','showRightAvatar','innerOnly','showOnline','showWm','draftText','fontSize','fontFamily','autoTime','autoTimeStart','autoTimeGap','showTimes','scriptInput'];
+const FIELDS = ['screenCount','chatPreset','bubbleStyle','headerBgColor','iconColor','bgType','chatBgColor','chatBgOpacity','bgUrl','chatTitle','subtitle','presence','presenceMin','showGroupAvatar','groupAvatarUrl','theme','hideNames','showRightAvatar','innerOnly','showOnline','draftText','fontSize','fontFamily','autoTime','autoTimeStart','autoTimeGap','showTimes','scriptInput'];
 
 const DEFAULT_SCRIPT = `[Hôm nay 09:00]
 
 [Nam]: Hi mọi người, họp nhóm chút nhé!
 [Nam]: [call: 08:45]
 
-[Tôi]: [reply: 3] Ok anh, em vào liền
+[Tôi]: [reply: 1] Ok anh, em vào liền
 [Nam]: 👍
 
 [Tôi]: Em vừa gửi file tài liệu nha.
@@ -3145,9 +3687,9 @@ const DEFAULT_SCRIPT = `[Hôm nay 09:00]
 [Linh]: [typing]`;
 
 const DEFAULT_USERS = [
-  {id:'u1', name:'Tôi', avatar:'https://i.pravatar.cc/150?img=12', side:'right', color:'#0084ff'},
-  {id:'u2', name:'Nam', avatar:'https://i.pravatar.cc/150?img=47', side:'left', color:'#33333e'},
-  {id:'u3', name:'Linh', avatar:'https://i.pravatar.cc/150?img=68', side:'left', color:'#2e7d32'}
+  {id:'u1', name:'Tôi', avatar:'https://i.pravatar.cc/150?img=12', side:'right', color:'#ffffff'},
+  {id:'u2', name:'Nam', avatar:'https://i.pravatar.cc/150?img=47', side:'left', color:'#ffffff'},
+  {id:'u3', name:'Linh', avatar:'https://i.pravatar.cc/150?img=68', side:'left', color:'#ffffff'}
 ];
 
 let users = JSON.parse(JSON.stringify(DEFAULT_USERS));
@@ -3159,6 +3701,7 @@ const DB_NAME = 'ChatMockupStudioDB';
 const STORE_NAME = 'state';
 const DRAFT_KEY = 'current_v5';
 const LS_KEY = 'mm_state_v5';
+const LS_LEGACY = ['mm_state_v4', 'mm_state_v3', 'mm_state_v2', 'mm_state']; // khoá bản cũ: chỉ đọc khi chưa có LS_KEY, xoá cùng lúc khi dọn nháp
 let dbPromise = null;
 
 function openDraftDB() {
@@ -3241,7 +3784,7 @@ async function loadDraftFromBrowser() {
   } catch (e) {}
 
   try {
-    const raw = localStorage.getItem(LS_KEY) || localStorage.getItem('mm_state_v4') || localStorage.getItem('mm_state_v3') || localStorage.getItem('mm_state_v2') || localStorage.getItem('mm_state');
+    const raw = [LS_KEY, ...LS_LEGACY].map(k => localStorage.getItem(k)).find(Boolean);
     if (raw) lsData = JSON.parse(raw);
   } catch (e) {}
 
@@ -3262,7 +3805,7 @@ async function clearDraftStorage() {
     });
   } catch (e) {}
   try {
-    ['mm_state_v5', 'mm_state_v4', 'mm_state_v3', 'mm_state_v2', 'mm_state'].forEach(k => localStorage.removeItem(k));
+    [LS_KEY, ...LS_LEGACY].forEach(k => localStorage.removeItem(k));
   } catch (e) {}
 }
 
@@ -3279,9 +3822,20 @@ const FONT_STACKS = {
 
 const PRESET_CONFIGS = {
   default: {
-    label: 'Mặc định',
-    dark:  { header: '#181825', icon: '#0084ff', bgType: 'image', bg: '#000000', right: '#0084ff', left: '#33333e', leftAlt: '#2e7d32' },
-    light: { header: '#ffffff', icon: '#0084ff', bgType: 'color', bg: '#f2f3f5', right: '#0084ff', left: '#e4e6eb', leftAlt: '#d8dadf' },
+    label: 'Joylada',
+    dark:  { header: '#181825', icon: '#0084ff', bgType: 'image', bg: '#000000', right: '#ffffff', left: '#ffffff', leftAlt: '#ffffff' },
+    light: { header: '#ffffff', icon: '#0084ff', bgType: 'color', bg: '#f2f3f5', right: '#ffffff', left: '#ffffff', leftAlt: '#ffffff' },
+    bubbleStyle: 'top-tail',
+    showRightAvatar: true,
+    subtitle: 'Đang hoạt động',
+    draftPlaceholder: 'Aa',
+    font: 'jakarta',
+    fs: 42
+  },
+  fakechat: {
+    label: 'Fake Chat',
+    dark:  { header: '#181825', icon: '#0084ff', bgType: 'image', bg: '#000000', right: '#ffffff', left: '#ffffff', leftAlt: '#ffffff' },
+    light: { header: '#ffffff', icon: '#0084ff', bgType: 'color', bg: '#f2f3f5', right: '#ffffff', left: '#ffffff', leftAlt: '#ffffff' },
     bubbleStyle: 'grouped',
     showRightAvatar: true,
     subtitle: 'Đang hoạt động',
@@ -3324,11 +3878,11 @@ const PRESET_CONFIGS = {
   },
   discord: {
     label: 'Discord',
-    dark:  { header: '#313338', icon: '#5865f2', bgType: 'color', bg: '#313338', right: '#c4c9ff', left: '#2ecc71', leftAlt: '#e67e22' },
+    dark:  { header: '#323338', icon: '#5865f2', bgType: 'color', bg: '#323338', right: '#c4c9ff', left: '#2ecc71', leftAlt: '#e67e22' },
     light: { header: '#ffffff', icon: '#5865f2', bgType: 'color', bg: '#ffffff', right: '#4752c4', left: '#1f8b4c', leftAlt: '#a84300' },
     bubbleStyle: 'grouped',
     showRightAvatar: true,
-    subtitle: '',
+    subtitle: '17 Trực tuyến',
     draftPlaceholder: 'Nhắn tin',
     font: 'ggsans',
     fs: 44
@@ -3366,6 +3920,7 @@ function syncPresetUI(preset) {
   document.querySelectorAll('.preset-card').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.preset === currentPreset);
   });
+  applyFeatureVisibility(currentPreset);
 }
 
 function applyPresetColors(preset, mode) {
@@ -3375,7 +3930,7 @@ function applyPresetColors(preset, mode) {
   if ($('iconColor')) $('iconColor').value = pal.icon;
   if ($('bgType')) $('bgType').value = pal.bgType;
   if ($('chatBgColor')) $('chatBgColor').value = pal.bg;
-  if (preset === 'default' && mode === 'dark' && $('bgUrl') && !$('bgUrl').value) {
+  if ((preset === 'default' || preset === 'fakechat') && mode === 'dark' && $('bgUrl') && !$('bgUrl').value) {
     $('bgUrl').value = 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1080';
     imgfSync($('bgUrl'));
   }
@@ -3391,24 +3946,24 @@ function applyPresetColors(preset, mode) {
   });
 }
 
+/* Preset game (HI3/GI/HSR): luôn hiện avatar bên phải, không có ô tùy chọn */
+const GAME_PRESETS = ['hi3', 'gi', 'hsr'];
+const isGamePreset = k => GAME_PRESETS.includes(k);
+
+const LIGHT_PRESETS = ['messenger', 'telegram', 'zalo', 'hsr']; // preset mặc định nền sáng, còn lại nền tối
 function applyPreset(preset) {
   const key = PRESET_CONFIGS[preset] ? preset : 'default';
   const cfg = PRESET_CONFIGS[key];
-  const prevKey = currentPreset;
   syncPresetUI(key);
 
-  if (key === 'messenger' || key === 'telegram' || key === 'zalo' || key === 'hsr') {
-    if ($('theme')) $('theme').value = 'light';
-  } else if (['discord', 'default', 'hi3', 'gi'].includes(key)) {
-    if ($('theme')) $('theme').value = 'dark';
-  }
+  if ($('theme')) $('theme').value = LIGHT_PRESETS.includes(key) ? 'light' : 'dark';
 
   const mode = themeFor(key);
   applyPresetColors(key, mode);
 
   if ($('bubbleStyle')) $('bubbleStyle').value = cfg.bubbleStyle;
   if (cfg.innerOnly) syncInnerOnly(true, true);
-  if ($('showRightAvatar')) $('showRightAvatar').checked = cfg.showRightAvatar;
+  if ($('showRightAvatar')) $('showRightAvatar').checked = isGamePreset(key) ? true : cfg.showRightAvatar;
   if ($('subtitle')) $('subtitle').value = cfg.subtitle;
   if ($('fontSize') && cfg.fs) { $('fontSize').value = cfg.fs; if ($('fsVal')) $('fsVal').textContent = cfg.fs; }
   if ($('draftText') && !$('draftText').value) $('draftText').placeholder = cfg.draftPlaceholder;
@@ -3467,9 +4022,21 @@ function restoreSnapshot(snap) {
 }
 
 function switchTab(tabName) {
+  if (tabName === 'images') tabName = 'chars'; // Kho ảnh nằm chung tab Nhân vật & ảnh
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
-  document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + tabName));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + tabName || (tabName === 'chars' && p.id === 'pane-images')));
 }
+
+/* Menu ⋯ và popover tuỳ chọn xuất */
+function closeMenus() { document.querySelectorAll('.pop').forEach(p => { p.hidden = true; }); }
+function toggleMenu(id, ev) {
+  if (ev) ev.stopPropagation();
+  const p = $(id), willOpen = p && p.hidden;
+  closeMenus();
+  if (p) p.hidden = !willOpen;
+}
+document.addEventListener('click', e => { if (!e.target.closest('.pop')) closeMenus(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
 
 function setMobileView(view) {
   const isPreview = view === 'preview';
@@ -3550,7 +4117,7 @@ async function executeReset() {
   images = [];
   syncPresetUI('default');
   if ($('screenCount')) $('screenCount').value = '3';
-  if ($('bubbleStyle')) $('bubbleStyle').value = 'grouped';
+  if ($('bubbleStyle')) $('bubbleStyle').value = 'top-tail';
   if ($('theme')) $('theme').value = 'dark';
   if ($('headerBgColor')) $('headerBgColor').value = '#181825';
   if ($('iconColor')) $('iconColor').value = '#0084ff';
@@ -3559,13 +4126,14 @@ async function executeReset() {
   if ($('bgUrl')) $('bgUrl').value = 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=1080';
   if ($('chatTitle')) $('chatTitle').value = 'Nhóm Bạn Thân';
   if ($('subtitle')) $('subtitle').value = 'Đang hoạt động';
+  if ($('presence')) $('presence').value = 'custom';
+  if ($('presenceMin')) $('presenceMin').value = '4';
   if ($('showGroupAvatar')) $('showGroupAvatar').checked = true;
   if ($('groupAvatarUrl')) $('groupAvatarUrl').value = 'https://i.pravatar.cc/150?img=3';
   if ($('hideNames')) $('hideNames').checked = false;
   if ($('showRightAvatar')) $('showRightAvatar').checked = true;
   syncInnerOnly(false, true);
   if ($('showOnline')) $('showOnline').checked = true;
-  if ($('showWm')) $('showWm').checked = true;
   if ($('draftText')) $('draftText').value = '';
   if ($('fontSize')) $('fontSize').value = '42';
   if ($('fontFamily')) $('fontFamily').value = 'auto';
@@ -3592,11 +4160,12 @@ function getState() {
     const e = $(k);
     if (e) f[k] = e.type === 'checkbox' ? e.checked : e.value;
   });
-  return {f, users, images};
+  return {f, users, images, rv: 2};
 }
 
 function applyState(s) {
   if (!s) return;
+  if (s.f && (!s.f.chatPreset || s.f.chatPreset === 'default') && (s.f.bubbleStyle === 'grouped' || s.f.bubbleStyle === 'group')) s.f.chatPreset = 'fakechat';
   if (s.f && s.f.chatPreset) {
     syncPresetUI(s.f.chatPreset);
   }
@@ -3614,8 +4183,11 @@ function applyState(s) {
     }
   });
   if ($('fontFamily') && !$('fontFamily').value) $('fontFamily').value = 'roboto';
+  if ($('showRightAvatar') && isGamePreset((s.f && s.f.chatPreset) || currentPreset)) $('showRightAvatar').checked = true;
   if (s.users && s.users.length) users = s.users;
   if (s.images) images = s.images;
+  /* bản lưu cũ (chưa có rv:2) reply theo số dòng -> đổi sang số tin nhắn */
+  if (s.rv !== 2 && s.f && typeof s.f.scriptInput === 'string' && $('scriptInput')) $('scriptInput').value = migrateReplyLines($('scriptInput').value, (s.f && s.f.chatPreset) || currentPreset || 'default');
   if ($('fsVal') && $('fontSize')) $('fsVal').textContent = $('fontSize').value;
   if ($('innerOnly')) syncInnerOnly($('innerOnly').checked, true);
 }
@@ -3718,7 +4290,7 @@ function imgfClear(b) {
   renderChat();
 }
 function syncUI() {
-  if ($('avatarFields') && $('showGroupAvatar')) $('avatarFields').hidden = !$('showGroupAvatar').checked;
+  applyFeatureVisibility(currentPreset);
 }
 
 /* ================= QUẢN LÝ NHÂN VẬT ================= */
@@ -3774,6 +4346,7 @@ function renderUsersList() {
         </button>
         <input type="file" accept="image/*" hidden onchange="uploadAvatar(${i},this)">
       </div>
+      ${supports(currentPreset, 'badge') ? `<div class="user-row"><input type="text" value="${esc(u.badge || '')}" maxlength="12" placeholder="${currentPreset === 'discord' ? 'Server Tag (tối đa 4 ký tự), APP hoặc BOT' : 'Member tag (vd: Admin)'}" oninput="updateUser(${i},'badge',this.value)"></div>` : ''}
       <div class="user-row">
         <button type="button" class="mini" onclick="insertAtCursor('\\n[${esc(u.name).replace(/'/g, "\\'")}]: ')">Chèn tên</button>
         <span style="flex:1"></span>
@@ -3855,7 +4428,8 @@ function importUsers(inp) {
         avatar: x.avatar || '',
         side: x.side === 'right' ? 'right' : 'left',
         color: x.color || '#33333e',
-        accent: x.accent || ''
+        accent: x.accent || '',
+        badge: x.badge || ''
       }));
       users = users.concat(add);
       renderUsersList();
@@ -3904,7 +4478,7 @@ const CHAR_GROUPS = {
 
 [Hôm nay 20:36]
 
-[Captain]: [reply: 3] Mei nấu đó, ai cũng được ăn
+[Captain]: [reply: 1] Mei nấu đó, ai cũng được ăn
 [Kiana]: Yeah!! Mei là nhất ❤️
 [Seele]: Cho tớ một phần nhé
 [seen: Kiana, Mei]
@@ -3941,7 +4515,7 @@ const CHAR_GROUPS = {
 
 [Hôm nay 18:06]
 
-[Traveler]: [reply: 6] Lại nữa hả...
+[Traveler]: [reply: 4] Lại nữa hả...
 [Paimon]: Lại nữa rồi!!
 [Klee]: Klee tìm được cá rồi! Bùm bùm~ 💥
 [Xiao]: ...Đừng nổ ở gần đây.
@@ -3972,7 +4546,7 @@ const CHAR_GROUPS = {
 [March 7th]: Stelle, chụp cho tớ một tấm đi!
 [Stelle]: Được thôi, đứng yên nha
 [Dan Heng]: Cậu chụp cả buổi sáng rồi còn gì.
-[March 7th]: [reply: 6] Hứ! Đây là kỷ niệm mà!! [react: 😤]
+[March 7th]: [reply: 4] Hứ! Đây là kỷ niệm mà!! [react: 😤]
 [seen: March 7th, Dan Heng]
 
 ===
@@ -4073,6 +4647,7 @@ const IC = {
   arrowLeft: '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
   listDots: '<circle cx="4" cy="6" r="1.3"/><line x1="9" y1="6" x2="21" y2="6"/><circle cx="4" cy="12" r="1.3"/><line x1="9" y1="12" x2="21" y2="12"/><circle cx="4" cy="18" r="1.3"/><line x1="9" y1="18" x2="21" y2="18"/>',
   dotsCircle: '<circle cx="4.5" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="19.5" cy="12" r="2.3"/>',
+  chevR: '<polyline points="9 6 15 12 9 18"/>',
   menu: '<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="14" y2="17"/>',
   search: '<circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.5" y2="16.5"/>',
   bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
@@ -4158,7 +4733,7 @@ function bubbleHTML(c, side) {
   }
   if (k === 'missed') return card(`<div class="ct" style="display:flex;gap:22px;align-items:center;color:#ff7b7b">${svgSolid(a === 'video' ? 'video' : 'phone', 'currentColor', 'special-icon', 54)}<b>${a === 'video' ? 'Cuộc gọi video nhỡ' : 'Cuộc gọi nhỡ'}</b></div>`);
   if (k === 'typing') return {html: '<div class="dots"><i></i><i></i><i></i></div>'};
-  if (k === 'unsent') return {cls: 'unsent', html: 'Tin nhắn đã bị thu hồi'};
+  if (k === 'unsent') return {cls: 'unsent', html: `<span class="unsent-tx">${currentPreset === 'zalo' ? 'Tin nhắn đã được thu hồi' : 'Tin nhắn đã bị thu hồi'}</span>`};
   if ((k === 'call' || k === 'videocall') && currentPreset === 'zalo') {
     const dm = a.match(/^(\d+)\s*:\s*(\d+)$/);
     const dur = dm ? `${+dm[1]} phút ${+dm[2]} giây` : a;
@@ -4171,6 +4746,10 @@ function bubbleHTML(c, side) {
     const w = [...Array(34)].map((_, i) => 10 + (Math.abs(Math.sin(i * 1.7 + a.length)) * 40 | 0));
     return {cls: 'tgcard tgvoice', html: `<div class="tg-vtop">${svgSolid('play', 'currentColor', 'special-icon', 52)}<div class="tg-vwave">${w.map(h => `<i style="height:${h}px"></i>`).join('')}</div></div><div class="tg-vdur">${esc(a)}</div>`};
   }
+  if ((k === 'audio' || k === 'voice') && currentPreset === 'zalo') {
+    const w = [11,30,17,17,13,8,30,18,20,38,26,9,36,12,13,9,40,53,56,25,38,41,50];
+    return {cls: 'zcall zlvoice', html: `<div class="zl-voice"><span class="zl-play">${svgSolid('play', '#ffffff', 'zl-ic', 52)}</span><div class="zl-vmid"><div class="zl-wave"><b></b>${w.map(h => `<i style="height:${h}px"></i>`).join('')}</div><span class="zl-dur">${esc(a)}</span></div><span class="zl-stt"><svg viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM9 13.5l3-7 3 7M10.2 11h3.6"/></svg></span></div>`};
+  }
   if (k === 'audio' || k === 'voice') {
     const w = [...Array(22)].map((_, i) => 10 + (Math.abs(Math.sin(i * 1.7 + a.length)) * 42 | 0));
     return {html: `<div class="special-box">${svgSolid('play', 'currentColor', 'special-icon', 52)}<div style="display:flex;align-items:center;gap:6px;height:60px">${w.map(h => `<i style="width:8px;height:${h}px;background:currentColor;border-radius:4px;display:block"></i>`).join('')}</div><span>${esc(a)}</span></div>`};
@@ -4180,6 +4759,13 @@ function bubbleHTML(c, side) {
     if (currentPreset === 'telegram') {
       const ext = (n || '').includes('.') ? n.split('.').pop().toUpperCase() : 'FILE';
       return {cls: 'tgfile', html: `<div class="tg-file"><div class="tg-file-ic"><span>${svgSolid('file', '#ffffff', 'tg-fi', 66)}</span></div><div class="tg-file-tx"><b>${esc(n || 'File')}</b><span>${esc(sz || '')}${sz ? ' ' : ''}${esc(ext)}</span></div>${svgSolid('moreV', 'currentColor', 'tg-file-dots', 34)}</div>`};
+    }
+    if (currentPreset === 'zalo') {
+      const name = n || 'File', ext = name.includes('.') ? name.split('.').pop().toLowerCase() : '';
+      const chars = [...name], shown = chars.length > 28 ? chars.slice(0, 13).join('') + '…' + chars.slice(-14).join('') : name;
+      const [col, mark] = {txt: ['#54afde', 'TXT'], xls: ['#50975b', 'E'], xlsx: ['#50975b', 'E'], doc: ['#3f7fee', 'W'], docx: ['#3f7fee', 'W'], psd: ['#2a60d6', 'Ps']}[ext] || ['#54afde', ''];
+      const clip = '<path d="M30 52v22a6 6 0 0 0 12 0V48a10 10 0 0 0-20 0v28" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>';
+      return {cls: 'zcall zlfile', html: `<div class="zl-file"><svg class="zl-fic" viewBox="0 0 64 82"><path d="M7 0h39l18 18v57a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z" fill="${col}"/><path d="M46 0l18 18H50a4 4 0 0 1-4-4z" fill="#fff" opacity=".3"/>${mark ? `<text x="32" y="52" text-anchor="middle" font-size="${mark.length > 2 ? 18 : 28}" font-weight="700" fill="#fff">${mark}</text>` : `<g transform="translate(0 -14)">${clip}</g>`}</svg><div class="zl-ftx"><b>${esc(shown)}</b><span>${ext ? esc(ext.toUpperCase()) + ' • ' : ''}${esc(sz || '')}</span></div></div>`};
     }
     if (currentPreset === 'discord') return {html: `<div class="dc-file-in">${svgSolid('file', '#b5bac1', 'special-icon', 72)}<div class="dc-file-t"><b>${esc(n || 'File')}</b><span>${esc(sz || '')}</span></div><svg viewBox="0 0 24 24" class="dc-file-dl"><path d="M12 3v12M7 11l5 5 5-5M5 20h14"/></svg></div>`};
     return {html: `<div class="special-box">${svgSolid('file', 'currentColor', 'special-icon', 54)}<div><b>${esc(n || 'File')}</b><br><span style="opacity:.8;font-size:30px">${esc(sz || '')}</span></div></div>`};
@@ -4273,15 +4859,24 @@ function parseScreenRange(str, n) {
   }
   return [...set].sort((x, y) => x - y);
 }
+/* Hai bộ tuỳ chọn xuất (đầu bảng điều khiển + cuối xem trước) luôn giống nhau */
+function syncExportOpts(src) {
+  [['exportMode', 'exportModeFoot'], ['exportRange', 'exportRangeFoot']].forEach(([a, b]) => {
+    const A = $(a), B = $(b);
+    if (!A || !B) return;
+    if (src === b) A.value = B.value; else if (src === a) B.value = A.value;
+  });
+  updateExportLabel();
+}
 function updateExportLabel() {
-  const b = $('btnAll'), el = $('exportRange');
-  if (!b || !el || b.dataset.busy) return;
+  const btns = [...document.querySelectorAll('[data-export-all]')], el = $('exportRange');
+  if (!btns.length || !el) return;
   const n = document.querySelectorAll('.phone-mockup').length;
   const idx = parseScreenRange(el.value, n);
-  const sp = b.querySelector('span');
-  if (!sp) return;
   el.setAttribute('aria-invalid', idx === null || (el.value.trim() && !idx.length) ? 'true' : 'false');
-  sp.textContent = !el.value.trim() ? 'Xuất tất cả' : (idx && idx.length ? `Xuất ${idx.length} màn (${idx.map(k => k + 1).join(',')})` : 'Xuất tất cả');
+  if ($('exportRangeFoot')) $('exportRangeFoot').setAttribute('aria-invalid', el.getAttribute('aria-invalid'));
+  const label = !el.value.trim() ? 'Xuất tất cả' : (idx && idx.length ? `Xuất ${idx.length} màn (${idx.map(k => k + 1).join(',')})` : 'Xuất tất cả');
+  btns.forEach(b => { if (b.dataset.busy) return; const sp = b.querySelector('span'); if (sp) sp.textContent = label; });
 }
 
 let _exportBusy = false;
@@ -4291,7 +4886,8 @@ async function exportAll() {
   try { await _exportAll(); } finally { _exportBusy = false; }
 }
 async function _exportAll() {
-  const n = document.querySelectorAll('.phone-mockup').length, mode = $('exportMode').value, btn = $('btnAll'), old = btn.innerHTML;
+  const n = document.querySelectorAll('.phone-mockup').length, mode = $('exportMode').value, btns = [...document.querySelectorAll('[data-export-all]')], olds = btns.map(b => b.innerHTML);
+  const setBtns = t => btns.forEach(b => { b.textContent = t; }), restoreBtns = () => btns.forEach((b, i) => { b.innerHTML = olds[i]; });
   const picked = parseScreenRange($('exportRange') ? $('exportRange').value : '', n);
   if (picked === null) { showToast('Khoảng màn không hợp lệ. Ví dụ: 2-4, 6'); return; }
   if (!picked.length) { showToast(`Không có màn nào trong khoảng đã chọn (đang có ${n} màn)`); return; }
@@ -4304,7 +4900,7 @@ async function _exportAll() {
   const z = mode === 'zip' ? new JSZip() : null;
   let ok = 0;
   for (const [k, i] of picked.entries()) {
-    btn.textContent = `Đang xuất ${k + 1}/${picked.length}...`;
+    setBtns(`Đang xuất ${k + 1}/${picked.length}...`);
     try {
       const c = await snap(i);
       const name = `${base}_${String(i + 1).padStart(2, '0')}.png`;
@@ -4321,21 +4917,38 @@ async function _exportAll() {
   }
   try {
     if (z && ok) {
-      btn.textContent = 'Đang nén...';
+      setBtns('Đang nén...');
       download(await z.generateAsync({type: 'blob'}), `${base}.zip`);
     }
-  } catch (e) { showToast('Nén ZIP lỗi, hãy thử chọn "Từng ảnh".'); btn.innerHTML = old; return; }
+  } catch (e) { showToast('Nén ZIP lỗi, hãy thử chọn "Từng ảnh".'); restoreBtns(); return; }
   let msg = ok ? `Đã xuất ${ok}/${picked.length} ảnh` : 'Không xuất được ảnh nào';
   if (failed.length) msg += `. Lỗi ở màn ${failed.join(', ')}`;
   if (_extFail) msg += `. ${_extFail} ảnh ngoài bị chặn CORS, đã thay ảnh trống (hãy tải ảnh lên)`;
   showToast(msg);
-  btn.innerHTML = old;
+  restoreBtns();
 }
 
 async function exportPNG(i) {
   if (_exportBusy) { showToast('Đang xuất, vui lòng đợi...'); return; }
   _exportBusy = true;
   try { await _exportPNG(i); } finally { _exportBusy = false; }
+}
+/* Sao chép ảnh màn i vào clipboard (dán thẳng vào Messenger/Zalo/Photoshop...). Truyền Promise vào ClipboardItem để Safari vẫn giữ quyền thao tác người dùng */
+async function copyPNG(i) {
+  if (_exportBusy) { showToast('Đang xuất, vui lòng đợi...'); return; }
+  if (!navigator.clipboard || typeof ClipboardItem === 'undefined' || !navigator.clipboard.write) {
+    showToast('Trình duyệt không hỗ trợ sao chép ảnh. Hãy dùng "Xuất ảnh".');
+    return;
+  }
+  _exportBusy = true; _extFail = 0;
+  showToast(`Đang chụp màn hình ${i + 1}...`);
+  try {
+    const blobP = snap(i).then(c => new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('Không tạo được ảnh')), 'image/png')));
+    await navigator.clipboard.write([new ClipboardItem({'image/png': blobP})]);
+    showToast(_extFail ? `Đã sao chép màn ${i + 1}. ${_extFail} ảnh ngoài bị chặn CORS, đã thay ảnh trống` : `Đã sao chép ảnh màn hình ${i + 1}`);
+  } catch (e) {
+    showToast(`Sao chép màn ${i + 1} lỗi: ${(e && e.message) || 'không rõ nguyên nhân'}. Hãy dùng "Xuất ảnh".`);
+  } finally { _exportBusy = false; }
 }
 /* màn đang xem = màn chiếm nhiều diện tích nhất trong vùng xem trước */
 function currentScreenIndex() {
@@ -4434,6 +5047,20 @@ function giFitOne(el, kind) {
     path.setAttribute('stroke-width', '4'); path.setAttribute('stroke-linejoin', 'round');
   }
 }
+/* HSR [select:]: tối đa 5 dòng (đáp án 2 dòng chiếm 2 chỗ); đáp án nào làm tràn thì ẩn từ đó trở đi */
+function hsrFitSelect() {
+  const MAX = 5;
+  document.querySelectorAll('.phone-mockup.preset-hsr .hsr-sel').forEach(box => {
+    const opts = [...box.querySelectorAll('.hsr-opt')];
+    opts.forEach(o => { o.hidden = false; });
+    let used = 0, dropped = 0;
+    opts.forEach(o => {
+      const cs = getComputedStyle(o), lh = parseFloat(cs.lineHeight) || 1;
+      const lines = Math.max(1, Math.round((o.offsetHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / lh));
+      if (dropped || used + lines > MAX) { o.hidden = true; dropped++; } else used += lines;
+    });
+  });
+}
 function giFitShapes() {
   if (!giRO && window.ResizeObserver) giRO = new ResizeObserver(es => es.forEach(e => giFitOne(e.target, e.target.classList.contains('bubble') ? 'bubble' : 'tab')));
   document.querySelectorAll('.phone-mockup.preset-gi, .phone-mockup.preset-hi3').forEach(ph => {
@@ -4470,6 +5097,91 @@ function tgBottomTailSVG(side, color) {
 
 const REPLY_ARROW_SVG = `<svg viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>`;
 
+/* ===== FEATURES: mỗi giao diện hỗ trợ tính năng nào; bảng điều khiển chỉ hiện ô tương ứng ===== */
+const FEATURES = {
+  default:   {showTimes: 1, rightAvatar: 1, hideNames: 1, showOnline: 1, groupAvatar: 1, subtitle: 1, presence: 1, translated: 1},
+  fakechat:   {showTimes: 1, rightAvatar: 1, hideNames: 1, showOnline: 1, groupAvatar: 1, subtitle: 1, presence: 1, translated: 1},
+  messenger: {rightAvatar: 1, hideNames: 1, showOnline: 1, groupAvatar: 1, subtitle: 1, presence: 1, translated: 1},
+  telegram:  {rightAvatar: 1, hideNames: 1, groupAvatar: 1, subtitle: 1, presence: 1, badge: 1, translated: 1},
+  zalo:      {rightAvatar: 1, hideNames: 1, subtitle: 1, presence: 1, translated: 1},
+  discord:   {subtitle: 1, presence: 1, badge: 1, translated: 1},
+  hi3:       {hideNames: 1},
+  gi:        {hideNames: 1},
+  hsr:       {hideNames: 1, subtitle: 1, select: 1}
+};
+const supports = (preset, key) => Boolean(FEATURES[preset] && FEATURES[preset][key]);
+/* [id ô điều khiển, khoá trong FEATURES, vùng bọc cần ẩn, điều kiện thêm] */
+const FEATURE_CONTROLS = [
+  ['bubbleStyle', 'bubbleStyle', '.line'],
+  ['showTimes', 'showTimes', 'label'],
+  ['showRightAvatar', 'rightAvatar', 'label', p => !isGamePreset(p)],
+  ['hideNames', 'hideNames', 'label'],
+  ['showGroupAvatar', 'groupAvatar', 'label'],
+  ['showOnline', 'showOnline', 'label'],
+  ['subtitle', 'subtitle', '.f'],
+  ['presenceRow', 'presence'],
+  ['pillSelect', 'select'],
+  ['gpSelect', 'select']
+];
+function applyFeatureVisibility(preset) {
+  FEATURE_CONTROLS.forEach(([id, key, wrap, extra]) => {
+    const e = $(id), w = e && (wrap ? e.closest(wrap) : e);
+    if (w) w.hidden = !(supports(preset, key) && (!extra || extra(preset)));
+  });
+  const af = $('avatarFields');
+  if (af) af.hidden = !($('showGroupAvatar') && $('showGroupAvatar').checked && supports(preset, 'groupAvatar'));
+}
+
+/* ===== PRESENCE: online | idle | dnd | offline(N phút) | typing, mỗi giao diện tự ra đúng chữ ===== */
+function parseStatusArg(str) {
+  const m = String(str || '').trim().match(/^(online|idle|dnd|offline|typing)?\s*(\d+)?\s*(m|p|phut|phút|min|h|g|gio|giờ|d|ngay|ngày)?\s*$/i);
+  if (!m) return null;
+  const n = m[2] == null ? null : +m[2], u = (m[3] || 'm').toLowerCase();
+  const mult = /^(h|g|gio|giờ)$/.test(u) ? 60 : /^(d|ngay|ngày)$/.test(u) ? 1440 : 1;
+  return {mode: m[1] ? m[1].toLowerCase() : null, n, mins: n == null ? null : n * mult};
+}
+function agoText(mins) {
+  if (mins == null || mins <= 0) return '';
+  if (mins < 60) return mins + ' phút';
+  if (mins < 1440) return Math.floor(mins / 60) + ' giờ';
+  return Math.floor(mins / 1440) + ' ngày';
+}
+function resolvePresence(preset, statusArg) {
+  const custom = {text: $('subtitle') ? $('subtitle').value : '', dot: '', mode: 'custom'};
+  if (!supports(preset, 'presence')) return custom;
+  const g = parseStatusArg($('presenceMin') ? $('presenceMin').value : '') || {};
+  const gm = $('presence') ? $('presence').value : 'custom';
+  const s = statusArg ? parseStatusArg(statusArg) : null;
+  const mode = (s && s.mode) || (gm !== 'custom' ? gm : null);
+  if (!mode) return custom;
+  const n = s && s.n != null ? s.n : g.n, mins = s && s.mins != null ? s.mins : g.mins, ago = agoText(mins);
+  const dots = {online: '#5a9d64', typing: '#5a9d64', idle: '#f0b232', dnd: '#f23f43', offline: '#80848e'};
+  let text = '';
+  if (preset === 'discord') {
+    text = {online: (n || 17) + ' Trực tuyến', idle: 'Vắng mặt', dnd: 'Không làm phiền', offline: 'Ngoại tuyến', typing: 'Đang nhập...'}[mode];
+  } else if (preset === 'telegram') {
+    text = mode === 'offline' ? (ago ? 'truy cập ' + ago + ' trước' : 'truy cập gần đây') : mode === 'typing' ? 'đang nhập...' : 'trực tuyến';
+  } else if (preset === 'zalo') {
+    text = mode === 'offline' ? (ago ? 'Truy cập ' + ago + ' trước' : 'Vừa mới truy cập') : mode === 'typing' ? 'Đang soạn tin nhắn...' : 'Vừa mới truy cập';
+  } else {
+    text = mode === 'offline' ? (ago ? 'Hoạt động ' + ago + ' trước' : 'Hoạt động gần đây') : 'Đang hoạt động';
+  }
+  return {text, dot: dots[mode], mode};
+}
+
+/* ===== BADGE cạnh tên: Server Tag + APP (Discord), member tag (Telegram) ===== */
+function badgeHTML(u, preset) {
+  const t = String(u.badge || '').trim();
+  if (!t || !supports(preset, 'badge')) return '';
+  if (preset === 'discord') {
+    if (/^(app|bot)$/i.test(t)) return `<span class="dc-tag dc-app"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2L18.5 7.8"/></svg>${t.toUpperCase()}</span>`;
+    return `<span class="dc-tag"><i class="dc-tag-ic"></i>${esc(t.slice(0, 4))}</span>`;
+  }
+  if (preset === 'telegram') return `<span class="tg-tag">${esc(t)}</span>`;
+  return '';
+}
+const trHTML = t => `<div class="tr-box"><span class="tr-lb">Bản dịch</span>${fmt(t)}</div>`;
+
 function stripInlineTags(raw) {
   let s = raw.trim();
   if (s[0] === '!') s = s.slice(1).trim();
@@ -4477,6 +5189,7 @@ function stripInlineTags(raw) {
        .replace(/\[time:\s*[^\]]*\]\s*/i, '')
        .replace(/\[fwd:\s*[^\]]*\]\s*/i, '')
        .replace(/\[edited\]\s*/i, '')
+       .replace(/\[translated:\s*[^\]]*\]\s*/i, '')
        .replace(/\[react:\s*[^\]]*\]\s*/gi, '')
        .trim();
   return s;
@@ -4569,11 +5282,13 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
   const u = it.u;
   let c = it.c.trim(), err = false, reply = null, reacts = [];
   if (c[0] === '!') { err = true; c = c.slice(1).trim(); }
-  c = c.replace(/\[reply:\s*([^\]]*)\]\s*/i, (_, t) => { reply = resolveReply(t); return ''; });
+  c = c.replace(/\[reply:\s*([^\]]*)\]\s*/i, (_, t) => { reply = resolveReply(t, it.n); return ''; });
   let tm = '', fw = '', ed = false;
   c = c.replace(/\[time:\s*([^\]]*)\]\s*/i, (_, t) => { tm = t; return ''; })
        .replace(/\[fwd:\s*([^\]]*)\]\s*/i, (_, t) => { fw = t; return ''; })
        .replace(/\[edited\]\s*/i, () => { ed = true; return ''; });
+  let trx = '';
+  c = c.replace(/\[translated:\s*([^\]]*)\]\s*/i, (_, t) => { trx = t.trim(); return ''; });
   c = c.replace(/\[react:\s*([^\]]*)\]\s*/gi, (_, t) => { reacts.push(t.trim()); return ''; }).trim();
 
   const b = bubbleHTML(c, side), fg = contrast(u.color);
@@ -4581,11 +5296,11 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
   const tmExplicit = Boolean(tm);
   if (tmExplicit) clock.set(tm); else if (clock.on && !isTyping) tm = clock.next();
   const lastOfGroup = cls.includes('last') || cls === 'only';
-  const isUnsent = /unsent/.test(b.cls || ''), isZcall = /zcall/.test(b.cls || '');
+  const isZcall = /zcall/.test(b.cls || '');
   const isMediaOrBig = /media|big/.test(b.cls || '');
   const st = isMediaOrBig ? `--bc:${u.color};--bfg:${fg}` : `background:${u.color};color:${fg}`;
   const isTopTail = styleMode === 'top-tail';
-  const showRightAv = Boolean($('showRightAvatar') && $('showRightAvatar').checked);
+  const showRightAv = isGamePreset(preset) || Boolean($('showRightAvatar') && $('showRightAvatar').checked);
   const hideNames = Boolean($('hideNames') && $('hideNames').checked);
 
   const hasReply = reply !== null;
@@ -4620,13 +5335,13 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
     if (preset === 'telegram') {
       const tgNameColors = ['#e17076', '#7bc862', '#e5a64e', '#65aadd', '#a695e7', '#ee7aae', '#6ec9cb'];
       const nc = tgNameColors[(u.name.charCodeAt(0) || 0) % tgNameColors.length];
-      insideHeaderHTML = `<span class="tg-inside-name" style="color:${nc}">${esc(u.name)}</span>`;
+      insideHeaderHTML = `<span class="tg-inside-name" style="color:${nc}">${esc(u.name)}${badgeHTML(u, 'telegram')}</span>`;
     } else if (preset === 'zalo') {
       insideHeaderHTML = `<span class="zalo-inside-name">${esc(u.name)}</span>`;
     }
   }
 
-  const hasTopTail = (isTopTail && preset !== 'gi') && !/media|big|zcall/.test(b.cls || '') && preset !== 'telegram';
+  const hasTopTail = (isTopTail && preset !== 'gi' && (cls.includes('first') || cls === 'only')) && !/media|big|zcall|unsent/.test(b.cls || '') && preset !== 'telegram';
   const hasTgTail = preset === 'telegram' && !isMediaOrBig && (cls.includes('last') || cls === 'only');
   const showAvatar = side === 'left' || showRightAv;
 
@@ -4645,7 +5360,7 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
     inlineStamp = `<span class="zalo-time">${ed ? 'đã sửa · ' : ''}${esc(tLabel)}</span>`;
   }
 
-  const autoShow = !tmExplicit && clock.on && lastOfGroup && Boolean(tm);
+  const autoShow = !tmExplicit && clock.on && lastOfGroup && Boolean(tm) && preset !== 'messenger';
   const showOutsideTime = (tmExplicit || ed || autoShow) && preset !== 'telegram' && !(preset === 'zalo' && lastOfGroup && tm && !isTyping);
 
   const tmBelow = Boolean((showOutsideTime && tm) || (zaloPill && tm));
@@ -4658,7 +5373,7 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
       <div class="bubble-box">
         ${hasTopTail ? topTailSVG(side, u.color, preset) : ''}
         ${hasTgTail ? tgBottomTailSVG(side, u.color) : ''}
-        <div class="bubble ${b.cls || ''}" style="${st}">${insideHeaderHTML}${inlineReplyHTML}${b.html}${inlineStamp}</div>
+        <div class="bubble ${b.cls || ''}" style="${st}">${insideHeaderHTML}${inlineReplyHTML}${b.html}${trx && !isMediaOrBig ? trHTML(trx) : ''}${inlineStamp}</div>
         ${reacts.length ? `<div class="reacts">${reacts.map(esc).join(' ')}</div>` : ''}
       </div>
       ${zaloPill && tm ? `<div class="zalo-pill">${esc(tm)}</div>` : ''}
@@ -4672,11 +5387,15 @@ function discordRow(it, isFirst, history, clock) {
   const u = it.u;
   let c = it.c.trim(), err = false, reply = null, reacts = [];
   if (c[0] === '!') { err = true; c = c.slice(1).trim(); }
-  c = c.replace(/\[reply:\s*([^\]]*)\]\s*/i, (_, t) => { reply = resolveReply(t); return ''; });
+  c = c.replace(/\[reply:\s*([^\]]*)\]\s*/i, (_, t) => { reply = resolveReply(t, it.n); return ''; });
   let tm = '', fw = '', ed = false;
   c = c.replace(/\[time:\s*([^\]]*)\]\s*/i, (_, t) => { tm = t; return ''; })
        .replace(/\[fwd:\s*([^\]]*)\]\s*/i, (_, t) => { fw = t; return ''; })
        .replace(/\[edited\]\s*/i, () => { ed = true; return ''; });
+  let trx = '';
+  c = c.replace(/\[translated:\s*([^\]]*)\]\s*/i, (_, t) => { trx = t.trim(); return ''; });
+  let ping = false;
+  c = c.replace(/\[ping\]\s*/gi, () => { ping = true; return ''; });
   c = c.replace(/\[react:\s*([^\]]*)\]\s*/gi, (_, t) => { reacts.push(t.trim()); return ''; }).trim();
 
   const b = bubbleHTML(c, u.side);
@@ -4686,30 +5405,32 @@ function discordRow(it, isFirst, history, clock) {
   const isSpecial = !isRawMedia && (/media/.test(b.cls || '') || /^\[(audio|voice|call|videocall|file)\b/.test(c));
   const hasReply = reply !== null;
   let replyHTMLBlock = '';
+  let hl = ping || /class="mn"/.test(b.html || '');
   if (hasReply) {
     const rp = replyParts(u, reply, history);
     const tu = rp.user || {name: rp.name, avatar: '', color: '#5865f2'};
+    if (rp.user && rp.user.side === 'right' && u.side !== 'right') hl = true;
     replyHTMLBlock = `<div class="dc-reply"><div class="dc-reply-inner">${avHTML(tu, 'dc-reply-av')}<b style="color:${tu.color}">@${esc(rp.name)}</b><span>${esc(rp.text)}</span></div></div>`;
   }
 
-  const tsText = `Hôm nay lúc ${tm || '09:41'}`;
+  const tsText = tm || '09:41';
   const showHeader = isFirst || hasReply;
   const contentHTML = isRawMedia
     ? `<div class="dc-media">${b.html}</div>`
     : isSpecial
     ? `<div class="dc-embed${isFile ? ' dc-file' : ''}${isCallBox ? ' dc-callbox' : ''}">${b.html}</div>`
-    : `<div class="dc-text ${b.cls || ''} ${err ? 'err' : ''}">${fw ? `<span style="opacity:.65;font-size:28px">↪ Chuyển tiếp từ ${esc(fw)}<br></span>` : ''}${b.html}${ed ? ' <span style="font-size:24px;opacity:.55">(đã chỉnh sửa)</span>' : ''}${err ? ' <b>[Lỗi gửi]</b>' : ''}</div>`;
+    : `<div class="dc-text ${b.cls || ''} ${err ? 'err' : ''}">${fw ? `<span style="opacity:.65;font-size:28px">↪ Chuyển tiếp từ ${esc(fw)}<br></span>` : ''}${b.html}${trx ? trHTML(trx) : ''}${ed ? ' <span style="font-size:24px;opacity:.55">(đã chỉnh sửa)</span>' : ''}${err ? ' <b>[Lỗi gửi]</b>' : ''}</div>`;
 
   const reactsHTML = reacts.length
     ? `<div class="dc-reacts">${reacts.map(r => `<span class="dc-react-chip ${u.side === 'left' ? 'me' : ''}">${esc(r)} ${u.side === 'left' ? 2 : 1}</span>`).join('')}</div>`
     : '';
 
-  return `<div class="dc-group">
+  return `<div class="dc-group${hl ? ' hl' : ''}">
     ${replyHTMLBlock}
     <div class="dc-row ${showHeader ? '' : 'cont'}">
       ${showHeader ? avHTML(u, 'dc-av') : ''}
       <div class="dc-main">
-        ${showHeader ? `<div class="dc-head"><span class="dc-name" style="color:${u.color}">${esc(u.name)}</span><span class="dc-ts">${esc(tsText)}</span></div>` : ''}
+        ${showHeader ? `<div class="dc-head"><span class="dc-name" style="color:${u.color}">${esc(u.name)}</span>${badgeHTML(u, 'discord')}<span class="dc-ts">${esc(tsText)}</span></div>` : ''}
         ${contentHTML}
         ${reactsHTML}
       </div>
@@ -4747,8 +5468,11 @@ function syncMissionUI(preset) {
 const HSR_BADGE_SRC = `<svg class="hm-badge" viewBox="0 0 106 160" xmlns="http://www.w3.org/2000/svg"><path d="M1.5,1.5 H104.5 V120 L53,158 L1.5,120 Z" fill="#b98aee" stroke="#fbf5ff" stroke-width="3" stroke-linejoin="miter"/><path d="M9,9 H97 V115 L53,150 L9,115 Z" fill="none" stroke="#f3e8ff" stroke-width="1.6"/><path d="M28,9 A25,24 0 0 0 78,9" fill="none" stroke="#f3e8ff" stroke-width="1.6"/><path d="M53.0,35.0 L61.5,55.3 L83.4,57.1 L66.8,71.5 L71.8,92.9 L53.0,81.5 L34.2,92.9 L39.2,71.5 L22.6,57.1 L44.5,55.3 Z" fill="#fbf5ff" stroke="#fbf5ff" stroke-width="3" stroke-linejoin="round"/><path d="M53.0,50.0 L57.7,61.5 L70.1,62.4 L60.6,70.5 L63.6,82.6 L53.0,76.0 L42.4,82.6 L45.4,70.5 L35.9,62.4 L48.3,61.5 Z" fill="#b98aee" stroke="#b98aee" stroke-width="1.5" stroke-linejoin="round"/><path d="M53.0,58.0 L55.7,64.3 L62.5,64.9 L57.4,69.4 L58.9,76.1 L53.0,72.6 L47.1,76.1 L48.6,69.4 L43.5,64.9 L50.3,64.3 Z" fill="#fbf5ff" stroke="#fbf5ff" stroke-width="1" stroke-linejoin="round"/><circle cx="53" cy="110" r="2.4" fill="#f3e8ff"/><circle cx="53" cy="128" r="7.3" fill="none" stroke="#f3e8ff" stroke-width="1.7"/></svg>`;
 
 
+const POLL_FLAG = /^#(quiz|them|thêm|mota\s*:.*)$/i;
+const plainPoll = p => p.filter((x, i) => i < 2 || !POLL_FLAG.test(x)).map((x, i) => i < 2 ? x : x.replace(/^[✓✗*!]\s*/, ''));
+
 function pollHTML(p, bg, ic) {
-  const [q, n, ...o] = p;
+  const [q, n, ...o] = plainPoll(p);
   const opts = o.map(s => {
     const k = s.lastIndexOf('-');
     return k < 0 ? {l: s, v: 0} : {l: s.slice(0, k).trim(), v: +s.slice(k + 1) || 0};
@@ -4770,7 +5494,7 @@ function pollHTML(p, bg, ic) {
 
 /* Poll kiểu Telegram: bong bóng của chính mình, có đuôi + giờ */
 function dcPollHTML(p, u, clock) {
-  const [q, n, ...o] = p;
+  const [q, n, ...o] = plainPoll(p);
   const opts = o.map(s => {
     const k = s.lastIndexOf('-');
     return k < 0 ? {l: s, v: 0} : {l: s.slice(0, k).trim(), v: +s.slice(k + 1) || 0};
@@ -4784,33 +5508,69 @@ function dcPollHTML(p, u, clock) {
     const on = x.v > 0 && x.v === lead;
     return `<div class="dc-poll-opt${on ? ' on' : ''}"><div class="dc-poll-fill" style="width:${pct}%"></div><div class="dc-poll-in"><span class="dc-poll-l">${esc(x.l)}</span><span class="dc-poll-r"><small>${x.v} phiếu</small><b>${pct}%</b><i class="dc-poll-ck${on ? '' : ' off'}">${chk}</i></span></div></div>`;
   }).join('');
-  return `<div class="dc-group"><div class="dc-row">${avHTML(u, 'dc-av')}<div class="dc-main"><div class="dc-head"><span class="dc-name" style="color:${u.color}">${esc(u.name)}</span><span class="dc-ts">Hôm nay lúc ${esc(tm)}</span></div><div class="dc-poll"><div class="dc-poll-q">${esc(q || '')}</div><div class="dc-poll-sub">Chọn một hoặc nhiều câu trả lời</div><div class="dc-poll-list">${rows}</div><div class="dc-poll-foot"><span><b>${tot} phiếu</b> &nbsp;•&nbsp; 23giờ còn lại</span><span class="dc-poll-btn">Xóa phiếu bầu</span></div></div></div></div></div>`;
+  return `<div class="dc-group"><div class="dc-row">${avHTML(u, 'dc-av')}<div class="dc-main"><div class="dc-head"><span class="dc-name" style="color:${u.color}">${esc(u.name)}</span>${badgeHTML(u, 'discord')}<span class="dc-ts">${esc(tm)}</span></div><div class="dc-poll"><div class="dc-poll-q">${esc(q || '')}</div><div class="dc-poll-sub">Chọn một hoặc nhiều câu trả lời</div><div class="dc-poll-list">${rows}</div><div class="dc-poll-foot"><span><b>${tot} phiếu</b> &nbsp;•&nbsp; 23giờ còn lại</span><span class="dc-poll-btn">Xóa phiếu bầu</span></div></div></div></div></div>`;
+}
+
+function appPollHTML(p, preset, bg) {
+  const [q, n, ...o] = plainPoll(p);
+  const raw = p.filter((x, i) => i >= 2 && !POLL_FLAG.test(x));
+  const opts = o.map((s, i) => {
+    const k = s.lastIndexOf('-'), mine = /^[✓*]/.test(raw[i]);
+    return k < 0 ? {l: s, v: 0, mine} : {l: s.slice(0, k).trim(), v: +s.slice(k + 1) || 0, mine};
+  });
+  const tot = +n || opts.reduce((a, b) => a + b.v, 0) || 1;
+  const me = users.find(u => u.side === 'right') || users[0];
+  const others = users.filter(u => u !== me);
+  let next = 0;
+  const voters = (x, max) => {
+    const list = [];
+    if (x.mine && me) list.push(me);
+    while (list.length < Math.min(x.v, max) && others.length) list.push(others[next++ % others.length]);
+    return list.map(u => avHTML(u, 'ap-av')).join('');
+  };
+  const light = themeFor(preset) === 'light';
+  const style = light ? ` style="background:${bg};color:${contrast(bg)}"` : '';
+  if (preset === 'messenger') {
+    return `<div class="ms-poll"${style}><div class="msp-q">${esc(q || '')}</div>${opts.map(x => `<div class="msp-opt"><div class="msp-row"><span>${esc(x.l)}</span><span class="ap-voters">${voters(x, x.v > 3 ? 2 : 3)}${x.v > 3 ? `<em>+${x.v - 2}</em>` : ''}</span></div><div class="msp-bar">${x.v ? `<div style="width:${Math.min(100, x.v / tot * 100)}%"></div>` : ''}</div></div>`).join('')}<div class="msp-btn">Bình chọn</div></div>`;
+  }
+  const voted = opts.some(x => x.mine);
+  return `<div class="zl-poll"${style}><div class="zlp-q">${esc(q || '')}</div><div class="zlp-sub">${esc(String(n || tot))} người đã bình chọn <svg viewBox="0 0 24 24"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg></div>${opts.map(x => `<div class="zlp-opt${x.mine ? ' on' : ''}"><span>${esc(x.l)}</span>${x.v ? `<span class="zlp-n">${x.v}${voters(x, 3)}</span>` : ''}</div>`).join('')}<div class="zlp-btn">${voted ? 'ĐỔI BÌNH CHỌN' : 'BÌNH CHỌN'}</div></div>`;
 }
 
 function tgPollHTML(p, clock) {
-  const [q, n, ...o] = p;
-  const opts = o.map(s => {
+  const [q, n, ...rest] = p;
+  const flags = rest.filter(x => POLL_FLAG.test(x));
+  const quiz = flags.some(x => /^#quiz$/i.test(x)), canAdd = flags.some(x => /^#th[eê]m$/i.test(x));
+  const desc = (flags.find(x => /^#mota/i.test(x)) || '').replace(/^#mota\s*:\s*/i, '');
+  const o = rest.filter(x => !POLL_FLAG.test(x));
+  const marked = o.some(x => /^[✓✗*!]/.test(x));
+  const opts = o.map(raw => {
+    const mark = /^[✓*]/.test(raw) ? 'ok' : /^[✗!]/.test(raw) ? 'no' : '';
+    const s = raw.replace(/^[✓✗*!]\s*/, '');
     const k = s.lastIndexOf('-');
-    return k < 0 ? {l: s, v: 0} : {l: s.slice(0, k).trim(), v: +s.slice(k + 1) || 0};
+    return k < 0 ? {l: s, v: 0, mark} : {l: s.slice(0, k).trim(), v: +s.slice(k + 1) || 0, mark};
   });
   const tot = +n || opts.reduce((a, b) => a + b.v, 0) || 1;
   const lead = Math.max(0, ...opts.map(x => x.v));
   const me = users.find(u => u.side === 'right') || users[0];
   const color = me.color, fg = contrast(color);
   const tm = clock.on ? clock.next() : '09:41';
-  const av = i => users.length ? avHTML(users[i % users.length], 'tgp-av') : '';
+  const av = i => { const u = users.length && users[i % users.length]; return u ? avHTML({...u, accent: u.accent || (u === me ? '#6a5acd' : u.color)}, 'tgp-av') : ''; };
   const chk = '<svg viewBox="0 0 24 24" width="28" height="28"><path d="M5.5 12.5l4.2 4.2L18.5 7.8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const crs_ = '<svg viewBox="0 0 24 24" width="28" height="28"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>';
   const rows = opts.map((x, i) => {
     const pct = Math.round(Math.min(100, x.v / tot * 100));
-    const on = x.v > 0 && x.v === lead;
-    return `<div class="tgp-opt"><div class="tgp-l"><b>${pct}%</b><i class="tgp-ck${on ? '' : ' off'}">${chk}</i></div><div class="tgp-m"><div class="tgp-row"><span>${esc(x.l)}</span><span class="tgp-cnt">${x.v > 0 ? x.v + av(i) : ''}</span></div><div class="tgp-bar"><div style="width:${pct}%"></div></div></div></div>`;
+    const mark = marked ? x.mark : (x.v > 0 && x.v === lead ? 'ok' : '');
+    return `<div class="tgp-opt${mark === 'no' || (quiz && mark !== 'ok') ? ' wrong' : ''}"><div class="tgp-l"><b>${pct}%</b><i class="tgp-ck${mark ? (mark === 'no' ? ' no' : '') : ' off'}">${mark === 'no' ? crs_ : chk}</i></div><div class="tgp-m"><div class="tgp-row"><span>${esc(x.l)}</span><span class="tgp-cnt">${x.v > 0 ? x.v + av(users.indexOf(me)) : ''}</span></div><div class="tgp-bar"><div style="width:${pct}%"></div></div></div></div>`;
   }).join('');
-  return `<div class="msg-group right"><div class="msg-row only"><div class="bubble-wrapper"><div class="bubble-box">${tgBottomTailSVG('right', color)}<div class="bubble tgpoll" style="background:${color};color:${fg}"><div class="tgp-q">${esc(q || '')}</div><div class="tgp-sub"><span>Bình chọn</span>${av(0)}${users.length > 1 ? av(1) : ''}</div>${rows}<div class="tgp-foot">Xem bình chọn (${esc(String(n || tot))})</div><span class="tg-meta">${esc(tm)}${svgSolid('checkDouble', 'currentColor', '', 28)}</span></div></div></div></div></div>`;
+  return `<div class="msg-group right"><div class="msg-row only"><div class="bubble-wrapper"><div class="bubble-box">${tgBottomTailSVG('right', color)}<div class="bubble tgpoll" style="background:${color};color:${fg}">${desc ? `<div class="tgp-desc">${esc(desc)}</div>` : ''}<div class="tgp-q">${esc(q || '')}</div><div class="tgp-sub"><span>${quiz ? 'Câu đố' : 'Bình chọn'}</span>${av(users.indexOf(me))}</div>${rows}${canAdd ? '<div class="tgp-add"><i>+</i><span>Thêm lựa chọn</span></div>' : ''}<div class="tgp-foot">Xem bình chọn (${esc(String(n || tot))})</div><span class="tg-meta">${esc(tm)}${svgSolid('checkDouble', 'currentColor', '', 28)}</span></div></div></div></div></div>`;
 }
 
 function statHTML(kind, preset) {
   if (preset === 'discord') return '';
-  const label = kind === 'sent' ? 'Đã gửi' : 'Đã nhận';
+  const label = {sent: 'Đã gửi', delivered: 'Đã nhận', sending: 'Đang gửi', failed: 'Gửi không thành công'}[kind] || 'Đã nhận';
+  if (kind === 'failed') return `<div class="stat stat-fail"><svg viewBox="0 0 24 24" style="width:32px;height:32px;flex-shrink:0"><circle cx="12" cy="12" r="10" fill="#ff3b30"/><path d="M12 7v6.2M12 16.4v.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><span>${label}</span></div>`;
+  if (kind === 'sending') return `<div class="stat"><svg viewBox="0 0 24 24" style="width:32px;height:32px;flex-shrink:0">${preset === 'messenger' ? '<circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/>' : '<circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7v5.2l3.2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'}</svg><span>${label}</span></div>`;
   if (preset === 'messenger') {
     const body = kind === 'sent'
       ? '<circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8 12.4l2.7 2.7L16 9.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -4824,29 +5584,13 @@ function statHTML(kind, preset) {
 function buildScreen(txt, bg, ic, styleMode, preset, clock) {
   _missionPreset = preset;
   const items = [];
-  let lastSpk = null;
+  let lastSpk = null, msgN = _msgBase;
   txt.split('\n').forEach(l => {
-    l = l.trim();
-    if (!l) return;
-    let m;
-    if ((m = l.match(/^\[((?:file|image|video|audio|voice|call|videocall|missed|sticker|gif|location|contact|link|unsent)\b.*)\]$/i)) && (lastSpk || users[0])) {
-      items.push({t: 'msg', u: lastSpk || users[0], c: '[' + m[1] + ']'});
-      return;
-    }
-    if (m = l.match(/^\[poll:\s*(.*)\]$/i)) items.push({t: 'poll', p: m[1].split('|').map(s => s.trim())});
-    else if (m = l.match(/^\[(?:system|sys):\s*(.*)\]$/i)) items.push({t: 'sys', x: m[1]});
-    else if (m = l.match(/^\[mission:\s*(.*)\]$/i)) items.push({t: 'mission', p: m[1].split('|').map(s => s.trim())});
-    else if (m = l.match(/^\[seen(?::\s*(.*))?\]$/i)) items.push({t: 'seen', n: (m[1] || '').split(',').map(s => s.trim()).filter(Boolean)});
-    else if (m = l.match(/^\[(sent|delivered)\]$/i)) items.push({t: 'stat', k: m[1].toLowerCase()});
-    else if (m = l.match(/^\[divider:\s*(.*)\]$/i)) items.push({t: 'div', x: m[1]});
-    else if (m = l.match(/^\[([^\]]+)\]:\s*(.*)$/)) {
-      if (/^\[mission:/i.test(m[2].trim()) && !MISSION_PRESETS[preset]) return;
-      const u = users.find(x => x.name === m[1].trim());
-      if (u) lastSpk = u;
-      const pm = u && m[2].trim().match(/^\[poll:\s*(.*)\]$/i);
-      if (pm) { items.push({t: 'poll', u, p: pm[1].split('|').map(s => s.trim())}); return; }
-      u ? items.push({t: 'msg', u, c: m[2]}) : items.push({t: 'notice', x: m[1] + ': ' + m[2]});
-    } else if (m = l.match(/^\[(.+)\]$/)) items.push({t: 'notice', x: m[1]});
+    const it = parseScriptLine(l, lastSpk, preset);
+    if (!it) return;
+    if (it.spk) lastSpk = it.spk;
+    if (isSenderItem(it)) it.n = ++msgN;
+    items.push(it);
   });
 
   let html = '';
@@ -4883,20 +5627,24 @@ function buildScreen(txt, bg, ic, styleMode, preset, clock) {
     } else if (it.t === 'poll') {
       if (it.u) lastMsgU = it.u;
       const pu = it.u || lastMsgU || users.find(x => x.side === 'left') || users[0];
-      html += preset === 'telegram' ? tgPollHTML(it.p, clock) : (preset === 'discord' && pu) ? dcPollHTML(it.p, pu, clock) : preset === 'hsr' ? pollHTML(it.p, (users.find(x => x.side === 'left') || {}).color || '#efefef', (users.find(x => x.side === 'right') || users[0] || {}).color || ic) : pollHTML(it.p, bg, ic);
+      html += preset === 'telegram' ? tgPollHTML(it.p, clock) : (preset === 'messenger' || preset === 'zalo') ? appPollHTML(it.p, preset, bg) : (preset === 'discord' && pu) ? dcPollHTML(it.p, pu, clock) : preset === 'hsr' ? pollHTML(it.p, (users.find(x => x.side === 'left') || {}).color || '#efefef', (users.find(x => x.side === 'right') || users[0] || {}).color || ic) : pollHTML(it.p, bg, ic);
     }
     else if (it.t === 'mission') html += missionRender(preset, it.p, true);
     else if (it.t === 'seen') {
-      const l = it.n.length ? it.n.map(n => users.find(u => u.name === n)).filter(Boolean) : users.filter(u => u.side === 'left').slice(0, 1);
-      html += `<div class="seen-row">${l.map(u => avHTML(u, '')).join('')}</div>`;
+      const cnt = it.n.length === 1 && /^\d+$/.test(it.n[0]) ? +it.n[0] : 0;
+      const l = cnt ? users.filter(u => u.side === 'left').slice(0, cnt) : it.n.length ? it.n.map(n => users.find(u => u.name === n)).filter(Boolean) : users.filter(u => u.side === 'left').slice(0, 1);
+      html += cnt && preset === 'zalo'
+        ? `<div class="stat"><span>Đã xem ${cnt}</span></div>`
+        : `<div class="seen-row">${l.map(u => avHTML(u, '')).join('')}</div>`;
     } else if (it.t === 'stat') {
       html += statHTML(it.k, preset);
     } else if (it.t === 'div') html += `<div class="divider"><span>${esc(it.x)}</span></div>`;
-    else if (it.t === 'sys') html += preset === 'gi' ? `<div class="gi-sys">${esc(it.x)}</div>` : `<div class="system-date-notice">${esc(it.x)}</div>`;
+    else if (it.t === 'sys') html += preset === 'gi' ? `<div class="gi-sys">${esc(it.x)}</div>` : `<div class="system-date-notice${preset === 'discord' && /tin nhắn mới|new messages/i.test(it.x) ? ' dc-new' : ''}">${preset === 'discord' && /tin nhắn mới|new messages/i.test(it.x) ? esc(it.x.toUpperCase()) : esc(it.x)}</div>`;
     else {
       clock.set(it.x);
       html += preset === 'gi'
         ? (/\d{1,2}:\d{2}|^(Hôm nay|Hôm qua)/i.test(it.x) ? `<div class="gi-time">-${esc(it.x)}-</div>` : `<div class="gi-sys">${esc(it.x)}</div>`)
+        : (preset === 'discord' && /tin nhắn mới|new messages/i.test(it.x)) ? `<div class="system-date-notice dc-new">${esc(it.x.toUpperCase())}</div>`
         : `<div class="system-date-notice">${esc(it.x)}</div>`;
     }
   }
@@ -4917,9 +5665,19 @@ const HI3_EMOJI_SVG = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"
 const HI3_GRID_SVG = `<svg viewBox="0 0 24 24" fill="#2b2a1c"><rect x="2" y="2" width="5.4" height="5.4" rx="1.2"/><rect x="9.3" y="2" width="5.4" height="5.4" rx="1.2"/><rect x="16.6" y="2" width="5.4" height="5.4" rx="1.2" opacity=".0"/><rect x="2" y="9.3" width="5.4" height="5.4" rx="1.2"/><rect x="9.3" y="9.3" width="5.4" height="5.4" rx="1.2"/><rect x="16.6" y="9.3" width="5.4" height="5.4" rx="1.2"/><rect x="2" y="16.6" width="5.4" height="5.4" rx="1.2"/><rect x="9.3" y="16.6" width="5.4" height="5.4" rx="1.2"/><rect x="16.6" y="16.6" width="5.4" height="5.4" rx="1.2"/><rect x="16.6" y="2" width="5.4" height="5.4" rx="1.2"/></svg>`;
 const HI3_EDIT_SVG = `<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>`;
 
-function buildFooterHTML(preset, bg, fg, ic, draftText, isLight) {
+const HSR_EMOJI_SVG = `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="#262626"/><circle cx="8.6" cy="10" r="1.7" fill="#f2f2f2"/><circle cx="15.4" cy="10" r="1.7" fill="#f2f2f2"/><path d="M7 14.2c1.3 2.6 8.7 2.6 10 0" stroke="#f2f2f2" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>`;
+function buildFooterHTML(preset, bg, fg, ic, draftText, isLight, selOpts) {
   const draft = Boolean(draftText);
   const span = `<span class="ft-text ${draft ? 'dr' : 'ph'}">${esc(draftText) || esc(footerPlaceholder(preset))}</span>`;
+
+  if (preset === 'hsr') {
+    if (selOpts && selOpts.length) return `<div class="chat-footer hsr-sel">${selOpts.map(o => `<div class="hsr-opt">${esc(o)}</div>`).join('')}</div>`;
+    return `<div class="chat-footer hsr-bar">
+      <div class="hsr-in">${span}</div>
+      <div class="hsr-emoji">${HSR_EMOJI_SVG}</div>
+      <div class="hsr-send">Gửi</div>
+    </div>`;
+  }
 
   if (preset === 'hi3') {
     return `<div class="chat-footer">
@@ -4970,10 +5728,11 @@ function buildFooterHTML(preset, bg, fg, ic, draftText, isLight) {
     </div>`;
   }
   if (preset === 'discord') {
-    const gray = isLight ? '#5c5e66' : '#b5bac1';
+    const gray = isLight ? '#4e5058' : '#cfd0d5';
+    const gift = `<svg width="56" height="56" viewBox="0 0 24 24" fill="${gray}"><path d="M20 7h-1.2c.13-.3.2-.64.2-1 0-1.66-1.34-3-3-3-1.4 0-2.4.8-3.2 2l-.8 1.2L11.2 5C10.4 3.8 9.4 3 8 3 6.34 3 5 4.34 5 6c0 .36.07.7.2 1H4c-1.1 0-2 .9-2 2v3h9V7h2v5h9V9c0-1.1-.9-2-2-2zM8 7c-.55 0-1-.45-1-1s.45-1 1-1c.5 0 .9.3 1.5 1.1L10 7H8zm8 0h-2l.5-.9c.6-.8 1-1.1 1.5-1.1.55 0 1 .45 1 1s-.45 1-1 1zM3 14v5c0 1.1.9 2 2 2h6v-7H3zm10 0v7h6c1.1 0 2-.9 2-2v-5h-8z"/></svg>`;
+    const face = `<svg width="62" height="62" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="${gray}"/><circle cx="8.6" cy="9.6" r="1.5" fill="${isLight ? '#ebedef' : '#3b3c41'}"/><circle cx="15.4" cy="9.6" r="1.5" fill="${isLight ? '#ebedef' : '#3b3c41'}"/><path d="M6.8 13.6c.9 2.6 3 3.9 5.2 3.9s4.3-1.3 5.2-3.9z" fill="${isLight ? '#ebedef' : '#3b3c41'}"/></svg>`;
     return `<div class="chat-footer" style="background:${bg};color:${fg}">
-      <div class="dc-plus-btn">${svgLine('plus', gray, '', 50)}</div>
-      <div class="footer-input-wrapper">${span}${svgLine('smile', gray, '', 52)}</div>
+      <div class="dc-field">${svgLine('plus', gray, '', 62)}<div class="footer-input-wrapper">${span}</div>${gift}${face}${svgSolid('mic', gray, '', 56)}</div>
       ${draft ? `<div class="tg-send-circle dc-send" style="background:${ic}">${sendIconSVG('#ffffff')}</div>` : ''}
     </div>`;
   }
@@ -4990,7 +5749,7 @@ function headerActions(preset, c) {
   if (preset === 'messenger') return svgSolid('phone', c, 'action-icon', 52) + svgSolid('video', c, 'action-icon', 56) + svgSolid('info', c, 'action-icon', 52);
   if (preset === 'telegram') return svgLine('phone', c, '', 54) + svgSolid('moreV', c, 'action-icon', 54);
   if (preset === 'zalo') return svgLine('phone', c, '', 54) + svgLine('video', c, '', 58) + svgLine('listDots', c, '', 54);
-  if (preset === 'discord') return svgLine('search', c, '', 52) + svgLine('bell', c, '', 52) + svgLine('users', c, '', 54);
+  if (preset === 'discord') return svgLine('search', c, '', 62);
   return svgLine('phone', c) + svgLine('video', c) + svgLine('info', c);
 }
 
@@ -5002,14 +5761,63 @@ const REPLY_MEDIA_LABEL = {
   sticker: 'Sticker', gif: 'GIF', location: 'Vị trí', contact: 'Danh bạ', link: 'Liên kết',
   call: 'Cuộc gọi thoại', videocall: 'Cuộc gọi video', missed: 'Cuộc gọi nhỡ'
 };
-/* Dòng số n có phải tin nhắn trả lời được không? Trả về {name, text} hoặc null (tin hệ thống, poll, typing, unsent... đều bỏ qua) */
-function replyTargetByLine(n) {
-  const raw = (_scriptLines[n - 1] || '').trim();
-  const m = raw.match(/^\[([^\]]+)\]:\s*(.*)$/);
-  if (!m) return null;
-  const u = users.find(x => x.name === m[1].trim());
-  if (!u) return null;
-  const c = stripInlineTags(m[2]);
+/* ===== CHỈ SỐ TIN NHẮN (message index) =====
+   Chỉ các dòng CÓ NGƯỜI GỬI mới được đánh số 1, 2, 3... theo thứ tự xuất hiện trong toàn bộ kịch bản
+   (không tính dòng trống, mốc ngày giờ, ===, [pin]/[status]/[seen]/[divider]/[system]/poll không người gửi).
+   [reply: 3] = trả lời tin nhắn số 3. Cùng một bộ phân tích dòng (parseScriptLine) được dùng cho cả preview
+   lẫn bảng số bên trái, nên số bạn thấy ở cột trái luôn khớp với số mà preview hiểu. */
+let _scan = null, _msgBase = 0;
+const ORPHAN_MEDIA_RE = /^\[((?:file|image|video|audio|voice|call|videocall|missed|sticker|gif|location|contact|link|unsent)\b.*)\]$/i;
+const isSenderItem = it => it.t === 'msg' || (it.t === 'poll' && !!it.u);
+
+/* Phân tích 1 dòng script -> item (hoặc null). it.spk = người nói gần nhất được cập nhật sau dòng này */
+function parseScriptLine(l, lastSpk, preset) {
+  l = l.trim();
+  if (!l) return null;
+  let m;
+  if ((m = l.match(ORPHAN_MEDIA_RE)) && (lastSpk || users[0])) return {t: 'msg', u: lastSpk || users[0], c: '[' + m[1] + ']'};
+  if (m = l.match(/^\[poll:\s*(.*)\]$/i)) return {t: 'poll', p: m[1].split('|').map(s => s.trim())};
+  if (m = l.match(/^\[(?:system|sys):\s*(.*)\]$/i)) return {t: 'sys', x: m[1]};
+  if (m = l.match(/^\[mission:\s*(.*)\]$/i)) return {t: 'mission', p: m[1].split('|').map(s => s.trim())};
+  if (m = l.match(/^\[seen(?::\s*(.*))?\]$/i)) return {t: 'seen', n: (m[1] || '').split(',').map(s => s.trim()).filter(Boolean)};
+  if (m = l.match(/^\[(sent|delivered|sending|failed)\]$/i)) return {t: 'stat', k: m[1].toLowerCase()};
+  if (m = l.match(/^\[divider:\s*(.*)\]$/i)) return {t: 'div', x: m[1]};
+  if (m = l.match(/^\[([^\]]+)\]:\s*(.*)$/)) {
+    if (/^\[mission:/i.test(m[2].trim()) && !MISSION_PRESETS[preset]) return null;
+    const u = users.find(x => x.name === m[1].trim());
+    const pm = u && m[2].trim().match(/^\[poll:\s*(.*)\]$/i);
+    if (pm) return {t: 'poll', u, spk: u, p: pm[1].split('|').map(s => s.trim())};
+    return u ? {t: 'msg', u, spk: u, c: m[2]} : {t: 'notice', x: m[1] + ': ' + m[2]};
+  }
+  if (m = l.match(/^\[(.+)\]$/)) return {t: 'notice', x: m[1]};
+  return null;
+}
+
+/* Quét toàn bộ script: meta[i] = {n} cho dòng i nếu là tin có người gửi; msgs[n-1] = {line, it}; partBase[k] = số tin trước màn hình k */
+function scanScript(text, preset) {
+  const lines = String(text || '').split('\n');
+  const meta = new Array(lines.length).fill(null), msgs = [], partBase = [0];
+  let lastSpk = null, count = 0;
+  lines.forEach((ln, i) => {
+    if (/^\s*===\s*$/.test(ln)) { lastSpk = null; partBase.push(count); return; }
+    const it = parseScriptLine(ln, lastSpk, preset);
+    if (!it) return;
+    if (it.spk) lastSpk = it.spk;
+    if (isSenderItem(it)) { count++; meta[i] = {n: count}; msgs.push({line: i, it}); }
+  });
+  return {lines, meta, msgs, partBase};
+}
+
+/* Tin số n có trả lời được không? -> {name, text} hoặc null.
+   selfN = số của tin đang reply (nếu có): chỉ được reply tin nằm PHÍA TRÊN. Typing/unsent/poll không reply được. */
+function replyTargetByMsg(n, selfN, sc) {
+  sc = sc || _scan;
+  if (!sc || !(n >= 1) || n > sc.msgs.length) return null;
+  if (selfN && n >= selfN) return null;
+  const it = sc.msgs[n - 1].it;
+  if (it.t !== 'msg') return null;
+  const u = it.u;
+  const c = stripInlineTags(it.c);
   if (!c) return null;
   const k = c.match(/^\[(\w+)(?::\s*(.*))?\]$/);
   if (k) {
@@ -5025,12 +5833,22 @@ function replyTargetByLine(n) {
   }
   return {name: u.name, text: c};
 }
-/* [reply: 3] -> "Tên|nội dung"; [reply: nội dung] giữ nguyên như cũ; số không hợp lệ -> null (bỏ qua reply) */
-function resolveReply(t) {
-  const s = String(t).trim();
-  if (!/^\d+$/.test(s)) return t;
-  const r = replyTargetByLine(+s);
+/* [reply: 3] / [reply: #3] -> "Tên|nội dung"; [reply: nội dung] giữ nguyên như cũ; số không hợp lệ -> null (bỏ qua reply) */
+function resolveReply(t, selfN) {
+  const s = String(t).trim(), m = s.match(/^#?(\d+)$/);
+  if (!m) return t;
+  const r = replyTargetByMsg(+m[1], selfN);
   return r ? r.name + '|' + r.text : null;
+}
+/* Bản cũ lưu reply theo SỐ DÒNG -> đổi sang số tin nhắn (dùng 1 lần khi mở bản nháp/project cũ) */
+function migrateReplyLines(text, preset) {
+  if (!/\[reply:\s*\d+\]/i.test(text)) return text;
+  const sc = scanScript(text, preset);
+  return sc.lines.map(l => {
+    let dropped = false;
+    const r = l.replace(/\[reply:\s*(\d+)\]/i, (m, n) => { const mt = sc.meta[+n - 1]; if (!mt) { dropped = true; return ''; } return '[reply: ' + mt.n + ']'; });
+    return dropped ? r.replace(/^(\s*\[[^\]]+\]:)\s{2,}/, '$1 ') : r;
+  }).join('\n');
 }
 let _rt = 0;
 function renderChatDeb() { clearTimeout(_rt); _rt = setTimeout(() => { _rt = 0; renderChat(); }, 140); }
@@ -5039,12 +5857,44 @@ function flushRender() { if (_rt) { clearTimeout(_rt); _rt = 0; renderChat(); } 
 function updateLineNums() {
   const box = $('lineNums'), ta = $('scriptInput');
   if (!box || !ta) return;
-  box.innerHTML = _scriptLines.map((_, i) => replyTargetByLine(i + 1)
-    ? `<i class="m" title="Bấm để chèn [reply: ${i + 1}]" onclick="insertReplyRef(${i + 1})">${i + 1}</i>`
-    : `<i>${i + 1}</i>`).join('');
+  box.innerHTML = _scriptLines.map((ln, i) => {
+    const mt = _scan && _scan.meta[i];
+    if (!mt) return '<i></i>';
+    const rm = ln.match(/\[reply:\s*#?(\d+)\]/i);
+    const bad = rm && !replyTargetByMsg(+rm[1], mt.n);
+    const canRef = !!replyTargetByMsg(mt.n, 0);
+    if (bad) return `<i class="m bad" title="Tin #${mt.n}: reply tới #${rm[1]} không hợp lệ (phải là tin có người gửi, nằm phía trên)" onclick="insertReplyRef(${mt.n})">${mt.n}</i>`;
+    return canRef
+      ? `<i class="m" title="Tin #${mt.n} · bấm để reply tin này từ dòng đang chọn" onclick="insertReplyRef(${mt.n})">${mt.n}</i>`
+      : `<i title="Tin #${mt.n} (không reply được: đang nhập / thu hồi / bình chọn)">${mt.n}</i>`;
+  }).join('');
   box.scrollTop = ta.scrollTop;
 }
-function insertReplyRef(n) { insertAtCursor(`[reply: ${n}] `); }
+/* Bấm số n ở cột trái: gắn [reply: n] vào đúng dòng tin nhắn đang đặt con trỏ (ngay sau "[Tên]: "), thay reply cũ nếu có */
+function insertReplyRef(n) {
+  flushRender();
+  switchTab('script');
+  const ta = $('scriptInput');
+  if (!ta) return;
+  const val = ta.value, pos = ta.selectionStart;
+  const ls = val.lastIndexOf('\n', pos - 1) + 1;
+  let le = val.indexOf('\n', pos); if (le < 0) le = val.length;
+  const lineIdx = val.slice(0, ls).split('\n').length - 1;
+  const mt = _scan && _scan.meta[lineIdx];
+  if (mt) {
+    const mm = val.slice(ls, le).match(/^(\s*\[[^\]]+\]:\s?)(.*)$/);
+    if (!mm) { showToast('Đặt con trỏ vào dòng dạng [Tên]: nội dung rồi bấm số'); return; }
+    if (n >= mt.n) { showToast('Chỉ reply được tin nằm phía trên (số nhỏ hơn #' + mt.n + ')'); return; }
+    const tag = '[reply: ' + n + '] ';
+    const rest = mm[2].replace(/\[reply:\s*[^\]]*\]\s*/i, '');
+    ta.value = val.slice(0, ls) + mm[1] + tag + rest + val.slice(le);
+    ta.focus();
+    ta.selectionStart = ta.selectionEnd = ls + mm[1].length + tag.length;
+    renderChat();
+    return;
+  }
+  insertAtCursor(`[reply: ${n}] `);
+}
 
 let tmr;
 function renderChat() {
@@ -5052,6 +5902,7 @@ function renderChat() {
   const n = +v('screenCount') || 3;
   const parts = v('scriptInput').split(/^\s*===\s*$/m);
   _scriptLines = v('scriptInput').split('\n');
+  _scan = scanScript(v('scriptInput'), currentPreset || 'default');
   updateLineNums();
   const bg = v('headerBgColor') || '#181825';
   const ic = v('iconColor') || '#0084ff';
@@ -5062,12 +5913,8 @@ function renderChat() {
   const preset = currentPreset || 'default';
   syncMissionUI(preset);
   const themeMode = themeFor(preset) === 'light' ? 'light' : '';
-  const styleChoosable = preset === 'default';
-  const styleMode = styleChoosable ? (v('bubbleStyle') || 'grouped') : 'grouped';
-  if ($('bubbleStyle')) {
-    $('bubbleStyle').closest('.line').hidden = !styleChoosable;
-    if ($('showTimesLine')) $('showTimesLine').hidden = preset !== 'default';
-  }
+  const styleMode = preset === 'default' ? 'top-tail' : 'grouped';
+  applyFeatureVisibility(preset);
   if ($('theme')) $('theme').closest('.line').hidden = !!FIXED_THEME[preset];
   const innerOnlyCls = ($('innerOnly') && $('innerOnly').checked) ? 'inner-only' : '';
   area.innerHTML = '';
@@ -5092,11 +5939,12 @@ function renderChat() {
   const headerIconColor = (preset === 'telegram' || preset === 'zalo') ? fg : preset === 'discord' ? (isLight ? '#4e5058' : '#b5bac1') : ic;
   const headerActionsHTML = headerActions(preset, headerIconColor);
   const backIcon = preset === 'gi' ? GI_BACK_SVG : preset === 'discord'
-    ? svgLine('menu', headerIconColor, '', 56)
+    ? svgLine('arrowLeft', headerIconColor, '', 64)
     : (preset === 'telegram' || preset === 'zalo')
       ? svgLine('arrowLeft', headerIconColor, '', 56)
       : svgLine('back', headerIconColor, '', 56);
   const fontKey = v('fontFamily') || 'auto';
+  const fontResolved = fontKey === 'auto' ? ((PRESET_CONFIGS[preset] && PRESET_CONFIGS[preset].font) || 'jakarta') : fontKey;
   const fam = FONT_STACKS[fontKey === 'auto' ? ((PRESET_CONFIGS[preset] && PRESET_CONFIGS[preset].font) || 'jakarta') : fontKey] || FONT_STACKS.jakarta;
   const pollBg = (preset === 'hsr' || ((preset === 'telegram' || preset === 'zalo') && isLight)) ? '#ffffff' : bg;
   const cbg = (v('bgType') === 'color' || v('bgType') === 'overlay') ? (v('chatBgColor') || '#000000') : 'rgba(0,0,0,0.45)';
@@ -5107,13 +5955,19 @@ function renderChat() {
   for (let i = 0; i < renderedCount; i++) {
     const w = document.createElement('div');
     w.className = 'phone-wrapper';
+    _msgBase = (_scan.partBase[i]) || 0;
     let pin = '';
-    const part = parts[i].replace(/^\s*\[pin:\s*(.*)\]\s*$/im, (_, t) => { pin = t; return ''; });
+    let stArg = '', selArg = '';
+    const part = parts[i].replace(/^\s*\[pin:\s*(.*)\]\s*$/im, (_, t) => { pin = t; return ''; })
+      .replace(/^\s*\[status:\s*(.*)\]\s*$/im, (_, t) => { stArg = t; return ''; })
+      .replace(/^\s*\[select:\s*(.*)\]\s*$/im, (_, t) => { selArg = t; return ''; });
+    const selOpts = preset === 'hsr' ? selArg.split('|').map(x => x.trim()).filter(Boolean) : [];
+    const subInfo = resolvePresence(preset, stArg), subText = subInfo.text;
 
     const leftHeaderVisual = (preset === 'zalo' || preset === 'gi') ? '' : preset === 'discord'
       ? `<span class="dc-hash">#</span>`
       : (($('showGroupAvatar') && $('showGroupAvatar').checked)
-        ? `<span style="position:relative;display:flex;flex-shrink:0"><img class="header-group-avatar" src="${esc(v('groupAvatarUrl'))}" crossorigin="anonymous">${($('showOnline') && $('showOnline').checked) ? `<i class="online" style="border-color:${bg}"></i>` : ''}</span>`
+        ? `<span style="position:relative;display:flex;flex-shrink:0"><img class="header-group-avatar" src="${esc(v('groupAvatarUrl'))}" crossorigin="anonymous">${($('showOnline') && $('showOnline').checked && subInfo.mode !== 'offline') ? `<i class="online" style="border-color:${bg}"></i>` : ''}</span>`
         : '');
 
     const tgAv = ($('showGroupAvatar') && $('showGroupAvatar').checked)
@@ -5126,15 +5980,15 @@ function renderChat() {
       : preset === 'telegram'
       ? `<div class="chat-header tg-hd">
             <div class="tg-circle">${svgLine('arrowLeft', tgInk, '', 58)}</div>
-            <div class="tg-pill"${tgAv ? '' : ' style="padding-left:40px"'}>${tgAv}<div class="tg-pill-info"><div class="tg-pill-title">${esc(v('chatTitle'))}</div>${v('subtitle') ? `<div class="tg-pill-sub">${esc(v('subtitle'))}</div>` : ''}</div></div>
+            <div class="tg-pill"${tgAv ? '' : ' style="padding-left:40px"'}>${tgAv}<div class="tg-pill-info"><div class="tg-pill-title">${esc(v('chatTitle'))}</div>${subText ? `<div class="tg-pill-sub">${esc(subText)}</div>` : ''}</div></div>
             <div class="tg-circle">${svgLine('search', tgInk, '', 54)}</div>
           </div>`
       : `<div class="chat-header" style="background:${hdrBgCss};color:${fg}">
             <div class="header-left">
               <div class="back-btn">${backIcon}</div>
               ${leftHeaderVisual}
-              <div class="header-info">${preset === 'gi' ? GI_USERS_SVG : ''}<div class="chat-header-title">${esc(v('chatTitle'))}</div>
-                ${v('subtitle') ? `<div class="chat-header-sub">${esc(v('subtitle'))}</div>` : ''}
+              <div class="header-info">${preset === 'gi' ? GI_USERS_SVG : ''}<div class="chat-header-title">${esc(v('chatTitle'))}${preset === 'discord' ? '<span class="dc-chev">' + svgLine('chevR', headerIconColor, '', 38) + '</span>' : ''}</div>
+                ${subText ? `<div class="chat-header-sub">${preset === 'discord' ? `<i class="dc-dot"${subInfo.dot ? ` style="background:${subInfo.dot}"` : ''}></i>` : ''}${esc(subText)}</div>` : ''}
               </div>
             </div>
             <div class="header-actions">${headerActionsHTML}</div>
@@ -5143,15 +5997,17 @@ function renderChat() {
     w.innerHTML = `
       <div class="phone-card-head">
         <span class="screen-label">Màn hình ${i + 1}</span>
-        <button type="button" class="btn-export" onclick="exportPNG(${i})">Xuất ảnh ${i + 1}</button>
+        <span class="card-acts">
+          <button type="button" class="btn-export" onclick="copyPNG(${i})" title="Sao chép ảnh vào clipboard" aria-label="Sao chép ảnh ${i + 1}"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>Sao chép</button>
+          <button type="button" class="btn-export" onclick="exportPNG(${i})">Xuất ảnh ${i + 1}</button>
+        </span>
       </div>
       <div class="phone-scaler">
-        <div class="phone-mockup ${themeMode} preset-${preset} style-${styleMode} ${innerOnlyCls} ${(preset === 'default' && $('showTimes') && !$('showTimes').checked) ? 'hide-tm' : ''}" id="phone${i}" style="--fs:${v('fontSize') || 42}px;--cbg:${cbg};font-family:${fam};${(preset === 'telegram' || preset === 'hi3') ? tgBg : ''}">
+        <div class="phone-mockup ${themeMode} preset-${preset} style-${styleMode} ff-${fontResolved} ${innerOnlyCls} ${((preset === 'default' || preset === 'fakechat') && $('showTimes') && !$('showTimes').checked) ? 'hide-tm' : ''}" id="phone${i}" style="--fs:${v('fontSize') || 42}px;--hl:${ic};--cbg:${cbg};font-family:${fam};${(preset === 'telegram' || preset === 'hi3') ? tgBg : ''}">
           ${headerBlock}
           ${pin ? (preset === 'telegram' ? (() => { const pp = pin.split('|'); const pt = pp.length > 1 ? pp[0].trim() : ''; const px = (pp.length > 1 ? pp.slice(1).join('|') : pin).trim(); return `<div class="tg-pin"><i></i><div class="tg-pin-tx">${pt ? `<b>${esc(pt)}</b>` : ''}<span>${esc(px)}</span></div></div>`; })() : `<div class="pinbar" style="background:${bg};color:${fg}">${svgSolid('pin', headerIconColor, '', 38)}<span>${esc(pin)}</span></div>`) : ''}
           <div class="chat-body" style="${(preset === 'telegram' || preset === 'hi3') ? '' : bodyBg}">${buildScreen(part, pollBg, ic, styleMode, preset, clock)}</div>
-          ${buildFooterHTML(preset, bg, fg, ic, v('draftText'), isLight)}
-          ${($('showWm') && $('showWm').checked) ? '<div class="wm">mockup · fake chat</div>' : ''}
+          ${buildFooterHTML(preset, bg, fg, ic, v('draftText'), isLight, selOpts).replace('class="chat-footer hsr-sel"', 'class="chat-footer hsr-sel" style="' + bodyBg + '"')}
         </div>
       </div>`;
     area.appendChild(w);
@@ -5159,7 +6015,8 @@ function renderChat() {
 
   applyResponsiveScale();
   giFitShapes();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { giFitShapes(); });
+  hsrFitSelect();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { giFitShapes(); hsrFitSelect(); });
 
   if (!isBooting) {
     setSaveBadge('saving', 'Đang lưu...');
@@ -5274,5 +6131,113 @@ document.addEventListener('error', e => {
 <!-- Ghi chú SRI: tạo hash bằng
        curl -s https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js | openssl dgst -sha512 -binary | openssl base64 -A
      rồi thêm integrity="sha512-<hash>" vào đúng thẻ <script> ở đầu file (đã có crossorigin="anonymous"). -->
+
+<script>
+/* ===== TOUR HƯỚNG DẪN: tự bật lần đầu, nút ➤ ở header để xem lại, Bỏ qua / Esc để thoát ===== */
+(function () {
+  const KEY = 'cms_tour_seen_v1';
+  const seen = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+  const mark = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
+  const STEPS = [
+    { title: 'Chào mừng đến Chat Mockup Studio', text: 'Tạo ảnh chat giả từ kịch bản chỉ trong vài bước. Tour này ngắn thôi, bạn có thể <b>Bỏ qua</b> bất cứ lúc nào (hoặc bấm Esc).' },
+    { sel: '#visEd, .script-wrap', tab: 'script', view: 'edit', mode: 'visual', title: '1. Soạn tin nhắn', text: 'Chọn nhân vật, loại tin (chữ, ảnh, gọi, react…) rồi nhập nội dung. Kết quả hiện ngay ở khung xem trước bên phải.' },
+    { sel: '#visBar', tab: 'script', view: 'edit', mode: 'visual', title: 'Trực quan ↔ Script', text: 'Chuyển sang <b>Script</b> để viết nhanh dạng chữ: <code>[Tên]: nội dung</code>. Dùng <code>===</code> để tách sang màn hình mới.' },
+    { sel: '.script-wrap', tab: 'script', view: 'edit', mode: 'script', title: 'Cách dùng Script', text: 'Mỗi dòng là một tin nhắn: <code>[Tên]: nội dung</code>. Dòng <code>===</code> tách sang màn mới, dòng <code>[Hôm nay 09:00]</code> là mốc thời gian. Thêm <code>[react: ❤️]</code>, <code>[reply: 1]</code>, <code>[unsent]</code>… vào cuối dòng để thêm hiệu ứng.' },
+    { sel: '#pane-script .line .btn', tab: 'script', view: 'edit', mode: 'script', title: 'Bảng cú pháp', text: 'Nút <b>Hướng dẫn</b> liệt kê toàn bộ cú pháp: react, reply, ảnh, tin thu hồi, poll… bấm vào thẻ để chèn nhanh.' },
+    { sel: '.tab-btn[data-tab="chars"]', tab: 'chars', view: 'edit', title: '2. Nhân vật & ảnh', text: 'Đặt tên, màu, avatar và bên trái/phải cho từng nhân vật. Kho ảnh để dùng trong kịch bản nằm ở cùng tab này.' },
+    { sel: '#presetGrid', tab: 'theme', view: 'edit', title: '3. Chọn giao diện', text: 'Joylada, Fake Chat, Messenger, Telegram, Zalo, Discord và các game. Cũng chỉnh được sáng/tối, màu, nền, font.' },
+    { sel: '.preview-toolbar', view: 'preview', title: 'Xem trước', text: 'Thu phóng, đổi nhanh giao diện, hoặc bật <b>Chỉ khung chat</b> để ẩn header và thanh nhập.' },
+    { sel: '#btnAll', view: 'edit', tab: 'script', title: '4. Xuất ảnh', text: 'Xuất tất cả các màn thành ảnh (ZIP hoặc từng ảnh). Nút bên cạnh để chọn khoảng màn cần xuất. Có thể xuất riêng từng màn ngay dưới mỗi khung.' },
+    { sel: '#tourBtn', view: 'edit', title: 'Xong rồi!', text: 'Mọi thay đổi tự động lưu trong trình duyệt. Bấm nút ➤ này bất cứ lúc nào để xem lại tour.' }
+  ];
+  let i = 0, on = false, prevTab = 'script', prevVis = true;
+  const $q = id => document.getElementById(id);
+  const mobile = () => window.innerWidth <= 900;
+
+  function place() {
+    if (!on) return;
+    const st = STEPS[i], spot = $q('tourSpot'), card = $q('tourCard');
+    let r = null;
+    if (st.sel) {
+      for (const el of document.querySelectorAll(st.sel)) {
+        const b = el.getBoundingClientRect();
+        if (b.width > 4 && b.height > 4) { r = b; break; }
+      }
+    }
+    const vw = window.innerWidth, vh = window.innerHeight, pad = 6, cw = card.offsetWidth, ch = card.offsetHeight;
+    if (!r) {
+      spot.classList.add('none');
+      card.style.left = Math.max(12, (vw - cw) / 2) + 'px';
+      card.style.top = Math.max(12, (vh - ch) / 2) + 'px';
+      return;
+    }
+    spot.classList.remove('none');
+    spot.style.left = (r.left - pad) + 'px'; spot.style.top = (r.top - pad) + 'px';
+    spot.style.width = (r.width + pad * 2) + 'px'; spot.style.height = (r.height + pad * 2) + 'px';
+    // vị trí thẻ: ưu tiên bên phải, rồi bên dưới, bên trên, bên trái
+    const gap = 16;
+    let x, y;
+    if (r.right + gap + cw <= vw - 12) { x = r.right + gap; y = r.top; }
+    else if (r.bottom + gap + ch <= vh - 12) { x = r.left; y = r.bottom + gap; }
+    else if (r.top - gap - ch >= 12) { x = r.left; y = r.top - gap - ch; }
+    else if (r.left - gap - cw >= 12) { x = r.left - gap - cw; y = r.top; }
+    else { x = (vw - cw) / 2; y = vh - ch - 16; }
+    card.style.left = Math.min(Math.max(12, x), vw - cw - 12) + 'px';
+    card.style.top = Math.min(Math.max(12, y), vh - ch - 12) + 'px';
+  }
+
+  function show() {
+    const st = STEPS[i];
+    if (st.view && mobile() && typeof setMobileView === 'function') setMobileView(st.view);
+    if (st.tab && typeof switchTab === 'function') switchTab(st.tab);
+    if (st.mode && typeof visMode === 'function') visMode(st.mode === 'script' ? 0 : 1);
+    $q('tourTitle').innerHTML = st.title;
+    $q('tourText').innerHTML = st.text;
+    $q('tourDots').innerHTML = STEPS.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('');
+    $q('tourPrev').style.visibility = i === 0 ? 'hidden' : 'visible';
+    $q('tourNext').textContent = i === STEPS.length - 1 ? 'Xong' : (i === 0 ? 'Bắt đầu' : 'Tiếp');
+    const el = st.sel && [...document.querySelectorAll(st.sel)].find(e => e.getBoundingClientRect().width > 4);
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    place();
+    setTimeout(place, 120);
+  }
+
+  window.tourGo = function (d) {
+    if (!on) return;
+    const n = i + d;
+    if (n >= STEPS.length) return window.endTour();
+    if (n < 0) return;
+    i = n; show();
+  };
+  window.endTour = function () {
+    if (!on) return;
+    on = false; mark();
+    $q('tourRoot').hidden = true;
+    if (typeof switchTab === 'function') switchTab(prevTab);
+    if (typeof visMode === 'function') visMode(prevVis ? 1 : 0);
+    if (mobile() && typeof setMobileView === 'function') setMobileView('edit');
+  };
+  window.startTour = function (manual) {
+    if (on) return;
+    if (!manual && seen()) return;
+    const act = document.querySelector('.tab-btn.active');
+    prevTab = act ? act.dataset.tab : 'script';
+    const vb = document.getElementById('vbV'); prevVis = !vb || vb.classList.contains('on');
+    if (typeof closeMenus === 'function') closeMenus();
+    i = 0; on = true;
+    $q('tourRoot').hidden = false;
+    show();
+    $q('tourNext').focus();
+  };
+  window.addEventListener('resize', place);
+  document.addEventListener('keydown', e => {
+    if (!on) return;
+    if (e.key === 'Escape') { e.preventDefault(); window.endTour(); }
+    else if (e.key === 'ArrowRight' || e.key === 'Enter') { e.preventDefault(); window.tourGo(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); window.tourGo(-1); }
+  }, true);
+  window.addEventListener('load', () => setTimeout(() => window.startTour(false), 900));
+})();
+</script>
 </body>
 </html>
