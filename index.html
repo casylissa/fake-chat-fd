@@ -269,7 +269,7 @@
   .gp-row.fixed { cursor: default; opacity: 0.85; }
   .gp-row .gp-name { flex: 1; min-width: 0; }
   .gp-row .gp-n { font-size: 11.5px; color: var(--text-sub); }
-  .gp-tag { font-size: 10.5px; padding: 1px 6px; border-radius: 99px; background: var(--accent); color: #15161e; font-weight: 700; margin-left: 6px; }
+  .gp-row .gp-tag { font-size: 11.5px; padding: 2px 9px; border-radius: 99px; background: var(--accent); color: #15161e; font-weight: 800; letter-spacing: 0.02em; margin-left: 8px; text-align: center; }
   .mini.del:hover { color: var(--red); border-color: rgba(248, 113, 113, 0.45); background: rgba(248, 113, 113, 0.1); }
   .mini .ico { width: 14px; height: 14px; }
 
@@ -2618,7 +2618,12 @@
   .phone-mockup.preset-hi3 .bubble.gi-shaped::before { display: none !important; }
   .phone-mockup.preset-hi3 .gi-shape { filter: drop-shadow(0 4px 0 rgba(0, 30, 70, 0.18)); }
   .phone-mockup.preset-hi3 .reply-label { display: inline-flex; font-size: 26px; font-weight: 700; color: #dcecff; text-shadow: 0 2px 3px rgba(0, 30, 70, 0.45); margin: 0 10px 6px; }
-  .phone-mockup.preset-hi3 .reply-box { background: #c3dbf1; color: #2f4258; border-radius: 30px; box-shadow: 0 3px 0 rgba(0, 30, 70, 0.14); }
+  .phone-mockup.preset-hi3 .reply-box { background: #c3dbf1; color: #1f3047; font-weight: 700; border-radius: 30px; box-shadow: 0 3px 0 rgba(0, 30, 70, 0.14); }
+  .hi3-tm { position: absolute; bottom: 0; white-space: nowrap; font-size: 26px; line-height: 1; font-weight: 500; color: #d6e6f6; text-shadow: 0 2px 3px rgba(0, 30, 70, 0.45); pointer-events: none; }
+  .phone-mockup.preset-hi3 .msg-group.left .hi3-tm { left: 100%; margin-left: 18px; }
+  .phone-mockup.preset-hi3 .msg-group.right .hi3-tm { right: 100%; margin-right: 18px; }
+  .phone-mockup.preset-hi3:not(.hide-tm) .msg-group { max-width: 88%; }
+  .hide-tm .hi3-tm { display: none; }
   .phone-mockup.preset-hi3 .reply-box b { color: #1b2d44; opacity: 1; }
   /* Genshin: khung kem/xanh bo tròn bao quanh ảnh */
   .phone-mockup.preset-gi .bubble.media { background: var(--bc) !important; padding: 12px !important; border-radius: 40px !important; }
@@ -4078,7 +4083,7 @@
             <option value="grouped">Bo nhóm (Messenger)</option>
           </select>
         </div>
-        <label class="chk" id="showTimesLine"><input type="checkbox" id="showTimes" onchange="renderChat()" checked> Hiện giờ dưới nhóm tin nhắn</label>
+        <label class="chk" id="showTimesLine"><input type="checkbox" id="showTimes" onchange="renderChat()" checked> Hiện giờ tin nhắn</label>
         <div class="line">
           <label for="fontFamily">Font chữ tin nhắn</label>
           <select id="fontFamily" onchange="renderChat()">
@@ -6472,7 +6477,7 @@ const FEATURES = {
   telegram:  {rightAvatar: 1, hideNames: 1, groupAvatar: 1, subtitle: 1, presence: 1, badge: 1, translated: 1},
   zalo:      {rightAvatar: 1, hideNames: 1, subtitle: 1, presence: 1, translated: 1},
   discord:   {subtitle: 1, presence: 1, badge: 1, translated: 1},
-  hi3:       {hideNames: 1},
+  hi3:       {hideNames: 1, showTimes: 1},
   gi:        {hideNames: 1},
   hsr:       {hideNames: 1, subtitle: 1, select: 1},
   imessage:  {rightAvatar: 1, hideNames: 1, groupAvatar: 1, translated: 1},
@@ -6749,10 +6754,11 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
   const sideTmOn = preset === 'line' || preset === 'kakao';
   const noAutoTm = preset === 'messenger' || preset === 'imessage' || preset === 'instagram';
   const autoShow = !tmExplicit && clock.on && lastOfGroup && Boolean(tm) && !noAutoTm;
-  const showOutsideTime = (tmExplicit || ed || autoShow) && preset !== 'telegram' && !waInline && !sideTmOn && !(preset === 'zalo' && lastOfGroup && tm && !isTyping);
+  const showOutsideTime = (tmExplicit || ed || autoShow) && preset !== 'telegram' && !waInline && !sideTmOn && preset !== 'hi3' && !(preset === 'zalo' && lastOfGroup && tm && !isTyping);
   const sideTm = (sideTmOn && !isTyping && (lastOfGroup || tmExplicit)) ? `<div class="side-tm">${ed ? 'đã sửa ' : ''}${esc(tm || '09:41')}</div>` : '';
   const tmText = (preset === 'imessage' && ed && !tmExplicit) ? 'đã chỉnh sửa' : ((ed ? 'đã chỉnh sửa · ' : '') + tm);
 
+  const hi3Tm = preset === 'hi3' && (tmExplicit || ed || autoShow) && Boolean(tm || ed) && !isTyping;
   const tmBelow = Boolean((showOutsideTime && tm) || (zaloPill && tm));
   return `<div class="msg-row ${cls}${tmBelow ? ' has-tm' : ''}">
     ${showAvatar ? `<div class="avatar-container">${avHTML(u, 'avatar')}</div>` : ''}
@@ -6766,6 +6772,7 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
         ${tailKind ? appTailSVG(tailKind, side, u.color) : ''}
         <div class="bubble ${b.cls || ''}${tailCls}" style="${st}">${insideHeaderHTML}${inlineReplyHTML}${b.html}${trx && !isMediaOrBig ? trHTML(trx) : ''}${inlineStamp}</div>
         ${reacts.length ? `<div class="reacts">${reacts.map(esc).join(' ')}</div>` : ''}
+        ${hi3Tm ? `<div class="hi3-tm">${esc(tmText.replace(/\s*·\s*$/, ''))}</div>` : ''}
       </div>
       ${zaloPill && tm ? `<div class="zalo-pill">${esc(tm)}</div>` : ''}
       ${showOutsideTime ? `<div class="tm">${esc(tmText)}</div>` : ''}
@@ -7583,7 +7590,7 @@ function renderChat() {
         </span>
       </div>
       <div class="phone-scaler">
-        <div class="phone-mockup ${themeMode} preset-${preset} style-${styleMode} ff-${fontResolved} ${innerOnlyCls} ${((preset === 'default' || preset === 'fakechat') && $('showTimes') && !$('showTimes').checked) ? 'hide-tm' : ''}" id="phone${i}" style="--fs:${v('fontSize') || 42}px;--hl:${ic};--cbg:${cbg};font-family:${fam};${(preset === 'telegram' || preset === 'hi3') ? tgBg : ''}">
+        <div class="phone-mockup ${themeMode} preset-${preset} style-${styleMode} ff-${fontResolved} ${innerOnlyCls} ${(['default', 'fakechat', 'hi3'].includes(preset) && $('showTimes') && !$('showTimes').checked) ? 'hide-tm' : ''}" id="phone${i}" style="--fs:${v('fontSize') || 42}px;--hl:${ic};--cbg:${cbg};font-family:${fam};${(preset === 'telegram' || preset === 'hi3') ? tgBg : ''}">
           ${headerBlock}
           ${pin ? (preset === 'telegram' ? (() => { const pp = pin.split('|'); const pt = pp.length > 1 ? pp[0].trim() : ''; const px = (pp.length > 1 ? pp.slice(1).join('|') : pin).trim(); return `<div class="tg-pin"><i></i><div class="tg-pin-tx">${pt ? `<b>${esc(pt)}</b>` : ''}<span>${esc(px)}</span></div></div>`; })() : `<div class="pinbar" style="background:${bg};color:${fg}">${svgSolid('pin', headerIconColor, '', 38)}<span>${esc(pin)}</span></div>`) : ''}
           <div class="chat-body" style="${(preset === 'telegram' || preset === 'hi3') ? '' : bodyBg}">${buildScreen(part, pollBg, ic, styleMode, preset, clock)}</div>
@@ -7711,7 +7718,7 @@ document.addEventListener('error', e => {
    Ngôn ngữ của tour theo nút EN/VI (window.uiLang). Riêng bước 1 (đổi ngôn ngữ) luôn hiện CẢ HAI ngôn ngữ
    và cho phép bấm thử nút EN/VI ngay trong vùng được làm sáng. Mỗi bước: vi:[tiêu đề, nội dung], en:[title, text]. */
 (function () {
-  const KEY = 'cms_tour_seen_v1';
+  const KEY = 'cms_tour_seen_v2';
   const seen = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
   const mark = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
   const lang = () => (typeof window.uiLang === 'function' && window.uiLang() === 'en') ? 'en' : 'vi';
@@ -7772,10 +7779,19 @@ document.addEventListener('error', e => {
     { sel: '.tab-btn[data-tab="chars"]', tab: 'chars', view: 'edit',
       vi: ['2. Nhân vật &amp; kho ảnh', S(
         'Mỗi nhân vật có tên, <b>màu bong bóng</b>, avatar (dán link hoặc tải ảnh), bên <b>Phải (Tôi)</b> / <b>Trái</b> và tag thành viên. Có nút lên/xuống, nhân bản, xoá; nhập/xuất danh sách bằng JSON.',
+        '<b>Đổi avatar:</b> bấm vào ảnh tròn để <b>tải ảnh lên</b> (có bước cắt), hoặc dán link. Nhân vật có nhiều ảnh thì bấm <b>‹ ›</b> để chuyển qua lại. Nút <b>Thư viện ảnh nhân vật</b> cạnh avatar mở kho ảnh có sẵn: chọn nhóm, tìm theo tên rồi <b>bấm ảnh</b> để dùng làm avatar.',
         '<b>Kho ảnh:</b> tải ảnh lên rồi <b>bấm vào ảnh</b> để chèn thẻ <code>[image: Anh1]</code>. Cũng có thể <b>dán ảnh (Ctrl+V)</b> thẳng vào ô kịch bản.')],
       en: ['2. Characters &amp; image library', S(
         'Each character has a name, <b>bubble color</b>, avatar (paste a link or upload), a <b>Right (Me)</b> / <b>Left</b> side and a member tag. There are up/down, duplicate and delete buttons; import/export the list as JSON.',
+        '<b>Change avatar:</b> click the round picture to <b>upload an image</b> (with a crop step), or paste a link. A character with several pictures has <b>‹ ›</b> buttons to switch between them. The <b>Character image library</b> button next to the avatar opens the built-in gallery: pick a group, search by name, then <b>click an image</b> to use it as the avatar.',
         '<b>Image library:</b> upload images, then <b>click an image</b> to insert an <code>[image: Anh1]</code> tag. You can also <b>paste an image (Ctrl+V)</b> straight into the script box.')] },
+    { sel: '#pane-chars .card-box', tab: 'chars', view: 'edit',
+      vi: ['Nạp bộ nhân vật game', S(
+        'Ở tab <b>Nhân vật</b>, nút <b>HI3 / Genshin / Star Rail</b> nạp sẵn nhân vật cùng kịch bản mẫu. Hộp chọn nhóm có nhãn <b>Gợi ý</b>: đó là những nhóm phủ nhiều nhân vật của chat mẫu nhất, đã được tick sẵn. Chỉ nên nạp vài nhóm cho nhẹ.',
+        'Nạp xong, gõ vào <b>ô tìm kiếm</b> để thêm nhân vật khác trong bộ. Mỗi nhân vật vẫn <b>đổi avatar</b> được: bấm <b>‹ ›</b> để chuyển ảnh, <b>Thư viện ảnh nhân vật</b> để chọn ảnh có sẵn, hoặc tự tải ảnh lên.')],
+      en: ['Load a game character set', S(
+        'In the <b>Characters</b> tab, the <b>HI3 / Genshin / Star Rail</b> buttons load ready-made characters with a sample script. The group picker marks <b>Suggested</b> groups: those cover the most characters in the sample chat and are pre-ticked. Load only a few groups to keep things light.',
+        'After loading, type in the <b>search box</b> to add other characters from the set. Every character can still <b>change avatar</b>: <b>‹ ›</b> to switch pictures, the <b>Character image library</b> to pick a built-in image, or upload your own.')] },
     { sel: '#presetGrid', tab: 'theme', view: 'edit',
       vi: ['3. Giao diện', S(
         'Joylada, Fake Chat, các game, Messenger, Telegram, Zalo, Discord, iMessage, WhatsApp, Instagram, LINE, KakaoTalk và X. Một số giao diện có thẻ riêng (ví dụ Star Rail có <code>[mission]</code> và <code>[select]</code>).',
@@ -7783,6 +7799,13 @@ document.addEventListener('error', e => {
       en: ['3. Theme', S(
         'Joylada, Fake Chat, the games, Messenger, Telegram, Zalo, Discord, iMessage, WhatsApp, Instagram, LINE, KakaoTalk and X. Some themes have their own tags (for example Star Rail has <code>[mission]</code> and <code>[select]</code>).',
         '<b>Customize:</b> below the themes: <b>Colors &amp; background</b>, <b>Text &amp; bubbles</b> (font, size…) and <b>Display</b> (hide sender names for 1-on-1 chats, hide the right-side avatar).')] },
+    { sel: '#showTimesLine', openSel: '#showTimesLine', tab: 'theme', view: 'edit',
+      vi: ['Giờ tin nhắn &amp; tuỳ chọn theo giao diện', S(
+        '<b>Hiện giờ tin nhắn:</b> ô này bật/tắt giờ ở tất cả tin. Mặc định giờ hiện ở tin cuối mỗi nhóm; đặt giờ riêng cho một tin bằng <code>[time: 20:40]</code> hoặc đánh dấu <code>[edited]</code>. Ở <b>HI3</b>, giờ nằm cạnh bong bóng, ngang mép dưới.',
+        'Mỗi giao diện chỉ hiện những ô nó hỗ trợ (giờ, ẩn tên, avatar phải, dịch…), nên đổi giao diện mà không thấy ô nào đó là bình thường.')],
+      en: ['Message times &amp; per-theme options', S(
+        '<b>Show message times:</b> this box turns times on/off for all messages. By default the time shows on the last message of each group; set a time for one message with <code>[time: 20:40]</code> or mark <code>[edited]</code>. In <b>HI3</b>, the time sits beside the bubble, level with its bottom edge.',
+        'Each theme only shows the options it supports (time, hide names, right avatar, translation…), so a missing box after switching themes is normal.')] },
     { sel: '.preview-toolbar', view: 'preview',
       vi: ['Xem trước', S(
         'Thu phóng, đổi nhanh giao diện, hoặc bật <b>Chỉ khung chat</b> để ẩn header và thanh nhập khi xem và xuất ảnh.',
@@ -7870,6 +7893,7 @@ document.addEventListener('error', e => {
     if (st.view && mobile() && typeof setMobileView === 'function') setMobileView(st.view);
     if (st.tab && typeof switchTab === 'function') switchTab(st.tab);
     if (st.mode && typeof visMode === 'function') visMode(st.mode === 'script' ? 0 : 1);
+    if (st.openSel) { const oe = document.querySelector(st.openSel), od = oe && oe.closest('details'); if (od) od.open = true; }
     const c = content(st);
     $q('tourTitle').innerHTML = c.title;
     $q('tourText').innerHTML = c.html;
@@ -8009,7 +8033,7 @@ document.addEventListener('error', e => {
     'Màu đơn': 'Solid color', 'Ảnh': 'Image', 'Ảnh + lớp màu phủ': 'Image + color overlay', 'Độ đậm lớp màu': 'Overlay opacity',
     'Dán link ảnh nền': 'Paste background image link',
     'Chữ & bong bóng': 'Text & bubbles', 'Kiểu bong bóng': 'Bubble style', 'Đuôi góc trên (Joylada)': 'Top tail (Joylada)',
-    'Bo nhóm (Messenger)': 'Grouped (Messenger)', 'Hiện giờ dưới nhóm tin nhắn': 'Show time under message groups',
+    'Bo nhóm (Messenger)': 'Grouped (Messenger)', 'Hiện giờ tin nhắn': 'Show message times',
     'Font chữ tin nhắn': 'Message font', 'Theo mẫu giao diện': 'Follow the preset',
     'Inter (giống iOS)': 'Inter (iOS-like)', 'Roboto (giống Android)': 'Roboto (Android-like)',
     'gg sans (asset/font/ggsans.woff2, thiếu thì dùng Roboto)': 'gg sans (asset/font/ggsans.woff2, falls back to Roboto)',
