@@ -203,7 +203,8 @@
         "griseo",
         "hua",
         "pardofelis",
-        "dr_mei"
+        "dr_mei",
+        "himeko_pe"
       ]
     },
     "immortal_blades": {
@@ -2023,6 +2024,7 @@
       "wiki_page": "HIMEKO",
       "is_npc": true,
       "groups": [
+        "fire_moth",
         "previous_era"
       ],
       "avatars": [
