@@ -5,10 +5,10 @@
   "game_name_vi": "Honkai Impact 3rd",
   "asset_dir": "asset/hi3",
   "wiki_url": "https://honkaiimpact3.fandom.com",
-  "total_characters": 123,
+  "total_characters": 130,
   "total_playable": 45,
-  "total_npcs": 78,
-  "total_avatars": 199,
+  "total_npcs": 85,
+  "total_avatars": 218,
   "groups": {
     "negentropy": {
       "name": "Negentropy (Anti-Entropy)",
@@ -240,6 +240,19 @@
         "litost"
       ]
     },
+    "seven_swords_taixuan": {
+      "name": "Seven Swords of Taixuan",
+      "name_vi": "Thái Hư Thất Kiếm",
+      "members": [
+        "lin_zhaoyu",
+        "su_mei",
+        "jiang_wanxi",
+        "jiang_wanru",
+        "cheng_lingshuang",
+        "ma_feima",
+        "qin_suyi"
+      ]
+    },
     "sakura_samsara": {
       "name": "Sakura Samsara",
       "name_vi": "Sakura Luân Hồi",
@@ -427,7 +440,8 @@
         "shadow_dash.png",
         "lightning_empress.png",
         "herrscher_of_thunder.png",
-        "herrscher_of_origin.png"
+        "herrscher_of_origin.png",
+        "xentinel_dawnbearing_crescent.png"
       ],
       "aliases": [
         "Mei",
@@ -460,7 +474,6 @@
         "wolfs_dawn.png",
         "black_nucleus.png",
         "herrscher_of_reason.png",
-        "haxxor_bunny.png",
         "silverwing_n_ex.png",
         "herrscher_of_truth.png"
       ],
@@ -515,7 +528,6 @@
         "violet_executer.png",
         "celestial_hymn.png",
         "luna_kindred.png",
-        "starlit_astrologos.png",
         "schicksals_imperative.png"
       ],
       "aliases": [
@@ -571,8 +583,8 @@
         "umbral_rose.png",
         "phantom_iron.png",
         "argent_knight_artemis.png",
-        "fallen_rosemary.png",
-        "spina_astera.png"
+        "spina_astera.png",
+        "miss_espionage.png"
       ],
       "aliases": [
         "Rita"
@@ -594,8 +606,7 @@
         "yae_sakura.png",
         "gyakushinn_miko.png",
         "flame_sakitama.png",
-        "goushinnso_memento.png",
-        "darkbolt_jonin.png"
+        "goushinnso_memento.png"
       ],
       "aliases": [],
       "aliases_vi": []
@@ -634,8 +645,7 @@
       ],
       "avatars": [
         "rozaliya_olenyeva.png",
-        "molotov_cherry.png",
-        "fervent_tempo.png"
+        "molotov_cherry.png"
       ],
       "aliases": [],
       "aliases_vi": []
@@ -669,7 +679,8 @@
         "swallowtail_phantasm.png",
         "stygian_nymph.png",
         "starchasm_nyx.png",
-        "herrscher_of_rebirth.png"
+        "herrscher_of_rebirth.png",
+        "wings_of_panacea.png"
       ],
       "aliases": [
         "Seele",
@@ -1058,7 +1069,8 @@
       ],
       "avatars": [
         "senadina.png",
-        "deepspace_anchor_first_light.png"
+        "deepspace_anchor_first_light.png",
+        "senadina_2.png"
       ],
       "aliases": [],
       "aliases_vi": []
@@ -1472,37 +1484,49 @@
       "wiki_page": "Lin Zhaoyu",
       "is_npc": true,
       "groups": [
-        "historical_figures"
+        "historical_figures",
+        "seven_swords_taixuan"
       ],
       "avatars": [
         "lin_zhaoyu.png"
       ],
       "aliases": [],
-      "aliases_vi": []
+      "aliases_vi": [
+        "Lâm Triêu Vũ"
+      ]
     },
     "ma_feima": {
       "name": "Ma Feima",
       "name_vi": "Ma Feima",
       "wiki_page": "Ma Feima",
       "is_npc": true,
-      "groups": [],
+      "groups": [
+        "seven_swords_taixuan"
+      ],
       "avatars": [
         "ma_feima.png"
       ],
       "aliases": [],
-      "aliases_vi": []
+      "aliases_vi": [
+        "Mã Phi Mã",
+        "Mã Ngạn Khanh"
+      ]
     },
     "jiang_wanxi": {
       "name": "Jiang Wanxi",
       "name_vi": "Jiang Wanxi",
       "wiki_page": "Jiang Wanxi",
       "is_npc": true,
-      "groups": [],
+      "groups": [
+        "seven_swords_taixuan"
+      ],
       "avatars": [
         "jiang_wanxi.png"
       ],
       "aliases": [],
-      "aliases_vi": []
+      "aliases_vi": [
+        "Giang Uyển Hề"
+      ]
     },
     "kevin_kaslana": {
       "name": "Kevin Kaslana",
@@ -1810,7 +1834,8 @@
         "elfs_astralops"
       ],
       "avatars": [
-        "dreamseeker.png"
+        "dreamseeker.png",
+        "herrscher_of_time.png"
       ],
       "aliases": [
         "Herrscher of Time"
@@ -2063,7 +2088,9 @@
         "hua.png"
       ],
       "aliases": [],
-      "aliases_vi": []
+      "aliases_vi": [
+        "Hoa"
+      ]
     },
     "bailu_youyun": {
       "name": "Bailu Youyun",
@@ -2074,7 +2101,9 @@
         "mars_part_2",
         "elfs_astralops"
       ],
-      "avatars": [],
+      "avatars": [
+        "bailu_youyun.png"
+      ],
       "aliases": [],
       "aliases_vi": []
     },
@@ -2086,7 +2115,9 @@
       "groups": [
         "genshin_collab"
       ],
-      "avatars": [],
+      "avatars": [
+        "keqing.png"
+      ],
       "aliases": [],
       "aliases_vi": []
     },
@@ -2098,7 +2129,9 @@
       "groups": [
         "elfs_astralops"
       ],
-      "avatars": [],
+      "avatars": [
+        "tesla_zero.png"
+      ],
       "aliases": [
         "T",
         "Ms. Ironfist"
@@ -2116,7 +2149,9 @@
       "groups": [
         "elfs_astralops"
       ],
-      "avatars": [],
+      "avatars": [
+        "blood_embrace.png"
+      ],
       "aliases": [],
       "aliases_vi": []
     },
@@ -2153,7 +2188,9 @@
         "previous_era",
         "historical_figures"
       ],
-      "avatars": [],
+      "avatars": [
+        "nuwa.png"
+      ],
       "aliases": [],
       "aliases_vi": [
         "Nữ Oa"
@@ -2168,7 +2205,9 @@
         "previous_era",
         "historical_figures"
       ],
-      "avatars": [],
+      "avatars": [
+        "fuxi.png"
+      ],
       "aliases": [],
       "aliases_vi": [
         "Phục Hy"
@@ -2182,7 +2221,9 @@
       "groups": [
         "historical_figures"
       ],
-      "avatars": [],
+      "avatars": [
+        "ji_xuanyuan.png"
+      ],
       "aliases": [
         "Dark Jixuanyuan",
         "Yellow Emperor",
@@ -2199,7 +2240,9 @@
       "wiki_page": "Zhuge Kongming",
       "is_npc": true,
       "groups": [],
-      "avatars": [],
+      "avatars": [
+        "starlit_astrologos.png"
+      ],
       "aliases": [
         "Grand Seeress of Emberya"
       ],
@@ -2215,7 +2258,9 @@
       "groups": [
         "historical_figures"
       ],
-      "avatars": [],
+      "avatars": [
+        "william_shakespeare.png"
+      ],
       "aliases": [],
       "aliases_vi": []
     },
@@ -2229,7 +2274,9 @@
         "historical_figures",
         "schariac_family"
       ],
-      "avatars": [],
+      "avatars": [
+        "eleanor_schariac.png"
+      ],
       "aliases": [],
       "aliases_vi": []
     },
@@ -2268,7 +2315,9 @@
       "wiki_page": "Yae Kasumi",
       "is_npc": true,
       "groups": [],
-      "avatars": [],
+      "avatars": [
+        "darkbolt_jonin.png"
+      ],
       "aliases": [
         "Darkbolt Jonin"
       ],
@@ -2284,7 +2333,9 @@
       "groups": [
         "murata_family"
       ],
-      "avatars": [],
+      "avatars": [
+        "murata_ryusuke.png"
+      ],
       "aliases": [],
       "aliases_vi": []
     },
@@ -2425,6 +2476,118 @@
       "avatars": [],
       "aliases": [],
       "aliases_vi": []
+    },
+    "su_mei": {
+      "name": "Su Mei",
+      "name_vi": "Su Mei",
+      "wiki_page": "Su Mei",
+      "is_npc": true,
+      "groups": [
+        "seven_swords_taixuan"
+      ],
+      "avatars": [
+        "su_mei.png"
+      ],
+      "aliases": [],
+      "aliases_vi": [
+        "Tô My"
+      ]
+    },
+    "jiang_wanru": {
+      "name": "Jiang Wanru",
+      "name_vi": "Jiang Wanru",
+      "wiki_page": "Jiang Wanru",
+      "is_npc": true,
+      "groups": [
+        "seven_swords_taixuan"
+      ],
+      "avatars": [
+        "jiang_wanru.png"
+      ],
+      "aliases": [],
+      "aliases_vi": [
+        "Giang Uyển Như"
+      ]
+    },
+    "cheng_lingshuang": {
+      "name": "Cheng Lingshuang",
+      "name_vi": "Cheng Lingshuang",
+      "wiki_page": "Cheng Lingshuang",
+      "is_npc": true,
+      "groups": [
+        "seven_swords_taixuan"
+      ],
+      "avatars": [
+        "cheng_lingshuang.png"
+      ],
+      "aliases": [],
+      "aliases_vi": [
+        "Trình Lăng Sương"
+      ]
+    },
+    "qin_suyi": {
+      "name": "Qin Suyi",
+      "name_vi": "Qin Suyi",
+      "wiki_page": "Qin Suyi",
+      "is_npc": true,
+      "groups": [
+        "seven_swords_taixuan"
+      ],
+      "avatars": [
+        "qin_suyi.png"
+      ],
+      "aliases": [],
+      "aliases_vi": [
+        "Tần Tố Y"
+      ]
+    },
+    "bronie": {
+      "name": "Bronie",
+      "name_vi": "Bronie",
+      "wiki_page": "Bronie",
+      "is_npc": true,
+      "groups": [],
+      "avatars": [
+        "haxxor_bunny.png"
+      ],
+      "aliases": [
+        "Haxxor Bunny"
+      ],
+      "aliases_vi": [
+        "Haxxor Bunny"
+      ]
+    },
+    "delta": {
+      "name": "Delta",
+      "name_vi": "Delta",
+      "wiki_page": "Delta",
+      "is_npc": true,
+      "groups": [],
+      "avatars": [
+        "fervent_tempo.png"
+      ],
+      "aliases": [
+        "Fervent Tempo"
+      ],
+      "aliases_vi": [
+        "Fervent Tempo"
+      ]
+    },
+    "irene_adler": {
+      "name": "Irene Adler",
+      "name_vi": "Irene Adler",
+      "wiki_page": "Irene Adler",
+      "is_npc": true,
+      "groups": [],
+      "avatars": [
+        "fallen_rosemary.png"
+      ],
+      "aliases": [
+        "Fallen Rosemary"
+      ],
+      "aliases_vi": [
+        "Fallen Rosemary"
+      ]
     }
   },
   "default_avatar": "anonymous.png"
