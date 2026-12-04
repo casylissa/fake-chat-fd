@@ -5,10 +5,10 @@
   "game_name_vi": "Honkai Impact 3rd",
   "asset_dir": "asset/hi3",
   "wiki_url": "https://honkaiimpact3.fandom.com",
-  "total_characters": 120,
+  "total_characters": 123,
   "total_playable": 45,
-  "total_npcs": 75,
-  "total_avatars": 196,
+  "total_npcs": 78,
+  "total_avatars": 199,
   "groups": {
     "negentropy": {
       "name": "Negentropy (Anti-Entropy)",
@@ -78,11 +78,11 @@
         "vill_v",
         "kalpas",
         "su",
-        "yae_sakura",
+        "sakura",
         "kosma",
         "mobius",
         "griseo",
-        "fu_hua",
+        "hua",
         "pardofelis"
       ]
     },
@@ -197,11 +197,11 @@
         "vill_v",
         "kalpas",
         "su",
-        "yae_sakura",
+        "sakura",
         "kosma",
         "mobius",
         "griseo",
-        "fu_hua",
+        "hua",
         "pardofelis",
         "dr_mei"
       ]
@@ -268,17 +268,18 @@
         "vill_v",
         "kalpas",
         "su",
-        "yae_sakura",
+        "sakura",
         "kosma",
         "mobius",
         "griseo",
-        "fu_hua",
+        "hua",
         "pardofelis",
         "dr_mei",
         "nuwa",
         "fuxi",
         "einstein_previous_era",
-        "higokumaru"
+        "higokumaru",
+        "himeko_pe"
       ]
     },
     "historical_figures": {
@@ -492,12 +493,8 @@
         "arctic_kriegsmesser.png",
         "vermilion_knight_eclipse.png"
       ],
-      "aliases": [
-        "Himeko"
-      ],
-      "aliases_vi": [
-        "Himeko"
-      ]
+      "aliases": [],
+      "aliases_vi": []
     },
     "theresa_apocalypse": {
       "name": "Theresa Apocalypse",
@@ -535,10 +532,7 @@
       "groups": [
         "schicksal",
         "st_freya",
-        "flame_chasers",
-        "herrschers",
-        "fire_moth",
-        "previous_era"
+        "herrschers"
       ],
       "avatars": [
         "fu_hua.png",
@@ -551,13 +545,11 @@
         "fenghuang_of_vicissitude.png"
       ],
       "aliases": [
-        "Hua",
         "Jingwei",
         "Celestial Phoenix",
         "Herrscher of Sentience"
       ],
       "aliases_vi": [
-        "Hua",
         "Phù Hoa",
         "Tinh Vệ",
         "Celestial Phoenix",
@@ -594,10 +586,7 @@
       "wiki_page": "Yae Sakura",
       "is_npc": false,
       "groups": [
-        "flame_chasers",
-        "fire_moth",
         "sakura_samsara",
-        "previous_era",
         "historical_figures"
       ],
       "avatars": [
@@ -607,12 +596,8 @@
         "goushinnso_memento.png",
         "darkbolt_jonin.png"
       ],
-      "aliases": [
-        "Sakura"
-      ],
-      "aliases_vi": [
-        "Sakura"
-      ]
+      "aliases": [],
+      "aliases_vi": []
     },
     "kallen_kaslana": {
       "name": "Kallen Kaslana",
@@ -2028,6 +2013,52 @@
       ],
       "avatars": [
         "nahralab.png"
+      ],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "himeko_pe": {
+      "name": "HIMEKO",
+      "name_vi": "HIMEKO",
+      "wiki_page": "HIMEKO",
+      "is_npc": true,
+      "groups": [
+        "previous_era"
+      ],
+      "avatars": [
+        "himeko.png"
+      ],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "sakura": {
+      "name": "SAKURA",
+      "name_vi": "SAKURA",
+      "wiki_page": "SAKURA",
+      "is_npc": true,
+      "groups": [
+        "flame_chasers",
+        "fire_moth",
+        "previous_era"
+      ],
+      "avatars": [
+        "sakura.png"
+      ],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "hua": {
+      "name": "HUA",
+      "name_vi": "HUA",
+      "wiki_page": "HUA",
+      "is_npc": true,
+      "groups": [
+        "flame_chasers",
+        "fire_moth",
+        "previous_era"
+      ],
+      "avatars": [
+        "hua.png"
       ],
       "aliases": [],
       "aliases_vi": []
