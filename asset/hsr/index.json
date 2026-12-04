@@ -5,10 +5,10 @@
   "game_name_vi": "Honkai: Star Rail",
   "asset_dir": "asset/hsr",
   "wiki_url": "https://honkai-star-rail.fandom.com",
-  "total_characters": 149,
-  "total_playable": 90,
-  "total_npcs": 59,
-  "total_avatars": 196,
+  "total_characters": 158,
+  "total_playable": 92,
+  "total_npcs": 66,
+  "total_avatars": 206,
   "groups": {
     "astral_express": {
       "name": "Astral Express",
@@ -24,7 +24,8 @@
         "mikhail",
         "tiernan",
         "razalina",
-        "shush"
+        "shush",
+        "akivili"
       ]
     },
     "stellaron_hunters": {
@@ -57,7 +58,8 @@
         "screwllum",
         "stephen_lloyd",
         "polka_kakamond",
-        "chadwick"
+        "chadwick",
+        "zandar"
       ]
     },
     "intelligentsia_guild": {
@@ -121,7 +123,8 @@
         "huaiyan",
         "cirrus",
         "baiheng",
-        "yao_guang"
+        "yao_guang",
+        "shuhu"
       ]
     },
     "high_cloud_quintet": {
@@ -169,7 +172,8 @@
         "mr_reca",
         "mikhail",
         "gopher_wood",
-        "oti_alfalfa"
+        "oti_alfalfa",
+        "xipe"
       ]
     },
     "masked_fools": {
@@ -197,7 +201,8 @@
       "name": "Knights of Beauty",
       "name_vi": "Hiệp Sĩ Thuần Mỹ",
       "members": [
-        "argenti"
+        "argenti",
+        "idrila"
       ]
     },
     "annihilation_gang": {
@@ -247,7 +252,12 @@
         "ix",
         "aha",
         "aeon_aha",
-        "tazzyroth"
+        "tazzyroth",
+        "akivili",
+        "xipe",
+        "hooh",
+        "idrila",
+        "terminus"
       ]
     },
     "antimatter_legion": {
@@ -272,7 +282,9 @@
       "name_vi": "Chúa Tể Diệt Chủng",
       "members": [
         "phantylia",
-        "asat_pramad"
+        "asat_pramad",
+        "zephyro",
+        "irontomb"
       ]
     },
     "planarcadia": {
@@ -326,6 +338,21 @@
       "name_vi": "Pteruges-V",
       "members": [
         "kafka"
+      ]
+    },
+    "ten_stonehearts": {
+      "name": "Ten Stonehearts",
+      "name_vi": "10 Người Có Trái Tim Đá",
+      "members": [
+        "diamond",
+        "topaz_and_numby",
+        "aventurine",
+        "jade",
+        "sugilite",
+        "opal",
+        "obsidian",
+        "pearl",
+        "sapphire"
       ]
     }
   },
@@ -813,7 +840,8 @@
         "high_cloud_quintet"
       ],
       "avatars": [
-        "blade.png"
+        "blade.png",
+        "mortenax_blade.png"
       ],
       "aliases": [
         "Yingxing",
@@ -915,7 +943,8 @@
       "wiki_page": "Topaz & Numby",
       "is_npc": false,
       "groups": [
-        "ipc_ten_stonehearts"
+        "ipc_ten_stonehearts",
+        "ten_stonehearts"
       ],
       "avatars": [
         "topaz_numby.png"
@@ -1043,7 +1072,8 @@
       "is_npc": false,
       "groups": [
         "ipc_ten_stonehearts",
-        "sigonia"
+        "sigonia",
+        "ten_stonehearts"
       ],
       "avatars": [
         "aventurine.png",
@@ -1132,7 +1162,8 @@
       "wiki_page": "Jade",
       "is_npc": false,
       "groups": [
-        "ipc_ten_stonehearts"
+        "ipc_ten_stonehearts",
+        "ten_stonehearts"
       ],
       "avatars": [
         "jade.png"
@@ -1849,7 +1880,8 @@
       "wiki_page": "Obsidian",
       "is_npc": true,
       "groups": [
-        "ipc_ten_stonehearts"
+        "ipc_ten_stonehearts",
+        "ten_stonehearts"
       ],
       "avatars": [
         "obsidian.png"
@@ -1863,7 +1895,8 @@
       "wiki_page": "Sapphire",
       "is_npc": true,
       "groups": [
-        "ipc_ten_stonehearts"
+        "ipc_ten_stonehearts",
+        "ten_stonehearts"
       ],
       "avatars": [
         "sapphire.png"
@@ -1877,7 +1910,8 @@
       "wiki_page": "Opal",
       "is_npc": true,
       "groups": [
-        "ipc_ten_stonehearts"
+        "ipc_ten_stonehearts",
+        "ten_stonehearts"
       ],
       "avatars": [
         "opal.png"
@@ -1889,9 +1923,10 @@
       "name": "Pearl",
       "name_vi": "Pearl",
       "wiki_page": "Pearl",
-      "is_npc": true,
+      "is_npc": false,
       "groups": [
-        "ipc_ten_stonehearts"
+        "ipc_ten_stonehearts",
+        "ten_stonehearts"
       ],
       "avatars": [
         "pearl.png",
@@ -1906,7 +1941,8 @@
       "wiki_page": "Sugilite",
       "is_npc": true,
       "groups": [
-        "ipc_ten_stonehearts"
+        "ipc_ten_stonehearts",
+        "ten_stonehearts"
       ],
       "avatars": [
         "sugilite.png"
@@ -1920,7 +1956,8 @@
       "wiki_page": "Diamond",
       "is_npc": true,
       "groups": [
-        "ipc_ten_stonehearts"
+        "ipc_ten_stonehearts",
+        "ten_stonehearts"
       ],
       "avatars": [
         "diamond.png"
@@ -1960,7 +1997,7 @@
       "name": "Constance",
       "name_vi": "Constance",
       "wiki_page": "Constance",
-      "is_npc": true,
+      "is_npc": false,
       "groups": [
         "annihilation_gang"
       ],
@@ -1971,7 +2008,8 @@
         "The Dahlia"
       ],
       "aliases_vi": [
-        "Dahlia"
+        "Dahlia",
+        "The Dahlia"
       ]
     },
     "caterina": {
@@ -2608,6 +2646,139 @@
       "groups": [],
       "avatars": [
         "furbo.png"
+      ],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "zandar": {
+      "name": "Zandar One Kuwabara",
+      "name_vi": "Zandar One Kuwabara",
+      "wiki_page": "Zandar One Kuwabara",
+      "is_npc": true,
+      "groups": [
+        "genius_society"
+      ],
+      "avatars": [
+        "zandar.png"
+      ],
+      "aliases": [
+        "Zandar"
+      ],
+      "aliases_vi": [
+        "Zandar"
+      ]
+    },
+    "zephyro": {
+      "name": "Zephyro",
+      "name_vi": "Zephyro",
+      "wiki_page": "Zephyro",
+      "is_npc": true,
+      "groups": [
+        "lord_ravagers"
+      ],
+      "avatars": [
+        "zephyro.png"
+      ],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "irontomb": {
+      "name": "Irontomb",
+      "name_vi": "Irontomb",
+      "wiki_page": "Irontomb",
+      "is_npc": true,
+      "groups": [
+        "lord_ravagers"
+      ],
+      "avatars": [
+        "irontomb.png"
+      ],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "akivili": {
+      "name": "Akivili",
+      "name_vi": "Akivili",
+      "wiki_page": "Akivili",
+      "is_npc": true,
+      "groups": [
+        "aeons",
+        "astral_express"
+      ],
+      "avatars": [
+        "akivili.png"
+      ],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "xipe": {
+      "name": "Xipe",
+      "name_vi": "Xipe",
+      "wiki_page": "Xipe",
+      "is_npc": true,
+      "groups": [
+        "aeons",
+        "penacony"
+      ],
+      "avatars": [
+        "xipe.png"
+      ],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "hooh": {
+      "name": "HooH",
+      "name_vi": "HooH",
+      "wiki_page": "HooH",
+      "is_npc": true,
+      "groups": [
+        "aeons"
+      ],
+      "avatars": [
+        "hooh.png"
+      ],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "idrila": {
+      "name": "Idrila",
+      "name_vi": "Idrila",
+      "wiki_page": "Idrila",
+      "is_npc": true,
+      "groups": [
+        "aeons",
+        "knights_of_beauty"
+      ],
+      "avatars": [
+        "idrila.png"
+      ],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "terminus": {
+      "name": "Terminus",
+      "name_vi": "Terminus",
+      "wiki_page": "Terminus",
+      "is_npc": true,
+      "groups": [
+        "aeons"
+      ],
+      "avatars": [
+        "terminus.png"
+      ],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "shuhu": {
+      "name": "Shuhu",
+      "name_vi": "Shuhu",
+      "wiki_page": "Shuhu",
+      "is_npc": true,
+      "groups": [
+        "xianzhou_alliance"
+      ],
+      "avatars": [
+        "shuhu.png"
       ],
       "aliases": [],
       "aliases_vi": []
