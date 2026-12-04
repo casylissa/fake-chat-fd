@@ -2,15 +2,17 @@
   "game": "hsr",
   "game_id": "honkai_star_rail",
   "game_name": "Honkai: Star Rail",
+  "game_name_vi": "Honkai: Star Rail",
   "asset_dir": "asset/hsr",
   "wiki_url": "https://honkai-star-rail.fandom.com",
-  "total_characters": 148,
-  "total_playable": 89,
+  "total_characters": 149,
+  "total_playable": 90,
   "total_npcs": 59,
-  "total_avatars": 191,
+  "total_avatars": 196,
   "groups": {
     "astral_express": {
       "name": "Astral Express",
+      "name_vi": "Đội Tàu Astral",
       "members": [
         "trailblazer",
         "march_7th",
@@ -26,6 +28,7 @@
     },
     "stellaron_hunters": {
       "name": "Stellaron Hunters",
+      "name_vi": "Thợ Săn Stellaron",
       "members": [
         "kafka",
         "blade",
@@ -36,6 +39,7 @@
     },
     "herta_space_station": {
       "name": "Herta Space Station",
+      "name_vi": "Trạm Không Gian Herta",
       "members": [
         "herta",
         "asta",
@@ -45,6 +49,7 @@
     },
     "genius_society": {
       "name": "Genius Society",
+      "name_vi": "Câu Lạc Bộ Thiên Tài",
       "members": [
         "herta",
         "ruan_mei",
@@ -56,6 +61,7 @@
     },
     "intelligentsia_guild": {
       "name": "Intelligentsia Guild",
+      "name_vi": "Hiệp Hội Trí Thức",
       "members": [
         "dr_ratio",
         "anaxa",
@@ -64,6 +70,7 @@
     },
     "jarilo_vi_belobog": {
       "name": "Jarilo-VI (Belobog)",
+      "name_vi": "Jarilo-VI (Belobog)",
       "members": [
         "bronya",
         "seele",
@@ -87,6 +94,7 @@
     },
     "xianzhou_alliance": {
       "name": "The Xianzhou Alliance",
+      "name_vi": "Liên Minh Tiên Châu",
       "members": [
         "jing_yuan",
         "yanqing",
@@ -111,11 +119,13 @@
         "tail",
         "huaiyan",
         "cirrus",
-        "baiheng"
+        "baiheng",
+        "yao_guang"
       ]
     },
     "high_cloud_quintet": {
       "name": "High-Cloud Quintet",
+      "name_vi": "Vân Thượng Ngũ Kiêu",
       "members": [
         "jing_yuan",
         "dan_heng",
@@ -126,6 +136,7 @@
     },
     "ipc_ten_stonehearts": {
       "name": "Interastral Peace Corporation (IPC)",
+      "name_vi": "Công Ty Hành Tinh Hòa Bình (IPC)",
       "members": [
         "topaz_and_numby",
         "aventurine",
@@ -137,11 +148,13 @@
         "pearl",
         "sugilite",
         "skott",
-        "oswaldo_schneider"
+        "oswaldo_schneider",
+        "numby"
       ]
     },
     "penacony": {
       "name": "Penacony (The Family & Guests)",
+      "name_vi": "Penacony (Gia Tộc & Khách Mời)",
       "members": [
         "robin",
         "sunday",
@@ -152,18 +165,22 @@
         "acheron",
         "siobhan",
         "mr_reca",
-        "mikhail"
+        "mikhail",
+        "gopher_wood"
       ]
     },
     "masked_fools": {
       "name": "Masked Fools",
+      "name_vi": "Kẻ Ngốc Đeo Mặt Nạ",
       "members": [
         "sampo",
-        "sparkle"
+        "sparkle",
+        "sparxie"
       ]
     },
     "galaxy_rangers": {
       "name": "Galaxy Rangers",
+      "name_vi": "Du Hiệp Ngân Hà",
       "members": [
         "boothill",
         "rappa",
@@ -172,12 +189,14 @@
     },
     "knights_of_beauty": {
       "name": "Knights of Beauty",
+      "name_vi": "Hiệp Sĩ Thuần Mỹ",
       "members": [
         "argenti"
       ]
     },
     "annihilation_gang": {
       "name": "Annihilation Gang (Ever-Flame Mansion)",
+      "name_vi": "Băng Hủy Diệt (Dinh Thự Lửa Vĩnh Hằng)",
       "members": [
         "duke_inferno",
         "constance",
@@ -188,6 +207,7 @@
     },
     "amphoreus_chrysos_heirs": {
       "name": "Amphoreus (Chrysos Heirs)",
+      "name_vi": "Amphoreus (Hậu Duệ Chrysos)",
       "members": [
         "aglaea",
         "tribbie",
@@ -203,13 +223,57 @@
         "lygus",
         "krateros",
         "caenis",
-        "mem"
+        "mem",
+        "polyxia",
+        "ica"
+      ]
+    },
+    "aeons": {
+      "name": "Aeons",
+      "name_vi": "Aeon",
+      "members": [
+        "nanook",
+        "lan",
+        "qlipoth",
+        "yaoshi",
+        "nous",
+        "fuli",
+        "ix",
+        "aha",
+        "aeon_aha",
+        "tazzyroth"
+      ]
+    },
+    "antimatter_legion": {
+      "name": "Antimatter Legion",
+      "name_vi": "Quân Đoàn Phản Vật Chất",
+      "members": [
+        "phantylia"
+      ]
+    },
+    "fate_collab": {
+      "name": "Fate Collaboration",
+      "name_vi": "Hợp Tác Fate",
+      "members": [
+        "saber",
+        "archer",
+        "rin_tohsaka",
+        "gilgamesh"
+      ]
+    },
+    "lord_ravagers": {
+      "name": "Lord Ravagers",
+      "name_vi": "Chúa Tể Diệt Chủng",
+      "members": [
+        "phantylia",
+        "asat_pramad"
       ]
     }
   },
   "characters": {
     "trailblazer": {
       "name": "Trailblazer",
+      "name_vi": "Nhà Khai Phá",
       "wiki_page": "Trailblazer",
       "is_npc": false,
       "groups": [
@@ -232,6 +296,7 @@
     },
     "march_7th": {
       "name": "March 7th",
+      "name_vi": "March 7th",
       "wiki_page": "March 7th",
       "is_npc": false,
       "groups": [
@@ -246,6 +311,7 @@
     },
     "dan_heng": {
       "name": "Dan Heng",
+      "name_vi": "Dan Heng",
       "wiki_page": "Dan Heng",
       "is_npc": false,
       "groups": [
@@ -260,6 +326,7 @@
     },
     "himeko": {
       "name": "Himeko",
+      "name_vi": "Himeko",
       "wiki_page": "Himeko",
       "is_npc": false,
       "groups": [
@@ -272,6 +339,7 @@
     },
     "welt": {
       "name": "Welt",
+      "name_vi": "Welt",
       "wiki_page": "Welt",
       "is_npc": false,
       "groups": [
@@ -283,17 +351,20 @@
     },
     "kafka": {
       "name": "Kafka",
+      "name_vi": "Kafka",
       "wiki_page": "Kafka",
       "is_npc": false,
       "groups": [
         "stellaron_hunters"
       ],
       "avatars": [
-        "kafka.png"
+        "kafka.png",
+        "kafka_2.png"
       ]
     },
     "silver_wolf": {
       "name": "Silver Wolf",
+      "name_vi": "Sói Bạc",
       "wiki_page": "Silver Wolf",
       "is_npc": false,
       "groups": [
@@ -306,6 +377,7 @@
     },
     "arlan": {
       "name": "Arlan",
+      "name_vi": "Arlan",
       "wiki_page": "Arlan",
       "is_npc": false,
       "groups": [
@@ -317,6 +389,7 @@
     },
     "asta": {
       "name": "Asta",
+      "name_vi": "Asta",
       "wiki_page": "Asta",
       "is_npc": false,
       "groups": [
@@ -328,6 +401,7 @@
     },
     "herta": {
       "name": "Herta",
+      "name_vi": "Herta",
       "wiki_page": "Herta",
       "is_npc": false,
       "groups": [
@@ -341,6 +415,7 @@
     },
     "bronya": {
       "name": "Bronya",
+      "name_vi": "Bronya",
       "wiki_page": "Bronya",
       "is_npc": false,
       "groups": [
@@ -352,6 +427,7 @@
     },
     "seele": {
       "name": "Seele",
+      "name_vi": "Seele",
       "wiki_page": "Seele",
       "is_npc": false,
       "groups": [
@@ -363,6 +439,7 @@
     },
     "serval": {
       "name": "Serval",
+      "name_vi": "Serval",
       "wiki_page": "Serval",
       "is_npc": false,
       "groups": [
@@ -374,6 +451,7 @@
     },
     "gepard": {
       "name": "Gepard",
+      "name_vi": "Gepard",
       "wiki_page": "Gepard",
       "is_npc": false,
       "groups": [
@@ -385,6 +463,7 @@
     },
     "natasha": {
       "name": "Natasha",
+      "name_vi": "Natasha",
       "wiki_page": "Natasha",
       "is_npc": false,
       "groups": [
@@ -396,6 +475,7 @@
     },
     "pela": {
       "name": "Pela",
+      "name_vi": "Pela",
       "wiki_page": "Pela",
       "is_npc": false,
       "groups": [
@@ -407,6 +487,7 @@
     },
     "clara": {
       "name": "Clara",
+      "name_vi": "Clara",
       "wiki_page": "Clara",
       "is_npc": false,
       "groups": [
@@ -418,6 +499,7 @@
     },
     "sampo": {
       "name": "Sampo",
+      "name_vi": "Sampo",
       "wiki_page": "Sampo",
       "is_npc": false,
       "groups": [
@@ -430,6 +512,7 @@
     },
     "hook": {
       "name": "Hook",
+      "name_vi": "Hook",
       "wiki_page": "Hook",
       "is_npc": false,
       "groups": [
@@ -441,6 +524,7 @@
     },
     "luka": {
       "name": "Luka",
+      "name_vi": "Luka",
       "wiki_page": "Luka",
       "is_npc": false,
       "groups": [
@@ -452,6 +536,7 @@
     },
     "lynx": {
       "name": "Lynx",
+      "name_vi": "Lynx",
       "wiki_page": "Lynx",
       "is_npc": false,
       "groups": [
@@ -463,6 +548,7 @@
     },
     "jing_yuan": {
       "name": "Jing Yuan",
+      "name_vi": "Jing Yuan",
       "wiki_page": "Jing Yuan",
       "is_npc": false,
       "groups": [
@@ -475,6 +561,7 @@
     },
     "yanqing": {
       "name": "Yanqing",
+      "name_vi": "Yanqing",
       "wiki_page": "Yanqing",
       "is_npc": false,
       "groups": [
@@ -486,6 +573,7 @@
     },
     "bailu": {
       "name": "Bailu",
+      "name_vi": "Bailu",
       "wiki_page": "Bailu",
       "is_npc": false,
       "groups": [
@@ -497,6 +585,7 @@
     },
     "tingyun": {
       "name": "Tingyun",
+      "name_vi": "Tingyun",
       "wiki_page": "Tingyun",
       "is_npc": false,
       "groups": [
@@ -509,6 +598,7 @@
     },
     "yukong": {
       "name": "Yukong",
+      "name_vi": "Yukong",
       "wiki_page": "Yukong",
       "is_npc": false,
       "groups": [
@@ -520,6 +610,7 @@
     },
     "qingque": {
       "name": "Qingque",
+      "name_vi": "Qingque",
       "wiki_page": "Qingque",
       "is_npc": false,
       "groups": [
@@ -531,6 +622,7 @@
     },
     "sushang": {
       "name": "Sushang",
+      "name_vi": "Sushang",
       "wiki_page": "Sushang",
       "is_npc": false,
       "groups": [
@@ -542,6 +634,7 @@
     },
     "luocha": {
       "name": "Luocha",
+      "name_vi": "Luocha",
       "wiki_page": "Luocha",
       "is_npc": false,
       "groups": [],
@@ -551,6 +644,7 @@
     },
     "blade": {
       "name": "Blade",
+      "name_vi": "Blade",
       "wiki_page": "Blade",
       "is_npc": false,
       "groups": [
@@ -563,6 +657,7 @@
     },
     "fu_xuan": {
       "name": "Fu Xuan",
+      "name_vi": "Fu Xuan",
       "wiki_page": "Fu Xuan",
       "is_npc": false,
       "groups": [
@@ -574,6 +669,7 @@
     },
     "jingliu": {
       "name": "Jingliu",
+      "name_vi": "Jingliu",
       "wiki_page": "Jingliu",
       "is_npc": false,
       "groups": [
@@ -586,6 +682,7 @@
     },
     "guinaifen": {
       "name": "Guinaifen",
+      "name_vi": "Guinaifen",
       "wiki_page": "Guinaifen",
       "is_npc": false,
       "groups": [
@@ -597,6 +694,7 @@
     },
     "huohuo": {
       "name": "Huohuo",
+      "name_vi": "Huohuo",
       "wiki_page": "Huohuo",
       "is_npc": false,
       "groups": [
@@ -608,6 +706,7 @@
     },
     "hanya": {
       "name": "Hanya",
+      "name_vi": "Hanya",
       "wiki_page": "Hanya",
       "is_npc": false,
       "groups": [
@@ -619,6 +718,7 @@
     },
     "xueyi": {
       "name": "Xueyi",
+      "name_vi": "Xueyi",
       "wiki_page": "Xueyi",
       "is_npc": false,
       "groups": [
@@ -630,6 +730,7 @@
     },
     "topaz_and_numby": {
       "name": "Topaz & Numby",
+      "name_vi": "Topaz & Numby",
       "wiki_page": "Topaz & Numby",
       "is_npc": false,
       "groups": [
@@ -641,6 +742,7 @@
     },
     "argenti": {
       "name": "Argenti",
+      "name_vi": "Argenti",
       "wiki_page": "Argenti",
       "is_npc": false,
       "groups": [
@@ -652,6 +754,7 @@
     },
     "ruan_mei": {
       "name": "Ruan Mei",
+      "name_vi": "Ruan Mei",
       "wiki_page": "Ruan Mei",
       "is_npc": false,
       "groups": [
@@ -664,6 +767,7 @@
     },
     "dr_ratio": {
       "name": "Dr. Ratio",
+      "name_vi": "Dr. Ratio",
       "wiki_page": "Dr. Ratio",
       "is_npc": false,
       "groups": [
@@ -675,6 +779,7 @@
     },
     "black_swan": {
       "name": "Black Swan",
+      "name_vi": "Black Swan",
       "wiki_page": "Black Swan",
       "is_npc": false,
       "groups": [
@@ -686,6 +791,7 @@
     },
     "sparkle": {
       "name": "Sparkle",
+      "name_vi": "Sparkle",
       "wiki_page": "Sparkle",
       "is_npc": false,
       "groups": [
@@ -698,6 +804,7 @@
     },
     "misha": {
       "name": "Misha",
+      "name_vi": "Misha",
       "wiki_page": "Misha",
       "is_npc": false,
       "groups": [
@@ -709,6 +816,7 @@
     },
     "acheron": {
       "name": "Acheron",
+      "name_vi": "Acheron",
       "wiki_page": "Acheron",
       "is_npc": false,
       "groups": [
@@ -721,6 +829,7 @@
     },
     "aventurine": {
       "name": "Aventurine",
+      "name_vi": "Aventurine",
       "wiki_page": "Aventurine",
       "is_npc": false,
       "groups": [
@@ -733,6 +842,7 @@
     },
     "gallagher": {
       "name": "Gallagher",
+      "name_vi": "Gallagher",
       "wiki_page": "Gallagher",
       "is_npc": false,
       "groups": [
@@ -744,6 +854,7 @@
     },
     "robin": {
       "name": "Robin",
+      "name_vi": "Robin",
       "wiki_page": "Robin",
       "is_npc": false,
       "groups": [
@@ -756,6 +867,7 @@
     },
     "boothill": {
       "name": "Boothill",
+      "name_vi": "Boothill",
       "wiki_page": "Boothill",
       "is_npc": false,
       "groups": [
@@ -767,6 +879,7 @@
     },
     "firefly": {
       "name": "Firefly",
+      "name_vi": "Firefly",
       "wiki_page": "Firefly",
       "is_npc": false,
       "groups": [
@@ -780,6 +893,7 @@
     },
     "jade": {
       "name": "Jade",
+      "name_vi": "Jade",
       "wiki_page": "Jade",
       "is_npc": false,
       "groups": [
@@ -791,6 +905,7 @@
     },
     "yunli": {
       "name": "Yunli",
+      "name_vi": "Yunli",
       "wiki_page": "Yunli",
       "is_npc": false,
       "groups": [
@@ -802,6 +917,7 @@
     },
     "jiaoqiu": {
       "name": "Jiaoqiu",
+      "name_vi": "Jiaoqiu",
       "wiki_page": "Jiaoqiu",
       "is_npc": false,
       "groups": [
@@ -813,6 +929,7 @@
     },
     "feixiao": {
       "name": "Feixiao",
+      "name_vi": "Feixiao",
       "wiki_page": "Feixiao",
       "is_npc": false,
       "groups": [
@@ -824,6 +941,7 @@
     },
     "moze": {
       "name": "Moze",
+      "name_vi": "Moze",
       "wiki_page": "Moze",
       "is_npc": false,
       "groups": [
@@ -835,6 +953,7 @@
     },
     "lingsha": {
       "name": "Lingsha",
+      "name_vi": "Lingsha",
       "wiki_page": "Lingsha",
       "is_npc": false,
       "groups": [
@@ -846,6 +965,7 @@
     },
     "rappa": {
       "name": "Rappa",
+      "name_vi": "Rappa",
       "wiki_page": "Rappa",
       "is_npc": false,
       "groups": [
@@ -857,6 +977,7 @@
     },
     "sunday": {
       "name": "Sunday",
+      "name_vi": "Sunday",
       "wiki_page": "Sunday",
       "is_npc": false,
       "groups": [
@@ -870,6 +991,7 @@
     },
     "aglaea": {
       "name": "Aglaea",
+      "name_vi": "Aglaea",
       "wiki_page": "Aglaea",
       "is_npc": false,
       "groups": [
@@ -881,6 +1003,7 @@
     },
     "tribbie": {
       "name": "Tribbie",
+      "name_vi": "Tribbie",
       "wiki_page": "Tribbie",
       "is_npc": false,
       "groups": [
@@ -894,6 +1017,7 @@
     },
     "mydei": {
       "name": "Mydei",
+      "name_vi": "Mydei",
       "wiki_page": "Mydei",
       "is_npc": false,
       "groups": [
@@ -906,6 +1030,7 @@
     },
     "castorice": {
       "name": "Castorice",
+      "name_vi": "Castorice",
       "wiki_page": "Castorice",
       "is_npc": false,
       "groups": [
@@ -919,6 +1044,7 @@
     },
     "anaxa": {
       "name": "Anaxa",
+      "name_vi": "Anaxa",
       "wiki_page": "Anaxa",
       "is_npc": false,
       "groups": [
@@ -931,6 +1057,7 @@
     },
     "hyacine": {
       "name": "Hyacine",
+      "name_vi": "Hyacine",
       "wiki_page": "Hyacine",
       "is_npc": false,
       "groups": [
@@ -944,6 +1071,7 @@
     },
     "cipher": {
       "name": "Cipher",
+      "name_vi": "Cipher",
       "wiki_page": "Cipher",
       "is_npc": false,
       "groups": [
@@ -955,6 +1083,7 @@
     },
     "phainon": {
       "name": "Phainon",
+      "name_vi": "Phainon",
       "wiki_page": "Phainon",
       "is_npc": false,
       "groups": [
@@ -968,6 +1097,7 @@
     },
     "hysilens": {
       "name": "Hysilens",
+      "name_vi": "Hysilens",
       "wiki_page": "Hysilens",
       "is_npc": false,
       "groups": [
@@ -979,6 +1109,7 @@
     },
     "cerydra": {
       "name": "Cerydra",
+      "name_vi": "Cerydra",
       "wiki_page": "Cerydra",
       "is_npc": false,
       "groups": [
@@ -990,6 +1121,7 @@
     },
     "cyrene": {
       "name": "Cyrene",
+      "name_vi": "Cyrene",
       "wiki_page": "Cyrene",
       "is_npc": false,
       "groups": [
@@ -1002,24 +1134,31 @@
     },
     "saber": {
       "name": "Saber",
+      "name_vi": "Saber",
       "wiki_page": "Saber",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "fate_collab"
+      ],
       "avatars": [
         "saber.png"
       ]
     },
     "archer": {
       "name": "Archer",
+      "name_vi": "Archer",
       "wiki_page": "Archer",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "fate_collab"
+      ],
       "avatars": [
         "archer.png"
       ]
     },
     "pom_pom": {
       "name": "Pom-Pom",
+      "name_vi": "Pom-Pom",
       "wiki_page": "Pom-Pom",
       "is_npc": true,
       "groups": [
@@ -1032,6 +1171,7 @@
     },
     "peppy": {
       "name": "Peppy",
+      "name_vi": "Peppy",
       "wiki_page": "Peppy",
       "is_npc": true,
       "groups": [
@@ -1043,6 +1183,7 @@
     },
     "screwllum": {
       "name": "Screwllum",
+      "name_vi": "Screwllum",
       "wiki_page": "Screwllum",
       "is_npc": true,
       "groups": [
@@ -1054,6 +1195,7 @@
     },
     "stephen_lloyd": {
       "name": "Stephen Lloyd",
+      "name_vi": "Stephen Lloyd",
       "wiki_page": "Stephen Lloyd",
       "is_npc": true,
       "groups": [
@@ -1065,6 +1207,7 @@
     },
     "polka_kakamond": {
       "name": "Polka Kakamond",
+      "name_vi": "Polka Kakamond",
       "wiki_page": "Polka Kakamond",
       "is_npc": true,
       "groups": [
@@ -1076,6 +1219,7 @@
     },
     "cocolia": {
       "name": "Cocolia",
+      "name_vi": "Cocolia",
       "wiki_page": "Cocolia",
       "is_npc": true,
       "groups": [
@@ -1088,6 +1232,7 @@
     },
     "oleg": {
       "name": "Oleg",
+      "name_vi": "Oleg",
       "wiki_page": "Oleg",
       "is_npc": true,
       "groups": [
@@ -1099,6 +1244,7 @@
     },
     "svarog": {
       "name": "Svarog",
+      "name_vi": "Svarog",
       "wiki_page": "Svarog",
       "is_npc": true,
       "groups": [
@@ -1110,6 +1256,7 @@
     },
     "dunn": {
       "name": "Dunn",
+      "name_vi": "Dunn",
       "wiki_page": "Dunn",
       "is_npc": true,
       "groups": [
@@ -1121,6 +1268,7 @@
     },
     "julian": {
       "name": "Julian",
+      "name_vi": "Julian",
       "wiki_page": "Julian",
       "is_npc": true,
       "groups": [
@@ -1132,6 +1280,7 @@
     },
     "cyrille": {
       "name": "Cyrille",
+      "name_vi": "Cyrille",
       "wiki_page": "Cyrille",
       "is_npc": true,
       "groups": [
@@ -1143,6 +1292,7 @@
     },
     "pascal": {
       "name": "Pascal",
+      "name_vi": "Pascal",
       "wiki_page": "Pascal",
       "is_npc": true,
       "groups": [
@@ -1154,6 +1304,7 @@
     },
     "diting": {
       "name": "Diting",
+      "name_vi": "Diting",
       "wiki_page": "Diting",
       "is_npc": true,
       "groups": [
@@ -1165,6 +1316,7 @@
     },
     "dan_shu": {
       "name": "Dan Shu",
+      "name_vi": "Dan Shu",
       "wiki_page": "Dan Shu",
       "is_npc": true,
       "groups": [
@@ -1176,15 +1328,20 @@
     },
     "phantylia": {
       "name": "Phantylia",
+      "name_vi": "Phantylia",
       "wiki_page": "Phantylia",
       "is_npc": true,
-      "groups": [],
+      "groups": [
+        "antimatter_legion",
+        "lord_ravagers"
+      ],
       "avatars": [
         "phantylia.png"
       ]
     },
     "cirrus": {
       "name": "Cirrus",
+      "name_vi": "Cirrus",
       "wiki_page": "Cirrus",
       "is_npc": true,
       "groups": [
@@ -1196,6 +1353,7 @@
     },
     "tail": {
       "name": "Tail",
+      "name_vi": "Tail",
       "wiki_page": "Tail",
       "is_npc": true,
       "groups": [
@@ -1207,6 +1365,7 @@
     },
     "huaiyan": {
       "name": "Huaiyan",
+      "name_vi": "Huaiyan",
       "wiki_page": "Huaiyan",
       "is_npc": true,
       "groups": [
@@ -1218,6 +1377,7 @@
     },
     "baiheng": {
       "name": "Baiheng",
+      "name_vi": "Baiheng",
       "wiki_page": "Baiheng",
       "is_npc": true,
       "groups": [
@@ -1230,6 +1390,7 @@
     },
     "skott": {
       "name": "Skott",
+      "name_vi": "Skott",
       "wiki_page": "Skott",
       "is_npc": true,
       "groups": [
@@ -1241,6 +1402,7 @@
     },
     "hoolay": {
       "name": "Hoolay",
+      "name_vi": "Hoolay",
       "wiki_page": "Hoolay",
       "is_npc": true,
       "groups": [],
@@ -1250,6 +1412,7 @@
     },
     "mikhail": {
       "name": "Mikhail Char Legwork",
+      "name_vi": "Mikhail Char Legwork",
       "wiki_page": "Mikhail Char Legwork",
       "is_npc": true,
       "groups": [
@@ -1262,6 +1425,7 @@
     },
     "tiernan": {
       "name": "Tiernan",
+      "name_vi": "Tiernan",
       "wiki_page": "Tiernan",
       "is_npc": true,
       "groups": [
@@ -1273,6 +1437,7 @@
     },
     "razalina": {
       "name": "Razalina",
+      "name_vi": "Razalina",
       "wiki_page": "Razalina",
       "is_npc": true,
       "groups": [
@@ -1284,6 +1449,7 @@
     },
     "siobhan": {
       "name": "Siobhan",
+      "name_vi": "Siobhan",
       "wiki_page": "Siobhan",
       "is_npc": true,
       "groups": [
@@ -1295,6 +1461,7 @@
     },
     "chadwick": {
       "name": "Chadwick",
+      "name_vi": "Chadwick",
       "wiki_page": "Chadwick",
       "is_npc": true,
       "groups": [
@@ -1307,6 +1474,7 @@
     },
     "mr_reca": {
       "name": "Mr. Reca",
+      "name_vi": "Mr. Reca",
       "wiki_page": "Mr. Reca",
       "is_npc": true,
       "groups": [
@@ -1318,6 +1486,7 @@
     },
     "obsidian": {
       "name": "Obsidian",
+      "name_vi": "Obsidian",
       "wiki_page": "Obsidian",
       "is_npc": true,
       "groups": [
@@ -1329,6 +1498,7 @@
     },
     "sapphire": {
       "name": "Sapphire",
+      "name_vi": "Sapphire",
       "wiki_page": "Sapphire",
       "is_npc": true,
       "groups": [
@@ -1340,6 +1510,7 @@
     },
     "opal": {
       "name": "Opal",
+      "name_vi": "Opal",
       "wiki_page": "Opal",
       "is_npc": true,
       "groups": [
@@ -1351,6 +1522,7 @@
     },
     "pearl": {
       "name": "Pearl",
+      "name_vi": "Pearl",
       "wiki_page": "Pearl",
       "is_npc": true,
       "groups": [
@@ -1363,6 +1535,7 @@
     },
     "sugilite": {
       "name": "Sugilite",
+      "name_vi": "Sugilite",
       "wiki_page": "Sugilite",
       "is_npc": true,
       "groups": [
@@ -1374,6 +1547,7 @@
     },
     "diamond": {
       "name": "Diamond",
+      "name_vi": "Diamond",
       "wiki_page": "Diamond",
       "is_npc": true,
       "groups": [
@@ -1385,6 +1559,7 @@
     },
     "elio": {
       "name": "Elio",
+      "name_vi": "Elio",
       "wiki_page": "Elio",
       "is_npc": true,
       "groups": [
@@ -1396,6 +1571,7 @@
     },
     "duke_inferno": {
       "name": "Duke Inferno",
+      "name_vi": "Duke Inferno",
       "wiki_page": "Duke Inferno",
       "is_npc": true,
       "groups": [
@@ -1407,6 +1583,7 @@
     },
     "constance": {
       "name": "Constance",
+      "name_vi": "Constance",
       "wiki_page": "Constance",
       "is_npc": true,
       "groups": [
@@ -1418,6 +1595,7 @@
     },
     "caterina": {
       "name": "Caterina",
+      "name_vi": "Caterina",
       "wiki_page": "Caterina",
       "is_npc": true,
       "groups": [
@@ -1429,6 +1607,7 @@
     },
     "dubra": {
       "name": "Dubra",
+      "name_vi": "Dubra",
       "wiki_page": "Dubra",
       "is_npc": true,
       "groups": [
@@ -1440,6 +1619,7 @@
     },
     "akash": {
       "name": "Akash",
+      "name_vi": "Akash",
       "wiki_page": "Akash",
       "is_npc": true,
       "groups": [
@@ -1451,6 +1631,7 @@
     },
     "oswaldo_schneider": {
       "name": "Oswaldo Schneider",
+      "name_vi": "Oswaldo Schneider",
       "wiki_page": "Oswaldo Schneider",
       "is_npc": true,
       "groups": [
@@ -1462,17 +1643,20 @@
     },
     "lygus": {
       "name": "Lygus",
+      "name_vi": "Lygus",
       "wiki_page": "Lygus",
       "is_npc": true,
       "groups": [
         "amphoreus_chrysos_heirs"
       ],
       "avatars": [
-        "lygus.png"
+        "lygus.png",
+        "lygus_2.png"
       ]
     },
     "krateros": {
       "name": "Krateros",
+      "name_vi": "Krateros",
       "wiki_page": "Krateros",
       "is_npc": true,
       "groups": [
@@ -1484,6 +1668,7 @@
     },
     "caenis": {
       "name": "Caenis",
+      "name_vi": "Caenis",
       "wiki_page": "Caenis",
       "is_npc": true,
       "groups": [
@@ -1495,6 +1680,7 @@
     },
     "mem": {
       "name": "Mem",
+      "name_vi": "Mem",
       "wiki_page": "Mem",
       "is_npc": true,
       "groups": [
@@ -1506,9 +1692,12 @@
     },
     "aeon_aha": {
       "name": "Aeon Aha",
+      "name_vi": "Aeon Aha",
       "wiki_page": "Aeon Aha",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "aeons"
+      ],
       "avatars": [
         "aeon_aha.png",
         "aeon_aha_2.png",
@@ -1517,6 +1706,7 @@
     },
     "ashveil": {
       "name": "Ashveil",
+      "name_vi": "Ashveil",
       "wiki_page": "Ashveil",
       "is_npc": false,
       "groups": [],
@@ -1526,6 +1716,7 @@
     },
     "astra_yao": {
       "name": "Astra Yao",
+      "name_vi": "Astra Yao",
       "wiki_page": "Astra Yao",
       "is_npc": false,
       "groups": [],
@@ -1535,6 +1726,7 @@
     },
     "evanescia": {
       "name": "Evanescia",
+      "name_vi": "Evanescia",
       "wiki_page": "Evanescia",
       "is_npc": false,
       "groups": [],
@@ -1545,6 +1737,7 @@
     },
     "ellen": {
       "name": "Ellen",
+      "name_vi": "Ellen",
       "wiki_page": "Ellen",
       "is_npc": false,
       "groups": [],
@@ -1554,27 +1747,36 @@
     },
     "gilgamesh": {
       "name": "Gilgamesh",
+      "name_vi": "Gilgamesh",
       "wiki_page": "Gilgamesh",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "fate_collab"
+      ],
       "avatars": [
         "gilgamesh.png"
       ]
     },
     "rin_tohsaka": {
       "name": "Rin Tohsaka",
+      "name_vi": "Rin Tohsaka",
       "wiki_page": "Rin Tohsaka",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "fate_collab"
+      ],
       "avatars": [
         "rin_tohsaka.png"
       ]
     },
     "sparxie": {
       "name": "Sparxie",
+      "name_vi": "Sparxie",
       "wiki_page": "Sparxie",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "masked_fools"
+      ],
       "avatars": [
         "sparxie.png",
         "sparxie_2.png"
@@ -1582,105 +1784,139 @@
     },
     "yao_guang": {
       "name": "Yao Guang",
+      "name_vi": "Yao Guang",
       "wiki_page": "Yao Guang",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "xianzhou_alliance"
+      ],
       "avatars": [
         "yao_guang.png"
       ]
     },
     "nous": {
       "name": "Nous",
+      "name_vi": "Nous",
       "wiki_page": "Nous",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "aeons"
+      ],
       "avatars": [
         "nous.png"
       ]
     },
     "tazzyroth": {
       "name": "Tazzyroth",
+      "name_vi": "Tazzyroth",
       "wiki_page": "Tazzyroth",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "aeons"
+      ],
       "avatars": [
         "tazzyroth.png"
       ]
     },
     "aha": {
       "name": "Aha",
+      "name_vi": "Aha",
       "wiki_page": "Aha",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "aeons"
+      ],
       "avatars": [
         "aha.png"
       ]
     },
     "fuli": {
       "name": "Fuli",
+      "name_vi": "Fuli",
       "wiki_page": "Fuli",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "aeons"
+      ],
       "avatars": [
         "fuli.png"
       ]
     },
     "ix": {
       "name": "Ix",
+      "name_vi": "Ix",
       "wiki_page": "Ix",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "aeons"
+      ],
       "avatars": [
         "ix.png"
       ]
     },
     "yaoshi": {
       "name": "Yaoshi",
+      "name_vi": "Yaoshi",
       "wiki_page": "Yaoshi",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "aeons"
+      ],
       "avatars": [
         "yaoshi.png"
       ]
     },
     "qlipoth": {
       "name": "Qlipoth",
+      "name_vi": "Qlipoth",
       "wiki_page": "Qlipoth",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "aeons"
+      ],
       "avatars": [
         "qlipoth.png"
       ]
     },
     "nanook": {
       "name": "Nanook",
+      "name_vi": "Nanook",
       "wiki_page": "Nanook",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "aeons"
+      ],
       "avatars": [
         "nanook.png"
       ]
     },
     "lan": {
       "name": "Lan",
+      "name_vi": "Lan",
       "wiki_page": "Lan",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "aeons"
+      ],
       "avatars": [
         "lan.png"
       ]
     },
     "asat_pramad": {
       "name": "Asad Pramad",
+      "name_vi": "Asad Pramad",
       "wiki_page": "Asad Pramad",
       "is_npc": true,
-      "groups": [],
+      "groups": [
+        "lord_ravagers"
+      ],
       "avatars": [
         "asat_pramad.png"
       ]
     },
     "anonymous": {
       "name": "Anonymous",
+      "name_vi": "Anonymous",
       "wiki_page": "Anonymous",
       "is_npc": false,
       "groups": [],
@@ -1690,15 +1926,18 @@
     },
     "fulwish": {
       "name": "Fulwish",
+      "name_vi": "Fulwish",
       "wiki_page": "Fulwish",
       "is_npc": true,
       "groups": [],
       "avatars": [
-        "fulwish.png"
+        "fulwish.png",
+        "fulwish_2.png"
       ]
     },
     "giovanni": {
       "name": "Giovanni",
+      "name_vi": "Giovanni",
       "wiki_page": "Giovanni",
       "is_npc": true,
       "groups": [],
@@ -1708,24 +1947,30 @@
     },
     "graphia": {
       "name": "Murata Graphia",
+      "name_vi": "Murata Graphia",
       "wiki_page": "Murata Graphia",
       "is_npc": true,
       "groups": [],
       "avatars": [
-        "graphia.png"
+        "graphia.png",
+        "graphia_2.png"
       ]
     },
     "gopher_wood": {
       "name": "Gopher Wood",
+      "name_vi": "Gopher Wood",
       "wiki_page": "Gopher Wood",
       "is_npc": true,
-      "groups": [],
+      "groups": [
+        "penacony"
+      ],
       "avatars": [
         "gopher_wood.png"
       ]
     },
     "kuchiba": {
       "name": "Kuchiba",
+      "name_vi": "Kuchiba",
       "wiki_page": "Kuchiba",
       "is_npc": true,
       "groups": [],
@@ -1735,15 +1980,19 @@
     },
     "ica": {
       "name": "Ica",
+      "name_vi": "Ica",
       "wiki_page": "Ica",
       "is_npc": true,
-      "groups": [],
+      "groups": [
+        "amphoreus_chrysos_heirs"
+      ],
       "avatars": [
         "ica.png"
       ]
     },
     "ryusuke": {
       "name": "Murata Ryusuke",
+      "name_vi": "Murata Ryusuke",
       "wiki_page": "Murata Ryusuke",
       "is_npc": true,
       "groups": [],
@@ -1753,6 +2002,7 @@
     },
     "zhongshan": {
       "name": "Zhongshan",
+      "name_vi": "Zhongshan",
       "wiki_page": "Zhongshan",
       "is_npc": true,
       "groups": [],
@@ -1762,6 +2012,7 @@
     },
     "shush": {
       "name": "Shush",
+      "name_vi": "Shush",
       "wiki_page": "Shush",
       "is_npc": true,
       "groups": [],
@@ -1771,24 +2022,31 @@
     },
     "numby": {
       "name": "Numby",
+      "name_vi": "Numby",
       "wiki_page": "Numby",
       "is_npc": true,
-      "groups": [],
+      "groups": [
+        "ipc_ten_stonehearts"
+      ],
       "avatars": [
         "numby.png"
       ]
     },
     "polyxia": {
       "name": "Polyxia",
+      "name_vi": "Polyxia",
       "wiki_page": "Polyxia",
       "is_npc": true,
-      "groups": [],
+      "groups": [
+        "amphoreus_chrysos_heirs"
+      ],
       "avatars": [
         "polyxia.png"
       ]
     },
     "oti_alfalfa": {
       "name": "Oti Alfalfa",
+      "name_vi": "Oti Alfalfa",
       "wiki_page": "Oti Alfalfa",
       "is_npc": true,
       "groups": [],
@@ -1798,6 +2056,7 @@
     },
     "calypso": {
       "name": "Calypso",
+      "name_vi": "Calypso",
       "wiki_page": "Calypso",
       "is_npc": true,
       "groups": [],
@@ -1807,12 +2066,24 @@
     },
     "micah": {
       "name": "Micah",
+      "name_vi": "Micah",
       "wiki_page": "Micah",
       "is_npc": true,
       "groups": [],
       "avatars": [
         "micah.png"
       ]
+    },
+    "furbo": {
+      "name": "Furbo",
+      "name_vi": "Furbo",
+      "wiki_page": "Furbo",
+      "is_npc": false,
+      "groups": [],
+      "avatars": [
+        "furbo.png"
+      ]
     }
-  }
+  },
+  "default_avatar": "anonymous.png"
 }
