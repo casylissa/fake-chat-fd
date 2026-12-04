@@ -4443,9 +4443,9 @@ const DEFAULT_SCRIPT = `[Hôm nay 09:00]
 
 [pin: Họp nhóm 14:00 · phòng 3B]
 [Nam]: Hôm nay họp lúc 14:00 nhé cả nhà! ☀️
-[Nam]: Nhớ đọc \`Ke_Hoach.pdf\` và **xác nhận** trước 12h
-[Tôi]: [reply: 1] Dạ em nhớ rồi, em đọc xong từ _tối qua_ ạ [seen: Nam]
-[Linh]: @Nam em đến sớm 15 phút được không? [react: 👍]
+[Nam]: Nhớ đọc \`Ke_Hoach.pdf\` và **xác nhận tham gia** trước 12h nhé!
+[Tôi]: [reply: 1] Ok anh [seen: Nam]
+[Linh]: @Nam em đến muộn 15 phút được không? [react: 👍]
 
 ===
 
@@ -4492,8 +4492,8 @@ const DEFAULT_SCRIPT = `[Hôm nay 09:00]
 
 [status: offline 4m]
 [divider: Tin nhắn mới]
-[Linh]: Cuối tuần này mình đi đâu nhỉ?
-[poll: Cuối tuần này đi đâu? | 12 | Lẩu Thái - 5 | Nướng BBQ - 7]
+[Linh]: Cuối tuần này mình đi ăn gì nhỉ?
+[poll: Cuối tuần này mình đi ăn gì nhỉ? | 12 | Lẩu Thái - 5 | Nướng BBQ - 7]
 
 ===
 
@@ -4501,7 +4501,7 @@ const DEFAULT_SCRIPT = `[Hôm nay 09:00]
 
 [Tôi]: [reply: 19] Em vote nướng BBQ! [delivered]
 [Nam]: [unsent]
-[Tôi]: ! Chốt lịch rồi nhé mọi người! [failed]
+[Tôi]: ! Chốt lịch nhé mọi người! [failed]
 [Linh]: [typing]`;
 
 const DEFAULT_USERS = [
@@ -5404,20 +5404,20 @@ const CHAR_GROUPS = {
     me: 'murata_himeko',
     script: `[Hôm nay 20:30]
 
-[Kiana Kaslana]: Captain ơi, hôm nay ai nấu cơm vậy?!
-[Raiden Mei]: Chị nấu rồi, đừng phá bếp nữa nhé Kiana
-[Bronya Zaychik]: Bronya xác nhận: lần trước nồi cơm của Kiana đã nổ [react: 😂]
-[Kiana Kaslana]: [reply: 3] Đó là tai nạn mà!!
+[Kiana Kaslana]: Có gì ăn chưa mọi người?
+[Raiden Mei]: Chị nấu rồi, đừng ăn vụng nữa nhé Kiana
+[Bronya Zaychik]: Bronya xác nhận: lần trước Kiana đã ăn gần hết gà rán, khiến chị Mei phải quay xe làm súp kem gà hầm [react: 😂]
+[Kiana Kaslana]: [reply: 3] Đó chỉ là tai nạn thôi mà!!
 
 ===
 
 [Hôm nay 20:36]
 
-[Murata Himeko]: [reply: 2] Mei nấu đó, ai cũng được ăn
+[Murata Himeko]: [reply: 2] Mei nấu món gì cũng ngon
 [Kiana Kaslana]: Yeah!! Mei là nhất ❤️
-[Seele Vollerei]: Cho tớ một phần nhé [seen: Kiana Kaslana, Raiden Mei]
+[Seele Vollerei]: Cho em một suất với nhé [seen: Kiana Kaslana, Raiden Mei]
 [Raiden Mei]: Seele cứ qua, chị để phần sẵn rồi
-[Murata Himeko]: [react: 👍] Cả nhà ăn xong còn họp nhé
+[Murata Himeko]: [react: 👍] Cả nhà ăn xong nhớ lịch tập luyện tác chiến đấy
 
 ===
 
@@ -5425,8 +5425,8 @@ const CHAR_GROUPS = {
 
 [Elysia]: Mọi người ơi~ tối nay ai đi dạo cùng chị không? ♪
 [Elysia]: [poll: Tối nay làm gì? | 6 | Đi dạo cùng Elysia - 3 | Xem phim - 2 | Ngủ sớm - 1]
-[Murata Himeko]: [reply: 10] [react: 👍] Chốt đi dạo nhé!
-[Bronya Zaychik]: [typing]`
+[Griseo]: [reply: 10] [react: 👍] Em cũng muốn đi
+[Kevin]: [typing]`
   },
   gi: {
     label: 'Genshin Impact', preset: 'gi', title: 'Hội Lữ Khách Teyvat', avatar: ['GI', '#d3bc8e'],
@@ -5434,8 +5434,8 @@ const CHAR_GROUPS = {
     script: `[Hôm nay 18:00]
 
 [Paimon]: Traveler! Hôm nay Paimon muốn ăn món gì đó thật ngon!
-[Paimon]: Cho Paimon gà Mondstadt được không?? 🍗
-[Venti]: Rượu táo thì sao? Mình bao nhé [react: 🍎]
+[Paimon]: Cho Paimon ăn gà Mondstadt được không?? 🍗
+[Venti]: Tôi muốn uống chút rượu táo! [react: 🍎]
 [Zhongli]: Xin lỗi, tôi quên mang Mora rồi.
 
 ===
@@ -5446,13 +5446,13 @@ const CHAR_GROUPS = {
 [Paimon]: Lại nữa rồi!!
 [Klee]: Klee tìm được cá rồi! Bùm bùm~ 💥
 [Xiao]: ...Đừng nổ ở gần đây. [seen: Paimon, Zhongli]
-[Traveler]: [react: 😂] Klee, đặt xuống đã
+[Traveler]: [react: 😂] Klee, đừng mà
 
 ===
 
 [Hôm nay 19:20]
 
-[Nahida]: Mọi người đừng cãi nữa, mình bình chọn nhé~
+[Nahida]: Mọi người đừng cãi nhau nữa, vào bình chọn nào
 [Nahida]: [poll: Tối nay ăn ở đâu? | 6 | Mondstadt - 3 | Liyue - 2 | Sumeru - 1]
 [Traveler]: [react: 👍] Mondstadt đi!
 [Venti]: [typing]`
@@ -5462,29 +5462,29 @@ const CHAR_GROUPS = {
     me: 'trailblazer',
     script: `[Hôm nay 22:10]
 
-[March 7th]: Mọi người ơi~ tàu sắp đến trạm tiếp theo rồi nè! Stelle, chụp cho tớ một tấm đi! 📸
-[Trailblazer]: Được thôi, đứng yên nha
+[March 7th]: Mọi người ơi~ tàu sắp đến trạm tiếp theo rồi nè! Caelus, mau, chụp cho tớ một tấm đi! 📸
+[Trailblazer]: Được, 1, 2, 3, cheese!
 [Dan Heng]: Cậu chụp cả buổi sáng rồi còn gì.
-[March 7th]: [reply: 3] Hứ! Đây là kỷ niệm mà!! [react: 😤] [seen: March 7th, Dan Heng]
+[March 7th]: [reply: 3] Hứ! Đây là ghi lại kỷ niệm mà!! [react: 😤] [seen: March 7th, Dan Heng]
 
 ===
 
 [Hôm nay 22:40]
 
-[Himeko]: Ai muốn cà phê không? ☕
+[Himeko]: Ai muốn một ly cà phê không nào? ☕
 [Welt]: Cho tôi một ly, cảm ơn Himeko.
 [Pom-Pom]: Thông báo: tàu sẽ cập bến trong 10 phút. Xin hành khách chuẩn bị hành lý.
-[Trailblazer]: [react: ❤️] Làm một ly luôn
+[Trailblazer]: [react: ❤️] Vậy tôi cũng làm một ly luôn
 
 ===
 
 [Hôm nay 22:55]
 
-[Dan Heng]: Trạm này có gì đáng xem không?
+[Dan Heng]: Trạm này có gì hay ho không?
 [March 7th]: [reply: 9] Nhiều lắm! Tớ lên danh sách rồi nè
 [mission: Đã nhận nhiệm vụ | Khám phá trạm dừng chân]
 [Himeko]: Vậy chúng ta xuống tàu thôi.
-[select: Đi cùng March 7th | Đi cùng Dan Heng | Ở lại tàu]`
+[select: Đi cùng March 7th và Dan Heng | Đi cùng chú Welt | Không đi nữa]`
   }
 };
 
@@ -8523,9 +8523,9 @@ document.addEventListener('error', e => {
 
 [pin: Team sync 2:00 PM · Room 3B]
 [Alex]: Team sync is at 2:00 PM today, everyone! ☀️
-[Alex]: Please read \`Plan.pdf\` and **confirm** before noon
-[Me]: [reply: 1] Got it, I finished reading it _last night_ [seen: Alex]
-[Lily]: @Alex can I come 15 minutes early? [react: 👍]
+[Alex]: Please read \`Plan.pdf\` and **confirm attendance** before noon!
+[Me]: [reply: 1] Okay, got it [seen: Alex]
+[Lily]: @Alex can I be 15 minutes late? [react: 👍]
 
 ===
 
@@ -8572,8 +8572,8 @@ document.addEventListener('error', e => {
 
 [status: offline 4m]
 [divider: New messages]
-[Lily]: Where should we go this weekend?
-[poll: Where should we go this weekend? | 12 | Thai hotpot - 5 | BBQ - 7]
+[Lily]: What should we eat this weekend?
+[poll: What should we eat this weekend? | 12 | Thai hotpot - 5 | BBQ - 7]
 
 ===
 
@@ -8581,7 +8581,7 @@ document.addEventListener('error', e => {
 
 [Me]: [reply: 19] I vote BBQ! [delivered]
 [Alex]: [unsent]
-[Me]: ! BBQ it is, everyone! [failed]
+[Me]: ! Plan's set, everyone! [failed]
 [Lily]: [typing]`;
 
   const GROUP_EN = {
@@ -8589,20 +8589,20 @@ document.addEventListener('error', e => {
       title: 'Valkyrie',
       script: `[Today 20:30]
 
-[Kiana Kaslana]: Captain, who's cooking tonight?!
-[Raiden Mei]: I've got dinner covered. No more kitchen disasters, Kiana
-[Bronya Zaychik]: Bronya confirms: Kiana's rice cooker exploded last time [react: 😂]
-[Kiana Kaslana]: [reply: 3] That was an accident!!
+[Kiana Kaslana]: Is there any food yet, everyone?
+[Raiden Mei]: I've got dinner covered. No more sneaking food, Kiana
+[Bronya Zaychik]: Bronya confirms: last time Kiana ate almost all the fried chicken, so Mei had to switch to making creamy chicken stew [react: 😂]
+[Kiana Kaslana]: [reply: 3] That was just an accident!!
 
 ===
 
 [Today 20:36]
 
-[Murata Himeko]: [reply: 2] Mei's cooking, so everyone eats
+[Murata Himeko]: [reply: 2] Mei's cooking is always good
 [Kiana Kaslana]: Yeah!! Mei is the best ❤️
-[Seele Vollerei]: Save me a plate, please [seen: Kiana Kaslana, Raiden Mei]
+[Seele Vollerei]: Save me a plate too, please [seen: Kiana Kaslana, Raiden Mei]
 [Raiden Mei]: Come on over, Seele. I already set one aside
-[Murata Himeko]: [react: 👍] We have a meeting after dinner, everyone
+[Murata Himeko]: [react: 👍] After dinner, don't forget the combat training schedule, everyone
 
 ===
 
@@ -8610,16 +8610,16 @@ document.addEventListener('error', e => {
 
 [Elysia]: Hey everyone~ anyone up for a walk with me tonight? ♪
 [Elysia]: [poll: What should we do tonight? | 6 | Walk with Elysia - 3 | Watch a movie - 2 | Sleep early - 1]
-[Murata Himeko]: [reply: 10] [react: 👍] A walk it is!
-[Bronya Zaychik]: [typing]`
+[Griseo]: [reply: 10] [react: 👍] I want to go too
+[Kevin]: [typing]`
     },
     gi: {
       title: 'Teyvat Travelers',
       script: `[Today 18:00]
 
 [Paimon]: Traveler! Paimon wants something really yummy today!
-[Paimon]: Can we have Mondstadt roast chicken?? 🍗
-[Venti]: How about apple wine? My treat! [react: 🍎]
+[Paimon]: Can Paimon have some Mondstadt roast chicken?? 🍗
+[Venti]: I'd like some apple wine! [react: 🍎]
 [Zhongli]: My apologies, I seem to have forgotten my Mora.
 
 ===
@@ -8630,13 +8630,13 @@ document.addEventListener('error', e => {
 [Paimon]: Again!!
 [Klee]: Klee caught some fish! Boom boom~ 💥
 [Xiao]: ...Don't blow things up near here. [seen: Paimon, Zhongli]
-[Traveler]: [react: 😂] Klee, put it down first
+[Traveler]: [react: 😂] Klee, please don't
 
 ===
 
 [Today 19:20]
 
-[Nahida]: Everyone, stop arguing, let's vote~
+[Nahida]: Everyone, stop arguing, let's go vote!
 [Nahida]: [poll: Where should we eat tonight? | 6 | Mondstadt - 3 | Liyue - 2 | Sumeru - 1]
 [Traveler]: [react: 👍] Mondstadt!
 [Venti]: [typing]`
@@ -8645,29 +8645,29 @@ document.addEventListener('error', e => {
       title: 'Astral Express',
       script: `[Today 22:10]
 
-[March 7th]: Everyone~ the train's almost at the next stop! Stelle, take a photo of me! 📸
-[Trailblazer]: Sure, hold still
+[March 7th]: Everyone~ the train's almost at the next stop! Caelus, quick, take a photo of me! 📸
+[Trailblazer]: Okay, 1, 2, 3, cheese!
 [Dan Heng]: You've been taking photos all morning.
-[March 7th]: [reply: 3] Hmph! These are memories!! [react: 😤] [seen: March 7th, Dan Heng]
+[March 7th]: [reply: 3] Hmph! I'm capturing memories!! [react: 😤] [seen: March 7th, Dan Heng]
 
 ===
 
 [Today 22:40]
 
-[Himeko]: Anyone want coffee? ☕
+[Himeko]: Anyone want a cup of coffee? ☕
 [Welt]: One for me, thank you Himeko.
 [Pom-Pom]: Announcement: the train will arrive in 10 minutes. Passengers, please prepare your luggage.
-[Trailblazer]: [react: ❤️] One more for me too!
+[Trailblazer]: [react: ❤️] Then I'll have a cup too!
 
 ===
 
 [Today 22:55]
 
-[Dan Heng]: Is there anything worth seeing at this stop?
+[Dan Heng]: Is there anything interesting at this stop?
 [March 7th]: [reply: 9] Tons! I made a list already
 [mission: Quest accepted | Explore the stopover]
 [Himeko]: Then let's get off the train.
-[select: Go with March 7th | Go with Dan Heng | Stay on the train]`
+[select: Go with March 7th and Dan Heng | Go with Welt | Never mind, I'm not going]`
     }
   };
   if (typeof CHAR_GROUPS !== 'undefined') {
