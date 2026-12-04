@@ -237,8 +237,11 @@
     transition: 0.15s;
   }
   .mini:hover { background: var(--bg-hover); color: var(--text-main); }
-  .mini.add-line { height: 32px; min-width: 96px; padding: 0 14px; justify-content: center; font-size: 12.5px; font-weight: 600; box-sizing: border-box; }
-  .user-row input[type=color] { width: 110px; height: 32px; padding: 4px; box-sizing: border-box; }
+  .mini.add-line { height: 32px; min-width: 108px; padding: 0 14px; justify-content: center; font-size: 12.5px; font-weight: 600; box-sizing: border-box; }
+  .mini.avbg { position: relative; gap: 7px; }
+  .mini.avbg input[type=color] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; padding: 0; border: 0; }
+  .avbg-sw { width: 26px; height: 22px; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--sw, #fff); flex-shrink: 0; pointer-events: none; }
+  .avbg-sw.unset { background: repeating-conic-gradient(#8b8f9e 0 25%, #fff 0 50%) 0 0 / 8px 8px; }
   .mini-n { font-size: 11px; color: var(--text-sub); min-width: 30px; text-align: center; }
   .cs-title { font-size: 11.5px; color: var(--text-sub); margin: 2px 2px 0; }
 
@@ -5223,7 +5226,7 @@ function syncUI() {
 /* ================= QUẢN LÝ NHÂN VẬT ================= */
 function avHTML(u, cls) {
   return u.avatar
-    ? `<img class="${cls}" src="${esc(u.avatar)}" data-nm="${esc((u.name || '?')[0])}" data-cl="${esc(u.accent || u.color || '#5865f2')}" ${/^http/.test(u.avatar) ? 'crossorigin="anonymous"' : ''}>`
+    ? `<img class="${cls}" src="${esc(u.avatar)}" data-nm="${esc((u.name || '?')[0])}" data-cl="${esc(u.accent || u.color || '#5865f2')}" ${u.avBg ? `style="background:${esc(u.avBg)}"` : ''} ${/^http/.test(u.avatar) ? 'crossorigin="anonymous"' : ''}>`
     : `<div class="${cls}" style="background:${u.accent || u.color};color:${contrast(u.accent || u.color)}">${esc((u.name || '?')[0])}</div>`;
 }
 
@@ -5251,7 +5254,7 @@ function renderUsersList() {
     d.innerHTML = `
       <div class="user-row">
         <div title="Bấm để tải avatar" onclick="this.closest('.user-item').querySelector('input[type=file]').click()">
-          ${u.avatar ? `<img class="u-av" src="${esc(u.avatar)}" data-nm="${esc((u.name || '?')[0])}" data-cl="${esc(u.accent || u.color || '#5865f2')}">` : `<div class="u-av" style="background:${u.accent || u.color};color:${contrast(u.accent || u.color)}">${esc((u.name || '?')[0])}</div>`}
+          ${u.avatar ? `<img class="u-av" src="${esc(u.avatar)}" data-nm="${esc((u.name || '?')[0])}" data-cl="${esc(u.accent || u.color || '#5865f2')}" ${u.avBg ? `style="background:${esc(u.avBg)}"` : ''}>` : `<div class="u-av" style="background:${u.accent || u.color};color:${contrast(u.accent || u.color)}">${esc((u.name || '?')[0])}</div>`}
         </div>
         <input type="text" value="${esc(u.name)}" placeholder="Tên" oninput="updateUser(${i},'name',this.value)">
         <select onchange="updateUser(${i},'side',this.value)">
@@ -5279,6 +5282,8 @@ function renderUsersList() {
       ${supports(currentPreset, 'badge') ? `<div class="user-row"><input type="text" value="${esc(u.badge || '')}" maxlength="12" placeholder="${currentPreset === 'discord' ? 'Server Tag (tối đa 4 ký tự), APP hoặc BOT' : 'Member tag (vd: Admin)'}" oninput="updateUser(${i},'badge',this.value)"></div>` : ''}
       <div class="user-row" style="flex-wrap:wrap">
         <button type="button" class="mini add-line" onclick="insertAtCursor('\\n[${esc(u.name).replace(/'/g, "\\'")}]: ')">+ Thêm thoại</button>
+        <label class="mini add-line avbg" title="Màu nền phía sau avatar (dùng cho ảnh nền trong suốt)"><input type="color" value="${u.avBg || '#ffffff'}" aria-label="Màu nền avatar" oninput="this.nextElementSibling.style.setProperty('--sw',this.value);this.nextElementSibling.classList.remove('unset');updateUser(${i},'avBg',this.value)" onchange="updateUser(${i},'avBg',this.value,true)"><span class="avbg-sw${u.avBg ? '' : ' unset'}" style="--sw:${esc(u.avBg || '#fff')}"></span>Nền ava</label>
+        ${u.avBg ? `<button type="button" class="mini" title="Bỏ màu nền avatar (trong suốt)" aria-label="Bỏ màu nền avatar" onclick="updateUser(${i},'avBg','',true)"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>` : ''}
         ${Array.isArray(u.avs) && u.avs.length > 1 ? `<button type="button" class="mini" title="Ava trước" aria-label="Ava trước" onclick="cycleAvatar(${i},-1)">‹</button><span class="mini-n" title="Đổi sang avatar khác của nhân vật này">${(u.avi || 0) + 1}/${u.avs.length}</span><button type="button" class="mini" title="Ava tiếp" aria-label="Ava tiếp" onclick="cycleAvatar(${i},1)">›</button>` : ''}
         <span style="flex:1"></span>
         <button type="button" class="mini" title="Lên" onclick="moveUser(${i},-1)" aria-label="Lên">
@@ -8026,7 +8031,7 @@ document.addEventListener('error', e => {
     'Bấm để tải avatar': 'Click to upload an avatar', 'Tên': 'Name', 'Phải (Tôi)': 'Right (Me)', 'Trái': 'Left',
     'Màu bong bóng': 'Bubble color', 'Dán link avatar': 'Paste avatar link', 'Xoá avatar': 'Remove avatar',
     'Server Tag (tối đa 4 ký tự), APP hoặc BOT': 'Server Tag (up to 4 characters), APP or BOT',
-    'Member tag (vd: Admin)': 'Member tag (e.g. Admin)', '+ Thêm thoại': '+ Add line',
+    'Member tag (vd: Admin)': 'Member tag (e.g. Admin)', '+ Thêm thoại': '+ Add line', 'Nền ava': 'Avatar bg',
     'Lên': 'Move up', 'Xuống': 'Move down', 'Nhân bản': 'Duplicate', 'Xoá': 'Delete',
     /* Tab Giao diện */
     'Mẫu giao diện': 'Theme presets',
