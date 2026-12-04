@@ -64,7 +64,7 @@
     },
     "intelligentsia_guild": {
       "name": "Intelligentsia Guild",
-      "name_vi": "Hiệp Hội Trí Thức",
+      "name_vi": "Hội Trí Thức",
       "members": [
         "dr_ratio",
         "anaxa",
@@ -125,7 +125,13 @@
         "baiheng",
         "yao_guang",
         "shuhu"
-      ]
+      ],
+"aliases": [
+  "Xianzhou Alliance"
+],
+"aliases_vi": [
+  "Liên Minh Xianzhou"
+]
     },
     "high_cloud_quintet": {
       "name": "High-Cloud Quintet",
@@ -199,7 +205,7 @@
     },
     "knights_of_beauty": {
       "name": "Knights of Beauty",
-      "name_vi": "Hiệp Sĩ Thuần Mỹ",
+      "name_vi": "Kỵ Sĩ Đẹp Thuần Khiết",
       "members": [
         "argenti",
         "idrila"
