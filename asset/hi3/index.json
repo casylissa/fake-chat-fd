@@ -2,15 +2,17 @@
   "game": "hi3",
   "game_id": "honkai_impact_3rd",
   "game_name": "Honkai Impact 3rd",
+  "game_name_vi": "Honkai Impact 3rd",
   "asset_dir": "asset/hi3",
   "wiki_url": "https://honkaiimpact3.fandom.com",
-  "total_characters": 93,
-  "total_playable": 40,
-  "total_npcs": 53,
+  "total_characters": 120,
+  "total_playable": 45,
+  "total_npcs": 75,
   "total_avatars": 196,
   "groups": {
     "negentropy": {
       "name": "Negentropy (Anti-Entropy)",
+      "name_vi": "Negentropy (Anti-Entropy)",
       "members": [
         "welt_yang",
         "lieserl_albert_einstein",
@@ -28,6 +30,7 @@
     },
     "schicksal": {
       "name": "Schicksal",
+      "name_vi": "Destiny",
       "members": [
         "otto_apocalypse",
         "theresa_apocalypse",
@@ -47,11 +50,14 @@
         "alvitr",
         "ragna_lodbrok",
         "shub_niggurath",
-        "salome_jokanaan"
+        "salome_jokanaan",
+        "cheng_lixue",
+        "eleanor_schariac"
       ]
     },
     "st_freya": {
       "name": "St. Freya High School",
+      "name_vi": "Học Viện St. Freya",
       "members": [
         "theresa_apocalypse",
         "kiana_kaslana",
@@ -63,6 +69,7 @@
     },
     "flame_chasers": {
       "name": "Thirteen Flame-Chasers",
+      "name_vi": "13 Anh Kiệt",
       "members": [
         "kevin_kaslana",
         "elysia",
@@ -81,6 +88,7 @@
     },
     "world_serpent": {
       "name": "World Serpent",
+      "name_vi": "World Serpent",
       "members": [
         "kevin_kaslana",
         "raven",
@@ -89,10 +97,17 @@
         "mobius",
         "misteln_schariac",
         "owl"
+      ],
+      "aliases": [
+        "Jormungandr"
+      ],
+      "aliases_vi": [
+        "Jormungandr"
       ]
     },
     "herrschers": {
       "name": "Herrschers",
+      "name_vi": "Luật Giả",
       "members": [
         "welt_joyce",
         "welt_yang",
@@ -105,11 +120,14 @@
         "owl",
         "fu_hua",
         "elysia",
-        "seele_vollerei"
+        "seele_vollerei",
+        "higokumaru",
+        "dreamseeker"
       ]
     },
     "mars_part_2": {
       "name": "Part 2 (Mars & Oxia / Langqiu)",
+      "name_vi": "Phần 2 (Sao Hỏa & Oxia / Langqiu)",
       "members": [
         "dreamseeker",
         "senadina",
@@ -125,11 +143,15 @@
         "baiji",
         "ajita",
         "litost",
-        "nahralab"
+        "nahralab",
+        "bailu_youyun",
+        "miss_sweet",
+        "purusha_vita"
       ]
     },
     "apho_squads": {
       "name": "A Post-Honkai Odyssey (APHO)",
+      "name_vi": "Kỷ Lược Hậu Honkai (APHO)",
       "members": [
         "raiden_mei",
         "bronya_zaychik",
@@ -142,6 +164,7 @@
     },
     "elfs_astralops": {
       "name": "ELFs & AstralOps",
+      "name_vi": "ELF & AstralOp",
       "members": [
         "klein",
         "jingwei",
@@ -155,19 +178,209 @@
         "songque",
         "theresa_apocalypse",
         "ai_chan",
+        "higokumaru",
+        "tesla_zero",
+        "blood_embrace",
+        "dreamseeker",
+        "chenxue",
+        "bailu_youyun"
+      ]
+    },
+    "fire_moth": {
+      "name": "Fire Moth",
+      "name_vi": "Bướm Trục Hoả",
+      "members": [
+        "kevin_kaslana",
+        "elysia",
+        "aponia",
+        "eden",
+        "vill_v",
+        "kalpas",
+        "su",
+        "yae_sakura",
+        "kosma",
+        "mobius",
+        "griseo",
+        "fu_hua",
+        "pardofelis",
+        "dr_mei"
+      ]
+    },
+    "immortal_blades": {
+      "name": "Immortal Blades",
+      "name_vi": "Lưỡi Đao Bất Diệt",
+      "members": [
+        "durandal",
+        "rita_rossweisse",
+        "alvitr"
+      ]
+    },
+    "squad_snowwolf": {
+      "name": "Squad Snow Wolf",
+      "name_vi": "Tuyết Lang Đội",
+      "members": [
+        "cecilia_schariac",
+        "cheng_lixue",
+        "salome_jokanaan",
+        "shub_niggurath",
+        "shigure_kira"
+      ]
+    },
+    "seven_shus": {
+      "name": "Seven Shus",
+      "name_vi": "Thất Thuật",
+      "members": [
+        "songque",
+        "thelema",
+        "lantern",
+        "serapeum",
+        "ajita",
+        "baiji",
+        "litost"
+      ]
+    },
+    "sakura_samsara": {
+      "name": "Sakura Samsara",
+      "name_vi": "Sakura Luân Hồi",
+      "members": [
+        "yae_sakura",
+        "kallen_kaslana",
         "higokumaru"
+      ]
+    },
+    "sugars": {
+      "name": "The Sugars",
+      "name_vi": "Tộc Sugar",
+      "members": [
+        "peppermint",
+        "sugar_molass",
+        "uncle_konpeito"
+      ]
+    },
+    "previous_era": {
+      "name": "Previous Era Civilization",
+      "name_vi": "Tiền Văn Minh",
+      "members": [
+        "kevin_kaslana",
+        "elysia",
+        "aponia",
+        "eden",
+        "vill_v",
+        "kalpas",
+        "su",
+        "yae_sakura",
+        "kosma",
+        "mobius",
+        "griseo",
+        "fu_hua",
+        "pardofelis",
+        "dr_mei",
+        "nuwa",
+        "fuxi",
+        "einstein_previous_era",
+        "higokumaru"
+      ]
+    },
+    "historical_figures": {
+      "name": "Historical Figures",
+      "name_vi": "Nhân Vật Lịch Sử",
+      "members": [
+        "nuwa",
+        "fuxi",
+        "ji_xuanyuan",
+        "lin_zhaoyu",
+        "william_shakespeare",
+        "eleanor_schariac",
+        "francis_kaslana",
+        "kallen_kaslana",
+        "yae_sakura"
+      ]
+    },
+    "kaslana_family": {
+      "name": "Kaslana Family",
+      "name_vi": "Gia Tộc Kaslana",
+      "members": [
+        "kevin_kaslana",
+        "francis_kaslana",
+        "kallen_kaslana",
+        "siegfried_kaslana",
+        "kiana_kaslana"
+      ]
+    },
+    "schariac_family": {
+      "name": "Schariac Family",
+      "name_vi": "Gia Tộc Schariac",
+      "members": [
+        "eleanor_schariac",
+        "cecilia_schariac",
+        "ana_schariac",
+        "misteln_schariac"
+      ]
+    },
+    "apocalypse_family": {
+      "name": "Apocalypse Family",
+      "name_vi": "Gia Tộc Apocalypse",
+      "members": [
+        "otto_apocalypse",
+        "theresa_apocalypse"
+      ]
+    },
+    "murata_family": {
+      "name": "Murata Family",
+      "name_vi": "Gia Tộc Murata",
+      "members": [
+        "murata_himeko",
+        "murata_ryusuke"
+      ]
+    },
+    "honkai_beasts": {
+      "name": "Honkai Beasts & Bosses",
+      "name_vi": "Quái Thú Honkai & Boss",
+      "members": [
+        "benares",
+        "chiyou",
+        "huodou",
+        "dominator_of_wolves",
+        "homu_emperor",
+        "couatl_revenant",
+        "mexicatl_umbreist",
+        "husk_nihilius"
+      ]
+    },
+    "genshin_collab": {
+      "name": "Genshin Impact Collaboration",
+      "name_vi": "Hợp Tác Genshin Impact",
+      "members": [
+        "fischl",
+        "keqing"
+      ]
+    },
+    "eva_collab": {
+      "name": "Evangelion Collaboration",
+      "name_vi": "Hợp Tác Evangelion",
+      "members": [
+        "asuka"
+      ]
+    },
+    "hsr_collab": {
+      "name": "Honkai: Star Rail Collaboration",
+      "name_vi": "Hợp Tác Honkai: Star Rail",
+      "members": [
+        "sparkle"
       ]
     }
   },
   "characters": {
     "kiana_kaslana": {
       "name": "Kiana Kaslana",
+      "name_vi": "Kiana Kaslana",
       "wiki_page": "Kiana Kaslana",
       "is_npc": false,
       "groups": [
         "schicksal",
         "st_freya",
-        "herrschers"
+        "herrschers",
+        "kaslana_family"
       ],
       "avatars": [
         "kiana_kaslana.png",
@@ -180,10 +393,23 @@
         "herrscher_of_flamescion.png",
         "herrscher_of_finality.png",
         "ba_dum_fiery_wishing_star.png"
+      ],
+      "aliases": [
+        "Kiana",
+        "K-423",
+        "Herrscher of the Void",
+        "Herrscher of Finality"
+      ],
+      "aliases_vi": [
+        "Kiana",
+        "K-423",
+        "Hư Không Luật Giả",
+        "Chung Yên Luật Giả"
       ]
     },
     "raiden_mei": {
       "name": "Raiden Mei",
+      "name_vi": "Raiden Mei",
       "wiki_page": "Raiden Mei",
       "is_npc": false,
       "groups": [
@@ -200,10 +426,21 @@
         "lightning_empress.png",
         "herrscher_of_thunder.png",
         "herrscher_of_origin.png"
+      ],
+      "aliases": [
+        "Mei",
+        "Herrscher of Thunder",
+        "Herrscher of Origin"
+      ],
+      "aliases_vi": [
+        "Mei",
+        "Lôi Điện Luật Giả",
+        "Khởi Nguyên Luật Giả"
       ]
     },
     "bronya_zaychik": {
       "name": "Bronya Zaychik",
+      "name_vi": "Bronya Zaychik",
       "wiki_page": "Bronya Zaychik",
       "is_npc": false,
       "groups": [
@@ -224,15 +461,27 @@
         "haxxor_bunny.png",
         "silverwing_n_ex.png",
         "herrscher_of_truth.png"
+      ],
+      "aliases": [
+        "Bronya",
+        "Herrscher of Reason",
+        "Herrscher of Truth"
+      ],
+      "aliases_vi": [
+        "Bronya",
+        "Lý Chi Luật Giả",
+        "Chân Lý Luật Giả"
       ]
     },
     "murata_himeko": {
       "name": "Murata Himeko",
+      "name_vi": "Murata Himeko",
       "wiki_page": "Murata Himeko",
       "is_npc": false,
       "groups": [
         "schicksal",
-        "st_freya"
+        "st_freya",
+        "murata_family"
       ],
       "avatars": [
         "murata_himeko.png",
@@ -242,16 +491,24 @@
         "blood_rose.png",
         "arctic_kriegsmesser.png",
         "vermilion_knight_eclipse.png"
+      ],
+      "aliases": [
+        "Himeko"
+      ],
+      "aliases_vi": [
+        "Himeko"
       ]
     },
     "theresa_apocalypse": {
       "name": "Theresa Apocalypse",
+      "name_vi": "Theresa Apocalypse",
       "wiki_page": "Theresa Apocalypse",
       "is_npc": false,
       "groups": [
         "schicksal",
         "st_freya",
-        "elfs_astralops"
+        "elfs_astralops",
+        "apocalypse_family"
       ],
       "avatars": [
         "theresa_apocalypse.png",
@@ -262,17 +519,26 @@
         "luna_kindred.png",
         "starlit_astrologos.png",
         "schicksals_imperative.png"
+      ],
+      "aliases": [
+        "Theresa"
+      ],
+      "aliases_vi": [
+        "Theresa"
       ]
     },
     "fu_hua": {
       "name": "Fu Hua",
+      "name_vi": "Fu Hua",
       "wiki_page": "Fu Hua",
       "is_npc": false,
       "groups": [
         "schicksal",
         "st_freya",
         "flame_chasers",
-        "herrschers"
+        "herrschers",
+        "fire_moth",
+        "previous_era"
       ],
       "avatars": [
         "fu_hua.png",
@@ -283,14 +549,29 @@
         "azure_empyrea.png",
         "herrscher_of_sentience.png",
         "fenghuang_of_vicissitude.png"
+      ],
+      "aliases": [
+        "Hua",
+        "Jingwei",
+        "Celestial Phoenix",
+        "Herrscher of Sentience"
+      ],
+      "aliases_vi": [
+        "Hua",
+        "Phù Hoa",
+        "Tinh Vệ",
+        "Celestial Phoenix",
+        "Thức Chi Luật Giả"
       ]
     },
     "rita_rossweisse": {
       "name": "Rita Rossweisse",
+      "name_vi": "Rita Rossweisse",
       "wiki_page": "Rita Rossweisse",
       "is_npc": false,
       "groups": [
-        "schicksal"
+        "schicksal",
+        "immortal_blades"
       ],
       "avatars": [
         "rita_rossweisse.png",
@@ -299,14 +580,25 @@
         "argent_knight_artemis.png",
         "fallen_rosemary.png",
         "spina_astera.png"
+      ],
+      "aliases": [
+        "Rita"
+      ],
+      "aliases_vi": [
+        "Rita"
       ]
     },
     "yae_sakura": {
       "name": "Yae Sakura",
+      "name_vi": "Yae Sakura",
       "wiki_page": "Yae Sakura",
       "is_npc": false,
       "groups": [
-        "flame_chasers"
+        "flame_chasers",
+        "fire_moth",
+        "sakura_samsara",
+        "previous_era",
+        "historical_figures"
       ],
       "avatars": [
         "yae_sakura.png",
@@ -314,24 +606,41 @@
         "flame_sakitama.png",
         "goushinnso_memento.png",
         "darkbolt_jonin.png"
+      ],
+      "aliases": [
+        "Sakura"
+      ],
+      "aliases_vi": [
+        "Sakura"
       ]
     },
     "kallen_kaslana": {
       "name": "Kallen Kaslana",
+      "name_vi": "Kallen Kaslana",
       "wiki_page": "Kallen Kaslana",
       "is_npc": false,
       "groups": [
-        "schicksal"
+        "schicksal",
+        "sakura_samsara",
+        "historical_figures",
+        "kaslana_family"
       ],
       "avatars": [
         "kallen_kaslana.png",
         "imayoh_ritual.png",
         "sixth_serenade.png",
         "sundenjager.png"
+      ],
+      "aliases": [
+        "Kallen"
+      ],
+      "aliases_vi": [
+        "Kallen"
       ]
     },
     "rozaliya_olenyeva": {
       "name": "Rozaliya Olenyeva",
+      "name_vi": "Rozaliya Olenyeva",
       "wiki_page": "Rozaliya Olenyeva",
       "is_npc": false,
       "groups": [
@@ -341,10 +650,13 @@
         "rozaliya_olenyeva.png",
         "molotov_cherry.png",
         "fervent_tempo.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "liliya_olenyeva": {
       "name": "Liliya Olenyeva",
+      "name_vi": "Liliya Olenyeva",
       "wiki_page": "Liliya Olenyeva",
       "is_npc": false,
       "groups": [
@@ -353,10 +665,13 @@
       "avatars": [
         "liliya_olenyeva.png",
         "blueberry_blitz.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "seele_vollerei": {
       "name": "Seele Vollerei",
+      "name_vi": "Seele Vollerei",
       "wiki_page": "Seele Vollerei",
       "is_npc": false,
       "groups": [
@@ -369,14 +684,24 @@
         "stygian_nymph.png",
         "starchasm_nyx.png",
         "herrscher_of_rebirth.png"
+      ],
+      "aliases": [
+        "Seele",
+        "Herrscher of Rebirth"
+      ],
+      "aliases_vi": [
+        "Seele",
+        "Tái Sinh Luật Giả"
       ]
     },
     "durandal": {
       "name": "Durandal",
+      "name_vi": "Durandal",
       "wiki_page": "Durandal",
       "is_npc": false,
       "groups": [
-        "schicksal"
+        "schicksal",
+        "immortal_blades"
       ],
       "avatars": [
         "durandal.png",
@@ -385,58 +710,103 @@
         "dea_anchora.png",
         "palatinus_equinox.png",
         "reign_solaris.png"
+      ],
+      "aliases": [
+        "Bianka Ataegina",
+        "Bianka"
+      ],
+      "aliases_vi": [
+        "Bianka Ataegina",
+        "Bianka"
       ]
     },
     "fischl": {
       "name": "Fischl",
+      "name_vi": "Fischl",
       "wiki_page": "Fischl",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "genshin_collab"
+      ],
       "avatars": [
         "fischl.png",
         "prinzessin_der_verurteilung.png"
+      ],
+      "aliases": [
+        "Fischl von Luftschloss Narfidort",
+        "Prinzessin der Verurteilung"
+      ],
+      "aliases_vi": [
+        "Fischl von Luftschloss Narfidort",
+        "Prinzessin der Verurteilung"
       ]
     },
     "asuka": {
       "name": "Asuka",
+      "name_vi": "Asuka",
       "wiki_page": "Asuka",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "eva_collab"
+      ],
       "avatars": [
         "asuka.png",
         "blazing_hope.png"
+      ],
+      "aliases": [
+        "Asuka Langley Shikinami"
+      ],
+      "aliases_vi": [
+        "Asuka Langley Shikinami"
       ]
     },
     "elysia": {
       "name": "Elysia",
+      "name_vi": "Elysia",
       "wiki_page": "Elysia",
       "is_npc": false,
       "groups": [
         "flame_chasers",
-        "herrschers"
+        "herrschers",
+        "fire_moth",
+        "previous_era"
       ],
       "avatars": [
         "elysia.png",
         "miss_pink_elf.png",
         "herrscher_of_human_ego.png",
         "hi_love_elf.png"
+      ],
+      "aliases": [
+        "Miss Pink Elf",
+        "Herrscher of Human Ego"
+      ],
+      "aliases_vi": [
+        "Miss Pink Elf",
+        "Nhân Chi Luật Giả"
       ]
     },
     "mobius": {
       "name": "Mobius",
+      "name_vi": "Mobius",
       "wiki_page": "Mobius",
       "is_npc": false,
       "groups": [
         "flame_chasers",
-        "world_serpent"
+        "world_serpent",
+        "fire_moth",
+        "previous_era"
       ],
       "avatars": [
         "mobius.png",
         "infinite_ouroboros.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "raven": {
       "name": "Natasha Cioara (Raven)",
+      "name_vi": "Natasha Cioara (Raven)",
       "wiki_page": "Natasha Cioara",
       "is_npc": false,
       "groups": [
@@ -445,10 +815,19 @@
       "avatars": [
         "raven.png",
         "midnight_absinthe.png"
+      ],
+      "aliases": [
+        "Raven",
+        "Natasha"
+      ],
+      "aliases_vi": [
+        "Raven",
+        "Natasha"
       ]
     },
     "carole_pepper": {
       "name": "Carole Pepper",
+      "name_vi": "Carole Pepper",
       "wiki_page": "Carole Pepper",
       "is_npc": false,
       "groups": [
@@ -457,71 +836,99 @@
       "avatars": [
         "carole_pepper.png",
         "sweet_n_spicy.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "pardofelis": {
       "name": "Pardofelis",
+      "name_vi": "Pardofelis",
       "wiki_page": "Pardofelis",
       "is_npc": false,
       "groups": [
-        "flame_chasers"
+        "flame_chasers",
+        "fire_moth",
+        "previous_era"
       ],
       "avatars": [
         "pardofelis.png",
         "reverist_calico.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "aponia": {
       "name": "Aponia",
+      "name_vi": "Aponia",
       "wiki_page": "Aponia",
       "is_npc": false,
       "groups": [
-        "flame_chasers"
+        "flame_chasers",
+        "fire_moth",
+        "previous_era"
       ],
       "avatars": [
         "aponia.png",
         "disciplinary_perdition.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "eden": {
       "name": "Eden",
+      "name_vi": "Eden",
       "wiki_page": "Eden",
       "is_npc": false,
       "groups": [
-        "flame_chasers"
+        "flame_chasers",
+        "fire_moth",
+        "previous_era"
       ],
       "avatars": [
         "eden.png",
         "golden_diva.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "griseo": {
       "name": "Griseo",
+      "name_vi": "Griseo",
       "wiki_page": "Griseo",
       "is_npc": false,
       "groups": [
-        "flame_chasers"
+        "flame_chasers",
+        "fire_moth",
+        "previous_era"
       ],
       "avatars": [
         "griseo.png",
         "starry_impression.png",
         "cosmic_expression.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "vill_v": {
       "name": "Vill-V",
+      "name_vi": "Vill-V",
       "wiki_page": "Vill-V",
       "is_npc": false,
       "groups": [
-        "flame_chasers"
+        "flame_chasers",
+        "fire_moth",
+        "previous_era"
       ],
       "avatars": [
         "vill_v.png",
         "helical_contraption.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "li_sushang": {
       "name": "Li Sushang",
+      "name_vi": "Li Sushang",
       "wiki_page": "Li Sushang",
       "is_npc": false,
       "groups": [
@@ -531,20 +938,37 @@
         "li_sushang.png",
         "jade_knight.png",
         "peregrine_sword.png"
+      ],
+      "aliases": [
+        "Sushang"
+      ],
+      "aliases_vi": [
+        "Sushang",
+        "Lý Tố Thường"
       ]
     },
     "ai_hyperion": {
       "name": "Ai Hyperion Λ",
+      "name_vi": "Ai Hyperion Λ",
       "wiki_page": "Ai Hyperion Λ",
       "is_npc": false,
       "groups": [],
       "avatars": [
         "ai_hyperion.png",
         "chrono_navi.png"
+      ],
+      "aliases": [
+        "Ai",
+        "Chrono Navi"
+      ],
+      "aliases_vi": [
+        "Ai",
+        "Chrono Navi"
       ]
     },
     "susannah": {
       "name": "Susannah Manatt",
+      "name_vi": "Susannah Manatt",
       "wiki_page": "Susannah Manatt",
       "is_npc": false,
       "groups": [
@@ -553,44 +977,62 @@
       "avatars": [
         "susannah.png",
         "valkyrie_quicksand.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "misteln_schariac": {
       "name": "Misteln Schariac",
+      "name_vi": "Misteln Schariac",
       "wiki_page": "Misteln Schariac",
       "is_npc": false,
       "groups": [
-        "world_serpent"
+        "world_serpent",
+        "schariac_family"
       ],
       "avatars": [
         "misteln_schariac.png",
         "dreamweaver.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "prometheus": {
       "name": "PROMETHEUS",
+      "name_vi": "PROMETHEUS",
       "wiki_page": "PROMETHEUS",
       "is_npc": false,
       "groups": [],
       "avatars": [
         "prometheus.png",
         "terminal_aide_0017.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "shigure_kira": {
       "name": "Shigure Kira",
+      "name_vi": "Shigure Kira",
       "wiki_page": "Shigure Kira",
       "is_npc": false,
       "groups": [
-        "schicksal"
+        "schicksal",
+        "squad_snowwolf"
       ],
       "avatars": [
         "shigure_kira.png",
         "sugary_starburst.png"
+      ],
+      "aliases": [
+        "Kira"
+      ],
+      "aliases_vi": [
+        "Kira"
       ]
     },
     "sirin": {
       "name": "Sirin",
+      "name_vi": "Sirin",
       "wiki_page": "Sirin",
       "is_npc": false,
       "groups": [
@@ -599,20 +1041,30 @@
       "avatars": [
         "sirin.png",
         "miracle_magical_girl.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "luna_vow": {
       "name": "Luna",
+      "name_vi": "Luna",
       "wiki_page": "Luna",
       "is_npc": false,
       "groups": [],
       "avatars": [
         "luna.png",
         "lunar_vow_crimson_love.png"
+      ],
+      "aliases": [
+        "Lunar Vow"
+      ],
+      "aliases_vi": [
+        "Lunar Vow"
       ]
     },
     "senadina": {
       "name": "Senadina",
+      "name_vi": "Senadina",
       "wiki_page": "Senadina",
       "is_npc": false,
       "groups": [
@@ -621,10 +1073,13 @@
       "avatars": [
         "senadina.png",
         "deepspace_anchor_first_light.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "helia": {
       "name": "Erdos Helia",
+      "name_vi": "Erdos Helia",
       "wiki_page": "Erdos Helia",
       "is_npc": false,
       "groups": [
@@ -634,10 +1089,19 @@
         "helia.png",
         "valkyrie_boltstorm.png",
         "planar_armament_warped_spindel.png"
+      ],
+      "aliases": [
+        "Helia",
+        "Erdős Helia"
+      ],
+      "aliases_vi": [
+        "Helia",
+        "Erdős Helia"
       ]
     },
     "coralie": {
       "name": "Coralie 6626 Planck",
+      "name_vi": "Coralie 6626 Planck",
       "wiki_page": "Coralie 6626 Planck",
       "is_npc": false,
       "groups": [
@@ -646,47 +1110,77 @@
       "avatars": [
         "coralie.png",
         "valkyrie_blastmetal.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "thelema": {
       "name": "Thelema Nutriscu",
+      "name_vi": "Thelema Nutriscu",
       "wiki_page": "Thelema Nutriscu",
       "is_npc": false,
       "groups": [
-        "mars_part_2"
+        "mars_part_2",
+        "seven_shus"
       ],
       "avatars": [
         "thelema.png",
         "mad_pleasure_shadowbringer.png"
+      ],
+      "aliases": [
+        "Shu of Pleasure"
+      ],
+      "aliases_vi": [
+        "Shu Khoái Lạc"
       ]
     },
     "lantern": {
       "name": "Lantern (Tsavorae)",
+      "name_vi": "Lantern (Tsavorae)",
       "wiki_page": "Lantern",
       "is_npc": false,
       "groups": [
-        "mars_part_2"
+        "mars_part_2",
+        "seven_shus"
       ],
       "avatars": [
         "lantern.png",
         "lone_destruction_shadowchaser.png"
+      ],
+      "aliases": [
+        "Tsavorae",
+        "Shu of Destruction"
+      ],
+      "aliases_vi": [
+        "Tsavorae",
+        "Shu Hủy Diệt"
       ]
     },
     "songque": {
       "name": "Songque",
+      "name_vi": "Songque",
       "wiki_page": "Songque",
       "is_npc": false,
       "groups": [
         "mars_part_2",
-        "elfs_astralops"
+        "elfs_astralops",
+        "seven_shus"
       ],
       "avatars": [
         "songque.png",
         "jovial_deception_shadowdimmer.png"
+      ],
+      "aliases": [
+        "Shu of Deception"
+      ],
+      "aliases_vi": [
+        "Tùng Tước",
+        "Shu Lừa Dối"
       ]
     },
     "vita": {
       "name": "Vita",
+      "name_vi": "Vita",
       "wiki_page": "Vita",
       "is_npc": false,
       "groups": [
@@ -695,20 +1189,32 @@
       "avatars": [
         "vita.png",
         "lone_planetfarer.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "sparkle": {
       "name": "Sparkle",
+      "name_vi": "Sparkle",
       "wiki_page": "Sparkle",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "hsr_collab"
+      ],
       "avatars": [
         "sparkle.png",
         "thousand_faced_maestro_cameo.png"
+      ],
+      "aliases": [
+        "Thousand-Faced Maestro"
+      ],
+      "aliases_vi": [
+        "Maestro Ngàn Mặt"
       ]
     },
     "welt_yang": {
       "name": "Welt Yang",
+      "name_vi": "Welt Yang",
       "wiki_page": "Welt Yang",
       "is_npc": true,
       "groups": [
@@ -717,10 +1223,13 @@
       ],
       "avatars": [
         "welt_yang.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "lieserl_albert_einstein": {
       "name": "Lieserl Albert Einstein",
+      "name_vi": "Lieserl Albert Einstein",
       "wiki_page": "Lieserl Albert Einstein",
       "is_npc": true,
       "groups": [
@@ -729,10 +1238,19 @@
       "avatars": [
         "lieserl_albert_einstein.png",
         "einstein.png"
+      ],
+      "aliases": [
+        "Einstein",
+        "Dr. Einstein"
+      ],
+      "aliases_vi": [
+        "Einstein",
+        "Dr. Einstein"
       ]
     },
     "frederica_nikola_tesla": {
       "name": "Frederica Nikola Tesla",
+      "name_vi": "Frederica Nikola Tesla",
       "wiki_page": "Frederica Nikola Tesla",
       "is_npc": true,
       "groups": [
@@ -741,10 +1259,17 @@
       "avatars": [
         "frederica_nikola_tesla.png",
         "tesla.png"
+      ],
+      "aliases": [
+        "Tesla"
+      ],
+      "aliases_vi": [
+        "Tesla"
       ]
     },
     "cocolia": {
       "name": "Cocolia",
+      "name_vi": "Cocolia",
       "wiki_page": "Cocolia",
       "is_npc": true,
       "groups": [
@@ -752,10 +1277,13 @@
       ],
       "avatars": [
         "cocolia.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "joachim_nokianvirtanen": {
       "name": "Joachim Nokianvirtanen",
+      "name_vi": "Joachim Nokianvirtanen",
       "wiki_page": "Joachim Nokianvirtanen",
       "is_npc": true,
       "groups": [
@@ -763,10 +1291,13 @@
       ],
       "avatars": [
         "joachim_nokianvirtanen.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "sin_mal": {
       "name": "Sin Mal",
+      "name_vi": "Sin Mal",
       "wiki_page": "Sin Mal",
       "is_npc": true,
       "groups": [
@@ -774,10 +1305,13 @@
       ],
       "avatars": [
         "sin_mal.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "welt_joyce": {
       "name": "Welt Joyce",
+      "name_vi": "Welt Joyce",
       "wiki_page": "Welt Joyce",
       "is_npc": true,
       "groups": [
@@ -786,21 +1320,34 @@
       ],
       "avatars": [
         "welt_joyce.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "otto_apocalypse": {
       "name": "Otto Apocalypse",
+      "name_vi": "Otto Apocalypse",
       "wiki_page": "Otto Apocalypse",
       "is_npc": true,
       "groups": [
-        "schicksal"
+        "schicksal",
+        "apocalypse_family"
       ],
       "avatars": [
         "otto_apocalypse.png"
+      ],
+      "aliases": [
+        "Otto",
+        "Overseer Otto"
+      ],
+      "aliases_vi": [
+        "Otto",
+        "Overseer Otto"
       ]
     },
     "void_archives": {
       "name": "Void Archives",
+      "name_vi": "Void Archives",
       "wiki_page": "Void Archives",
       "is_npc": true,
       "groups": [
@@ -808,32 +1355,44 @@
       ],
       "avatars": [
         "void_archives.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "siegfried_kaslana": {
       "name": "Siegfried Kaslana",
+      "name_vi": "Siegfried Kaslana",
       "wiki_page": "Siegfried Kaslana",
       "is_npc": true,
       "groups": [
-        "schicksal"
+        "schicksal",
+        "kaslana_family"
       ],
       "avatars": [
         "siegfried_kaslana.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "cecilia_schariac": {
       "name": "Cecilia Schariac",
+      "name_vi": "Cecilia Schariac",
       "wiki_page": "Cecilia Schariac",
       "is_npc": true,
       "groups": [
-        "schicksal"
+        "schicksal",
+        "squad_snowwolf",
+        "schariac_family"
       ],
       "avatars": [
         "cecilia_schariac.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "amber_hi3": {
       "name": "Amber",
+      "name_vi": "Amber",
       "wiki_page": "Amber",
       "is_npc": true,
       "groups": [
@@ -841,21 +1400,28 @@
       ],
       "avatars": [
         "amber.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "alvitr": {
       "name": "Alvitr",
+      "name_vi": "Alvitr",
       "wiki_page": "Alvitr",
       "is_npc": true,
       "groups": [
-        "schicksal"
+        "schicksal",
+        "immortal_blades"
       ],
       "avatars": [
         "alvitr.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "ragna_lodbrok": {
       "name": "Ragna Lodbrok",
+      "name_vi": "Ragna Lodbrok",
       "wiki_page": "Ragna Lodbrok",
       "is_npc": true,
       "groups": [
@@ -863,113 +1429,164 @@
       ],
       "avatars": [
         "ragna_lodbrok.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "shub_niggurath": {
       "name": "Shub-Niggurath",
+      "name_vi": "Shub-Niggurath",
       "wiki_page": "Shub-Niggurath",
       "is_npc": true,
       "groups": [
-        "schicksal"
+        "schicksal",
+        "squad_snowwolf"
       ],
       "avatars": [
         "shub_niggurath.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "salome_jokanaan": {
       "name": "Salome Jokanaan",
+      "name_vi": "Salome Jokanaan",
       "wiki_page": "Salome Jokanaan",
       "is_npc": true,
       "groups": [
-        "schicksal"
+        "schicksal",
+        "squad_snowwolf"
       ],
       "avatars": [
         "salome_jokanaan.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "cheng_lixue": {
       "name": "Cheng Lixue",
+      "name_vi": "Cheng Lixue",
       "wiki_page": "Cheng Lixue",
       "is_npc": true,
-      "groups": [],
+      "groups": [
+        "schicksal",
+        "squad_snowwolf"
+      ],
       "avatars": [
         "cheng_lixue.png"
+      ],
+      "aliases": [],
+      "aliases_vi": [
+        "Trình Lập Tuyết"
       ]
     },
     "lin_zhaoyu": {
       "name": "Lin Zhaoyu",
+      "name_vi": "Lin Zhaoyu",
       "wiki_page": "Lin Zhaoyu",
       "is_npc": true,
-      "groups": [],
+      "groups": [
+        "historical_figures"
+      ],
       "avatars": [
         "lin_zhaoyu.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "ma_feima": {
       "name": "Ma Feima",
+      "name_vi": "Ma Feima",
       "wiki_page": "Ma Feima",
       "is_npc": true,
       "groups": [],
       "avatars": [
         "ma_feima.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "jiang_wanxi": {
       "name": "Jiang Wanxi",
+      "name_vi": "Jiang Wanxi",
       "wiki_page": "Jiang Wanxi",
       "is_npc": true,
       "groups": [],
       "avatars": [
         "jiang_wanxi.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "kevin_kaslana": {
       "name": "Kevin Kaslana",
+      "name_vi": "Kevin Kaslana",
       "wiki_page": "Kevin Kaslana",
       "is_npc": true,
       "groups": [
         "flame_chasers",
-        "world_serpent"
+        "world_serpent",
+        "fire_moth",
+        "previous_era",
+        "kaslana_family"
       ],
       "avatars": [
         "kevin_kaslana.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "kalpas": {
       "name": "Kalpas",
+      "name_vi": "Kalpas",
       "wiki_page": "Kalpas",
       "is_npc": true,
       "groups": [
-        "flame_chasers"
+        "flame_chasers",
+        "fire_moth",
+        "previous_era"
       ],
       "avatars": [
         "kalpas.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "su": {
       "name": "Su",
+      "name_vi": "Su",
       "wiki_page": "Su",
       "is_npc": true,
       "groups": [
-        "flame_chasers"
+        "flame_chasers",
+        "fire_moth",
+        "previous_era"
       ],
       "avatars": [
         "su.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "kosma": {
       "name": "Kosma",
+      "name_vi": "Kosma",
       "wiki_page": "Kosma",
       "is_npc": true,
       "groups": [
-        "flame_chasers"
+        "flame_chasers",
+        "fire_moth",
+        "previous_era"
       ],
       "avatars": [
         "kosma.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "gray_serpent": {
       "name": "Gray Serpent",
+      "name_vi": "Gray Serpent",
       "wiki_page": "Gray Serpent",
       "is_npc": true,
       "groups": [
@@ -977,10 +1594,13 @@
       ],
       "avatars": [
         "gray_serpent.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "jackal": {
       "name": "Jackal",
+      "name_vi": "Jackal",
       "wiki_page": "Jackal",
       "is_npc": true,
       "groups": [
@@ -988,10 +1608,13 @@
       ],
       "avatars": [
         "jackal.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "owl": {
       "name": "Owl (Chen Tianwu)",
+      "name_vi": "Owl (Chen Tianwu)",
       "wiki_page": "Chen Tianwu",
       "is_npc": true,
       "groups": [
@@ -1000,21 +1623,34 @@
       ],
       "avatars": [
         "owl.png"
+      ],
+      "aliases": [
+        "Owl",
+        "Chen Tianwu"
+      ],
+      "aliases_vi": [
+        "Owl",
+        "Chen Tianwu"
       ]
     },
     "ana_schariac": {
       "name": "Ana Schariac",
+      "name_vi": "Ana Schariac",
       "wiki_page": "Ana Schariac",
       "is_npc": true,
       "groups": [
-        "herrschers"
+        "herrschers",
+        "schariac_family"
       ],
       "avatars": [
         "ana_schariac.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "wendy": {
       "name": "Wendy",
+      "name_vi": "Wendy",
       "wiki_page": "Wendy",
       "is_npc": true,
       "groups": [
@@ -1022,10 +1658,13 @@
       ],
       "avatars": [
         "wendy.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "ryoma_raiden": {
       "name": "Ryoma Raiden",
+      "name_vi": "Ryoma Raiden",
       "wiki_page": "Ryoma Raiden",
       "is_npc": true,
       "groups": [
@@ -1033,19 +1672,28 @@
       ],
       "avatars": [
         "ryoma_raiden.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "dr_mei": {
       "name": "Dr. MEI",
+      "name_vi": "Dr. MEI",
       "wiki_page": "MEI",
       "is_npc": true,
-      "groups": [],
+      "groups": [
+        "fire_moth",
+        "previous_era"
+      ],
       "avatars": [
         "dr_mei.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "klein": {
       "name": "Klein",
+      "name_vi": "Klein",
       "wiki_page": "Klein",
       "is_npc": true,
       "groups": [
@@ -1053,10 +1701,13 @@
       ],
       "avatars": [
         "klein.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "jingwei": {
       "name": "Jingwei",
+      "name_vi": "Jingwei",
       "wiki_page": "Jingwei",
       "is_npc": true,
       "groups": [
@@ -1064,10 +1715,18 @@
       ],
       "avatars": [
         "jingwei.png"
+      ],
+      "aliases": [
+        "Jingwei's Wings"
+      ],
+      "aliases_vi": [
+        "Jingwei's Wings",
+        "Cánh Tinh Vệ"
       ]
     },
     "selunes_elegy": {
       "name": "Selune's Elegy",
+      "name_vi": "Selune's Elegy",
       "wiki_page": "Selune's Elegy",
       "is_npc": true,
       "groups": [
@@ -1075,10 +1734,13 @@
       ],
       "avatars": [
         "selunes_elegy.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "book_of_fuxi": {
       "name": "Book of Fuxi",
+      "name_vi": "Book of Fuxi",
       "wiki_page": "Book of Fuxi",
       "is_npc": true,
       "groups": [
@@ -1086,10 +1748,18 @@
       ],
       "avatars": [
         "book_of_fuxi.png"
+      ],
+      "aliases": [
+        "Xixi"
+      ],
+      "aliases_vi": [
+        "Xixi",
+        "Sách Phục Hy"
       ]
     },
     "bella": {
       "name": "Bella",
+      "name_vi": "Bella",
       "wiki_page": "Bella",
       "is_npc": true,
       "groups": [
@@ -1097,10 +1767,13 @@
       ],
       "avatars": [
         "bella.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "waters_edge": {
       "name": "Water's Edge",
+      "name_vi": "Water's Edge",
       "wiki_page": "Water's Edge",
       "is_npc": true,
       "groups": [
@@ -1108,10 +1781,13 @@
       ],
       "avatars": [
         "waters_edge.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "blade_durandal": {
       "name": "Blade Durandal",
+      "name_vi": "Blade Durandal",
       "wiki_page": "Blade Durandal",
       "is_npc": true,
       "groups": [
@@ -1119,10 +1795,13 @@
       ],
       "avatars": [
         "blade_durandal.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "project_bunny": {
       "name": "Project Bunny",
+      "name_vi": "Project Bunny",
       "wiki_page": "Project Bunny",
       "is_npc": true,
       "groups": [
@@ -1130,21 +1809,33 @@
       ],
       "avatars": [
         "project_bunny.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "dreamseeker": {
       "name": "Dreamseeker",
+      "name_vi": "Dreamseeker",
       "wiki_page": "Dreamseeker",
-      "is_npc": true,
+      "is_npc": false,
       "groups": [
-        "mars_part_2"
+        "herrschers",
+        "mars_part_2",
+        "elfs_astralops"
       ],
       "avatars": [
         "dreamseeker.png"
+      ],
+      "aliases": [
+        "Herrscher of Time"
+      ],
+      "aliases_vi": [
+        "Thời Gian Luật Giả"
       ]
     },
     "ai_chan": {
       "name": "Ai-chan",
+      "name_vi": "Ai-chan",
       "wiki_page": "Ai-chan",
       "is_npc": true,
       "groups": [
@@ -1152,30 +1843,48 @@
       ],
       "avatars": [
         "ai_chan.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "higokumaru": {
       "name": "Higokumaru",
+      "name_vi": "Higokumaru",
       "wiki_page": "Higokumaru",
       "is_npc": true,
       "groups": [
-        "elfs_astralops"
+        "herrschers",
+        "elfs_astralops",
+        "sakura_samsara",
+        "previous_era"
       ],
       "avatars": [
         "higokumaru.png"
+      ],
+      "aliases": [
+        "Hellmaru",
+        "Herrscher of Corruption"
+      ],
+      "aliases_vi": [
+        "Hellmaru",
+        "Xâm Thực Luật Giả"
       ]
     },
     "homu": {
       "name": "HOMU",
+      "name_vi": "HOMU",
       "wiki_page": "HOMU",
       "is_npc": true,
       "groups": [],
       "avatars": [
         "homu.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "lyle_collodi": {
       "name": "Lyle Collodi",
+      "name_vi": "Lyle Collodi",
       "wiki_page": "Lyle Collodi",
       "is_npc": true,
       "groups": [
@@ -1183,10 +1892,13 @@
       ],
       "avatars": [
         "lyle_collodi.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "timido_cute": {
       "name": "Timido Cute",
+      "name_vi": "Timido Cute",
       "wiki_page": "Timido Cute",
       "is_npc": true,
       "groups": [
@@ -1194,10 +1906,13 @@
       ],
       "avatars": [
         "timido_cute.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "adam": {
       "name": "Adam",
+      "name_vi": "Adam",
       "wiki_page": "Adam",
       "is_npc": true,
       "groups": [
@@ -1205,10 +1920,13 @@
       ],
       "avatars": [
         "adam.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "leylah": {
       "name": "Leylah",
+      "name_vi": "Leylah",
       "wiki_page": "Leylah",
       "is_npc": true,
       "groups": [
@@ -1216,66 +1934,93 @@
       ],
       "avatars": [
         "leylah.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "serapeum": {
       "name": "Serapeum",
+      "name_vi": "Serapeum",
       "wiki_page": "Serapeum",
-      "is_npc": true,
+      "is_npc": false,
+      "groups": [
+        "mars_part_2",
+        "elfs_astralops",
+        "seven_shus"
+      ],
+      "avatars": [
+        "serapeum.png"
+      ],
+      "aliases": [
+        "Shu of Union"
+      ],
+      "aliases_vi": [
+        "Shu Liên Hợp"
+      ]
+    },
+    "chenxue": {
+      "name": "Chenxue",
+      "name_vi": "Chenxue",
+      "wiki_page": "Chenxue",
+      "is_npc": false,
       "groups": [
         "mars_part_2",
         "elfs_astralops"
       ],
       "avatars": [
-        "serapeum.png"
-      ]
-    },
-    "chenxue": {
-      "name": "Chenxue",
-      "wiki_page": "Chenxue",
-      "is_npc": true,
-      "groups": [
-        "mars_part_2"
-      ],
-      "avatars": [
         "chenxue.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "baiji": {
       "name": "Baiji",
+      "name_vi": "Baiji",
       "wiki_page": "Baiji",
       "is_npc": true,
       "groups": [
-        "mars_part_2"
+        "mars_part_2",
+        "seven_shus"
       ],
       "avatars": [
         "baiji.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "ajita": {
       "name": "Ajita",
+      "name_vi": "Ajita",
       "wiki_page": "Ajita",
       "is_npc": true,
       "groups": [
-        "mars_part_2"
+        "mars_part_2",
+        "seven_shus"
       ],
       "avatars": [
         "ajita.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "litost": {
       "name": "Litost",
+      "name_vi": "Litost",
       "wiki_page": "Litost",
       "is_npc": true,
       "groups": [
-        "mars_part_2"
+        "mars_part_2",
+        "seven_shus"
       ],
       "avatars": [
         "litost.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "nahralab": {
       "name": "Nahralab",
+      "name_vi": "Nahralab",
       "wiki_page": "Nahralab",
       "is_npc": true,
       "groups": [
@@ -1283,7 +2028,371 @@
       ],
       "avatars": [
         "nahralab.png"
+      ],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "bailu_youyun": {
+      "name": "Bailu Youyun",
+      "name_vi": "Bailu Youyun",
+      "wiki_page": "Bailu Youyun",
+      "is_npc": false,
+      "groups": [
+        "mars_part_2",
+        "elfs_astralops"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "keqing": {
+      "name": "Keqing",
+      "name_vi": "Keqing",
+      "wiki_page": "Keqing",
+      "is_npc": false,
+      "groups": [
+        "genshin_collab"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "tesla_zero": {
+      "name": "Tesla-Zero",
+      "name_vi": "Tesla-Zero",
+      "wiki_page": "Tesla-Zero",
+      "is_npc": true,
+      "groups": [
+        "elfs_astralops"
+      ],
+      "avatars": [],
+      "aliases": [
+        "T",
+        "Ms. Ironfist"
+      ],
+      "aliases_vi": [
+        "T",
+        "Ms. Ironfist"
       ]
+    },
+    "blood_embrace": {
+      "name": "Blood Embrace",
+      "name_vi": "Blood Embrace",
+      "wiki_page": "Blood Embrace",
+      "is_npc": true,
+      "groups": [
+        "elfs_astralops"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "miss_sweet": {
+      "name": "Miss Sweet",
+      "name_vi": "Miss Sweet",
+      "wiki_page": "Miss Sweet",
+      "is_npc": true,
+      "groups": [
+        "mars_part_2"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "purusha_vita": {
+      "name": "Purusha-Vita",
+      "name_vi": "Purusha-Vita",
+      "wiki_page": "Purusha-Vita",
+      "is_npc": true,
+      "groups": [
+        "mars_part_2"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "nuwa": {
+      "name": "Nuwa",
+      "name_vi": "Nuwa",
+      "wiki_page": "Nuwa",
+      "is_npc": true,
+      "groups": [
+        "previous_era",
+        "historical_figures"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": [
+        "Nữ Oa"
+      ]
+    },
+    "fuxi": {
+      "name": "Fuxi",
+      "name_vi": "Fuxi",
+      "wiki_page": "Fuxi",
+      "is_npc": true,
+      "groups": [
+        "previous_era",
+        "historical_figures"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": [
+        "Phục Hy"
+      ]
+    },
+    "ji_xuanyuan": {
+      "name": "Ji Xuanyuan",
+      "name_vi": "Ji Xuanyuan",
+      "wiki_page": "Ji Xuanyuan",
+      "is_npc": true,
+      "groups": [
+        "historical_figures"
+      ],
+      "avatars": [],
+      "aliases": [
+        "Dark Jixuanyuan",
+        "Yellow Emperor",
+        "Princess Xuanyuan"
+      ],
+      "aliases_vi": [
+        "Cơ Hiên Viên",
+        "Hoàng Đế"
+      ]
+    },
+    "zhuge_kongming": {
+      "name": "Zhuge Kongming",
+      "name_vi": "Zhuge Kongming",
+      "wiki_page": "Zhuge Kongming",
+      "is_npc": true,
+      "groups": [],
+      "avatars": [],
+      "aliases": [
+        "Grand Seeress of Emberya"
+      ],
+      "aliases_vi": [
+        "Gia Cát Khổng Minh"
+      ]
+    },
+    "william_shakespeare": {
+      "name": "William Shakespeare",
+      "name_vi": "William Shakespeare",
+      "wiki_page": "William Shakespeare",
+      "is_npc": true,
+      "groups": [
+        "historical_figures"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "eleanor_schariac": {
+      "name": "Eleanor Schariac",
+      "name_vi": "Eleanor Schariac",
+      "wiki_page": "Eleanor Schariac",
+      "is_npc": true,
+      "groups": [
+        "schicksal",
+        "historical_figures",
+        "schariac_family"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "francis_kaslana": {
+      "name": "Francis Kaslana",
+      "name_vi": "Francis Kaslana",
+      "wiki_page": "Francis Kaslana",
+      "is_npc": true,
+      "groups": [
+        "historical_figures",
+        "kaslana_family"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "einstein_previous_era": {
+      "name": "Einstein (Previous Era)",
+      "name_vi": "Einstein (Previous Era)",
+      "wiki_page": "Einstein (Previous Era)",
+      "is_npc": true,
+      "groups": [
+        "previous_era"
+      ],
+      "avatars": [],
+      "aliases": [
+        "Doctor Einstein"
+      ],
+      "aliases_vi": [
+        "Doctor Einstein"
+      ]
+    },
+    "yae_kasumi": {
+      "name": "Yae Kasumi",
+      "name_vi": "Yae Kasumi",
+      "wiki_page": "Yae Kasumi",
+      "is_npc": true,
+      "groups": [],
+      "avatars": [],
+      "aliases": [
+        "Darkbolt Jonin"
+      ],
+      "aliases_vi": [
+        "Darkbolt Jonin"
+      ]
+    },
+    "murata_ryusuke": {
+      "name": "Murata Ryusuke",
+      "name_vi": "Murata Ryusuke",
+      "wiki_page": "Murata Ryusuke",
+      "is_npc": true,
+      "groups": [
+        "murata_family"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "peppermint": {
+      "name": "Peppermint",
+      "name_vi": "Peppermint",
+      "wiki_page": "Peppermint",
+      "is_npc": true,
+      "groups": [
+        "sugars"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "sugar_molass": {
+      "name": "Sugar Molass",
+      "name_vi": "Sugar Molass",
+      "wiki_page": "Sugar Molass",
+      "is_npc": true,
+      "groups": [
+        "sugars"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "uncle_konpeito": {
+      "name": "Uncle Konpeito",
+      "name_vi": "Uncle Konpeito",
+      "wiki_page": "Uncle Konpeito",
+      "is_npc": true,
+      "groups": [
+        "sugars"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "benares": {
+      "name": "Benares",
+      "name_vi": "Benares",
+      "wiki_page": "Benares",
+      "is_npc": true,
+      "groups": [
+        "honkai_beasts"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "chiyou": {
+      "name": "Chiyou",
+      "name_vi": "Chiyou",
+      "wiki_page": "Chiyou",
+      "is_npc": true,
+      "groups": [
+        "honkai_beasts"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": [
+        "Xi Vưu"
+      ]
+    },
+    "huodou": {
+      "name": "Huodou",
+      "name_vi": "Huodou",
+      "wiki_page": "Huodou",
+      "is_npc": true,
+      "groups": [
+        "honkai_beasts"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "dominator_of_wolves": {
+      "name": "Dominator of Wolves",
+      "name_vi": "Dominator of Wolves",
+      "wiki_page": "Dominator of Wolves",
+      "is_npc": true,
+      "groups": [
+        "honkai_beasts"
+      ],
+      "avatars": [],
+      "aliases": [
+        "Andrius"
+      ],
+      "aliases_vi": [
+        "Andrius"
+      ]
+    },
+    "homu_emperor": {
+      "name": "HOMU Emperor",
+      "name_vi": "HOMU Emperor",
+      "wiki_page": "HOMU Emperor",
+      "is_npc": true,
+      "groups": [
+        "honkai_beasts"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "couatl_revenant": {
+      "name": "Couatl: Revenant",
+      "name_vi": "Couatl: Revenant",
+      "wiki_page": "Couatl: Revenant",
+      "is_npc": true,
+      "groups": [
+        "honkai_beasts"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "mexicatl_umbreist": {
+      "name": "Mexicatl: Umbreist",
+      "name_vi": "Mexicatl: Umbreist",
+      "wiki_page": "Mexicatl: Umbreist",
+      "is_npc": true,
+      "groups": [
+        "honkai_beasts"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "husk_nihilius": {
+      "name": "Husk - Nihilius",
+      "name_vi": "Husk - Nihilius",
+      "wiki_page": "Husk - Nihilius",
+      "is_npc": true,
+      "groups": [
+        "honkai_beasts"
+      ],
+      "avatars": [],
+      "aliases": [],
+      "aliases_vi": []
     }
-  }
+  },
+  "default_avatar": "anonymous.png"
 }
