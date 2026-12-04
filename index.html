@@ -2622,7 +2622,7 @@
   .phone-mockup.preset-hi3 .bubble.gi-shaped:not(.media):not(.big) { background: transparent !important; border-radius: 0 !important; box-shadow: none !important; }
   .phone-mockup.preset-hi3 .bubble.gi-shaped::before { display: none !important; }
   .phone-mockup.preset-hi3 .gi-shape { filter: drop-shadow(0 4px 0 rgba(0, 30, 70, 0.18)); }
-  .phone-mockup.preset-hi3 .reply-label { display: inline-flex; font-size: 26px; font-weight: 700; color: #dcecff; text-shadow: 0 2px 3px rgba(0, 30, 70, 0.45); margin: 0 10px 6px; }
+  .phone-mockup.preset-hi3 .reply-label { display: inline-flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 500; color: #eef6ff; text-shadow: 0 1px 2px rgba(0, 30, 70, 0.4); margin: 0 10px 6px; letter-spacing: 1px; word-spacing: 0; }
   .phone-mockup.preset-hi3 .reply-box { background: #c3dbf1; color: #1f3047; font-weight: 700; border-radius: 30px; box-shadow: 0 3px 0 rgba(0, 30, 70, 0.14); }
   .hi3-tm { position: absolute; bottom: 0; white-space: nowrap; font-size: 26px; line-height: 1; font-weight: 500; color: #d6e6f6; text-shadow: 0 2px 3px rgba(0, 30, 70, 0.45); pointer-events: none; }
   .phone-mockup.preset-hi3 .msg-group.left .hi3-tm { left: 100%; margin-left: 18px; }
@@ -3199,6 +3199,13 @@
   .vscr.vflash { animation: vflash 1.2s ease-out; }
   .vr.vflash { animation: vflash 1.4s ease-out; }
   @keyframes vflash { 0% { box-shadow: 0 0 0 2px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+  /* Bấm vào xem trước → nhảy tới phần sửa: gợi ý khi rê chuột + nháy vùng đích */
+  @media (hover: hover) {
+    #previewArea [data-n], #previewArea .chat-header-title, #previewArea .chat-header-sub, #previewArea .header-group-avatar { cursor: pointer; }
+    #previewArea .chat-header-title:hover, #previewArea .chat-header-sub:hover, #previewArea .header-group-avatar:hover { outline: 3px dashed rgba(88, 166, 255, 0.85); outline-offset: 4px; }
+  }
+  .jump-flash { animation: jumpflash 1.6s ease-out; }
+  @keyframes jumpflash { 0%, 35% { box-shadow: 0 0 0 3px var(--accent); background-color: var(--accent-soft); } 100% { box-shadow: 0 0 0 0 transparent; } }
 
   .phone-ins { flex: none; align-self: center; display: flex; align-items: center; justify-content: center; }
   .phone-ins button {
@@ -5250,7 +5257,7 @@ function renderUsersList() {
   users.forEach((u, i) => {
     if (q && !u.name.toLowerCase().includes(q)) return;
     const data = u.avatar.startsWith('data:'), d = document.createElement('div');
-    d.className = 'user-item';
+    d.className = 'user-item'; d.dataset.ui = i;
     d.innerHTML = `
       <div class="user-row">
         <div title="Bấm để tải avatar" onclick="this.closest('.user-item').querySelector('input[type=file]').click()">
@@ -7704,6 +7711,85 @@ document.addEventListener('error', e => {
   t.src = svgAvatar(nm.toUpperCase(), t.dataset.cl || '#5865f2');
 }, true);
 
+/* ===== Bấm vào xem trước → tự nhảy tới phần sửa tương ứng =====
+   - Bấm tin nhắn: nhảy tới dòng kịch bản (hoặc hàng ở chế độ Trực quan) của tin đó
+   - Bấm avatar / tên người gửi: nhảy tới nhân vật trong tab "Nhân vật & ảnh"
+   - Bấm tiêu đề / phụ đề / avatar nhóm ở header: nhảy tới ô nhập tương ứng ở tab "Giao diện" */
+function jumpFlash(el) {
+  if (!el) return;
+  el.classList.remove('jump-flash'); void el.offsetWidth; el.classList.add('jump-flash');
+  setTimeout(() => el.classList.remove('jump-flash'), 1700);
+}
+function jumpGoEdit(tab) {
+  if (window.innerWidth <= 900 && typeof setMobileView === 'function') setMobileView('edit');
+  if (tab) switchTab(tab);
+}
+function jumpToField(id) {
+  const el = $(id); if (!el) return;
+  const pane = el.closest('.tab-pane');
+  jumpGoEdit(pane ? pane.id.replace('pane-', '') : '');
+  for (let d = el.closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+  setTimeout(() => {
+    el.scrollIntoView({block: 'center', behavior: 'smooth'});
+    jumpFlash(el.closest('.f, .line') || el);
+    try { el.focus({preventScroll: true}); } catch (e) {}
+  }, 30);
+}
+function jumpToUser(u) {
+  const idx = users.indexOf(u);
+  if (idx < 0) return;
+  jumpGoEdit('chars');
+  if (filter) { filter = ''; if ($('userSearch')) $('userSearch').value = ''; renderUsersList(); }
+  setTimeout(() => {
+    const it = document.querySelector('#usersList .user-item[data-ui="' + idx + '"]');
+    if (!it) return;
+    it.scrollIntoView({block: 'center', behavior: 'smooth'});
+    jumpFlash(it);
+  }, 30);
+}
+function jumpToMessage(n) {
+  const m = _scan && _scan.msgs[n - 1];
+  if (!m) return;
+  jumpGoEdit('script');
+  const sb = $('scriptBox');
+  if (sb && sb.classList.contains('sc-col') && typeof window.toggleScript === 'function') window.toggleScript();
+  setTimeout(() => {
+    let vr = document.querySelector('#visEd.on .vr[data-n="' + n + '"]');
+    if (vr) {
+      const sec = vr.closest('.vscr');
+      if (sec && sec.classList.contains('col') && window.vis && typeof window.vis.tg === 'function') {
+        window.vis.tg(+sec.dataset.s); /* màn đang thu gọn → mở ra */
+        vr = document.querySelector('#visEd.on .vr[data-n="' + n + '"]') || vr;
+      } vr.scrollIntoView({block: 'center', behavior: 'smooth'}); vr.classList.remove('vflash'); void vr.offsetWidth; vr.classList.add('vflash'); return; }
+    const ta = $('scriptInput'); if (!ta) return;
+    const lines = ta.value.split('\n');
+    let start = 0; for (let i = 0; i < m.line; i++) start += lines[i].length + 1;
+    const lh = parseFloat(getComputedStyle(ta).lineHeight) || 21;
+    /* Đặt con trỏ cuối dòng (không bôi chọn, để lỡ gõ phím không ghi đè mất dòng). Điện thoại thì không focus để khỏi bật bàn phím */
+    if (window.innerWidth > 900) { try { ta.focus({preventScroll: true}); } catch (e) {} }
+    const endPos = start + (lines[m.line] || '').length;
+    ta.setSelectionRange(endPos, endPos);
+    ta.scrollTop = Math.max(0, m.line * lh - ta.clientHeight / 3);
+    if ($('lineNums')) { $('lineNums').scrollTop = ta.scrollTop; jumpFlash($('lineNums').children[m.line]); }
+    const wrap = ta.closest('.script-wrap'); if (wrap) wrap.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  }, 30);
+}
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (!t || !t.closest || !t.closest('#previewArea')) return;
+  if (t.closest('button, a, input, textarea, select, .screen-label, .chk-split, .chk-badge')) return;
+  const sel = window.getSelection && window.getSelection();
+  if (sel && !sel.isCollapsed) return;
+  if (t.closest('.header-group-avatar')) return jumpToField('groupAvatarUrl');
+  if (t.closest('.chat-header-title')) return jumpToField('chatTitle');
+  if (t.closest('.chat-header-sub')) return jumpToField('subtitle');
+  const row = t.closest('[data-n]');
+  if (!row) return;
+  const n = +row.dataset.n, m = _scan && _scan.msgs[n - 1];
+  if (m && m.it && m.it.u && t.closest('.avatar-container, .avatar, .sender-name')) return jumpToUser(m.it.u);
+  jumpToMessage(n);
+});
+
 /* ================= KHỞI TẠO ================= */
 (async function () {
   let restoredFromBrowser = false;
@@ -7875,10 +7961,12 @@ document.addEventListener('error', e => {
     { sel: '.preview-toolbar', view: 'preview',
       vi: ['Xem trước', S(
         'Thu phóng, đổi nhanh giao diện, hoặc bật <b>Chỉ khung chat</b> để ẩn header và thanh nhập khi xem và xuất ảnh.',
-        '<b>Từng màn:</b> dưới mỗi khung có <b>sao chép ảnh</b> vào clipboard để dán thẳng vào Messenger / Zalo / Photoshop, hoặc <b>Xuất ảnh n</b> cho riêng màn đó.')],
+        '<b>Từng màn:</b> dưới mỗi khung có <b>sao chép ảnh</b> vào clipboard để dán thẳng vào Messenger / Zalo / Photoshop, hoặc <b>Xuất ảnh n</b> cho riêng màn đó.',
+        '<b>Bấm để nhảy tới chỗ sửa:</b> bấm một <b>tin nhắn</b> trong khung để nhảy tới đúng dòng của nó (con trỏ nằm sẵn ở đó, tiện bấm số để reply); bấm <b>avatar / tên</b> để tới nhân vật; bấm <b>tiêu đề, phụ đề, avatar nhóm</b> ở header để tới ô nhập tương ứng. Kéo chuột để di chuyển khung thì không bị nhảy.')],
       en: ['Preview', S(
         'Zoom, quickly switch themes, or turn on <b>Chat frame only</b> to hide the header and input bar in the preview and exports.',
-        '<b>Per screen:</b> under each frame, <b>copy the image</b> to the clipboard to paste straight into Messenger / Zalo / Photoshop, or <b>Export image n</b> for that screen only.')] },
+        '<b>Per screen:</b> under each frame, <b>copy the image</b> to the clipboard to paste straight into Messenger / Zalo / Photoshop, or <b>Export image n</b> for that screen only.',
+        '<b>Click to jump to the editor:</b> click a <b>message</b> in the frame to jump to its exact line (the cursor is already there, handy for clicking a number to reply); click an <b>avatar / name</b> to reach the character; click the header <b>title, subtitle or group avatar</b> to reach its input. Dragging to pan the frame does not trigger a jump.')] },
     { sel: '#btnAll', view: 'edit', tab: 'script',
       vi: ['4. Xuất ảnh', S(
         'Xuất các màn đã chọn thành ảnh. <b>Ctrl+Enter</b> xuất riêng màn đang xem.',
