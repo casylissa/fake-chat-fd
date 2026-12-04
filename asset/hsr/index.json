@@ -5,10 +5,10 @@
   "game_name_vi": "Honkai: Star Rail",
   "asset_dir": "asset/hsr",
   "wiki_url": "https://honkai-star-rail.fandom.com",
-  "total_characters": 158,
+  "total_characters": 162,
   "total_playable": 92,
-  "total_npcs": 66,
-  "total_avatars": 206,
+  "total_npcs": 70,
+  "total_avatars": 210,
   "groups": {
     "astral_express": {
       "name": "Astral Express",
@@ -257,7 +257,11 @@
         "xipe",
         "hooh",
         "idrila",
-        "terminus"
+        "terminus",
+        "ena",
+        "long",
+        "mythus",
+        "oroboros"
       ]
     },
     "antimatter_legion": {
@@ -353,6 +357,22 @@
         "obsidian",
         "pearl",
         "sapphire"
+      ]
+    },
+    "emanators": {
+      "name": "Emanators",
+      "name_vi": "Lệnh Sứ",
+      "members": [
+        "phantylia",
+        "zephyro",
+        "irontomb",
+        "asat_pramad",
+        "jing_yuan",
+        "feixiao",
+        "huaiyan",
+        "yao_guang",
+        "diamond",
+        "acheron"
       ]
     }
   },
@@ -721,7 +741,8 @@
       "is_npc": false,
       "groups": [
         "xianzhou_alliance",
-        "high_cloud_quintet"
+        "high_cloud_quintet",
+        "emanators"
       ],
       "avatars": [
         "jing_yuan.png"
@@ -1053,7 +1074,8 @@
       "is_npc": false,
       "groups": [
         "penacony",
-        "galaxy_rangers"
+        "galaxy_rangers",
+        "emanators"
       ],
       "avatars": [
         "acheron.png"
@@ -1205,7 +1227,8 @@
       "wiki_page": "Feixiao",
       "is_npc": false,
       "groups": [
-        "xianzhou_alliance"
+        "xianzhou_alliance",
+        "emanators"
       ],
       "avatars": [
         "feixiao.png"
@@ -1693,7 +1716,8 @@
       "is_npc": true,
       "groups": [
         "antimatter_legion",
-        "lord_ravagers"
+        "lord_ravagers",
+        "emanators"
       ],
       "avatars": [
         "phantylia.png"
@@ -1735,7 +1759,8 @@
       "wiki_page": "Huaiyan",
       "is_npc": true,
       "groups": [
-        "xianzhou_alliance"
+        "xianzhou_alliance",
+        "emanators"
       ],
       "avatars": [
         "huaiyan.png"
@@ -1957,7 +1982,8 @@
       "is_npc": true,
       "groups": [
         "ipc_ten_stonehearts",
-        "ten_stonehearts"
+        "ten_stonehearts",
+        "emanators"
       ],
       "avatars": [
         "diamond.png"
@@ -2251,7 +2277,8 @@
       "wiki_page": "Yao Guang",
       "is_npc": false,
       "groups": [
-        "xianzhou_alliance"
+        "xianzhou_alliance",
+        "emanators"
       ],
       "avatars": [
         "yao_guang.png"
@@ -2425,7 +2452,8 @@
       "wiki_page": "Asad Pramad",
       "is_npc": true,
       "groups": [
-        "lord_ravagers"
+        "lord_ravagers",
+        "emanators"
       ],
       "avatars": [
         "asat_pramad.png"
@@ -2674,7 +2702,8 @@
       "wiki_page": "Zephyro",
       "is_npc": true,
       "groups": [
-        "lord_ravagers"
+        "lord_ravagers",
+        "emanators"
       ],
       "avatars": [
         "zephyro.png"
@@ -2688,7 +2717,8 @@
       "wiki_page": "Irontomb",
       "is_npc": true,
       "groups": [
-        "lord_ravagers"
+        "lord_ravagers",
+        "emanators"
       ],
       "avatars": [
         "irontomb.png"
@@ -2779,6 +2809,62 @@
       ],
       "avatars": [
         "shuhu.png"
+      ],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "ena": {
+      "name": "Ena",
+      "name_vi": "Ena",
+      "wiki_page": "Ena",
+      "is_npc": true,
+      "groups": [
+        "aeons"
+      ],
+      "avatars": [
+        "ena.png"
+      ],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "long": {
+      "name": "Long",
+      "name_vi": "Long",
+      "wiki_page": "Long",
+      "is_npc": true,
+      "groups": [
+        "aeons"
+      ],
+      "avatars": [
+        "long.png"
+      ],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "mythus": {
+      "name": "Mythus",
+      "name_vi": "Mythus",
+      "wiki_page": "Mythus",
+      "is_npc": true,
+      "groups": [
+        "aeons"
+      ],
+      "avatars": [
+        "mythus.png"
+      ],
+      "aliases": [],
+      "aliases_vi": []
+    },
+    "oroboros": {
+      "name": "Oroboros",
+      "name_vi": "Oroboros",
+      "wiki_page": "Oroboros",
+      "is_npc": true,
+      "groups": [
+        "aeons"
+      ],
+      "avatars": [
+        "oroboros.png"
       ],
       "aliases": [],
       "aliases_vi": []
