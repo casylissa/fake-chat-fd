@@ -5226,7 +5226,7 @@ function syncUI() {
 /* ================= QUẢN LÝ NHÂN VẬT ================= */
 function avHTML(u, cls) {
   return u.avatar
-    ? `<img class="${cls}" src="${esc(u.avatar)}" data-nm="${esc((u.name || '?')[0])}" data-cl="${esc(u.accent || u.color || '#5865f2')}" ${u.avBg ? `style="background:${esc(u.avBg)}"` : ''} ${/^http/.test(u.avatar) ? 'crossorigin="anonymous"' : ''}>`
+    ? `<img class="${cls}" src="${esc(u.avatar)}"${avAttrs(u)} data-nm="${esc((u.name || '?')[0])}" data-cl="${esc(u.accent || u.color || '#5865f2')}" ${u.avBg ? `style="background:${esc(u.avBg)}"` : ''} ${/^http/.test(u.avatar) ? 'crossorigin="anonymous"' : ''}>`
     : `<div class="${cls}" style="background:${u.accent || u.color};color:${contrast(u.accent || u.color)}">${esc((u.name || '?')[0])}</div>`;
 }
 
@@ -5254,7 +5254,7 @@ function renderUsersList() {
     d.innerHTML = `
       <div class="user-row">
         <div title="Bấm để tải avatar" onclick="this.closest('.user-item').querySelector('input[type=file]').click()">
-          ${u.avatar ? `<img class="u-av" src="${esc(u.avatar)}" data-nm="${esc((u.name || '?')[0])}" data-cl="${esc(u.accent || u.color || '#5865f2')}" ${u.avBg ? `style="background:${esc(u.avBg)}"` : ''}>` : `<div class="u-av" style="background:${u.accent || u.color};color:${contrast(u.accent || u.color)}">${esc((u.name || '?')[0])}</div>`}
+          ${u.avatar ? `<img class="u-av" src="${esc(u.avatar)}"${avAttrs(u)} data-nm="${esc((u.name || '?')[0])}" data-cl="${esc(u.accent || u.color || '#5865f2')}" ${u.avBg ? `style="background:${esc(u.avBg)}"` : ''}>` : `<div class="u-av" style="background:${u.accent || u.color};color:${contrast(u.accent || u.color)}">${esc((u.name || '?')[0])}</div>`}
         </div>
         <input type="text" value="${esc(u.name)}" placeholder="Tên" oninput="updateUser(${i},'name',this.value)">
         <select onchange="updateUser(${i},'side',this.value)">
@@ -5529,6 +5529,43 @@ const foldVi = s => String(s == null ? '' : s).toLowerCase().normalize('NFD').re
 const charSearchText = (c, id, d) => foldVi([c.name, c.name_vi, id, ...(c.aliases || []), ...(c.aliases_vi || []),
   ...(c.groups || []).map(x => { const g = d && d.groups && d.groups[x]; return g ? g.name + ' ' + (g.name_vi || '') : x; })].join(' | '));
 const charAvatarUrl = (key, file) => file ? [CHAR_DIR, key, file].map(encodeURIComponent).join('/') : '';
+
+/* ---------- Tên tương đương: "Kevin" = "Kevin Kaslana", "Kiana" = "Kiana Kaslana" (luôn hiểu song song, không phân biệt hoa/thường/dấu).
+   Muốn thêm cặp khác thì thêm một mảng vào NAME_EQ. ---------- */
+const NAME_EQ = [['kevin', 'kevin kaslana'], ['kiana', 'kiana kaslana']];
+const _nameNorm = n => foldVi(n).trim().replace(/\s+/g, ' ');
+function nameKeys(n) {
+  const k = _nameNorm(n), set = new Set([k]);
+  NAME_EQ.forEach(g => { if (g.includes(k)) g.forEach(x => set.add(x)); });
+  return set;
+}
+const sameName = (a, b) => { const A = nameKeys(a); return [...nameKeys(b)].some(x => A.has(x)); };
+/* Tìm nhân vật theo tên: khớp đúng tên trước, rồi mới tới tên tương đương */
+function findUserByName(n) {
+  n = String(n == null ? '' : n).trim();
+  if (!n) return undefined;
+  return users.find(u => u.name === n)
+    || users.find(u => String(u.name || '').toLowerCase() === n.toLowerCase())
+    || users.find(u => sameName(u.name, n));
+}
+
+/* ---------- Ảnh avatar thiếu file: tự lấy ảnh kế tiếp trong avatars của index.json ---------- */
+const _avBad = new Set(); // các URL đã biết là không tải được
+function avAttrs(u) {
+  return (u && u.src && Array.isArray(u.avs) && u.avs.length > 1)
+    ? ` data-avk="${esc(u.src)}" data-avs="${esc(JSON.stringify(u.avs))}" data-uid="${esc(u.id)}"` : '';
+}
+/* Trả về URL ảnh kế tiếp còn dùng được sau ảnh đang lỗi, hoặc '' nếu hết */
+function nextAvatarUrl(key, avs, failingSrc) {
+  const urls = avs.map(f => charAvatarUrl(key, f));
+  const dec = x => { try { return decodeURIComponent(x); } catch (e) { return x; } };
+  const abs = x => { try { return new URL(x, document.baseURI).href; } catch (e) { return x; } };
+  let cur = urls.findIndex(x => abs(x) === failingSrc || dec(abs(x)) === dec(failingSrc));
+  if (cur < 0) cur = 0;
+  _avBad.add(urls[cur]);
+  for (let j = cur + 1; j < urls.length; j++) if (!_avBad.has(urls[j])) return {url: urls[j], idx: j};
+  return null;
+}
 function makeCharUser(key, id, c, uid, side, color) {
   const avs = Array.isArray(c.avatars) ? c.avatars.map(String) : [];
   return {id: uid, name: String(c.name), avatar: charAvatarUrl(key, avs[0]), side, color, accent: '', src: key, cid: id, avs, avi: 0};
@@ -5544,7 +5581,12 @@ function scriptCharIds(d, g) {
   const add = id => { if (id && chars[id] && !must.includes(id)) must.push(id); };
   add(g.me);
   const re = /^\s*\[([^\]\n]+)\]:/gm; let m;
-  while ((m = re.exec(g.script || ''))) add(byName.get(m[1].trim().toLowerCase()));
+  while ((m = re.exec(g.script || ''))) {
+    const nm = m[1].trim();
+    let id = byName.get(nm.toLowerCase());
+    if (!id) for (const k of nameKeys(nm)) { id = [...byName].find(([n]) => _nameNorm(n) === k); id = id && id[1]; if (id) break; }
+    add(id);
+  }
   return must;
 }
 function pickGroups(key, d, g) {
@@ -5701,7 +5743,7 @@ function renderCharSuggest() {
     hits.slice(0, LIMIT).forEach(id => {
       const c = d.characters[id], av = charAvatarUrl(k, (c.avatars || [])[0]);
       const ph = `<div class="u-av" style="background:#33333e;color:#fff">${esc(String(c.name)[0])}</div>`;
-      html += `<div class="user-item"><div class="user-row">${av ? `<img class="u-av" src="${esc(av)}" data-nm="${esc(String(c.name)[0])}" data-cl="#33333e" style="cursor:default">` : ph}<span style="flex:1;min-width:0">${esc(c.name)} <small style="color:var(--text-sub)">${esc(CHAR_GROUPS[k].label)}${c.is_npc ? ' · NPC' : ''}</small></span><button type="button" class="mini" onclick="addCharFromIndex('${k}','${esc(id)}')">+ Thêm</button></div></div>`;
+      html += `<div class="user-item"><div class="user-row">${av ? `<img class="u-av" src="${esc(av)}" data-avk="${esc(k)}" data-avs="${esc(JSON.stringify(c.avatars || []))}" data-nm="${esc(String(c.name)[0])}" data-cl="#33333e" style="cursor:default">` : ph}<span style="flex:1;min-width:0">${esc(c.name)} <small style="color:var(--text-sub)">${esc(CHAR_GROUPS[k].label)}${c.is_npc ? ' · NPC' : ''}</small></span><button type="button" class="mini" onclick="addCharFromIndex('${k}','${esc(id)}')">+ Thêm</button></div></div>`;
     });
     if (hits.length > LIMIT) html += `<div class="hint">…còn ${hits.length - LIMIT} kết quả nữa, gõ rõ hơn để lọc.</div>`;
   });
@@ -6591,7 +6633,7 @@ function buildReplyAttribution(sender, replyRaw, history) {
 
   let targetUser = null;
   if (explicitName) {
-    targetUser = users.find(u => u.name.toLowerCase() === explicitName.toLowerCase()) || {name: explicitName, side: 'left'};
+    targetUser = findUserByName(explicitName) || {name: explicitName, side: 'left'};
   } else if (quotedText && history.length) {
     const qLow = quotedText.toLowerCase();
     for (let i = history.length - 1; i >= 0; i--) {
@@ -6624,7 +6666,7 @@ function findReplyTarget(replyRaw, history) {
   const quotedText = (k < 0 ? replyRaw : replyRaw.slice(k + 1)).trim();
   let targetUser = null;
   if (explicitName) {
-    targetUser = users.find(u => u.name.toLowerCase() === explicitName.toLowerCase()) || {name: explicitName, side: 'left'};
+    targetUser = findUserByName(explicitName) || {name: explicitName, side: 'left'};
   } else if (quotedText && history.length) {
     const qLow = quotedText.toLowerCase();
     for (let i = history.length - 1; i >= 0; i--) {
@@ -7275,7 +7317,7 @@ function parseScriptLine(l, lastSpk, preset) {
 }
 function seenHTML(n, preset) {
   const cnt = n.length === 1 && /^\d+$/.test(n[0]) ? +n[0] : 0;
-  const l = cnt ? users.filter(u => u.side === 'left').slice(0, cnt) : n.length ? n.map(x => users.find(u => u.name === x)).filter(Boolean) : users.filter(u => u.side === 'left').slice(0, 1);
+  const l = cnt ? users.filter(u => u.side === 'left').slice(0, cnt) : n.length ? n.map(x => findUserByName(x)).filter(Boolean) : users.filter(u => u.side === 'left').slice(0, 1);
   return cnt && preset === 'zalo'
     ? `<div class="stat"><span>Đã xem ${cnt}</span></div>`
     : `<div class="seen-row">${l.map(u => avHTML(u, '')).join('')}</div>`;
@@ -7311,7 +7353,7 @@ function parseScriptLine0(l, lastSpk, preset) {
   if (m = l.match(/^\[divider:\s*(.*)\]$/i)) return {t: 'div', x: m[1]};
   if (m = l.match(/^\[([^\]]+)\]:\s*(.*)$/)) {
     if (/^\[mission:/i.test(m[2].trim()) && !MISSION_PRESETS[preset]) return null;
-    const u = users.find(x => x.name === m[1].trim());
+    const u = findUserByName(m[1].trim());
     const pm = u && m[2].trim().match(/^\[poll:\s*(.*)\]$/i);
     if (pm) return {t: 'poll', u, spk: u, p: pm[1].split('|').map(s => s.trim())};
     return u ? {t: 'msg', u, spk: u, c: m[2]} : {t: 'notice', x: m[1] + ': ' + m[2]};
@@ -7636,6 +7678,19 @@ document.addEventListener('error', e => {
   const t = e.target;
   if (!t || t.tagName !== 'IMG' || !t.closest || !(t.closest('#previewArea') || t.classList.contains('u-av'))) return;
   if (t.dataset.fb === '2') return;
+  /* Avatar nhân vật: ảnh đầu tiên (hoặc ảnh đang chọn) không có file → thử ảnh kế tiếp trong avatars */
+  if (t.dataset.avs && t.dataset.avk) {
+    let list = null; try { list = JSON.parse(t.dataset.avs); } catch (e) {}
+    if (Array.isArray(list) && list.length > 1) {
+      const nx = nextAvatarUrl(t.dataset.avk, list.map(String), t.src);
+      if (nx) {
+        const u = t.dataset.uid && users.find(x => x.id === t.dataset.uid);
+        if (u && (u.avi || 0) < nx.idx) { u.avi = nx.idx; u.avatar = nx.url; }
+        t.src = nx.url;
+        return;
+      }
+    }
+  }
   if (!t.dataset.fb && t.hasAttribute('crossorigin')) {
     t.dataset.fb = '1';
     t.removeAttribute('crossorigin');
