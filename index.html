@@ -5524,6 +5524,10 @@ const validCharIndex = d => !!(d && d.characters && typeof d.characters === 'obj
 let _groupLoading = false;
 const _charIdx = {};   // key -> nội dung index.json đã đọc (để tìm & nạp thêm nhân vật)
 const _charTried = {}; // key -> 1 đang đọc, 2 đã đọc xong
+/* Tìm nhân vật theo cả tên/biệt danh tiếng Anh lẫn tiếng Việt (name_vi, aliases, aliases_vi), không phân biệt dấu */
+const foldVi = s => String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+const charSearchText = (c, id, d) => foldVi([c.name, c.name_vi, id, ...(c.aliases || []), ...(c.aliases_vi || []),
+  ...(c.groups || []).map(x => { const g = d && d.groups && d.groups[x]; return g ? g.name + ' ' + (g.name_vi || '') : x; })].join(' | '));
 const charAvatarUrl = (key, file) => file ? [CHAR_DIR, key, file].map(encodeURIComponent).join('/') : '';
 function makeCharUser(key, id, c, uid, side, color) {
   const avs = Array.isArray(c.avatars) ? c.avatars.map(String) : [];
@@ -5534,7 +5538,8 @@ function makeCharUser(key, id, c, uid, side, color) {
 let _gp = null;
 function scriptCharIds(d, g) {
   const chars = d.characters, byName = new Map();
-  Object.keys(chars).forEach(id => { if (chars[id] && chars[id].name) byName.set(String(chars[id].name).toLowerCase(), id); });
+  Object.keys(chars).forEach(id => { const c = chars[id]; if (c && c.name) byName.set(String(c.name).toLowerCase(), id); });
+  Object.keys(chars).forEach(id => { const c = chars[id]; if (c && c.name) [c.name_vi, ...(c.aliases_vi || [])].forEach(n => { if (n && !byName.has(String(n).toLowerCase())) byName.set(String(n).toLowerCase(), id); }); });
   const must = [];
   const add = id => { if (id && chars[id] && !must.includes(id)) must.push(id); };
   add(g.me);
@@ -5548,7 +5553,7 @@ function pickGroups(key, d, g) {
     const ids = Object.keys(chars).filter(id => chars[id] && chars[id].name);
     const must = scriptCharIds(d, g);
     const groups = Object.entries(d.groups || {}).map(([gid, gr]) => ({
-      gid, name: gr.name || gid, members: (gr.members || []).filter(x => ids.includes(x))
+      gid, name: ((($('chatLang') && $('chatLang').value === 'en') ? gr.name : (gr.name_vi || gr.name)) || gid), members: (gr.members || []).filter(x => ids.includes(x))
     })).filter(x => x.members.length);
     // gợi ý tối đa 2 nhóm, mỗi lần chọn nhóm phủ thêm được nhiều nhân vật chat mẫu nhất
     const remain = new Set(must), sug = new Set();
@@ -5687,11 +5692,10 @@ function renderCharSuggest() {
       if (_charTried[k] === 2) html += `<button type="button" class="btn btn-ghost sm" onclick="pickIndexFor('${k}')">Chọn index.json của ${esc(CHAR_GROUPS[k].label)} để tìm thêm nhân vật</button>`;
       return;
     }
-    const gname = id => ((d.characters[id].groups) || []).map(x => (d.groups && d.groups[x] && d.groups[x].name) || x).join(' ').toLowerCase();
     const hits = Object.keys(d.characters).filter(id => {
       const c = d.characters[id];
       if (!c || !c.name || users.some(u => u.src === k && u.cid === id)) return false;
-      return String(c.name).toLowerCase().includes(q) || id.toLowerCase().includes(q) || gname(id).includes(q);
+      return charSearchText(c, id, d).includes(foldVi(q));
     });
     total += hits.length;
     hits.slice(0, LIMIT).forEach(id => {
@@ -5880,11 +5884,10 @@ function clRender() {
   }
   const q = $('clSearch').value.trim().toLowerCase();
   const chars = d.characters;
-  const gname = c => (c.groups || []).map(x => (d.groups && d.groups[x] && d.groups[x].name) || x).join(' ').toLowerCase();
   const ids = Object.keys(chars).filter(id => {
     const c = chars[id];
     if (!c || !c.name) return false;
-    return !q || String(c.name).toLowerCase().includes(q) || id.toLowerCase().includes(q) || gname(c).includes(q);
+    return !q || charSearchText(c, id, d).includes(foldVi(q));
   });
   const avsOf = c => Array.isArray(c.avatars) ? c.avatars.map(String).filter(Boolean) : [];
   const thumb = (name, file) => `<span class="cl-th">${esc(String(name)[0] || '?')}<img loading="lazy" src="${esc(charAvatarUrl(key, file))}" alt="" onerror="this.remove()"></span>`;
