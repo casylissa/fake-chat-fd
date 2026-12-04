@@ -23,7 +23,8 @@
         "sunday",
         "mikhail",
         "tiernan",
-        "razalina"
+        "razalina",
+        "shush"
       ]
     },
     "stellaron_hunters": {
@@ -149,7 +150,8 @@
         "sugilite",
         "skott",
         "oswaldo_schneider",
-        "numby"
+        "numby",
+        "kuchiba"
       ]
     },
     "penacony": {
@@ -166,7 +168,8 @@
         "siobhan",
         "mr_reca",
         "mikhail",
-        "gopher_wood"
+        "gopher_wood",
+        "oti_alfalfa"
       ]
     },
     "masked_fools": {
@@ -175,16 +178,19 @@
       "members": [
         "sampo",
         "sparkle",
-        "sparxie"
+        "sparxie",
+        "zhongshan",
+        "giovanni"
       ]
     },
     "galaxy_rangers": {
       "name": "Galaxy Rangers",
-      "name_vi": "Du Hiệp Ngân Hà",
+      "name_vi": "Cảnh Binh Thiên Hà",
       "members": [
         "boothill",
         "rappa",
-        "acheron"
+        "acheron",
+        "ashveil"
       ]
     },
     "knights_of_beauty": {
@@ -268,6 +274,59 @@
         "phantylia",
         "asat_pramad"
       ]
+    },
+    "planarcadia": {
+      "name": "Planarcadia",
+      "name_vi": "Planarcadia",
+      "members": [
+        "evanescia",
+        "ryusuke"
+      ]
+    },
+    "murata_family": {
+      "name": "Murata Family",
+      "name_vi": "Gia Tộc Murata",
+      "members": [
+        "graphia",
+        "himeko",
+        "ryusuke"
+      ]
+    },
+    "zzz_collab": {
+      "name": "Zenless Zone Zero Collaboration",
+      "name_vi": "Hợp Tác Zenless Zone Zero",
+      "members": [
+        "astra_yao",
+        "ellen"
+      ]
+    },
+    "punklorde": {
+      "name": "Punklorde",
+      "name_vi": "Punklorde",
+      "members": [
+        "silver_wolf"
+      ]
+    },
+    "glamoth": {
+      "name": "Glamoth",
+      "name_vi": "Glamoth",
+      "members": [
+        "firefly"
+      ]
+    },
+    "sigonia": {
+      "name": "Sigonia",
+      "name_vi": "Sigonia",
+      "members": [
+        "aventurine"
+      ]
+    },
+    "pteruges_v": {
+      "name": "Pteruges-V",
+      "name_vi": "Pteruges-V",
+      "members": [
+        "kafka"
+      ]
     }
   },
   "characters": {
@@ -292,6 +351,16 @@
         "stelle_elation.png",
         "trailblazer_caelus.png",
         "trailblazer_stelle.png"
+      ],
+      "aliases": [
+        "Caelus",
+        "Stelle",
+        "TB"
+      ],
+      "aliases_vi": [
+        "Caelus",
+        "Stelle",
+        "Khai Phá"
       ]
     },
     "march_7th": {
@@ -307,6 +376,12 @@
         "march_7th_the_hunt.png",
         "evernight.png",
         "march_7th_2.png"
+      ],
+      "aliases": [
+        "Evernight"
+      ],
+      "aliases_vi": [
+        "Evernight"
       ]
     },
     "dan_heng": {
@@ -322,6 +397,16 @@
         "dan_heng.png",
         "dan_heng_imbibitor_lunae.png",
         "dan_heng_permansor_terrae.png"
+      ],
+      "aliases": [
+        "Imbibitor Lunae",
+        "Permansor Terrae",
+        "Dan Feng"
+      ],
+      "aliases_vi": [
+        "Ẩm Nguyệt",
+        "Permansor Terrae",
+        "Đan Phong"
       ]
     },
     "himeko": {
@@ -330,11 +415,18 @@
       "wiki_page": "Himeko",
       "is_npc": false,
       "groups": [
-        "astral_express"
+        "astral_express",
+        "murata_family"
       ],
       "avatars": [
         "himeko.png",
         "himeko_nova.png"
+      ],
+      "aliases": [
+        "Himeko • Nova"
+      ],
+      "aliases_vi": [
+        "Himeko - Nova"
       ]
     },
     "welt": {
@@ -347,6 +439,12 @@
       ],
       "avatars": [
         "welt.png"
+      ],
+      "aliases": [
+        "Welt Yang"
+      ],
+      "aliases_vi": [
+        "Welt Yang"
       ]
     },
     "kafka": {
@@ -355,12 +453,15 @@
       "wiki_page": "Kafka",
       "is_npc": false,
       "groups": [
-        "stellaron_hunters"
+        "stellaron_hunters",
+        "pteruges_v"
       ],
       "avatars": [
         "kafka.png",
         "kafka_2.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "silver_wolf": {
       "name": "Silver Wolf",
@@ -368,11 +469,18 @@
       "wiki_page": "Silver Wolf",
       "is_npc": false,
       "groups": [
-        "stellaron_hunters"
+        "stellaron_hunters",
+        "punklorde"
       ],
       "avatars": [
         "silver_wolf.png",
         "silver_wolf_lv_999.png"
+      ],
+      "aliases": [
+        "Silver Wolf LV.999"
+      ],
+      "aliases_vi": [
+        "Sói Bạc LV.999"
       ]
     },
     "arlan": {
@@ -385,7 +493,9 @@
       ],
       "avatars": [
         "arlan.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "asta": {
       "name": "Asta",
@@ -397,7 +507,9 @@
       ],
       "avatars": [
         "asta.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "herta": {
       "name": "Herta",
@@ -411,6 +523,13 @@
       "avatars": [
         "herta.png",
         "the_herta.png"
+      ],
+      "aliases": [
+        "The Herta",
+        "Madam Herta"
+      ],
+      "aliases_vi": [
+        "Đại Herta"
       ]
     },
     "bronya": {
@@ -423,7 +542,9 @@
       ],
       "avatars": [
         "bronya.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "seele": {
       "name": "Seele",
@@ -435,7 +556,9 @@
       ],
       "avatars": [
         "seele.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "serval": {
       "name": "Serval",
@@ -447,7 +570,9 @@
       ],
       "avatars": [
         "serval.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "gepard": {
       "name": "Gepard",
@@ -459,7 +584,9 @@
       ],
       "avatars": [
         "gepard.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "natasha": {
       "name": "Natasha",
@@ -471,7 +598,9 @@
       ],
       "avatars": [
         "natasha.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "pela": {
       "name": "Pela",
@@ -483,7 +612,9 @@
       ],
       "avatars": [
         "pela.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "clara": {
       "name": "Clara",
@@ -495,7 +626,9 @@
       ],
       "avatars": [
         "clara.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "sampo": {
       "name": "Sampo",
@@ -508,7 +641,9 @@
       ],
       "avatars": [
         "sampo.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "hook": {
       "name": "Hook",
@@ -520,7 +655,9 @@
       ],
       "avatars": [
         "hook.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "luka": {
       "name": "Luka",
@@ -532,7 +669,9 @@
       ],
       "avatars": [
         "luka.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "lynx": {
       "name": "Lynx",
@@ -544,7 +683,9 @@
       ],
       "avatars": [
         "lynx.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "jing_yuan": {
       "name": "Jing Yuan",
@@ -557,7 +698,9 @@
       ],
       "avatars": [
         "jing_yuan.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "yanqing": {
       "name": "Yanqing",
@@ -569,7 +712,9 @@
       ],
       "avatars": [
         "yanqing.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "bailu": {
       "name": "Bailu",
@@ -581,7 +726,9 @@
       ],
       "avatars": [
         "bailu.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "tingyun": {
       "name": "Tingyun",
@@ -594,6 +741,12 @@
       "avatars": [
         "tingyun.png",
         "fugue.png"
+      ],
+      "aliases": [
+        "Fugue"
+      ],
+      "aliases_vi": [
+        "Fugue"
       ]
     },
     "yukong": {
@@ -606,7 +759,9 @@
       ],
       "avatars": [
         "yukong.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "qingque": {
       "name": "Qingque",
@@ -618,7 +773,9 @@
       ],
       "avatars": [
         "qingque.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "sushang": {
       "name": "Sushang",
@@ -630,7 +787,9 @@
       ],
       "avatars": [
         "sushang.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "luocha": {
       "name": "Luocha",
@@ -640,7 +799,9 @@
       "groups": [],
       "avatars": [
         "luocha.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "blade": {
       "name": "Blade",
@@ -653,6 +814,14 @@
       ],
       "avatars": [
         "blade.png"
+      ],
+      "aliases": [
+        "Yingxing",
+        "Mortenax Blade"
+      ],
+      "aliases_vi": [
+        "Ứng Tinh",
+        "Mortenax Blade"
       ]
     },
     "fu_xuan": {
@@ -665,7 +834,9 @@
       ],
       "avatars": [
         "fu_xuan.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "jingliu": {
       "name": "Jingliu",
@@ -678,7 +849,9 @@
       ],
       "avatars": [
         "jingliu.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "guinaifen": {
       "name": "Guinaifen",
@@ -690,7 +863,9 @@
       ],
       "avatars": [
         "guinaifen.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "huohuo": {
       "name": "Huohuo",
@@ -702,7 +877,9 @@
       ],
       "avatars": [
         "huohuo.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "hanya": {
       "name": "Hanya",
@@ -714,7 +891,9 @@
       ],
       "avatars": [
         "hanya.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "xueyi": {
       "name": "Xueyi",
@@ -726,7 +905,9 @@
       ],
       "avatars": [
         "xueyi.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "topaz_and_numby": {
       "name": "Topaz & Numby",
@@ -738,6 +919,12 @@
       ],
       "avatars": [
         "topaz_numby.png"
+      ],
+      "aliases": [
+        "Topaz"
+      ],
+      "aliases_vi": [
+        "Topaz"
       ]
     },
     "argenti": {
@@ -750,7 +937,9 @@
       ],
       "avatars": [
         "argenti.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "ruan_mei": {
       "name": "Ruan Mei",
@@ -763,7 +952,9 @@
       "avatars": [
         "ruan_mei.png",
         "ruan_mei_2.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "dr_ratio": {
       "name": "Dr. Ratio",
@@ -775,6 +966,12 @@
       ],
       "avatars": [
         "dr_ratio.png"
+      ],
+      "aliases": [
+        "Veritas Ratio"
+      ],
+      "aliases_vi": [
+        "Veritas Ratio"
       ]
     },
     "black_swan": {
@@ -787,7 +984,9 @@
       ],
       "avatars": [
         "black_swan.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "sparkle": {
       "name": "Sparkle",
@@ -800,7 +999,9 @@
       ],
       "avatars": [
         "sparkle.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "misha": {
       "name": "Misha",
@@ -812,7 +1013,9 @@
       ],
       "avatars": [
         "misha.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "acheron": {
       "name": "Acheron",
@@ -825,6 +1028,12 @@
       ],
       "avatars": [
         "acheron.png"
+      ],
+      "aliases": [
+        "Raiden Bosenmori Mei"
+      ],
+      "aliases_vi": [
+        "Raiden Bosenmori Mei"
       ]
     },
     "aventurine": {
@@ -833,11 +1042,20 @@
       "wiki_page": "Aventurine",
       "is_npc": false,
       "groups": [
-        "ipc_ten_stonehearts"
+        "ipc_ten_stonehearts",
+        "sigonia"
       ],
       "avatars": [
         "aventurine.png",
         "aventurine_waveflair.png"
+      ],
+      "aliases": [
+        "Kakavasha",
+        "Aventurine • Waveflair"
+      ],
+      "aliases_vi": [
+        "Kakavasha",
+        "Aventurine - Waveflair"
       ]
     },
     "gallagher": {
@@ -850,7 +1068,9 @@
       ],
       "avatars": [
         "gallagher.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "robin": {
       "name": "Robin",
@@ -863,6 +1083,12 @@
       "avatars": [
         "robin.png",
         "robin_summeretto.png"
+      ],
+      "aliases": [
+        "Robin • Summeretto"
+      ],
+      "aliases_vi": [
+        "Robin - Summeretto"
       ]
     },
     "boothill": {
@@ -875,7 +1101,9 @@
       ],
       "avatars": [
         "boothill.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "firefly": {
       "name": "Firefly",
@@ -883,12 +1111,19 @@
       "wiki_page": "Firefly",
       "is_npc": false,
       "groups": [
-        "stellaron_hunters"
+        "stellaron_hunters",
+        "glamoth"
       ],
       "avatars": [
         "firefly.png",
         "sam.png",
         "firefly_2.png"
+      ],
+      "aliases": [
+        "SAM"
+      ],
+      "aliases_vi": [
+        "SAM"
       ]
     },
     "jade": {
@@ -901,7 +1136,9 @@
       ],
       "avatars": [
         "jade.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "yunli": {
       "name": "Yunli",
@@ -913,7 +1150,9 @@
       ],
       "avatars": [
         "yunli.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "jiaoqiu": {
       "name": "Jiaoqiu",
@@ -925,7 +1164,9 @@
       ],
       "avatars": [
         "jiaoqiu.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "feixiao": {
       "name": "Feixiao",
@@ -937,7 +1178,9 @@
       ],
       "avatars": [
         "feixiao.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "moze": {
       "name": "Moze",
@@ -949,7 +1192,9 @@
       ],
       "avatars": [
         "moze.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "lingsha": {
       "name": "Lingsha",
@@ -961,7 +1206,9 @@
       ],
       "avatars": [
         "lingsha.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "rappa": {
       "name": "Rappa",
@@ -973,7 +1220,9 @@
       ],
       "avatars": [
         "rappa.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "sunday": {
       "name": "Sunday",
@@ -987,7 +1236,9 @@
       "avatars": [
         "sunday.png",
         "sunday_2.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "aglaea": {
       "name": "Aglaea",
@@ -999,7 +1250,9 @@
       ],
       "avatars": [
         "aglaea.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "tribbie": {
       "name": "Tribbie",
@@ -1013,6 +1266,12 @@
         "tribbie.png",
         "tribbie_2.png",
         "tribbie_3.png"
+      ],
+      "aliases": [
+        "Tribios"
+      ],
+      "aliases_vi": [
+        "Tribios"
       ]
     },
     "mydei": {
@@ -1026,6 +1285,12 @@
       "avatars": [
         "mydei.png",
         "mydei_2.png"
+      ],
+      "aliases": [
+        "Mydeimos"
+      ],
+      "aliases_vi": [
+        "Mydeimos"
       ]
     },
     "castorice": {
@@ -1040,7 +1305,9 @@
         "castorice.png",
         "castorice_2.png",
         "castorice_3.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "anaxa": {
       "name": "Anaxa",
@@ -1053,6 +1320,12 @@
       ],
       "avatars": [
         "anaxa.png"
+      ],
+      "aliases": [
+        "Anaxagoras"
+      ],
+      "aliases_vi": [
+        "Anaxagoras"
       ]
     },
     "hyacine": {
@@ -1067,6 +1340,12 @@
         "hyacine.png",
         "hyacine_2.png",
         "hyacine_3.png"
+      ],
+      "aliases": [
+        "Hyacinthia"
+      ],
+      "aliases_vi": [
+        "Hyacinthia"
       ]
     },
     "cipher": {
@@ -1079,6 +1358,12 @@
       ],
       "avatars": [
         "cipher.png"
+      ],
+      "aliases": [
+        "Cifera"
+      ],
+      "aliases_vi": [
+        "Cifera"
       ]
     },
     "phainon": {
@@ -1093,6 +1378,12 @@
         "phainon.png",
         "phainon_2.png",
         "phainon_3.png"
+      ],
+      "aliases": [
+        "Khaslana"
+      ],
+      "aliases_vi": [
+        "Khaslana"
       ]
     },
     "hysilens": {
@@ -1105,7 +1396,9 @@
       ],
       "avatars": [
         "hysilens.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "cerydra": {
       "name": "Cerydra",
@@ -1117,7 +1410,9 @@
       ],
       "avatars": [
         "cerydra.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "cyrene": {
       "name": "Cyrene",
@@ -1130,7 +1425,9 @@
       "avatars": [
         "cyrene.png",
         "cyrene_2.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "saber": {
       "name": "Saber",
@@ -1142,7 +1439,9 @@
       ],
       "avatars": [
         "saber.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "archer": {
       "name": "Archer",
@@ -1154,7 +1453,9 @@
       ],
       "avatars": [
         "archer.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "pom_pom": {
       "name": "Pom-Pom",
@@ -1167,7 +1468,9 @@
       "avatars": [
         "pom_pom.png",
         "pom_pom_2.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "peppy": {
       "name": "Peppy",
@@ -1179,7 +1482,9 @@
       ],
       "avatars": [
         "peppy.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "screwllum": {
       "name": "Screwllum",
@@ -1191,7 +1496,9 @@
       ],
       "avatars": [
         "screwllum.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "stephen_lloyd": {
       "name": "Stephen Lloyd",
@@ -1203,7 +1510,9 @@
       ],
       "avatars": [
         "stephen_lloyd.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "polka_kakamond": {
       "name": "Polka Kakamond",
@@ -1215,7 +1524,9 @@
       ],
       "avatars": [
         "polka_kakamond.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "cocolia": {
       "name": "Cocolia",
@@ -1228,7 +1539,9 @@
       "avatars": [
         "cocolia.png",
         "cocolia_2.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "oleg": {
       "name": "Oleg",
@@ -1240,7 +1553,9 @@
       ],
       "avatars": [
         "oleg.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "svarog": {
       "name": "Svarog",
@@ -1252,7 +1567,9 @@
       ],
       "avatars": [
         "svarog.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "dunn": {
       "name": "Dunn",
@@ -1264,7 +1581,9 @@
       ],
       "avatars": [
         "dunn.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "julian": {
       "name": "Julian",
@@ -1276,7 +1595,9 @@
       ],
       "avatars": [
         "julian.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "cyrille": {
       "name": "Cyrille",
@@ -1288,7 +1609,9 @@
       ],
       "avatars": [
         "cyrille.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "pascal": {
       "name": "Pascal",
@@ -1300,7 +1623,9 @@
       ],
       "avatars": [
         "pascal.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "diting": {
       "name": "Diting",
@@ -1312,7 +1637,9 @@
       ],
       "avatars": [
         "diting.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "dan_shu": {
       "name": "Dan Shu",
@@ -1324,7 +1651,9 @@
       ],
       "avatars": [
         "dan_shu.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "phantylia": {
       "name": "Phantylia",
@@ -1337,7 +1666,9 @@
       ],
       "avatars": [
         "phantylia.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "cirrus": {
       "name": "Cirrus",
@@ -1349,7 +1680,9 @@
       ],
       "avatars": [
         "cirrus.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "tail": {
       "name": "Tail",
@@ -1361,7 +1694,9 @@
       ],
       "avatars": [
         "tail.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "huaiyan": {
       "name": "Huaiyan",
@@ -1373,7 +1708,9 @@
       ],
       "avatars": [
         "huaiyan.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "baiheng": {
       "name": "Baiheng",
@@ -1386,7 +1723,9 @@
       ],
       "avatars": [
         "baiheng.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "skott": {
       "name": "Skott",
@@ -1398,7 +1737,9 @@
       ],
       "avatars": [
         "skott.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "hoolay": {
       "name": "Hoolay",
@@ -1408,7 +1749,9 @@
       "groups": [],
       "avatars": [
         "hoolay.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "mikhail": {
       "name": "Mikhail Char Legwork",
@@ -1421,6 +1764,12 @@
       ],
       "avatars": [
         "mikhail.png"
+      ],
+      "aliases": [
+        "Mikhail"
+      ],
+      "aliases_vi": [
+        "Mikhail"
       ]
     },
     "tiernan": {
@@ -1433,7 +1782,9 @@
       ],
       "avatars": [
         "tiernan.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "razalina": {
       "name": "Razalina",
@@ -1445,7 +1796,9 @@
       ],
       "avatars": [
         "razalina.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "siobhan": {
       "name": "Siobhan",
@@ -1457,7 +1810,9 @@
       ],
       "avatars": [
         "siobhan.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "chadwick": {
       "name": "Chadwick",
@@ -1470,7 +1825,9 @@
       ],
       "avatars": [
         "chadwick.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "mr_reca": {
       "name": "Mr. Reca",
@@ -1482,7 +1839,9 @@
       ],
       "avatars": [
         "mr_reca.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "obsidian": {
       "name": "Obsidian",
@@ -1494,7 +1853,9 @@
       ],
       "avatars": [
         "obsidian.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "sapphire": {
       "name": "Sapphire",
@@ -1506,7 +1867,9 @@
       ],
       "avatars": [
         "sapphire.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "opal": {
       "name": "Opal",
@@ -1518,7 +1881,9 @@
       ],
       "avatars": [
         "opal.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "pearl": {
       "name": "Pearl",
@@ -1531,7 +1896,9 @@
       "avatars": [
         "pearl.png",
         "pearl_2.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "sugilite": {
       "name": "Sugilite",
@@ -1543,7 +1910,9 @@
       ],
       "avatars": [
         "sugilite.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "diamond": {
       "name": "Diamond",
@@ -1555,7 +1924,9 @@
       ],
       "avatars": [
         "diamond.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "elio": {
       "name": "Elio",
@@ -1567,7 +1938,9 @@
       ],
       "avatars": [
         "elio.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "duke_inferno": {
       "name": "Duke Inferno",
@@ -1579,7 +1952,9 @@
       ],
       "avatars": [
         "duke_inferno.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "constance": {
       "name": "Constance",
@@ -1591,6 +1966,12 @@
       ],
       "avatars": [
         "constance.png"
+      ],
+      "aliases": [
+        "The Dahlia"
+      ],
+      "aliases_vi": [
+        "Dahlia"
       ]
     },
     "caterina": {
@@ -1603,7 +1984,9 @@
       ],
       "avatars": [
         "caterina.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "dubra": {
       "name": "Dubra",
@@ -1615,7 +1998,9 @@
       ],
       "avatars": [
         "dubra.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "akash": {
       "name": "Akash",
@@ -1627,7 +2012,9 @@
       ],
       "avatars": [
         "akash.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "oswaldo_schneider": {
       "name": "Oswaldo Schneider",
@@ -1639,7 +2026,9 @@
       ],
       "avatars": [
         "oswaldo_schneider.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "lygus": {
       "name": "Lygus",
@@ -1652,7 +2041,9 @@
       "avatars": [
         "lygus.png",
         "lygus_2.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "krateros": {
       "name": "Krateros",
@@ -1664,7 +2055,9 @@
       ],
       "avatars": [
         "krateros.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "caenis": {
       "name": "Caenis",
@@ -1676,7 +2069,9 @@
       ],
       "avatars": [
         "caenis.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "mem": {
       "name": "Mem",
@@ -1688,7 +2083,9 @@
       ],
       "avatars": [
         "mem.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "aeon_aha": {
       "name": "Aeon Aha",
@@ -1702,6 +2099,12 @@
         "aeon_aha.png",
         "aeon_aha_2.png",
         "aeon_aha_3.png"
+      ],
+      "aliases": [
+        "Aeon ★ Aha"
+      ],
+      "aliases_vi": [
+        "Aeon ★ Aha"
       ]
     },
     "ashveil": {
@@ -1709,41 +2112,57 @@
       "name_vi": "Ashveil",
       "wiki_page": "Ashveil",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "galaxy_rangers"
+      ],
       "avatars": [
         "ashveil.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "astra_yao": {
       "name": "Astra Yao",
       "name_vi": "Astra Yao",
       "wiki_page": "Astra Yao",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "zzz_collab"
+      ],
       "avatars": [
         "astra_yao.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "evanescia": {
       "name": "Evanescia",
       "name_vi": "Evanescia",
       "wiki_page": "Evanescia",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "planarcadia"
+      ],
       "avatars": [
         "evanescia.png",
         "evanescia_2.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "ellen": {
       "name": "Ellen",
       "name_vi": "Ellen",
       "wiki_page": "Ellen",
       "is_npc": false,
-      "groups": [],
+      "groups": [
+        "zzz_collab"
+      ],
       "avatars": [
         "ellen.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "gilgamesh": {
       "name": "Gilgamesh",
@@ -1755,7 +2174,9 @@
       ],
       "avatars": [
         "gilgamesh.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "rin_tohsaka": {
       "name": "Rin Tohsaka",
@@ -1767,7 +2188,9 @@
       ],
       "avatars": [
         "rin_tohsaka.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "sparxie": {
       "name": "Sparxie",
@@ -1780,7 +2203,9 @@
       "avatars": [
         "sparxie.png",
         "sparxie_2.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "yao_guang": {
       "name": "Yao Guang",
@@ -1792,7 +2217,9 @@
       ],
       "avatars": [
         "yao_guang.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "nous": {
       "name": "Nous",
@@ -1804,6 +2231,12 @@
       ],
       "avatars": [
         "nous.png"
+      ],
+      "aliases": [
+        "The Erudition"
+      ],
+      "aliases_vi": [
+        "Tri Thức"
       ]
     },
     "tazzyroth": {
@@ -1816,7 +2249,9 @@
       ],
       "avatars": [
         "tazzyroth.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "aha": {
       "name": "Aha",
@@ -1828,6 +2263,12 @@
       ],
       "avatars": [
         "aha.png"
+      ],
+      "aliases": [
+        "Elation"
+      ],
+      "aliases_vi": [
+        "Vui Vẻ"
       ]
     },
     "fuli": {
@@ -1840,6 +2281,12 @@
       ],
       "avatars": [
         "fuli.png"
+      ],
+      "aliases": [
+        "Remembrance"
+      ],
+      "aliases_vi": [
+        "Ký Ức"
       ]
     },
     "ix": {
@@ -1852,6 +2299,12 @@
       ],
       "avatars": [
         "ix.png"
+      ],
+      "aliases": [
+        "Nihility"
+      ],
+      "aliases_vi": [
+        "Hư Vô"
       ]
     },
     "yaoshi": {
@@ -1864,6 +2317,12 @@
       ],
       "avatars": [
         "yaoshi.png"
+      ],
+      "aliases": [
+        "Abundance"
+      ],
+      "aliases_vi": [
+        "Trù Phú"
       ]
     },
     "qlipoth": {
@@ -1876,6 +2335,14 @@
       ],
       "avatars": [
         "qlipoth.png"
+      ],
+      "aliases": [
+        "Preservation",
+        "Amber Lord"
+      ],
+      "aliases_vi": [
+        "Bảo Hộ",
+        "Chúa Tể Amber"
       ]
     },
     "nanook": {
@@ -1888,6 +2355,12 @@
       ],
       "avatars": [
         "nanook.png"
+      ],
+      "aliases": [
+        "The Destruction"
+      ],
+      "aliases_vi": [
+        "Hủy Diệt"
       ]
     },
     "lan": {
@@ -1900,6 +2373,12 @@
       ],
       "avatars": [
         "lan.png"
+      ],
+      "aliases": [
+        "The Hunt"
+      ],
+      "aliases_vi": [
+        "Săn Bắn"
       ]
     },
     "asat_pramad": {
@@ -1912,7 +2391,9 @@
       ],
       "avatars": [
         "asat_pramad.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "anonymous": {
       "name": "Anonymous",
@@ -1922,7 +2403,9 @@
       "groups": [],
       "avatars": [
         "anonymous.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "fulwish": {
       "name": "Fulwish",
@@ -1933,28 +2416,38 @@
       "avatars": [
         "fulwish.png",
         "fulwish_2.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "giovanni": {
       "name": "Giovanni",
       "name_vi": "Giovanni",
       "wiki_page": "Giovanni",
       "is_npc": true,
-      "groups": [],
+      "groups": [
+        "masked_fools"
+      ],
       "avatars": [
         "giovanni.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "graphia": {
       "name": "Murata Graphia",
       "name_vi": "Murata Graphia",
       "wiki_page": "Murata Graphia",
       "is_npc": true,
-      "groups": [],
+      "groups": [
+        "murata_family"
+      ],
       "avatars": [
         "graphia.png",
         "graphia_2.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "gopher_wood": {
       "name": "Gopher Wood",
@@ -1966,17 +2459,23 @@
       ],
       "avatars": [
         "gopher_wood.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "kuchiba": {
       "name": "Kuchiba",
       "name_vi": "Kuchiba",
       "wiki_page": "Kuchiba",
       "is_npc": true,
-      "groups": [],
+      "groups": [
+        "ipc_ten_stonehearts"
+      ],
       "avatars": [
         "kuchiba.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "ica": {
       "name": "Ica",
@@ -1988,37 +2487,52 @@
       ],
       "avatars": [
         "ica.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "ryusuke": {
       "name": "Murata Ryusuke",
       "name_vi": "Murata Ryusuke",
       "wiki_page": "Murata Ryusuke",
       "is_npc": true,
-      "groups": [],
+      "groups": [
+        "planarcadia",
+        "murata_family"
+      ],
       "avatars": [
         "ryusuke.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "zhongshan": {
       "name": "Zhongshan",
       "name_vi": "Zhongshan",
       "wiki_page": "Zhongshan",
       "is_npc": true,
-      "groups": [],
+      "groups": [
+        "masked_fools"
+      ],
       "avatars": [
         "zhongshan.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "shush": {
       "name": "Shush",
       "name_vi": "Shush",
       "wiki_page": "Shush",
       "is_npc": true,
-      "groups": [],
+      "groups": [
+        "astral_express"
+      ],
       "avatars": [
         "shush.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "numby": {
       "name": "Numby",
@@ -2030,7 +2544,9 @@
       ],
       "avatars": [
         "numby.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "polyxia": {
       "name": "Polyxia",
@@ -2042,17 +2558,23 @@
       ],
       "avatars": [
         "polyxia.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "oti_alfalfa": {
       "name": "Oti Alfalfa",
       "name_vi": "Oti Alfalfa",
       "wiki_page": "Oti Alfalfa",
       "is_npc": true,
-      "groups": [],
+      "groups": [
+        "penacony"
+      ],
       "avatars": [
         "oti_alfalfa.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "calypso": {
       "name": "Calypso",
@@ -2062,7 +2584,9 @@
       "groups": [],
       "avatars": [
         "calypso.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "micah": {
       "name": "Micah",
@@ -2072,7 +2596,9 @@
       "groups": [],
       "avatars": [
         "micah.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     },
     "furbo": {
       "name": "Furbo",
@@ -2082,7 +2608,9 @@
       "groups": [],
       "avatars": [
         "furbo.png"
-      ]
+      ],
+      "aliases": [],
+      "aliases_vi": []
     }
   },
   "default_avatar": "anonymous.png"
